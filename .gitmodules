@@ -1,4 +1,4 @@
 [submodule "libs/soccer"]
 	path = libs/soccer
-  url = git@github.com:robocup-pakistan/soccer.git
+	url = git@github.com:robocup-pakistan/soccer.git
 	branch = main
