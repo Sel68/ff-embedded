@@ -1,8 +1,11 @@
-# add_subdirectory(embedded_libs)
 # add_subdirectory(soccer)
 
-# Robot
-# include("../apps/main_board/cmake/gcc-arm-none-eabi.cmake")
+if(TARGET_BOARD STREQUAL "base_station")
+  include("../apps/base_station/cmake/gcc-arm-none-eabi.cmake")
+elseif(TARGET_BOARD STREQUAL "main_board")
+  include("../apps/main_board/cmake/gcc-arm-none-eabi.cmake")
+else()
+  message(FATAL_ERROR "Unknown TARGET_BOARD: ${TARGET_BOARD}")
+endif()
 
-# Radio
-include("../apps/base_station/cmake/gcc-arm-none-eabi.cmake")
+# add_subdirectory(embedded_libs)

@@ -11,11 +11,12 @@ project(embedded)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
+set(TARGET_BOARD "base_station" CACHE STRING "Target embedded board")
+
 add_subdirectory(libs)
 add_subdirectory(apps)
 
 # adding support for choosing to build either base_station or main_board
-set(TARGET_BOARD "base_station" CACHE STRING "Target embedded board")
 
 # BUILD
 # mkdir build
