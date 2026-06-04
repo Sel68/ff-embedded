@@ -14,11 +14,14 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 add_subdirectory(libs)
 add_subdirectory(apps)
 
+# adding support for choosing to build either base_station or main_board
+set(TARGET_BOARD "base_station" CACHE STRING "Target embedded board")
+
 # BUILD
 # mkdir build
 # cd build
-# cmake .. -DTOOLCHAIN_FILE="cmake/arm-gcc-toolchain.cmake"
+# cmake ..
 # make -j$(nproc)
 
 # FLASH
-# STM32_Programmer_CLI --connect port=swd mode=UR --download apps/main_board/main_board.elf -hardRst -rst --startA
+# STM32_Programmer_CLI --connect port=swd mode=UR --download apps/main_board/main_board.elf -hardRst -rst --start
