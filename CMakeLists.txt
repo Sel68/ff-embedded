@@ -1,4 +1,11 @@
 cmake_minimum_required(VERSION 3.22)
+
+if(NOT DEFINED CMAKE_TOOLCHAIN_FILE)
+    set(CMAKE_TOOLCHAIN_FILE
+        "${CMAKE_SOURCE_DIR}/cmake/arm-gcc-toolchain.cmake"
+        CACHE FILEPATH "Toolchain file")
+endif()
+
 project(embedded)
 
 set(CMAKE_CXX_STANDARD 17)
