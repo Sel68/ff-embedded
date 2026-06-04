@@ -6,3 +6,12 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 add_subdirectory(libs)
 add_subdirectory(apps)
+
+# BUILD
+# mkdir build
+# cd build
+# cmake .. -DTOOLCHAIN_FILE="cmake/arm-gcc-toolchain.cmake"
+# make -j$(nproc)
+
+# FLASH
+# STM32_Programmer_CLI --connect port=swd mode=UR --download apps/main_board/main_board.elf -hardRst -rst --startA
