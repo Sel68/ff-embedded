@@ -16,8 +16,6 @@ set(TARGET_BOARD "base_station" CACHE STRING "Target embedded board")
 add_subdirectory(libs)
 add_subdirectory(apps)
 
-# adding support for choosing to build either base_station or main_board
-
 # BUILD
 # mkdir build
 # cd build
