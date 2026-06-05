@@ -2,10 +2,6 @@
 #ifndef UART_H
 #define UART_H
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 #include <stdint.h>
 #include <stddef.h>  // size_t
 
@@ -24,14 +20,10 @@ extern "C" {
 #define COLOR_GREEN "\033[0;32m"
 #define COLOR_RESET "\033[0m"
 
-typedef void (*HALUartTransmitFunctionPtr)(const uint8_t* data, size_t length);
+typedef void (*HALUartTransmitFunctionPtr)(const uint8_t* data, uint16_t length);
 void RegisterUartTransmitFunction(HALUartTransmitFunctionPtr function_name);
 
 void uart_print(const char* data);
 void uart_printf(const char* format, ...);
-  
-#ifdef __cplusplus
-}
-#endif
 
 #endif  // UART_H

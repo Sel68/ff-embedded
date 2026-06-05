@@ -5,10 +5,10 @@
 
 void TaskManager::CommTask(void* argument) {
   // UNUSED(argument);
-  char data[] = "hello";
+  int count = 0;
   while (1) {
     HAL_GPIO_TogglePin(LED_GPIO_Port, LED_Pin);
-    HAL_UART_Transmit(&huart2, (uint8_t*)data, sizeof(data), 1000);
+    UART_PRINTF("Hello %d\r\n", count++);
     vTaskDelay(500);
   }
 }

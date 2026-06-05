@@ -4,6 +4,7 @@
 #include "FreeRTOSConfig.h"
 #include "cmsis_os.h"
 #include "task.h"
+#include "Uart.h"
 
 struct TaskSize {
   static constexpr int comm_task_size_bytes = 512;
