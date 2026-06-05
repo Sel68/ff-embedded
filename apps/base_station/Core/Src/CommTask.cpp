@@ -8,7 +8,7 @@ void TaskManager::CommTask(void* argument) {
   int count = 0;
   while (1) {
     HAL_GPIO_TogglePin(LED_GPIO_Port, LED_Pin);
-    UART_PRINTF("Hello %d\r\n", count++);
-    vTaskDelay(500);
+    UART_PRINTF("Time %d\r\n", GetCurrentTimeSTM());
+    vTaskDelay(500); // TODO: proper conversion from ticks to ms
   }
 }

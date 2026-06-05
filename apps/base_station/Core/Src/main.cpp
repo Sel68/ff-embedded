@@ -20,7 +20,9 @@
 #include "main.h"
 #include "Uart.h"
 #include "cmsis_os.h"
+#include "FreeRTOS.h"
 #include "gpio.h"
+#include "Timing.h"
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
@@ -68,6 +70,7 @@ void HALUartTransmitFunction(const uint8_t* data, uint16_t len) {
  * @retval int
  */
 int main(void) {
+  RegisterTickFunction(osKernelGetTickCount);
   RegisterUartTransmitFunction(HALUartTransmitFunction);
   /* USER CODE BEGIN 1 */
 
