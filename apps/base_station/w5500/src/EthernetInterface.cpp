@@ -3,8 +3,8 @@
 
 #define UDP_GATEWAY_BASE_IP_0 192
 #define UDP_GATEWAY_BASE_IP_1 168
-#define UDP_GATEWAY_BASE_IP_2 100
-#define UDP_GATEWAY_BASE_IP_3 101
+#define UDP_GATEWAY_BASE_IP_2 1
+#define UDP_GATEWAY_BASE_IP_3 102
 
 #include <stdio.h>
 #include <string.h>
@@ -19,7 +19,7 @@ wiz_NetInfo net_info = {.mac = {0x00, 0x08, 0xDC, 0x12, 0xf0, 0xf0},
 
 // EXTERNAL
 uint8_t debug_enabled = 1;
-uint8_t gateway_id =0;
+uint8_t gateway_id = 0;
 
 // **Select W5500 for SPI Communication**
 // Enhanced chip select function with debugging
@@ -263,7 +263,8 @@ void RunLEDsIfCableOff() {
 }
 
 void RunLEDsIfCableOn() {
-  // HAL_GPIO_WritePin(GPIOB, D3_LED_RED_Pin | D3_LED_GREEN_Pin | D5_LED_GREEN_Pin | D5_LED_RED_Pin,
+  // HAL_GPIO_WritePin(GPIOB, D3_LED_RED_Pin | D3_LED_GREEN_Pin | D5_LED_GREEN_Pin |
+  // D5_LED_RED_Pin,
   //                   GPIO_PIN_SET);
 }
 

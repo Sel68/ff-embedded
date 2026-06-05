@@ -5,10 +5,11 @@
 #include "cmsis_os.h"
 #include "task.h"
 #include "Uart.h"
+#include "EthernetInterface.h"
 #include "Timing.h"
 
 struct TaskSize {
-  static constexpr int comm_task_size_bytes = 512;
+  static constexpr int comm_task_size_bytes = 1024;
 };
 
 class TaskManager {
