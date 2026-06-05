@@ -1,5 +1,10 @@
 #include "EthernetInterface.h"
-#include "NetworkConfig.h"
+// #include "NetworkConfig.h"
+
+#define UDP_GATEWAY_BASE_IP_0 192
+#define UDP_GATEWAY_BASE_IP_1 168
+#define UDP_GATEWAY_BASE_IP_2 100
+#define UDP_GATEWAY_BASE_IP_3 101
 
 #include <stdio.h>
 #include <string.h>
@@ -12,9 +17,9 @@ wiz_NetInfo net_info = {.mac = {0x00, 0x08, 0xDC, 0x12, 0xf0, 0xf0},
                         .dns = {8, 8, 8, 8},
                         .dhcp = NETINFO_STATIC};
 
-extern SPI_HandleTypeDef hspi2;
+// EXTERNAL
 uint8_t debug_enabled = 1;
-extern uint8_t gateway_id;
+uint8_t gateway_id =0;
 
 // **Select W5500 for SPI Communication**
 // Enhanced chip select function with debugging
@@ -22,14 +27,16 @@ void cs_select() {
   // UART_PRINT("W5500: CS pin -> LOW (selecting chip)\r\n");
 
   // Check if the pin is defined correctly
-  if (W5500_CS_PIN == 0) {
-    // UART_PRINT("ERROR: W5500_CS_PIN not defined properly!\r\n");
+  if (W5500_CS_Pin == 0) {
+    // UART_PRINT("ERROR: W5500_CS_Pin not defined properly!\r\n");
   }
 
-  HAL_GPIO_WritePin(GPIOA, W5500_CS_PIN, GPIO_PIN_RESET);
+  // EXTERNAL
+  HAL_GPIO_WritePin(GPIOA, W5500_CS_Pin, GPIO_PIN_RESET);
 
   // Verify the pin state
-  if (HAL_GPIO_ReadPin(GPIOA, W5500_CS_PIN) != GPIO_PIN_RESET) {
+  // EXTERNAL
+  if (HAL_GPIO_ReadPin(GPIOA, W5500_CS_Pin) != GPIO_PIN_RESET) {
     // UART_PRINT("ERROR: CS pin did not go LOW!\r\n");
   }
 
@@ -41,10 +48,10 @@ void cs_deselect() {
   for (volatile int i = 0; i < 20; i++);  // Small delay
 
   // UART_PRINT("W5500: CS pin -> HIGH (deselecting chip)\r\n");
-  HAL_GPIO_WritePin(GPIOA, W5500_CS_PIN, GPIO_PIN_SET);
+  HAL_GPIO_WritePin(GPIOA, W5500_CS_Pin, GPIO_PIN_SET);
 
   // Verify the pin state
-  if (HAL_GPIO_ReadPin(GPIOA, W5500_CS_PIN) != GPIO_PIN_SET) {
+  if (HAL_GPIO_ReadPin(GPIOA, W5500_CS_Pin) != GPIO_PIN_SET) {
     // UART_PRINT("ERROR: CS pin did not go HIGH!\r\n");
   }
 
@@ -61,17 +68,18 @@ uint8_t SPIReadWrite(uint8_t data) {
 
   // Wait for TXE with timeout
   if (debug_enabled) UART_PRINT("SPI: Waiting for TXE flag...\r\n");
+  // EXTERNAL
   timeout = HAL_GetTick() + 200;  // 200ms timeout
-  while ((hspi2.Instance->SR & SPI_FLAG_TXE) != SPI_FLAG_TXE) {
+  while ((hspi1.Instance->SR & SPI_FLAG_TXE) != SPI_FLAG_TXE) {
     if (HAL_GetTick() > timeout) {
       if (debug_enabled) {
         // UART_PRINTF( "SPI ERROR: TXE timeout!\r\n");
         //
-        UART_PRINTF("SPI2->SR = 0x%08lX\r\n", hspi2.Instance->SR);
+        UART_PRINTF("SPI2->SR = 0x%08lX\r\n", hspi1.Instance->SR);
 
-        if (!(hspi2.Instance->CR1 & SPI_CR1_SPE)) {
+        if (!(hspi1.Instance->CR1 & SPI_CR1_SPE)) {
           UART_PRINT("SPI ERROR: SPI is not enabled!\r\n");
-          hspi2.Instance->CR1 |= SPI_CR1_SPE;
+          hspi1.Instance->CR1 |= SPI_CR1_SPE;
           UART_PRINT("SPI: Attempted to re-enable SPI\r\n");
         }
       }
@@ -82,19 +90,19 @@ uint8_t SPIReadWrite(uint8_t data) {
   if (debug_enabled) UART_PRINT("SPI: TXE flag set, writing data\r\n");
 
   // Write data to SPI data register
-  *(__IO uint8_t*)&hspi2.Instance->DR = data;
+  *(__IO uint8_t*)&hspi1.Instance->DR = data;
 
   // Wait for RXNE with timeout
   if (debug_enabled) UART_PRINT("SPI: Waiting for RXNE flag...\r\n");
   timeout = HAL_GetTick() + 200;  // 200ms timeout
-  while ((hspi2.Instance->SR & SPI_FLAG_RXNE) != SPI_FLAG_RXNE) {
+  while ((hspi1.Instance->SR & SPI_FLAG_RXNE) != SPI_FLAG_RXNE) {
     if (HAL_GetTick() > timeout) {
       if (debug_enabled) {
         UART_PRINT("SPI ERROR: RXNE timeout!\r\n");
 
-        UART_PRINTF("SPI2->SR = 0x%08lX\r\n", hspi2.Instance->SR);
+        UART_PRINTF("SPI2->SR = 0x%08lX\r\n", hspi1.Instance->SR);
 
-        if (hspi2.Instance->SR & SPI_SR_BSY) {
+        if (hspi1.Instance->SR & SPI_SR_BSY) {
           UART_PRINT("SPI ERROR: SPI is busy!\r\n");
         }
       }
@@ -105,7 +113,7 @@ uint8_t SPIReadWrite(uint8_t data) {
   if (debug_enabled) UART_PRINT("SPI: RXNE flag set, reading data\r\n");
 
   // Read received data
-  uint8_t received = *(__IO uint8_t*)&hspi2.Instance->DR;
+  uint8_t received = *(__IO uint8_t*)&hspi1.Instance->DR;
 
   // Log the received data
   if (debug_enabled) {
@@ -141,7 +149,7 @@ void w5500_pins_init() {
   // Enable clock for GPIOA (or change if using a different port)
   __HAL_RCC_GPIOA_CLK_ENABLE();
   // Configure RESET and SCS as outputs
-  GPIO_InitStruct.Pin = W5500_CS_PIN | W5500_RST_PIN;
+  GPIO_InitStruct.Pin = W5500_CS_Pin | W5500_RST_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_HIGH;
@@ -153,16 +161,16 @@ void w5500_reset() {
   UART_PRINT("W5500: Starting reset sequence\r\n");
 
   // Check if the pin is defined correctly
-  if (W5500_RST_PIN == 0) {
-    UART_PRINT("ERROR: W5500_RST_PIN not defined properly!\r\n");
+  if (W5500_RST_Pin == 0) {
+    UART_PRINT("ERROR: W5500_RST_Pin not defined properly!\r\n");
   }
 
   // Hardware reset: pull RESET low
   UART_PRINT("W5500: RST pin -> LOW\r\n");
-  HAL_GPIO_WritePin(GPIOA, W5500_RST_PIN, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(W5500_RST_GPIO_Port, W5500_RST_Pin, GPIO_PIN_RESET);
 
   // Verify the pin state
-  if (HAL_GPIO_ReadPin(GPIOA, W5500_RST_PIN) != GPIO_PIN_RESET) {
+  if (HAL_GPIO_ReadPin(W5500_RST_GPIO_Port, W5500_RST_Pin) != GPIO_PIN_RESET) {
     UART_PRINT("ERROR: RST pin did not go LOW!\r\n");
   }
 
@@ -172,10 +180,10 @@ void w5500_reset() {
 
   // Bring RESET high to complete the reset sequence
   UART_PRINT("W5500: RST pin -> HIGH\r\n");
-  HAL_GPIO_WritePin(GPIOA, W5500_RST_PIN, GPIO_PIN_SET);
+  HAL_GPIO_WritePin(W5500_RST_GPIO_Port, W5500_RST_Pin, GPIO_PIN_SET);
 
   // Verify the pin state
-  if (HAL_GPIO_ReadPin(GPIOA, W5500_RST_PIN) != GPIO_PIN_SET) {
+  if (HAL_GPIO_ReadPin(W5500_RST_GPIO_Port, W5500_RST_Pin) != GPIO_PIN_SET) {
     UART_PRINT("ERROR: RST pin did not go HIGH!\r\n");
   }
 
@@ -202,11 +210,8 @@ void w5500_init() {
   net_info.ip[3] += gateway_id;
   net_info.mac[5] += gateway_id;
 
-  // Initialize RESET and SCS pins
-  // w5500_pins_init();
-
   // Deselect the chip (SCS high)
-  HAL_GPIO_WritePin(W5500_CS_PORT, W5500_CS_PIN, GPIO_PIN_SET);
+  HAL_GPIO_WritePin(W5500_CS_GPIO_Port, W5500_CS_Pin, GPIO_PIN_SET);
 
   // Reset the w5500
   w5500_reset();
@@ -247,19 +252,19 @@ void w5500_init() {
 }
 
 void RunLEDsIfCableOff() {
-  HAL_GPIO_TogglePin(D3_LED_RED_GPIO_Port, D3_LED_RED_Pin);
-  HAL_Delay(150);
-  HAL_GPIO_TogglePin(D3_LED_GREEN_GPIO_Port, D3_LED_GREEN_Pin);
-  HAL_Delay(150);
-  HAL_GPIO_TogglePin(D5_LED_GREEN_GPIO_Port, D5_LED_GREEN_Pin);
-  HAL_Delay(150);
-  HAL_GPIO_TogglePin(D5_LED_RED_GPIO_Port, D5_LED_RED_Pin);
-  HAL_Delay(150);
+  // HAL_GPIO_TogglePin(D3_LED_RED_GPIO_Port, D3_LED_RED_Pin);
+  // HAL_Delay(150);
+  // HAL_GPIO_TogglePin(D3_LED_GREEN_GPIO_Port, D3_LED_GREEN_Pin);
+  // HAL_Delay(150);
+  // HAL_GPIO_TogglePin(D5_LED_GREEN_GPIO_Port, D5_LED_GREEN_Pin);
+  // HAL_Delay(150);
+  // HAL_GPIO_TogglePin(D5_LED_RED_GPIO_Port, D5_LED_RED_Pin);
+  // HAL_Delay(150);
 }
 
 void RunLEDsIfCableOn() {
-  HAL_GPIO_WritePin(GPIOB, D3_LED_RED_Pin | D3_LED_GREEN_Pin | D5_LED_GREEN_Pin | D5_LED_RED_Pin,
-                    GPIO_PIN_SET);
+  // HAL_GPIO_WritePin(GPIOB, D3_LED_RED_Pin | D3_LED_GREEN_Pin | D5_LED_GREEN_Pin | D5_LED_RED_Pin,
+  //                   GPIO_PIN_SET);
 }
 
 // Tries again and again till cable is connected

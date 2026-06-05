@@ -18,11 +18,14 @@
 /* USER CODE END Header */
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
+
+#include "FreeRTOS.h"
+#include "Timing.h"
 #include "Uart.h"
 #include "cmsis_os.h"
-#include "FreeRTOS.h"
+#include "EthernetInterface.h"
 #include "gpio.h"
-#include "Timing.h"
+#include "spi.h"
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
@@ -63,6 +66,13 @@ void HALUartTransmitFunction(const uint8_t* data, uint16_t len) {
   HAL_UART_Transmit(&huart2, (uint8_t*)data, len, 1000);
 }
 
+bool enabled_rtos = false;
+
+void UDPServerInit() {
+  socket(0, Sn_MR_UDP, 8080, 0);
+  UART_PRINT("[UDPServerInit]: UDP Socket initialized");
+}
+
 /* USER CODE END 0 */
 
 /**
@@ -95,8 +105,12 @@ int main(void) {
   /* Initialize all configured peripherals */
   MX_GPIO_Init();
   MX_USART2_UART_Init();
+  MX_SPI1_Init();
   /* USER CODE BEGIN 2 */
 
+  w5500_init();
+  UDPServerInit();
+  enabled_rtos = true;
   /* USER CODE END 2 */
 
   /* Init scheduler */

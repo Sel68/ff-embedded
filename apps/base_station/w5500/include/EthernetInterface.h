@@ -2,29 +2,21 @@
 #define ETHERNET_K_H
 
 // w5500 hardware
+#include "Uart.h"
 #include "socket.h"
+#include "stm32f4xx_hal.h"
 #include "wizchip_conf.h"
+#include "gpio.h"
 
-// w5500 hardware configuration
-#define W5500_CS_PIN GPIO_PIN_9
-#define W5500_CS_PORT GPIOA
-#define W5500_RST_PIN GPIO_PIN_8
-#define W5500_RST_PORT GPIOA
+#ifdef __cplusplus
+extern "C" {
+#endif
 
-// LEDs
-#define D3_LED_GREEN_Pin GPIO_PIN_3
-#define D3_LED_GREEN_GPIO_Port GPIOB
-#define D3_LED_RED_Pin GPIO_PIN_4
-#define D3_LED_RED_GPIO_Port GPIOB
-#define D5_LED_GREEN_Pin GPIO_PIN_5
-#define D5_LED_GREEN_GPIO_Port GPIOB
-#define D5_LED_RED_Pin GPIO_PIN_6
-#define D5_LED_RED_GPIO_Port GPIOB
+extern SPI_HandleTypeDef hspi1;
 
 // Network configuration
 extern uint8_t mac[6];
 extern wiz_NetInfo net_info;
-extern SPI_HandleTypeDef* w5500_hspi;
 
 /* Function Declaration */
 
@@ -58,5 +50,9 @@ void w5500_phy_status(void);
 void w5500_set_netinfo(void);
 
 void RunLEDsIfCableOff(void);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif  // ETHERNET_H
