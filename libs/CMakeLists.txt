@@ -8,4 +8,4 @@ else()
   message(FATAL_ERROR "Unknown TARGET_BOARD: ${TARGET_BOARD}")
 endif()
 
-# add_subdirectory(embedded_libs)
+add_subdirectory(embedded_libs)
