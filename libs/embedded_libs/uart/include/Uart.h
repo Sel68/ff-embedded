@@ -29,7 +29,7 @@ void RegisterUartTransmitFunction(HALUartTransmitFunctionPtr function_name);
 
 void uart_print(const char* data);
 void uart_printf(const char* format, ...);
-
+  
 #ifdef __cplusplus
 }
 #endif
