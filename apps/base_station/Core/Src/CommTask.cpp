@@ -53,48 +53,107 @@ void UdpReceive() {
   }
 }
 
+/*
+
+
+*/
+
+// Define ROLE_TX (e.g. in build flags) for the transmitting node.
+// Leave it undefined for the base station / receiver.
+
+static volatile uint8_t s_uart_rx_byte;
+static char s_line_accum[29];
+static volatile uint8_t s_line_len = 0;
+static char s_line_ready[29];
+static volatile uint8_t s_line_ready_flag = 0;
+
+static void update_msg_from_input(char curmsg[29]) {
+  if (s_line_ready_flag) {
+    __disable_irq();
+    strcpy(curmsg, s_line_ready);
+    s_line_ready_flag = 0;
+    __enable_irq();
+  }
+}
+
+static inline void blink_led(void) {
+  static uint32_t led_ms = 0;
+  if (HAL_GetTick() - led_ms >= 250u) {
+    led_ms = HAL_GetTick();
+    HAL_GPIO_TogglePin(LED_GPIO_Port, LED_Pin);
+  }
+}
+
 void TaskManager::CommTask(void* argument) {
-  UART_PRINTF("[TaskManager::CommTask]: Start\r\n");
-  // UNUSED(argument);
-  int count = 0;
+  UART_PRINTF("[CommTask] Start\r\n");
+
+  bool transmission = false;
 
   sx1280_first_contact();
-  sx1280_config_gfsk();
-  sx1280_start_rx();
-  UART_PRINTF("[TaskManager::CommTask]: First contact finish\r\n");
+  sx1280_config_gfsk();  // MUST be byte-identical on both boards
+  UART_PRINTF("[CommTask] First contact finish\r\n");
 
-  while (1) {
-    UART_PRINTF("[TaskManager::CommTask]: aaaa \r\n");
-    uint8_t rx[32];
-    uint8_t n = 0;
-    uint8_t crc = 0;
-    uint8_t rseq = 0;
-    char msg[29];
+  if (transmission) {
+    // ---------------- TRANSMITTER ----------------
+    char curmsg[29] = "PING testingjdkdsljf";
+    uint8_t seq = 0;
 
-    if (sx1280_poll_rx(rx, &n, &crc) && frame_parse(rx, &rseq, msg)) {
+    while (1) {
       uint8_t tx[32];
-      printf("BS got [seq=%u]: '%s'\r\n", rseq, msg);
-      frame_build(tx, rseq, "BASE_ACK"); /* echo the same seq */
-      sx1280_tx_packet(tx, 32);
-      sx1280_start_rx(); /* back to listening */
+      uint8_t rx[32];
+      uint8_t n = 0;
+      uint8_t rseq = 0;
+      char reply[29];
+
+      update_msg_from_input(curmsg);
+      frame_build(tx, seq, curmsg);
+
+      if (sx1280_tx_packet(tx, 32) == 0) {  // blocks until TxDone
+        UART_PRINTF("[TX] sent seq=%u '%s'\r\n", seq, curmsg);
+        blink_led();
+
+        // Switch to RX immediately and wait briefly for the ACK.
+        // sx1280_start_rx();
+        // if (sx1280_rx_wait(rx, &n, 250) && frame_parse(rx, &rseq, reply)) {
+          // UART_PRINTF("[TX] seq=%u ACK '%s' (rseq=%u %s)\r\n", seq, reply, rseq,
+                      // (rseq == seq) ? "match" : "MISMATCH");
+        // } else {
+          // UART_PRINTF("[TX] seq=%u NO ACK (out of range?)\r\n", seq);
+        // }
+      } else {
+        UART_PRINTF("[TX] FAILED seq=%u\r\n", seq);  // TxDone timeout / SPI issue
+      }
+
+      seq++;
+      vTaskDelay(pdMS_TO_TICKS(500));  // send cadence (ticks->ms fixed)
     }
 
-    static uint32_t led_ms = 0;
-    if (HAL_GetTick() - led_ms >= 250u) {
-      led_ms = HAL_GetTick();
-      HAL_GPIO_TogglePin(LED_GPIO_Port, LED_Pin);
+  } else {
+    // ---------------- BASE STATION / RECEIVER ----------------
+    sx1280_start_rx();  // arm ONCE before the loop
+
+    while (1) {
+      uint8_t rx[32];
+      uint8_t tx[32];
+      uint8_t n = 0;
+      uint8_t crc = 0;
+      uint8_t rseq = 0;
+      char msg[29];
+
+      if (sx1280_poll_rx(rx, &n, &crc) && frame_parse(rx, &rseq, msg)) {
+        UART_PRINTF("[BASE] received got seq=%u '%s'\r\n", rseq, msg);
+        blink_led();
+
+        // Reply with the SAME seq so the transmitter can match it.
+        // frame_build(tx, rseq, "BASE_ACK");
+        // if (sx1280_tx_packet(tx, 32) != 0) {
+          // UART_PRINTF("[BASE] ACK tx FAILED\r\n");
+        // }
+
+        // sx1280_start_rx();  // re-arm only AFTER consuming + replying
+      }
+      // tight poll; no 500 ms delay here. A 1 ms yield is plenty.
+      vTaskDelay(pdMS_TO_TICKS(1));
     }
-
-    // HAL_GPIO_TogglePin(LED_GPIO_Port, LED_Pin);
-    // UART_PRINTF("[TaskManager::CommTask]: A Sent message at %d\r\n", GetCurrentTimeSTM());
-    // std::string message = "[TaskManager::CommTask]: UDP Message" + std::to_string(count) +
-    // "\r\n";
-    // ++count;
-    // UdpReceive();
-
-    // Radio Comms
-
-    // UART_PRINTF("[TaskManager::CommTask]: B Sent message at %d\r\n", GetCurrentTimeSTM());
-    vTaskDelay(500);  // TODO: proper conversion from ticks to ms
   }
 }
