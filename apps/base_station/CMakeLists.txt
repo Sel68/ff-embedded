@@ -21,9 +21,6 @@ endif()
 # Set the project name
 set(CMAKE_PROJECT_NAME base_station)
 
-# TODO: CubeMX removes this
-include("cmake/gcc-arm-none-eabi.cmake")
-
 # Enable compile command to ease indexing with e.g. clangd
 set(CMAKE_EXPORT_COMPILE_COMMANDS TRUE)
 

@@ -53,14 +53,36 @@ extern "C" {
 void Error_Handler(void);
 
 /* USER CODE BEGIN EFP */
-
-/* USER CODE END EFP */
-
-/* Private defines -----------------------------------------------------------*/
 #define LED2_Pin GPIO_PIN_14
 #define LED2_GPIO_Port GPIOE
 #define LED1_Pin GPIO_PIN_15
 #define LED1_GPIO_Port GPIOE
+
+// RADIO
+#define RADIO_CS_Pin GPIO_PIN_10
+#define RADIO_CS_GPIO_Port GPIOF
+#define RADIO_IRQ_Pin GPIO_PIN_4
+#define RADIO_IRQ_GPIO_Port GPIOC
+#define RADIO_BUSY_Pin GPIO_PIN_5
+#define RADIO_BUSY_GPIO_Port GPIOC
+#define RADIO_PWR_Pin GPIO_PIN_2
+#define RADIO_PWR_GPIO_Port GPIOB
+#define RADIO_RST_Pin GPIO_PIN_12
+#define RADIO_RST_GPIO_Port GPIOF
+
+// ANTENNA
+#define FEM_CPS_Pin GPIO_PIN_3
+#define FEM_CPS_GPIO_Port GPIOF
+#define FEM_CRX_Pin GPIO_PIN_4
+#define FEM_CRX_GPIO_Port GPIOF
+#define FEM_CTX_Pin GPIO_PIN_5
+#define FEM_CTX_GPIO_Port GPIOF
+
+/* USER CODE END EFP */
+
+/* Private defines -----------------------------------------------------------*/
+
+
 
 /* USER CODE BEGIN Private defines */
 

@@ -1,6 +1,8 @@
 if(TARGET_BOARD STREQUAL "main_board")
+    include("main_board/cmake/gcc-arm-none-eabi.cmake")
     add_subdirectory(main_board)
 elseif(TARGET_BOARD STREQUAL "base_station")
+    include("base_station/cmake/gcc-arm-none-eabi.cmake")
     add_subdirectory(base_station)
 else()
     message(FATAL_ERROR "[apps::CMakeLists]: Unknown TARGET_BOARD: ${TARGET_BOARD}")

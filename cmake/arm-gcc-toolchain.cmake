@@ -38,6 +38,7 @@ set(CMAKE_EXE_LINKER_FLAGS_INIT "--specs=nosys.specs")
 # set(CMAKE_EXE_LINKER_FLAGS_INIT "${CMAKE_EXE_LINKER_FLAGS_INIT} --specs=nano.specs")
 
 # For ARM Cortex-M targets, specify the processor type (adjust according to your target)
+# TODO: fix this. might have to remove if apps/cmake/gcc... uses it
 set(CMAKE_C_FLAGS_INIT "-mcpu=cortex-m7 -mthumb") # TODO: m7 or m4
 set(CMAKE_CXX_FLAGS_INIT "-mcpu=cortex-m7 -mthumb")
 
