@@ -1,6 +1,7 @@
 #include <string>
 
 #include "FreeRTOS.h"
+#include "Sx1280.h"
 #include "TaskManager.h"
 #include "cstring"
 #include "gpio.h"
@@ -29,7 +30,6 @@ void ProcessUdpMessage(const uint8_t* payload, int len) {
   UART_PRINTF("[TaskManager::CommTask]: Received through UDP message: %s\n", rx_buffer);
 }
 
-
 void UdpReceive() {
   int32_t received_size;
   switch (getSn_SR(0)) {
@@ -54,15 +54,46 @@ void UdpReceive() {
 }
 
 void TaskManager::CommTask(void* argument) {
+  UART_PRINTF("[TaskManager::CommTask]: Start\r\n");
   // UNUSED(argument);
   int count = 0;
+
+  sx1280_first_contact();
+  sx1280_config_gfsk();
+  sx1280_start_rx();
+  UART_PRINTF("[TaskManager::CommTask]: First contact finish\r\n");
+
   while (1) {
-    HAL_GPIO_TogglePin(LED_GPIO_Port, LED_Pin);
+    UART_PRINTF("[TaskManager::CommTask]: aaaa \r\n");
+    uint8_t rx[32];
+    uint8_t n = 0;
+    uint8_t crc = 0;
+    uint8_t rseq = 0;
+    char msg[29];
+
+    if (sx1280_poll_rx(rx, &n, &crc) && frame_parse(rx, &rseq, msg)) {
+      uint8_t tx[32];
+      printf("BS got [seq=%u]: '%s'\r\n", rseq, msg);
+      frame_build(tx, rseq, "BASE_ACK"); /* echo the same seq */
+      sx1280_tx_packet(tx, 32);
+      sx1280_start_rx(); /* back to listening */
+    }
+
+    static uint32_t led_ms = 0;
+    if (HAL_GetTick() - led_ms >= 250u) {
+      led_ms = HAL_GetTick();
+      HAL_GPIO_TogglePin(LED_GPIO_Port, LED_Pin);
+    }
+
+    // HAL_GPIO_TogglePin(LED_GPIO_Port, LED_Pin);
     // UART_PRINTF("[TaskManager::CommTask]: A Sent message at %d\r\n", GetCurrentTimeSTM());
     // std::string message = "[TaskManager::CommTask]: UDP Message" + std::to_string(count) +
     // "\r\n";
     // ++count;
-    UdpReceive();
+    // UdpReceive();
+
+    // Radio Comms
+
     // UART_PRINTF("[TaskManager::CommTask]: B Sent message at %d\r\n", GetCurrentTimeSTM());
     vTaskDelay(500);  // TODO: proper conversion from ticks to ms
   }

@@ -60,10 +60,30 @@ void Error_Handler(void);
 /* Private defines -----------------------------------------------------------*/
 #define LED_Pin GPIO_PIN_0
 #define LED_GPIO_Port GPIOC
+
+// W5500 (ETHERNET)
 #define W5500_CS_Pin GPIO_PIN_4
 #define W5500_CS_GPIO_Port GPIOA
 #define W5500_RST_Pin GPIO_PIN_8
 #define W5500_RST_GPIO_Port GPIOA
+
+// SX1280 (RADIO)
+#define RADIO_GPIO_Port GPIOB
+#define RADIO_CS_Pin GPIO_PIN_12
+#define RADIO_BUSY_Pin GPIO_PIN_11
+#define RADIO_IRQ_Pin GPIO_PIN_10
+#define RADIO_RST_Pin GPIO_PIN_9
+#define RADIO_PWR_Pin GPIO_PIN_0
+
+// Antenna
+#define FEM_CPS_Pin GPIO_PIN_5
+#define FEM_CPS_GPIO_Port GPIOB
+#define FEM_CRX_Pin GPIO_PIN_6
+#define FEM_CRX_GPIO_Port GPIOB
+#define FEM_CTX_Pin GPIO_PIN_7
+#define FEM_CTX_GPIO_Port GPIOB
+#define FEM_ANTSEL_Pin GPIO_PIN_8
+#define FEM_ANTSEL_GPIO_Port GPIOB
 
 void UDPServerInit();
 /* USER CODE BEGIN Private defines */

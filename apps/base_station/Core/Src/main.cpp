@@ -19,11 +19,11 @@
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
 
+#include "EthernetInterface.h"
 #include "FreeRTOS.h"
 #include "Timing.h"
 #include "Uart.h"
 #include "cmsis_os.h"
-#include "EthernetInterface.h"
 #include "gpio.h"
 #include "spi.h"
 
@@ -106,10 +106,12 @@ int main(void) {
   MX_GPIO_Init();
   MX_USART2_UART_Init();
   MX_SPI1_Init();
+  MX_SPI2_Init();
   /* USER CODE BEGIN 2 */
 
-  w5500_init();
-  UDPServerInit();
+  // w5500_init();
+  // UDPServerInit();
+  UART_PRINTF("aaaaaaaaaaaaa\r\n");
   enabled_rtos = true;
   /* USER CODE END 2 */
 
@@ -126,6 +128,9 @@ int main(void) {
   /* USER CODE BEGIN WHILE */
   while (1) {
     /* USER CODE END WHILE */
+    HAL_GPIO_TogglePin(LED_GPIO_Port, LED_Pin);
+    HAL_Delay(1000);
+    UART_PRINTF("aaaaaaaaaaaaa\r\n");
 
     /* USER CODE BEGIN 3 */
   }
