@@ -24,3 +24,7 @@ add_subdirectory(apps)
 
 # FLASH
 # STM32_Programmer_CLI --connect port=swd mode=UR --download apps/main_board/main_board.elf -hardRst -rst --start
+
+# FLASHING USING THE USB (OPENOCD)
+# sudo apt install openocd
+# openocd -f ../apps/main_board/ft2232-swd.cfg -f target/stm32h7x.cfg   -c "program apps/main_board/main_board.elf verify reset exit"
