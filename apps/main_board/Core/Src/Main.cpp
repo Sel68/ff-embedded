@@ -27,6 +27,9 @@
 #include "cmsis_os2.h"
 #include "gpio.h"
 #include "spi.h"
+#include "i2c.h"
+#include "FlashPowerBoard.h"
+#include "tca9539.h"
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
@@ -112,8 +115,9 @@ int main(void)
   /* Initialize all configured peripherals */
   MX_GPIO_Init();
   MX_SPI1_Init();
+  MX_I2C2_Init();
   /* USER CODE BEGIN 2 */
-
+  FlashPowerBoard();
   /* USER CODE END 2 */
 
   /* Init scheduler */
@@ -133,6 +137,8 @@ int main(void)
   sx1280_first_contact();
   sx1280_config_gfsk();
   while (1) {
+    HAL_GPIO_TogglePin(GPIOE, LED1_Pin);
+    HAL_Delay(500);
     /* USER CODE END WHILE */
     /* USER CODE BEGIN 3 */
     uint8_t tx[32];
