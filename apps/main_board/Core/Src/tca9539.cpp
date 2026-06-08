@@ -1,3 +1,4 @@
+#include "Uart.h"
 #include "tca9539.h"
 
 /* CubeMX-owned I2C2 handle (Src/i2c.c). Same extern pattern as the other
@@ -69,12 +70,13 @@ HAL_StatusTypeDef tca9539_init(void)
     HAL_GPIO_WritePin(SMB_RST_GPIO_Port, SMB_RST_Pin, GPIO_PIN_RESET);
     HAL_Delay(TCA9539_RST_PULSE_MS);
     HAL_GPIO_WritePin(SMB_RST_GPIO_Port, SMB_RST_Pin, GPIO_PIN_SET);
-    HAL_Delay(TCA9539_RST_SETTLE_MS);
+    HAL_Delay(TCA9539_RST_SETTLE_MS + 100);
 
     /* Fail clearly if the expander does not ACK after reset. */
     if (!tca9539_present())
     {
-        return HAL_ERROR;
+        UART_PRINTF("aaaaafdfdfa\r\n")
+        ;return HAL_ERROR;
     }
 
     /* Latch safe default output levels on BOTH ports BEFORE the pins become
