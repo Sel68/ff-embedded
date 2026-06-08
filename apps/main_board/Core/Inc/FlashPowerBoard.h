@@ -3,6 +3,19 @@
 
 #include "main.h"
 #include "tca9539.h"
+#include "usart.h"
+
+/* One driver in the flash table: name, its bootloader UART, and its TCA9539
+   reset/boot pin ids (TCA9539_P0/P1 convention). */
+typedef struct {
+  const char* name;
+  UART_HandleTypeDef* huart;
+  uint8_t reset_pin;
+  uint8_t boot_pin;
+  const uint8_t* image;      /* firmware image flashed into this driver  */
+  const uint32_t* image_len; /* its length (points at the _len constant)  */
+  uint8_t flash_this_run;    /* 1 = (re)flash now; 0 = leave it running   */
+} motor_drv_t;
 
 /* The five STSPIN32F0 drivers. Pins per the power-board map; UARTs per CubeMX.
    ONE-SHOT this build: only the Dribbler is (re)flashed, and with the open-loop
