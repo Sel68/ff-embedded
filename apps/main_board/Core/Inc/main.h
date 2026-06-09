@@ -1,21 +1,21 @@
 /* USER CODE BEGIN Header */
 /**
-  ******************************************************************************
-  * @file           : main.h
-  * @brief          : Header for main.c file.
-  *                   This file contains the common defines of the application.
-  ******************************************************************************
-  * @attention
-  *
-  * Copyright (c) 2026 STMicroelectronics.
-  * All rights reserved.
-  *
-  * This software is licensed under terms that can be found in the LICENSE file
-  * in the root directory of this software component.
-  * If no LICENSE file comes with this software, it is provided AS-IS.
-  *
-  ******************************************************************************
-  */
+ ******************************************************************************
+ * @file           : main.h
+ * @brief          : Header for main.c file.
+ *                   This file contains the common defines of the application.
+ ******************************************************************************
+ * @attention
+ *
+ * Copyright (c) 2026 STMicroelectronics.
+ * All rights reserved.
+ *
+ * This software is licensed under terms that can be found in the LICENSE file
+ * in the root directory of this software component.
+ * If no LICENSE file comes with this software, it is provided AS-IS.
+ *
+ ******************************************************************************
+ */
 /* USER CODE END Header */
 
 /* Define to prevent recursive inclusion -------------------------------------*/
@@ -78,11 +78,13 @@ void Error_Handler(void);
 #define FEM_CTX_Pin GPIO_PIN_5
 #define FEM_CTX_GPIO_Port GPIOF
 
+// TO PROGRAM THE POWER BOARD MCUs
+#define SMB_RST_Pin GPIO_PIN_13
+#define SMB_RST_GPIO_Port GPIOG
+
 /* USER CODE END EFP */
 
 /* Private defines -----------------------------------------------------------*/
-
-
 
 /* USER CODE BEGIN Private defines */
 
