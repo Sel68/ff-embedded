@@ -66,5 +66,6 @@ target_link_libraries(${CMAKE_PROJECT_NAME}
     timing_lib
     w5500_lib
     cfg_lib
+    sx1280_lib
     # Add user defined libraries
 )

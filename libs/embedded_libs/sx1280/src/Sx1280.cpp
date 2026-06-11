@@ -1,55 +1,32 @@
 
+#include "Sx1280.h"
+
 #include <stdio.h>
 #include <string.h>
 
-#include "Sx1280.h"
-#include "spi.h"
+#include "Sx1280Conf.h"
 #include "Uart.h"
-#include "main.h"
 
-/* Reuse the CubeMX-generated SPI2 handle. */
-extern SPI_HandleTypeDef hspi1;
-
-static void sx1280_cs_low(void) {
-  HAL_GPIO_WritePin(RADIO_CS_GPIO_Port, RADIO_CS_Pin, GPIO_PIN_RESET);
-}
-
-static void sx1280_cs_high(void) {
-  HAL_GPIO_WritePin(RADIO_CS_GPIO_Port, RADIO_CS_Pin, GPIO_PIN_SET);
-}
-
-/* Poll RADIO_BUSY until it reads low, or timeout. 0 = ready, -1 = timeout. */
-static int sx1280_wait_busy(uint32_t timeout_ms) {
-  uint32_t start = HAL_GetTick();
-
-  while (HAL_GPIO_ReadPin(RADIO_BUSY_GPIO_Port, RADIO_BUSY_Pin) != GPIO_PIN_RESET) {
-    if (HAL_GetTick() - start >= timeout_ms) {
-      return -1;
-    }
-  }
-  return 0;
-}
-
-/* Full-duplex blocking transfer with software CS framing. */
-static void sx1280_xfer(const uint8_t* tx, uint8_t* rx, uint16_t len) {
-  sx1280_cs_low();
-  HAL_SPI_TransmitReceive(&hspi1, (uint8_t*)tx, rx, len, 100);
-  sx1280_cs_high();
-}
+Sx1280Def sx1280_port_def;
 
 int sx1280_first_contact(void) {
   uint8_t tx[2];
   uint8_t rx[2] = {0};
 
+  /* FEM: select ANT1 (FEM_ANTSEL low) and keep the FEM off (CPS/CRX/CTX low)
+   * for first contact — we are not transmitting or receiving yet. */
+  sx1280_port_def.fem_write_ant(0);
+  sx1280_port_def.sx1280_fem_off();
+
   /* 1. Power the radio rail (RADIO_PWR active-high) and let it settle. */
-  HAL_GPIO_WritePin(RADIO_PWR_GPIO_Port, RADIO_PWR_Pin, GPIO_PIN_SET);
+  sx1280_port_def.sx1280_write_pwr(1);
   UART_PRINTF("SX1280: radio rail on\r\n");
-  HAL_Delay(10);
+  sx1280_port_def.delay_ms(10);
 
   /* 2. Reset pulse (SX_RESET active-low). */
-  HAL_GPIO_WritePin(RADIO_RST_GPIO_Port, RADIO_RST_Pin, GPIO_PIN_RESET);
-  HAL_Delay(5);
-  HAL_GPIO_WritePin(RADIO_RST_GPIO_Port, RADIO_RST_Pin, GPIO_PIN_SET);
+  sx1280_port_def.sx1280_write_rst(0);
+  sx1280_port_def.delay_ms(5);
+  sx1280_port_def.sx1280_write_rst(1);
   UART_PRINTF("SX1280: reset pulse done\r\n");
 
   /* 3. Wait for the chip to come out of reset (BUSY low). */
@@ -88,9 +65,126 @@ int sx1280_first_contact(void) {
   return 0;
 }
 
+int sx1280_tx_packet(const uint8_t* payload, uint8_t len) {
+  uint8_t tx[2 + 255];
+  uint8_t rx[2 + 255];
+  uint8_t p[3];
+  uint16_t irq = 0;
+  uint32_t start;
+
+  sx1280_wait_busy(100);
+
+  /* WriteBuffer at offset 0. */
+  tx[0] = SX1280_CMD_WRITE_BUFFER;
+  tx[1] = 0x00;
+  for (uint8_t i = 0; i < len; i++) {
+    tx[2 + i] = payload[i];
+  }
+  sx1280_xfer(tx, rx, (uint16_t)(2 + len));
+
+  sx1280_clear_irq(0xFFFF);
+  sx1280_port_def.sx1280_fem_tx();
+
+  /* SetTx: timeout = PERIOD_1MS * 0x0064 = 100 ms. */
+  p[0] = SX1280_PERIOD_1MS;
+  p[1] = 0x00;
+  p[2] = 0x64;
+  sx1280_cmd(SX1280_CMD_SET_TX, p, 3);
+
+  /* Poll IRQ for TX_DONE / timeout, bounded by a 200 ms software guard. */
+  start = sx1280_port_def.hal_get_tick();
+  while (!(irq & SX1280_IRQ_TX_DONE) && !(irq & SX1280_IRQ_RX_TX_TIMEOUT)) {
+    if (sx1280_port_def.hal_get_tick() - start >= 200u) {
+      break;
+    }
+    irq = sx1280_get_irq();
+  }
+
+  sx1280_port_def.sx1280_fem_off();
+  sx1280_clear_irq(0xFFFF);
+
+  return (irq & SX1280_IRQ_TX_DONE) ? 0 : -1;
+}
+
+void sx1280_start_rx(void) {
+  uint8_t p[3];
+
+  sx1280_wait_busy(100);
+  sx1280_clear_irq(0xFFFF);
+  sx1280_port_def.sx1280_fem_rx();
+
+  /* SetRx continuous (timeout 0xFFFF). */
+  p[0] = SX1280_PERIOD_1MS;
+  p[1] = 0xFF;
+  p[2] = 0xFF;
+  sx1280_cmd(SX1280_CMD_SET_RX, p, 3);
+}
+
+int sx1280_poll_rx(uint8_t* out, uint8_t* outlen, uint8_t* crc_ok) {
+  uint8_t tx[3 + 255];
+  uint8_t rx[3 + 255];
+  uint16_t irq;
+  uint8_t plen, poff;
+
+  irq = sx1280_get_irq();
+  if (!(irq & SX1280_IRQ_RX_DONE)) {
+    return 0;
+  }
+
+  *crc_ok = (irq & SX1280_IRQ_CRC_ERROR) ? 0 : 1;
+
+  /* GetRxBufferStatus -> payload length (rx[2]) + start offset (rx[3]). */
+  tx[0] = SX1280_CMD_GET_RXBUFFERSTATUS;
+  tx[1] = 0x00;
+  tx[2] = 0x00;
+  tx[3] = 0x00;
+  sx1280_xfer(tx, rx, 4);
+  plen = rx[2];
+  poff = rx[3];
+
+  if (plen == 0 || plen > SX1280_GFSK_PAYLOAD_LEN) {
+    plen = SX1280_GFSK_PAYLOAD_LEN; /* FIXED-length fallback */
+  }
+
+  /* ReadBuffer: one dummy byte after the offset; data starts at rx index 3. */
+  tx[0] = SX1280_CMD_READ_BUFFER;
+  tx[1] = poff;
+  for (uint8_t i = 0; i < (uint8_t)(1 + plen); i++) {
+    tx[2 + i] = 0x00;
+  }
+  sx1280_xfer(tx, rx, (uint16_t)(3 + plen));
+  for (uint8_t i = 0; i < plen; i++) {
+    out[i] = rx[3 + i];
+  }
+  *outlen = plen;
+
+  sx1280_clear_irq(0xFFFF);
+  return 1;
+}
+
+/* Poll RADIO_BUSY until it reads low, or timeout. 0 = ready, -1 = timeout. */
+int sx1280_wait_busy(uint32_t timeout_ms) {
+  uint32_t start = sx1280_port_def.hal_get_tick();
+
+  while (sx1280_port_def.sx1280_read_busy() != 0) {
+    if (sx1280_port_def.hal_get_tick() - start >= timeout_ms) {
+      return -1;
+    }
+  }
+  return 0;
+}
+
+/* Full-duplex blocking transfer with software CS framing. */
+void sx1280_xfer(const uint8_t* tx, uint8_t* rx, uint16_t len) {
+  // TODO: 0 -> 1 or 1 -> 0
+  sx1280_port_def.sx1280_write_cs(0);
+  sx1280_port_def.sx1280_transmit_receive(tx, rx, len);
+  sx1280_port_def.sx1280_write_cs(1);
+}
+
 /* Send a command opcode followed by nparams parameter bytes. params may be
  * NULL when nparams == 0. Waits for BUSY low before issuing. */
-static void sx1280_cmd(uint8_t opcode, const uint8_t* params, uint8_t nparams) {
+void sx1280_cmd(uint8_t opcode, const uint8_t* params, uint8_t nparams) {
   uint8_t tx[1 + 255];
   uint8_t rx[1 + 255];
 
@@ -222,8 +316,8 @@ int sx1280_config_gfsk(void) {
   sx1280_read_register(SX1280_SYNCWORD1_ADDR, rb, 5);
   sync_ok = (rb[0] == sync[0] && rb[1] == sync[1] && rb[2] == sync[2] && rb[3] == sync[3] &&
              rb[4] == sync[4]);
-  UART_PRINTF("SX1280: sync readback %02X %02X %02X %02X %02X -> %s\r\n", rb[0], rb[1], rb[2], rb[3],
-         rb[4], sync_ok ? "MATCH" : "MISMATCH");
+  UART_PRINTF("SX1280: sync readback %02X %02X %02X %02X %02X -> %s\r\n", rb[0], rb[1], rb[2],
+              rb[3], rb[4], sync_ok ? "MATCH" : "MISMATCH");
 
   /* Verify: CRC polynomial readback (expect 10 21). */
   {
@@ -262,27 +356,8 @@ void sx1280_print_config_check(void) {
   sx1280_xfer(tx, status, 2);
   mode = (status[0] >> 5) & 0x7;
 
-  UART_PRINTF("SX1280: sync %02X %02X %02X %02X %02X -> %s | status 0x%02X mode 0x%X\r\n", rb[0], rb[1],
-         rb[2], rb[3], rb[4], sync_ok ? "MATCH" : "MISMATCH", status[0], mode);
-}
-
-/* FEM control (straps: CSD=CHL=high, ANT_SEL low = ANT1). */
-static void sx1280_fem_off(void) {
-  HAL_GPIO_WritePin(FEM_CPS_GPIO_Port, FEM_CPS_Pin, GPIO_PIN_RESET);
-  HAL_GPIO_WritePin(FEM_CRX_GPIO_Port, FEM_CRX_Pin, GPIO_PIN_RESET);
-  HAL_GPIO_WritePin(FEM_CTX_GPIO_Port, FEM_CTX_Pin, GPIO_PIN_RESET);
-}
-
-static void sx1280_fem_rx(void) {
-  HAL_GPIO_WritePin(FEM_CPS_GPIO_Port, FEM_CPS_Pin, GPIO_PIN_RESET);
-  HAL_GPIO_WritePin(FEM_CRX_GPIO_Port, FEM_CRX_Pin, GPIO_PIN_SET);
-  HAL_GPIO_WritePin(FEM_CTX_GPIO_Port, FEM_CTX_Pin, GPIO_PIN_RESET);
-}
-
-static void sx1280_fem_tx(void) {
-  HAL_GPIO_WritePin(FEM_CPS_GPIO_Port, FEM_CPS_Pin, GPIO_PIN_RESET);
-  HAL_GPIO_WritePin(FEM_CRX_GPIO_Port, FEM_CRX_Pin, GPIO_PIN_RESET);
-  HAL_GPIO_WritePin(FEM_CTX_GPIO_Port, FEM_CTX_Pin, GPIO_PIN_SET);
+  UART_PRINTF("SX1280: sync %02X %02X %02X %02X %02X -> %s | status 0x%02X mode 0x%X\r\n", rb[0],
+              rb[1], rb[2], rb[3], rb[4], sync_ok ? "MATCH" : "MISMATCH", status[0], mode);
 }
 
 void sx1280_clear_irq(uint16_t mask) {
@@ -297,103 +372,6 @@ uint16_t sx1280_get_irq(void) {
   sx1280_wait_busy(10);
   sx1280_xfer(tx, rx, 4);
   return (uint16_t)(((uint16_t)rx[2] << 8) | rx[3]);
-}
-
-int sx1280_tx_packet(const uint8_t* payload, uint8_t len) {
-  uint8_t tx[2 + 255];
-  uint8_t rx[2 + 255];
-  uint8_t p[3];
-  uint16_t irq = 0;
-  uint32_t start;
-
-  sx1280_wait_busy(100);
-
-  /* WriteBuffer at offset 0. */
-  tx[0] = SX1280_CMD_WRITE_BUFFER;
-  tx[1] = 0x00;
-  for (uint8_t i = 0; i < len; i++) {
-    tx[2 + i] = payload[i];
-  }
-  sx1280_xfer(tx, rx, (uint16_t)(2 + len));
-
-  sx1280_clear_irq(0xFFFF);
-  sx1280_fem_tx();
-
-  /* SetTx: timeout = PERIOD_1MS * 0x0064 = 100 ms. */
-  p[0] = SX1280_PERIOD_1MS;
-  p[1] = 0x00;
-  p[2] = 0x64;
-  sx1280_cmd(SX1280_CMD_SET_TX, p, 3);
-
-  /* Poll IRQ for TX_DONE / timeout, bounded by a 200 ms software guard. */
-  start = HAL_GetTick();
-  while (!(irq & SX1280_IRQ_TX_DONE) && !(irq & SX1280_IRQ_RX_TX_TIMEOUT)) {
-    if (HAL_GetTick() - start >= 200u) {
-      break;
-    }
-    irq = sx1280_get_irq();
-  }
-
-  sx1280_fem_off();
-  sx1280_clear_irq(0xFFFF);
-
-  return (irq & SX1280_IRQ_TX_DONE) ? 0 : -1;
-}
-
-void sx1280_start_rx(void) {
-  uint8_t p[3];
-
-  sx1280_wait_busy(100);
-  sx1280_clear_irq(0xFFFF);
-  sx1280_fem_rx();
-
-  /* SetRx continuous (timeout 0xFFFF). */
-  p[0] = SX1280_PERIOD_1MS;
-  p[1] = 0xFF;
-  p[2] = 0xFF;
-  sx1280_cmd(SX1280_CMD_SET_RX, p, 3);
-}
-
-int sx1280_poll_rx(uint8_t* out, uint8_t* outlen, uint8_t* crc_ok) {
-  uint8_t tx[3 + 255];
-  uint8_t rx[3 + 255];
-  uint16_t irq;
-  uint8_t plen, poff;
-
-  irq = sx1280_get_irq();
-  if (!(irq & SX1280_IRQ_RX_DONE)) {
-    return 0;
-  }
-
-  *crc_ok = (irq & SX1280_IRQ_CRC_ERROR) ? 0 : 1;
-
-  /* GetRxBufferStatus -> payload length (rx[2]) + start offset (rx[3]). */
-  tx[0] = SX1280_CMD_GET_RXBUFFERSTATUS;
-  tx[1] = 0x00;
-  tx[2] = 0x00;
-  tx[3] = 0x00;
-  sx1280_xfer(tx, rx, 4);
-  plen = rx[2];
-  poff = rx[3];
-
-  if (plen == 0 || plen > SX1280_GFSK_PAYLOAD_LEN) {
-    plen = SX1280_GFSK_PAYLOAD_LEN; /* FIXED-length fallback */
-  }
-
-  /* ReadBuffer: one dummy byte after the offset; data starts at rx index 3. */
-  tx[0] = SX1280_CMD_READ_BUFFER;
-  tx[1] = poff;
-  for (uint8_t i = 0; i < (uint8_t)(1 + plen); i++) {
-    tx[2 + i] = 0x00;
-  }
-  sx1280_xfer(tx, rx, (uint16_t)(3 + plen));
-  for (uint8_t i = 0; i < plen; i++) {
-    out[i] = rx[3 + i];
-  }
-  *outlen = plen;
-
-  sx1280_clear_irq(0xFFFF);
-  return 1;
 }
 
 uint16_t crc16_ccitt(const uint8_t* data, uint8_t len) {
@@ -428,6 +406,12 @@ void frame_build(uint8_t buf[32], uint8_t seq, const char* msg) {
   crc = crc16_ccitt(buf, 30);
   buf[30] = (uint8_t)(crc >> 8);
   buf[31] = (uint8_t)(crc & 0xFF);
+
+  /*
+    buf[0] and buf[1] is seq and n
+    buf[2] to buf[29] is data (28 bytes)
+    buf[30] and buf[31] is crc
+  */
 }
 
 int frame_parse(const uint8_t buf[32], uint8_t* seq, char msg_out[29]) {
@@ -449,13 +433,17 @@ int frame_parse(const uint8_t buf[32], uint8_t* seq, char msg_out[29]) {
 }
 
 int sx1280_rx_wait(uint8_t* out, uint8_t* outlen, uint32_t timeout_ms) {
-  uint32_t start = HAL_GetTick();
+  uint32_t start = sx1280_port_def.hal_get_tick();
   uint8_t crc = 0;
 
-  while ((HAL_GetTick() - start) < timeout_ms) {
+  while ((sx1280_port_def.hal_get_tick() - start) < timeout_ms) {
     if (sx1280_poll_rx(out, outlen, &crc)) {
       return 1;
     }
   }
   return 0;
 }
+
+/* FUNCTIONS RELATED TO ANTENNA */
+
+/* FEM control (straps: CSD=CHL=high, ANT_SEL low = ANT1). */

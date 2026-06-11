@@ -35,9 +35,9 @@ set(MX_Application_Src
     # TODO: loop through all .c and .cpp files in the Core/Src
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/TaskManager.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/CommTask.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/Sx1280.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/usart.c
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/w5500_port.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/Sx1280Port.cpp
 )
 
 
