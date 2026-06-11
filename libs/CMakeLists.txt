@@ -1,4 +1,5 @@
-# add_subdirectory(soccer)
+set(BUILD_ON_STM ON)
+add_subdirectory(soccer)
 
 if(TARGET_BOARD STREQUAL "base_station")
   include("../apps/base_station/cmake/gcc-arm-none-eabi.cmake")

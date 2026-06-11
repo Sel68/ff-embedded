@@ -42,11 +42,6 @@ target_link_directories(${CMAKE_PROJECT_NAME} PRIVATE
     # Add user defined library search paths
 )
 
-# Add sources to executable
-target_sources(${CMAKE_PROJECT_NAME} PRIVATE
-    # Add user sources here
-)
-
 # Add include paths
 target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE
     # Add user defined include paths
@@ -55,12 +50,14 @@ target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE
 # Add project symbols (macros)
 target_compile_definitions(${CMAKE_PROJECT_NAME} PRIVATE
     # Add user defined symbols
+    # For w5500
+    _WIZCHIP_=W5500
+    _WIZCHIP_IO_MODE_=_WIZCHIP_IO_MODE_SPI_VDM_
+    _WIZCHIP_QSPI_MODE_=QSPI_SINGLE_MODE
 )
 
 # Remove wrong libob.a library dependency when using cpp files
 list(REMOVE_ITEM CMAKE_C_IMPLICIT_LINK_LIBRARIES ob)
-
-add_subdirectory(w5500)
 
 # Add linked libraries
 target_link_libraries(${CMAKE_PROJECT_NAME}
@@ -68,5 +65,6 @@ target_link_libraries(${CMAKE_PROJECT_NAME}
     uart_lib
     timing_lib
     w5500_lib
+    cfg_lib
     # Add user defined libraries
 )

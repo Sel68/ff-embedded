@@ -16,8 +16,7 @@ void TaskManager::CreateCommTask() {
       xTaskCreate(CommTask, "CommTask", TaskSize::comm_task_size_bytes / 4, NULL,
                   tskIDLE_PRIORITY + 3, &comm_task_handle);
   if (comm_task_status != pdPASS) {
-    // TODO: uart lib
-    // UART_PRINT("[stm::TaskManager::CreateCommTask]: Failed to create udp task\r\n");
+    UART_PRINT("[stm::TaskManager::CreateCommTask]: Failed to create comm task\r\n");
   }
 }
 

@@ -5,7 +5,6 @@
 #include "cmsis_os.h"
 #include "task.h"
 #include "Uart.h"
-#include "EthernetInterface.h"
 #include "Timing.h"
 
 struct TaskSize {

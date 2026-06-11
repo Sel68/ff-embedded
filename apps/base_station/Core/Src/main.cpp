@@ -19,13 +19,13 @@
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
 
-#include "EthernetInterface.h"
 #include "FreeRTOS.h"
 #include "Timing.h"
 #include "Uart.h"
 #include "cmsis_os.h"
 #include "gpio.h"
 #include "spi.h"
+#include "w5500_port.h"
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
@@ -68,10 +68,6 @@ void HALUartTransmitFunction(const uint8_t* data, uint16_t len) {
 
 bool enabled_rtos = false;
 
-void UDPServerInit() {
-  socket(0, Sn_MR_UDP, 8080, 0);
-  UART_PRINT("[UDPServerInit]: UDP Socket initialized");
-}
 
 /* USER CODE END 0 */
 
@@ -109,9 +105,11 @@ int main(void) {
   MX_SPI2_Init();
   /* USER CODE BEGIN 2 */
 
-  // w5500_init();
-  // UDPServerInit();
-  UART_PRINTF("aaaaaaaaaaaaa\r\n");
+  if(!W5500_init(&w5500_port_def)) {
+    UART_PRINTF("[BaseStation::Main]: Error initializing w5500");
+    Error_Handler();
+  }
+
   enabled_rtos = true;
   /* USER CODE END 2 */
 
@@ -128,10 +126,9 @@ int main(void) {
   /* USER CODE BEGIN WHILE */
   while (1) {
     /* USER CODE END WHILE */
+    UART_PRINTF("hey\r\n");
     HAL_GPIO_TogglePin(LED_GPIO_Port, LED_Pin);
     HAL_Delay(1000);
-    UART_PRINTF("aaaaaaaaaaaaa\r\n");
-
     /* USER CODE BEGIN 3 */
   }
   /* USER CODE END 3 */

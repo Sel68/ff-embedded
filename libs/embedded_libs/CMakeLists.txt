@@ -6,5 +6,6 @@
 #     endif()
 # endforeach()
 
-add_subdirectory(uart)
 add_subdirectory(timing)
+add_subdirectory(uart)
+add_subdirectory(w5500)
