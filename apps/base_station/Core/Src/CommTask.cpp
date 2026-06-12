@@ -37,34 +37,45 @@ void HostStep() {
 
 void RobotCommandStep() {
   uint8_t tx[32];
-  uint8_t rseq = 0;
-  for (int i = 0; i < SystemConstants::num_robots; ++i) {
+  static uint8_t rseq = 0;
+  for (int i = 0; i < 1; ++i) {
     rseq++;
     std::string msg = "Message from robot " + std::to_string(i);
     frame_build(tx, rseq, msg.c_str()); /* echo the same seq */
-    sx1280_tx_packet(tx, 32);
+    if (sx1280_tx_packet(tx, 32) == 0) {
+      UART_PRINTF(COLOR_GREEN "[RobotCommandStep]: Sent to robot %d" COLOR_RESET "\r\n", i);
+    } else {
+      UART_PRINTF(
+          COLOR_RED "[RobotCommandStep]: FAILED TRANSMISSION TO ROBOT %d" COLOR_RESET "\r\n", i);
+    }
+
+    osDelay(10);
   }
 }
 
 void RobotResponseStep() {
+  uint8_t rx[32];
+  uint8_t n = 0;
+  uint8_t crc = 0;
+  uint8_t rseq = 0;
+  char msg[29];
+
   sx1280_start_rx();
 
   for (int i = 0; i < SystemConstants::num_robots; ++i) {
-    uint8_t rx[32];
-    uint8_t n = 0;
-    uint8_t crc = 0;
-    uint8_t rseq = 0;
-    char msg[29];
-
     if (sx1280_poll_rx(rx, &n, &crc) && frame_parse(rx, &rseq, msg)) {
       UART_PRINTF("[RobotResponseStep]: Received [seq=%u]: Message: %s\r\n", rseq, msg);
 
       sx1280_start_rx();
     }
+    osDelay(500);
   }
 }
 
 void UDPInit() { socket(0, Sn_MR_UDP, NetworkConfig::base_station_listen_port, 0); }
+
+// TODO: Remove when robot code is moved to main board
+uint8_t device_id = 0;
 
 void TaskManager::CommTask(void* argument) {
   // InitSx1280();
@@ -73,10 +84,26 @@ void TaskManager::CommTask(void* argument) {
   sx1280_first_contact();
   sx1280_config_gfsk();
 
+  int cycle = 0;
+
   while (1) {
-    BeaconStep();
-    RobotResponseStep();
-    HostStep();
-    RobotCommandStep();
+    if (device_id == 0) {
+      /******************** BASE STATION COMMS *************/
+      UART_PRINTF(COLOR_BLUE "\r\n[TaskManager::CommTask]: Cycle %d" COLOR_RESET "\r\n", ++cycle);
+      HAL_GPIO_TogglePin(LED_GPIO_Port, LED_Pin);
+      // BeaconStep();
+      // RobotResponseStep();
+      // HostStep();
+      RobotCommandStep();
+
+      osDelay(1000);
+    }
+
+    if (device_id != 0) {
+      UART_PRINTF(COLOR_BLUE "\r\n[TaskManager::CommTask]: Cycle %d" COLOR_RESET "\r\n", ++cycle);
+      HAL_GPIO_TogglePin(LED_GPIO_Port, LED_Pin);
+      /******************* ROBOT COMMS *********************/
+      RobotResponseStep();
+    }
   }
 }

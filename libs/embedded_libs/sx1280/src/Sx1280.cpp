@@ -7,7 +7,7 @@
 #include "Sx1280Conf.h"
 #include "Uart.h"
 
-Sx1280Def sx1280_port_def;
+extern Sx1280Def sx1280_port_def;
 
 int sx1280_first_contact(void) {
   uint8_t tx[2];
@@ -72,7 +72,7 @@ int sx1280_tx_packet(const uint8_t* payload, uint8_t len) {
   uint16_t irq = 0;
   uint32_t start;
 
-  sx1280_wait_busy(100);
+  if (sx1280_wait_busy(100) != 0) return -1;
 
   /* WriteBuffer at offset 0. */
   tx[0] = SX1280_CMD_WRITE_BUFFER;
@@ -176,7 +176,6 @@ int sx1280_wait_busy(uint32_t timeout_ms) {
 
 /* Full-duplex blocking transfer with software CS framing. */
 void sx1280_xfer(const uint8_t* tx, uint8_t* rx, uint16_t len) {
-  // TODO: 0 -> 1 or 1 -> 0
   sx1280_port_def.sx1280_write_cs(0);
   sx1280_port_def.sx1280_transmit_receive(tx, rx, len);
   sx1280_port_def.sx1280_write_cs(1);
@@ -193,7 +192,9 @@ void sx1280_cmd(uint8_t opcode, const uint8_t* params, uint8_t nparams) {
     tx[1 + i] = params[i];
   }
 
-  sx1280_wait_busy(100);
+  if (sx1280_wait_busy(100) == -1) {
+    UART_PRINTF("[sx1280_cmd]: wait busy failed\r\n");
+  }
   sx1280_xfer(tx, rx, (uint16_t)(1 + nparams));
 }
 

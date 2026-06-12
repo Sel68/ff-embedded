@@ -28,4 +28,4 @@ add_subdirectory(apps)
 
 # FLASHING USING THE USB (OPENOCD)
 # sudo apt install openocd
-# openocd -f ../apps/main_board/ft2232-swd.cfg -f target/stm32h7x.cfg   -c "program apps/main_board/main_board.elf verify reset exit"
+# openocd -f ../apps/main_board2232-swd.cfg -f target/stm32h7x.cfg   -c "program apps/main_board/main_board.elf verify reset exit"

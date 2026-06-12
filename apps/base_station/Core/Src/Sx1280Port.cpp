@@ -18,7 +18,7 @@ static void sx1280_write_rst(bool set) {
 static bool sx1280_read_busy(void) {
   // 0: Reset
   // 1: Set
-  return HAL_GPIO_ReadPin(RADIO_GPIO_Port, RADIO_BUSY_Pin);
+  return (HAL_GPIO_ReadPin(RADIO_GPIO_Port, RADIO_BUSY_Pin) == GPIO_PIN_SET);
 }
 
 static void sx1280_transmit_receive(const uint8_t* tx, uint8_t* rx, uint16_t len) {
