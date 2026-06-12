@@ -1,6 +1,8 @@
 #ifndef SX1280_FLAGS_H
 #define SX1280_FLAGS_H
 
+#include "SystemConstants.h"
+
 /* SX1280 command opcodes (datasheet command set). */
 #define SX1280_CMD_SET_STANDBY 0x80 /* parameter: standby config byte */
 #define SX1280_STDBY_RC 0x00        /* SetStandby param: RC 13 MHz oscillator */
@@ -41,7 +43,11 @@
 #define SX1280_GFSK_SYNCLEN_5B 0x08
 #define SX1280_GFSK_SYNCMATCH_1 0x10
 #define SX1280_GFSK_HEADER_FIXED 0x00
-#define SX1280_GFSK_PAYLOAD_LEN 32
+#define SX1280_GFSK_PAYLOAD_LEN 255
+
+static_assert(NetworkConfig::radio_msg_size == SX1280_GFSK_PAYLOAD_LEN,
+              "radio_msg_size must equal the SX1280 GFSK fixed payload length");
+
 #define SX1280_GFSK_CRC_2B 0x20
 #define SX1280_GFSK_CRC_OFF 0x00
 #define SX1280_GFSK_WHITENING_OFF 0x08
@@ -77,4 +83,4 @@
 
 #define SX1280_PERIOD_1MS 0x02 /* SetTx/SetRx timeout base = 1 ms */
 
-#endif // SX1280_FLAGS_H
+#endif  // SX1280_FLAGS_H

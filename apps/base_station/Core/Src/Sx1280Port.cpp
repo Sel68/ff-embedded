@@ -1,6 +1,7 @@
 #include "Sx1280Conf.h"
 #include "main.h"
 #include "spi.h"
+#include "Uart.h"
 #include "stm32f4xx_hal_conf.h"
 
 static void sx1280_write_pwr(bool set) {
@@ -22,7 +23,10 @@ static bool sx1280_read_busy(void) {
 }
 
 static void sx1280_transmit_receive(const uint8_t* tx, uint8_t* rx, uint16_t len) {
-  HAL_SPI_TransmitReceive(&hspi2, (uint8_t*)tx, rx, len, 100);
+  HAL_StatusTypeDef status = HAL_SPI_TransmitReceive(&hspi2, (uint8_t*)tx, rx, len, 100);
+  if (status != HAL_OK) {
+    UART_PRINTF("[Sx1280TransmitReceive]: Failed\r\n");
+  }
 }
 
 static uint32_t hal_get_tick() { return HAL_GetTick(); }

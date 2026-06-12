@@ -5,6 +5,7 @@
 #include <string.h>
 
 #include "Sx1280Conf.h"
+#include "SystemConstants.h"
 #include "Uart.h"
 
 extern Sx1280Def sx1280_port_def;
@@ -20,27 +21,30 @@ int sx1280_first_contact(void) {
 
   /* 1. Power the radio rail (RADIO_PWR active-high) and let it settle. */
   sx1280_port_def.sx1280_write_pwr(1);
-  UART_PRINTF("SX1280: radio rail on\r\n");
+  UART_PRINTF("[Sx1280FirstContact]: Power ON\r\n");
   sx1280_port_def.delay_ms(10);
 
   /* 2. Reset pulse (SX_RESET active-low). */
   sx1280_port_def.sx1280_write_rst(0);
   sx1280_port_def.delay_ms(5);
   sx1280_port_def.sx1280_write_rst(1);
-  UART_PRINTF("SX1280: reset pulse done\r\n");
+  UART_PRINTF("[Sx1280FirstContact]: Reset Finish\r\n");
 
   /* 3. Wait for the chip to come out of reset (BUSY low). */
   if (sx1280_wait_busy(100) != 0) {
-    UART_PRINTF("SX1280: ERROR - BUSY stuck high, chip not responding\r\n");
+    UART_PRINTF(COLOR_RED
+                "[Sx1280FirstContact]: ERROR - BUSY stuck high, chip not responding" COLOR_RESET
+                "\r\n");
     return -1;
   }
-  UART_PRINTF("SX1280: BUSY low, chip ready\r\n");
+  UART_PRINTF("[Sx1280FirstContact]: Chip is ready\r\n");
 
   /* 4. SetStandby(STDBY_RC). */
   tx[0] = SX1280_CMD_SET_STANDBY;
   tx[1] = SX1280_STDBY_RC;
   sx1280_xfer(tx, rx, 2);
-  UART_PRINTF("SX1280: SetStandby resp = 0x%02X 0x%02X\r\n", rx[0], rx[1]);
+  UART_PRINTF("[Sx1280FirstContact]: Set the chip on standby. RESPONSE: 0x%02X 0x%02X\r\n", rx[0],
+              rx[1]);
 
   /* 5. Let SetStandby complete. */
   sx1280_wait_busy(100);
@@ -49,16 +53,17 @@ int sx1280_first_contact(void) {
   tx[0] = SX1280_CMD_GET_STATUS;
   tx[1] = 0x00;
   sx1280_xfer(tx, rx, 2);
-  UART_PRINTF("SX1280: GetStatus resp = 0x%02X 0x%02X\r\n", rx[0], rx[1]);
+  UART_PRINTF("[Sx1280FirstContact]: Chip Status Response = 0x%02X 0x%02X\r\n", rx[0], rx[1]);
 
   /* 7. Decode each returned byte's status fields. */
   for (int i = 0; i < 2; i++) {
     uint8_t b = rx[i];
     uint8_t circuit_mode = (b >> 5) & 0x7;
     uint8_t cmd_status = (b >> 2) & 0x7;
-    UART_PRINTF("SX1280: byte 0x%02X -> mode 0x%X, cmd 0x%X\r\n", b, circuit_mode, cmd_status);
+    UART_PRINTF("[Sx1280FirstContact]: Status Details: Byte 0x%02X -> mode 0x%X, cmd 0x%X\r\n", b,
+                circuit_mode, cmd_status);
     if (circuit_mode == 0x2) {
-      UART_PRINTF("  (mode = STDBY_RC - alive!)\r\n");
+      UART_PRINTF("[Sx1280FirstContact]: MODE = STDBY_RC - alive!)\r\n");
     }
   }
 
@@ -109,7 +114,9 @@ int sx1280_tx_packet(const uint8_t* payload, uint8_t len) {
 void sx1280_start_rx(void) {
   uint8_t p[3];
 
-  sx1280_wait_busy(100);
+  if (sx1280_wait_busy(100) == -1) {
+    UART_PRINT("[Sx1280StartRx]: Wait busy failed");
+  }
   sx1280_clear_irq(0xFFFF);
   sx1280_port_def.sx1280_fem_rx();
 
@@ -270,16 +277,17 @@ int sx1280_config_gfsk(void) {
   sx1280_cmd(SX1280_CMD_SET_MODULATIONPARAMS, p, 3);
 
   /* 6. Packet params: 16-bit preamble, 5-byte sync, sync match 1, fixed-length
-     header, 8-byte payload, 2-byte CRC, whitening off. */
+     header, N-byte payload, 2-byte CRC, whitening off. */
   p[0] = SX1280_GFSK_PREAMBLE_16;
   p[1] = SX1280_GFSK_SYNCLEN_5B;
   p[2] = SX1280_GFSK_SYNCMATCH_1;
   p[3] = SX1280_GFSK_HEADER_FIXED;
   p[4] = SX1280_GFSK_PAYLOAD_LEN;
-  p[5] = SX1280_GFSK_CRC_OFF; /* control experiment: CRC disabled */
+  p[5] = SX1280_GFSK_CRC_2B;
   p[6] = SX1280_GFSK_WHITENING_OFF;
   sx1280_cmd(SX1280_CMD_SET_PACKETPARAMS, p, 7);
-  UART_PRINTF("SX1280: CRC(hw)=OFF payloadlen=%u\r\n", (unsigned)SX1280_GFSK_PAYLOAD_LEN);
+  UART_PRINTF("[Sx1280ConfigGFSK]: CRC(hw)=ON. GFSK Payload Len = %u\r\n",
+              (unsigned)SX1280_GFSK_PAYLOAD_LEN);
 
   /* 7. Sync word (5 bytes) into Sync Address 1. */
   sx1280_write_register(SX1280_SYNCWORD1_ADDR, sync, 5);
@@ -298,7 +306,8 @@ int sx1280_config_gfsk(void) {
   p[0] = SX1280_TX_POWER;
   p[1] = SX1280_RAMP_20US;
   sx1280_cmd(SX1280_CMD_SET_TXPARAMS, p, 2);
-  UART_PRINTF("TX power = %d (Pout = %d dBm)\r\n", SX1280_TX_POWER, SX1280_TX_POWER - 18);
+  UART_PRINTF("[Sx1280ConfigGFSK]: TX power = %d (Pout = %d dBm)\r\n", SX1280_TX_POWER,
+              SX1280_TX_POWER - 18);
 
   /* 9. DIO/IRQ params: irqMask, DIO1Mask=same, DIO2=0, DIO3=0. */
   p[0] = (uint8_t)((SX1280_IRQ_MASK >> 8) & 0xFF);
@@ -311,20 +320,20 @@ int sx1280_config_gfsk(void) {
   p[7] = 0x00;
   sx1280_cmd(SX1280_CMD_SET_DIOIRQPARAMS, p, 8);
 
-  UART_PRINTF("SX1280: GFSK config applied\r\n");
+  UART_PRINTF("[Sx1280ConfigGFSK]: GFSK config applied\r\n");
 
   /* Verify: sync-word readback. */
   sx1280_read_register(SX1280_SYNCWORD1_ADDR, rb, 5);
   sync_ok = (rb[0] == sync[0] && rb[1] == sync[1] && rb[2] == sync[2] && rb[3] == sync[3] &&
              rb[4] == sync[4]);
-  UART_PRINTF("SX1280: sync readback %02X %02X %02X %02X %02X -> %s\r\n", rb[0], rb[1], rb[2],
-              rb[3], rb[4], sync_ok ? "MATCH" : "MISMATCH");
+  UART_PRINTF("[Sx1280ConfigGFSK]: sync readback %02X %02X %02X %02X %02X -> %s\r\n", rb[0], rb[1],
+              rb[2], rb[3], rb[4], sync_ok ? "MATCH" : "MISMATCH");
 
   /* Verify: CRC polynomial readback (expect 10 21). */
   {
     uint8_t crcrb[2] = {0};
     sx1280_read_register(SX1280_CRC_POLY_ADDR, crcrb, 2);
-    UART_PRINTF("SX1280: CRC poly readback %02X %02X\r\n", crcrb[0], crcrb[1]);
+    UART_PRINTF("[Sx1280ConfigGFSK]: CRC poly readback %02X %02X\r\n", crcrb[0], crcrb[1]);
   }
 
   /* Verify: status / circuit mode (expect STDBY_RC = 0x2). */
@@ -333,7 +342,7 @@ int sx1280_config_gfsk(void) {
   sx1280_wait_busy(100);
   sx1280_xfer(tx, status, 2);
   mode = (status[0] >> 5) & 0x7;
-  UART_PRINTF("SX1280: post-config status 0x%02X -> mode 0x%X\r\n", status[0], mode);
+  UART_PRINTF("[Sx1280ConfigGFSK]: post-config status 0x%02X -> mode 0x%X\r\n", status[0], mode);
 
   return (sync_ok && mode == 0x2) ? 0 : -1;
 }
@@ -391,42 +400,49 @@ uint16_t crc16_ccitt(const uint8_t* data, uint8_t len) {
   return crc;
 }
 
-void frame_build(uint8_t buf[32], uint8_t seq, const char* msg) {
-  uint8_t n = (uint8_t)strlen(msg);
-  uint16_t crc;
+void frame_build(uint8_t buf[NetworkConfig::radio_msg_size], uint8_t seq, const char* msg) {
+  static_assert(NetworkConfig::radio_msg_size == NetworkConfig::radio_msg_payload_size + 4);
 
-  if (n > 28) {
-    n = 28;
+  size_t len = strlen(msg);
+
+  if (len > NetworkConfig::radio_msg_payload_size) {
+    UART_PRINTF(COLOR_RED "[FrameBuild]: Too large payload size" COLOR_RESET "\r\n");
+    len = NetworkConfig::radio_msg_payload_size;
   }
+
+  uint8_t payload_len = (uint8_t)len;
+
+  // 1. Header
   buf[0] = seq;
-  buf[1] = n;
-  memcpy(&buf[2], msg, n);
-  for (uint8_t i = (uint8_t)(2 + n); i < 30; i++) {
-    buf[i] = 0x00; /* zero-pad through buf[29] */
-  }
-  crc = crc16_ccitt(buf, 30);
-  buf[30] = (uint8_t)(crc >> 8);
-  buf[31] = (uint8_t)(crc & 0xFF);
+  buf[1] = payload_len;
 
-  /*
-    buf[0] and buf[1] is seq and n
-    buf[2] to buf[29] is data (28 bytes)
-    buf[30] and buf[31] is crc
-  */
+  // 2. Payload
+  memcpy(&buf[2], msg, payload_len);
+
+  // 3. Zero padding
+  memset(&buf[2 + payload_len], 0, NetworkConfig::radio_msg_payload_size - payload_len);
+
+  uint16_t crc = crc16_ccitt(buf, NetworkConfig::radio_msg_size - 2);
+
+  buf[NetworkConfig::radio_msg_size - 2] = (uint8_t)(crc >> 8);
+  buf[NetworkConfig::radio_msg_size - 1] = (uint8_t)(crc & 0xFF);
 }
 
-int frame_parse(const uint8_t buf[32], uint8_t* seq, char msg_out[29]) {
-  uint16_t crc = crc16_ccitt(buf, 30);
-  uint16_t rx_crc = (uint16_t)(((uint16_t)buf[30] << 8) | buf[31]);
-  uint8_t n;
+int frame_parse(const uint8_t buf[NetworkConfig::radio_msg_size], uint8_t* seq,
+                char msg_out[NetworkConfig::radio_msg_payload_size + 1]) {
+  uint16_t crc = crc16_ccitt(buf, NetworkConfig::radio_msg_size - 2);
+  uint16_t rx_crc = (uint16_t)(((uint16_t)buf[NetworkConfig::radio_msg_size - 2] << 8) |
+                               buf[NetworkConfig::radio_msg_size - 1]);
 
   if (crc != rx_crc) {
     return 0;
   }
+
   *seq = buf[0];
-  n = buf[1];
-  if (n > 28) {
-    n = 28;
+  uint8_t n = buf[1];
+
+  if (n > NetworkConfig::radio_msg_payload_size) {
+    return 0;
   }
   memcpy(msg_out, &buf[2], n);
   msg_out[n] = '\0';
