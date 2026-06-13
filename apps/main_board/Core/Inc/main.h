@@ -82,6 +82,12 @@ void Error_Handler(void);
 #define SMB_RST_Pin GPIO_PIN_13
 #define SMB_RST_GPIO_Port GPIOG
 
+// PATTERN DETECTION
+#define COLOR_DET_LED3_Pin GPIO_PIN_7
+#define COLOR_DET_LED2_Pin GPIO_PIN_6
+#define COLOR_DET_LED1_Pin GPIO_PIN_5
+#define COLOR_DET_GPIO_Port GPIOG
+
 /* USER CODE END EFP */
 
 /* Private defines -----------------------------------------------------------*/

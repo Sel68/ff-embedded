@@ -1,7 +1,7 @@
 #ifndef SX1280_FLAGS_H
 #define SX1280_FLAGS_H
 
-#include "SystemConstants.h"
+#include "NetworkConfig.h"
 
 /* SX1280 command opcodes (datasheet command set). */
 #define SX1280_CMD_SET_STANDBY 0x80 /* parameter: standby config byte */

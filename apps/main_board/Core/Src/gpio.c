@@ -96,6 +96,17 @@ void MX_GPIO_Init(void) {
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
   HAL_GPIO_Init(SMB_RST_GPIO_Port, &GPIO_InitStruct);
+
+  // Pattern Detection PCB (Color Sensors)
+  HAL_GPIO_WritePin(COLOR_DET_GPIO_Port,
+                    COLOR_DET_LED1_Pin | COLOR_DET_LED2_Pin | COLOR_DET_LED3_Pin, GPIO_PIN_RESET);
+
+  /*Configure GPIO pins : PG5 PG6 PG7 */
+  GPIO_InitStruct.Pin = COLOR_DET_LED1_Pin | COLOR_DET_LED2_Pin | COLOR_DET_LED3_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+  HAL_GPIO_Init(COLOR_DET_GPIO_Port, &GPIO_InitStruct);
 }
 
 /* USER CODE BEGIN 2 */
