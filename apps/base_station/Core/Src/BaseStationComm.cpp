@@ -7,7 +7,7 @@
 #include "Uart.h"
 
 uint32_t current_cycle_time = 0;
-int32_t device_offset[SystemConstants::num_robots + 1];
+int32_t device_offset[SystemConstants::num_robots + 1] = {0};
 
 void RunBaseStationScheduler() {
   uint32_t t = current_cycle_time;
@@ -75,7 +75,7 @@ void UdpComm() {}
 
 void SendBeacon() {
   uint8_t msg[NetworkConfig::radio_msg_payload_size];
-  PrepareRadioMsg(msg, (uint8_t)RadioMsgType::BEACON);
+  PrepareBaseStationRadioMsg(msg, (uint8_t)RadioMsgType::BEACON);
   if (SendRadioMsg(msg)) {
     UART_PRINTF(COLOR_GREEN "[SendBeacon]: Sent beacon at t %d" COLOR_RESET "\r\n",
                 GetCurrentCalibratedTimeSTM());
@@ -90,14 +90,13 @@ void ProcessRobotResponse(uint8_t* msg, uint8_t robot_id) {
   uint32_t t3 = ((uint32_t)msg[0] << 24) | ((uint32_t)msg[1] << 16) | ((uint32_t)msg[2] << 8) |
                 ((uint32_t)msg[3]);
 
-  int32_t t4_t3 = t4 - t3;
-
   int32_t t2_t1 = (static_cast<int32_t>(msg[4]) << 24) | (static_cast<int32_t>(msg[5]) << 16) |
                   (static_cast<int32_t>(msg[6]) << 8) | (static_cast<int32_t>(msg[7]));
+  int32_t t4_t3 = t4 - t3;
 
   int32_t offset = (t4_t3 - t2_t1) / 2;
 
-  // device_offset[robot_id];
+  device_offset[robot_id] = offset; 
 }
 
 void GetRobotResponses() {
@@ -136,7 +135,7 @@ void SendRobotCommands() {
 
     // 2. Send command to this robot
     std::string payload = "Message from robot " + std::to_string(i);
-    PrepareRadioMsg(msg, (uint8_t)RadioMsgType::COMMAND, payload);
+    PrepareBaseStationRadioMsg(msg, (uint8_t)RadioMsgType::COMMAND, i, payload);
     if (SendRadioMsg(msg)) {
       UART_PRINTF(COLOR_GREEN "[SendRobotCommands]: Sent to robot %d" COLOR_RESET "\r\n", i);
     } else {

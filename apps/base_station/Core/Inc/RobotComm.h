@@ -6,5 +6,6 @@
 bool ReceiveBeacon(uint32_t timeout = NetworkTime::beacon_time);
 bool AttemptRegistration();
 void RunRobotScheduler();
+bool ReceiveRobotCommand(uint32_t timeout = NetworkTime::robot_command_time);
 
 #endif // ROBOT_COMM_H
