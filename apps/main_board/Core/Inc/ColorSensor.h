@@ -6,6 +6,7 @@
 #include "main.h"
 #include "i2c.h"
 #include "TaskManager.h"
+#include "usart.h"
 
 // TODO: Understand this properly. Might disturb motors I2C thing
 #define TCA9548A_ADDR (0x70 << 1)
@@ -44,7 +45,7 @@ class ColorSensor {
   void TurnOffLEDs();
 
  private:
-  ColorSensorData color_sensor_data[num_sensors];
+  ColorSensorData sensor_data[num_sensors];
 };
 
 #endif  // COLOR_SENSOR_H

@@ -29,6 +29,9 @@ set(MX_Include_Dirs
 set(MX_Application_Src
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/Main.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/ColorSensor.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/SensorTask.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/CommTask.cpp    
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/TaskManager.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/FlashPowerBoard.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/stbootloader.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/tca9539.cpp

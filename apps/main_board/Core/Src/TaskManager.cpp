@@ -7,7 +7,7 @@ TaskManager::TaskManager() {}
 
 void TaskManager::CreateTasks() {
   CreateSensorTask();
-  CreateCommtask();
+  CreateCommTask();
   // CreateRadioTask(); TODO: later
   // CreateOtherTask();
 }

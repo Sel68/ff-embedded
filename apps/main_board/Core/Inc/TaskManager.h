@@ -1,4 +1,5 @@
 #ifndef TASK_MANAGER_H
+#define TASK_MANAGER_H
 
 #include <cstring>
 #include <string>
@@ -6,11 +7,11 @@
 #include "FreeRTOS.h"
 #include "FreeRTOSConfig.h"
 #include "NetworkConfig.h"
-#include "Sx1280.h"
+// #include "Sx1280.h"
 #include "SystemConstants.h"
 #include "Timing.h"
 #include "Uart.h"
-#include "W5500_conf.h"
+// #include "W5500_conf.h"
 #include "cmsis_os.h"
 #include "gpio.h"
 #include "main.h"
@@ -34,8 +35,10 @@ class TaskManager {
 
  private:
   static void CreateSensorTask();
+  static void CreateCommTask();
 
   static void SensorTask(void* argument);
+  static void CommTask(void* argument);
 };
 
 #endif  // TASK_MANAGER_H
