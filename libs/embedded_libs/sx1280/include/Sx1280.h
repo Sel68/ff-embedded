@@ -55,11 +55,12 @@ uint16_t crc16_ccitt(const uint8_t* data, uint8_t len);
 
 /* Build a 32-byte frame: [0]=seq, [1]=len (msg capped 28), [2..]=msg, zero-pad
  * through [29], [30..31]=CRC16 over bytes [0..29] (big-endian). */
-void frame_build(uint8_t buf[32], uint8_t seq, const char* msg);
+void frame_build(uint8_t buf[32], uint8_t seq, const uint8_t* msg);
 
 /* Parse a 32-byte frame. Returns 1 and fills *seq + msg_out (null-terminated) if
  * the CRC matches, 0 otherwise. */
-int frame_parse(const uint8_t buf[32], uint8_t* seq, char msg_out[29]);
+int frame_parse(const uint8_t buf[NetworkConfig::radio_msg_size], uint8_t* seq,
+                uint8_t msg_out[NetworkConfig::radio_msg_payload_size + 1]);
 
 /* Wait (busy-poll) for a packet while already in RX. Returns 1 with payload in
  * out (length via outlen), or 0 once timeout_ms has elapsed. */

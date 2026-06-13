@@ -400,17 +400,19 @@ uint16_t crc16_ccitt(const uint8_t* data, uint8_t len) {
   return crc;
 }
 
-void frame_build(uint8_t buf[NetworkConfig::radio_msg_size], uint8_t seq, const char* msg) {
+void frame_build(uint8_t buf[NetworkConfig::radio_msg_size], uint8_t seq, const uint8_t* msg) {
   static_assert(NetworkConfig::radio_msg_size == NetworkConfig::radio_msg_payload_size + 4);
 
-  size_t len = strlen(msg);
+  // TODO: check for payload len. later
+  // size_t len = strlen(msg);
 
-  if (len > NetworkConfig::radio_msg_payload_size) {
-    UART_PRINTF(COLOR_RED "[FrameBuild]: Too large payload size" COLOR_RESET "\r\n");
-    len = NetworkConfig::radio_msg_payload_size;
-  }
+  // if (len > NetworkConfig::radio_msg_payload_size) {
+    // UART_PRINTF(COLOR_RED "[FrameBuild]: Too large payload size" COLOR_RESET "\r\n");
+    // len = NetworkConfig::radio_msg_payload_size;
+  // }
 
-  uint8_t payload_len = (uint8_t)len;
+  uint8_t payload_len = NetworkConfig::radio_msg_payload_size;
+  // (uint8_t)len;
 
   // 1. Header
   buf[0] = seq;
@@ -429,7 +431,7 @@ void frame_build(uint8_t buf[NetworkConfig::radio_msg_size], uint8_t seq, const 
 }
 
 int frame_parse(const uint8_t buf[NetworkConfig::radio_msg_size], uint8_t* seq,
-                char msg_out[NetworkConfig::radio_msg_payload_size + 1]) {
+                uint8_t msg_out[NetworkConfig::radio_msg_payload_size + 1]) {
   uint16_t crc = crc16_ccitt(buf, NetworkConfig::radio_msg_size - 2);
   uint16_t rx_crc = (uint16_t)(((uint16_t)buf[NetworkConfig::radio_msg_size - 2] << 8) |
                                buf[NetworkConfig::radio_msg_size - 1]);
