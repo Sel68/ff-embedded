@@ -24,7 +24,7 @@
 
 #include "FlashPowerBoard.h"
 #include "FreeRTOS.h"
-#include "Sx1280.h"
+// #include "Sx1280.h"
 #include "Uart.h"
 #include "cmsis_os2.h"
 #include "gpio.h"
@@ -35,7 +35,7 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-
+bool flash_power_board = false;
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -126,20 +126,21 @@ int main(void) {
   MX_UART4_Init();
   MX_UART5_Init();
   MX_UART7_Init();
+  MX_UART8_Init();
   MX_USART3_UART_Init();
   HAL_Delay(1000);
   MX_USART6_UART_Init();
   setvbuf(stdout, NULL, _IONBF, 0);
   /* USER CODE BEGIN 2 */
-  FlashPowerBoard();
+  if (flash_power_board) FlashPowerBoard();
   /* USER CODE END 2 */
 
   /* Init scheduler */
-  // osKernelInitialize();  /* Call init function for freertos objects (in cmsis_os2.c) */
-  // MX_FREERTOS_Init();
+  osKernelInitialize();  /* Call init function for freertos objects (in cmsis_os2.c) */
+  MX_FREERTOS_Init();
 
   /* Start scheduler */
-  // osKernelStart();
+  osKernelStart();
 
   /* We should never get here as control is now taken by the scheduler */
 

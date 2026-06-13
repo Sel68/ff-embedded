@@ -25,7 +25,6 @@ class TaskManager {
   static void CreateCommTask();
   static void CreateRadioTask();
 
-  // TODO: maybe static
   static void CommTask(void* argument);
   static void RadioTask();
 };
