@@ -8,7 +8,7 @@
 #include "Timing.h"
 
 struct TaskSize {
-  static constexpr int comm_task_size_bytes = 1024;
+  static constexpr int comm_task_size_bytes = 2048;
 };
 
 class TaskManager {

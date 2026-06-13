@@ -4,7 +4,7 @@
 #include <stdio.h>
 #include <string.h>  // strlen
 
-#define BUFFER_SIZE 128  // bytes
+#define BUFFER_SIZE 256  // bytes
 char msg[BUFFER_SIZE];   // (robot/gateway)
 
 static HALUartTransmitFunctionPtr HALUartTransmitFunction = NULL;

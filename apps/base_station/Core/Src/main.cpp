@@ -20,6 +20,7 @@
 #include "main.h"
 
 #include "FreeRTOS.h"
+#include "Sx1280Port.h"
 #include "Timing.h"
 #include "Uart.h"
 #include "cmsis_os.h"
@@ -68,7 +69,6 @@ void HALUartTransmitFunction(const uint8_t* data, uint16_t len) {
 
 bool enabled_rtos = false;
 
-
 /* USER CODE END 0 */
 
 /**
@@ -105,10 +105,15 @@ int main(void) {
   MX_SPI2_Init();
   /* USER CODE BEGIN 2 */
 
-  if(!W5500_init(&w5500_port_def)) {
-    UART_PRINTF("[BaseStation::Main]: Error initializing w5500");
+  if (!W5500_init(&w5500_port_def)) {
+    UART_PRINT("[BaseStation::Main]: Error initializing w5500\r\n");
     Error_Handler();
   }
+
+  // if (!Sx1280Init(&sx1280_port_def)) {
+  //   UART_PRINT("[BaseStation::Main]: Error initializing sx1280\r\n");
+  //   Error_Handler();
+  // }
 
   enabled_rtos = true;
   /* USER CODE END 2 */
