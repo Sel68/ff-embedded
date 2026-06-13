@@ -1,0 +1,19 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        
+        {
+            "name": "Debug STM32H7 with OpenOCD",
+            "type": "cortex-debug",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "executable": "${workspaceFolder}/build/Debug/Pattren-Identification.elf",
+            "servertype": "openocd",
+            "configFiles": [
+                "openocd/main_board.cfg"
+            ],
+            "interface": "swd",
+            "runToEntryPoint": "main"
+        }
+    ]
+}
