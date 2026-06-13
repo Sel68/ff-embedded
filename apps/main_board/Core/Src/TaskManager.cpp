@@ -1,0 +1,35 @@
+#include "TaskManager.h"
+
+TaskHandle_t TaskManager::sensor_task_handle = nullptr;
+TaskHandle_t TaskManager::comm_task_handle = nullptr;
+
+TaskManager::TaskManager() {}
+
+void TaskManager::CreateTasks() {
+  CreateSensorTask();
+  CreateCommtask();
+  // CreateRadioTask(); TODO: later
+  // CreateOtherTask();
+}
+
+void TaskManager::CreateSensorTask() {
+  // NOTE: Task size is taken in words
+  BaseType_t status_task_status =
+      xTaskCreate(SensorTask, "SensorTask", TaskSize::sensor_task_size_bytes / 4, NULL,
+                  tskIDLE_PRIORITY + 3, &sensor_task_handle);
+  if (status_task_status != pdPASS) {
+    UART_PRINT("[stm::TaskManager::CreateSensorTask]: Failed to create sensor task\r\n");
+  }
+}
+
+void TaskManager::CreateCommTask() {
+  // NOTE: Task size is taken in words
+  BaseType_t comm_task_status =
+      xTaskCreate(CommTask, "CommTask", TaskSize::comm_task_size_bytes / 4, NULL,
+                  tskIDLE_PRIORITY + 3, &comm_task_handle);
+  if (comm_task_status != pdPASS) {
+    UART_PRINT("[stm::TaskManager::CreateCommTask]: Failed to create comm task\r\n");
+  }
+}
+
+TaskManager::~TaskManager() { TaskManager::sensor_task_handle = nullptr; }

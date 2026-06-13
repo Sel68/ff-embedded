@@ -20,6 +20,7 @@
 /* Includes ------------------------------------------------------------------*/
 #include "FreeRTOS.h"
 
+#include "TaskManager.h"
 #include "cmsis_os2.h"
 #include "main.h"
 #include "task.h"
@@ -85,7 +86,9 @@ void MX_FREERTOS_Init(void) {
 
   /* USER CODE BEGIN RTOS_TIMERS */
   /* start timers, add new ones, ... */
-  /* USER CODE END RTOS_TIMERS */
+  /* USER CODE END RTOS_TIMERS */ 
+  static TaskManager task_manager;
+  task_manager.CreateTasks();
 
   /* USER CODE BEGIN RTOS_QUEUES */
   /* add queues, ... */
