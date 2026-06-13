@@ -24,7 +24,6 @@ elseif(CMAKE_HOST_SYSTEM_NAME STREQUAL "Linux")
         set(CMAKE_ASM_COMPILER /opt/st/stm32cubeclt_1.18.0/GNU-tools-for-STM32/bin/arm-none-eabi-gcc)
     else()
         # If ARM toolchain is found, use it
-        message("heyyyyyyyyyyyyyyy")
         set(CMAKE_C_COMPILER ${ARM_C_COMPILER})
         set(CMAKE_CXX_COMPILER ${ARM_CXX_COMPILER})
         set(CMAKE_ASM_COMPILER ${ARM_C_COMPILER})
@@ -49,12 +48,6 @@ endif()
 
 # Essential flags for bare metal
 set(CMAKE_EXE_LINKER_FLAGS_INIT "--specs=nosys.specs")
-# You might also need these depending on your target
-# set(CMAKE_EXE_LINKER_FLAGS_INIT "${CMAKE_EXE_LINKER_FLAGS_INIT} --specs=nano.specs")
-
-# For ARM Cortex-M targets, specify the processor type (adjust according to your target)
-set(CMAKE_C_FLAGS_INIT "-mcpu=cortex-m7 -mthumb") # TODO: m7 or m4
-set(CMAKE_CXX_FLAGS_INIT "-mcpu=cortex-m7 -mthumb")
 
 # Search for programs only in the build host directories
 set(CMAKE_FIND_ROOT_PATH_MODE_PROGRAM NEVER)

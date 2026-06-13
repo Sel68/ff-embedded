@@ -180,7 +180,7 @@ void TaskManager::CommTask(void* argument) {
 
       SendBeaconStep();
 
-      osDelay(network_cycle_time);
+      osDelay(NetworkConfig::network_cycle_time);
     }
 
     if (device_id != 0) {
