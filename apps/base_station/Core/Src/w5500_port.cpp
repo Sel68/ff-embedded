@@ -5,7 +5,6 @@
 #include "stm32f4xx_hal.h"
 #include "stm32f4xx_hal_gpio.h"
 #include "spi.h"
-#include "SystemConstants.h"
 #include "NetworkConfig.h"
 
 void read_burst(uint8_t *pBuf, uint16_t len) {

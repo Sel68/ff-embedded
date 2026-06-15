@@ -1,14 +1,26 @@
 #ifndef TASK_MANAGER_H
+#define TASK_MANAGER_H
+
+#include <cstring>
+#include <string>
 
 #include "FreeRTOS.h"
 #include "FreeRTOSConfig.h"
-#include "cmsis_os.h"
-#include "task.h"
-#include "Uart.h"
+#include "NetworkConfig.h"
+#include "RadioMsg.h"
 #include "Timing.h"
+#include "Uart.h"
+#include "semphr.h"
+#include "W5500_conf.h"
+#include "cmsis_os.h"
+#include "gpio.h"
+#include "main.h"
+#include "Sx1280Port.h"
+#include "Sx1280.h"
+#include "task.h"
 
 struct TaskSize {
-  static constexpr int comm_task_size_bytes = 2048;
+  static constexpr int comm_task_size_bytes = 3072;
 };
 
 class TaskManager {
