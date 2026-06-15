@@ -31,7 +31,6 @@ void TaskManager::CommTask(void* argument) {
     }
 
     if (device_id != 0) {
-      UART_PRINTF("rob\r\n");
       HAL_GPIO_TogglePin(LED_GPIO_Port, LED_Pin);
       /******************* ROBOT COMMS *********************/
 
