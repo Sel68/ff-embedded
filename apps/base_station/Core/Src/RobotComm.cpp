@@ -87,6 +87,11 @@ bool ReceiveRobotCommand(uint32_t timeout) {
         continue;
       }
 
+      if (msg[9] != device_id) {
+        UART_PRINTF(COLOR_RED "Received robot %d's command. Ignore" COLOR_RESET "\r\n");
+        continue;
+      }
+
       uint32_t t1 = ((uint32_t)msg[0] << 24) | ((uint32_t)msg[1] << 16) | ((uint32_t)msg[2] << 8) |
                     ((uint32_t)msg[3]);
       offset = (static_cast<int32_t>(msg[4]) << 24) | (static_cast<int32_t>(msg[5]) << 16) |
