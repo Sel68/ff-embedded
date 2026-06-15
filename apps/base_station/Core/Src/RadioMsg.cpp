@@ -12,7 +12,9 @@ bool is_waiting = false;
 
 void PrepareBaseStationRadioMsg(uint8_t* msg, uint8_t msg_type, uint8_t destination_id,
                                 const std::string& payload) {
-  // Time
+  int header_len = 10;
+  
+                                  // Time
   uint32_t t = GetCurrentCalibratedTimeSTM();
   msg[0] = (t >> 24) & 0xFF;
   msg[1] = (t >> 16) & 0xFF;
@@ -32,7 +34,15 @@ void PrepareBaseStationRadioMsg(uint8_t* msg, uint8_t msg_type, uint8_t destinat
   // Destination
   msg[9] = destination_id;
 
-  std::memcpy(&msg[10], payload.data(), payload.size());
+  int n = payload.size();
+
+  if (n > NetworkConfig::radio_msg_payload_size) {
+    UART_PRINTF(COLOR_RED"[PrepareBaseStationRadioMsg]: TOO BIG PAYLOAD\r\n");
+    n = NetworkConfig::radio_msg_payload_size;
+  }
+
+  std::memcpy(&msg[header_len], payload.data(), payload.size());
+  std::memset(&msg[header_len + n], 0, NetworkConfig::radio_msg_payload_size - header_len - n);
 
   UART_PRINTF("[PrepareBaseStationRadioMsg]: T: %d. Offset: %d\r\n", t,
               device_offset[destination_id]);
@@ -124,6 +134,14 @@ void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin) {
   if (GPIO_Pin == RADIO_IRQ_Pin) {
     // UART_PRINTF(COLOR_GREEN "interrupt" COLOR_RESET "\r\n");
     irq = sx1280_get_irq();
+
+    // PROBLEM TO IDENTIFY
+    if (irq & SX1280_IRQ_RX_DONE && !is_waiting) {
+      UART_PRINT(COLOR_RED"RX fired but we weren't receiving"COLOR_RESET"\r\n");
+      sx1280_clear_irq(SX1280_IRQ_RX_DONE | SX1280_IRQ_CRC_ERROR);
+      return;
+    }
+
     if (!sx1280_rx_irq && is_waiting) {
       UART_PRINTF("interrupt type: %02x\r\n", irq);
       if (irq & SX1280_IRQ_RX_DONE) {

@@ -8,7 +8,7 @@
 
 uint32_t current_cycle_time = 0;
 int32_t device_offset[SystemConstants::num_robots + 1] = {0};
-int receive_offset = 5;
+int receive_offset = 10;
 
 void RunBaseStationScheduler() {
   device_offset[0] = 0;

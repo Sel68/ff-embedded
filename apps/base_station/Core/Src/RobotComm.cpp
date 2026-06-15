@@ -13,6 +13,8 @@ uint32_t robot_current_cycle_time = 0;
 int32_t delta_t = 0;
 int32_t offset = 0;
 
+extern int receive_offset;
+
 void RunRobotScheduler() {
   if (!robot_time_synchronized) {
     bool robot_registered = AttemptRegistration();
@@ -26,8 +28,6 @@ void RunRobotScheduler() {
 
     return;
   }
-
-  int receive_offset = 5;
 
   {
     robot_current_cycle_time = robot_next_cycle_time;
