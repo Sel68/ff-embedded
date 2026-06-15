@@ -82,7 +82,7 @@ bool SendRadioMsg(uint8_t* msg) {
       return false;
     } else {
       int t = GetCurrentTimeSTM();
-      UART_PRINTF("[SendRadioMsg]: getting out of sem. t = %d\r\n", t);
+      // UART_PRINTF("[SendRadioMsg]: getting out of sem. t = %d\r\n", t);
     }
 
     sx1280_port_def.sx1280_fem_off();
@@ -111,7 +111,7 @@ bool ReceiveRadioMsg(uint8_t* msg, uint32_t timeout) {
     return false;
   } else {
     t = GetCurrentTimeSTM();
-    UART_PRINTF("[ReceiveRadioMsg]: getting out of sem. t = %d\r\n", t);
+    // UART_PRINTF("[ReceiveRadioMsg]: getting out of sem. t = %d\r\n", t);
   }
   is_waiting = false;
 
