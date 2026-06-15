@@ -26,9 +26,7 @@ void TaskManager::CommTask(void* argument) {
   }
 
   while (1) {
-    UART_PRINT("fdsfdsf\r\n");
     if (device_id == 0) {
-      UART_PRINT("fdsfdsf\r\n");
       /******************** BASE STATION COMMS *************/
       HAL_GPIO_TogglePin(LED_GPIO_Port, LED_Pin);
 

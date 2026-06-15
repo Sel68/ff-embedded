@@ -130,7 +130,7 @@ int sx1280_poll_rx(uint8_t* out, uint8_t* outlen, uint8_t* crc_ok) {
   //   return 0;
   // }
 
-  *crc_ok = (irq & SX1280_IRQ_CRC_ERROR) ? 0 : 1;
+  *crc_ok = 0; // (irq & SX1280_IRQ_CRC_ERROR) ? 0 : 1;
 
   /* GetRxBufferStatus -> payload length (rx[2]) + start offset (rx[3]). */
   tx[0] = SX1280_CMD_GET_RXBUFFERSTATUS;

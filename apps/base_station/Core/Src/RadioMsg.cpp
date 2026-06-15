@@ -64,6 +64,7 @@ void PrepareRobotRadioMsg(uint8_t* msg, uint8_t msg_type, const std::string& pay
 bool SendRadioMsg(uint8_t* msg) {
   uint8_t tx[NetworkConfig::radio_msg_size];
   frame_build(tx, radio_msg_seq_id, msg);
+  xSemaphoreTake(sx1280_tx_sem, 0); // drop any stale 'give'
   if (sx1280_tx_packet(tx, NetworkConfig::radio_msg_size) == 0) {
     // Now wait for tx done irq
     if (xSemaphoreTake(sx1280_tx_sem, pdMS_TO_TICKS(10)) != pdTRUE) {  // TODO: dynamic timeout
@@ -84,15 +85,16 @@ bool SendRadioMsg(uint8_t* msg) {
 
 bool ReceiveRadioMsg(uint8_t* msg, uint32_t timeout) {
   uint32_t t = GetCurrentTimeSTM();
-  UART_PRINTF("[ReceiveRadioMsg]: t = %d\r\n", t);
+  // UART_PRINTF("[ReceiveRadioMsg]: t = %d\r\n", t);
   uint8_t rx[NetworkConfig::radio_msg_size];
   uint8_t n = 0;
   uint8_t crc = 0;
   uint8_t rseq = 0;
 
+  xSemaphoreTake(sx1280_rx_sem, 0); // drop any stale 'give'
+  is_waiting = true;
   sx1280_start_rx();
 
-  is_waiting = true;
   if (xSemaphoreTake(sx1280_rx_sem, pdMS_TO_TICKS(timeout)) != pdTRUE) {
     UART_PRINTF("rx timeout: %d\r\n", timeout);
     is_waiting = false;
@@ -120,11 +122,15 @@ bool ReceiveRadioMsg(uint8_t* msg, uint32_t timeout) {
 
 void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin) {
   if (GPIO_Pin == RADIO_IRQ_Pin) {
-    UART_PRINTF(COLOR_GREEN "interrupt" COLOR_RESET "\r\n");
+    // UART_PRINTF(COLOR_GREEN "interrupt" COLOR_RESET "\r\n");
     irq = sx1280_get_irq();
     if (!sx1280_rx_irq && is_waiting) {
       UART_PRINTF("interrupt type: %02x\r\n", irq);
       if (irq & SX1280_IRQ_RX_DONE) {
+        if (irq & SX1280_IRQ_CRC_ERROR) {
+          UART_PRINTF("rx has crc error\r\n");
+          sx1280_clear_irq(SX1280_IRQ_CRC_ERROR);
+        }
         sx1280_rx_irq = true;
         sx1280_clear_irq(SX1280_IRQ_RX_DONE);
         BaseType_t woken = pdFALSE;

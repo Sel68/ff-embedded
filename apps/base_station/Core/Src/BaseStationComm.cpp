@@ -141,12 +141,12 @@ void SendRobotCommands() {
   uint8_t msg[NetworkConfig::radio_msg_payload_size];
   for (int i = 1; i <= SystemConstants::num_robots; ++i) {
     // 1. Wait until this robot's command start time
-    UART_PRINTF("[SendRobotCommands]: time is %d\r\n", GetCurrentCalibratedTimeSTM());
+    // UART_PRINTF("[SendRobotCommands]: time is %d \r\n", GetCurrentCalibratedTimeSTM());
     osDelayUntil(NetworkTime::GetRobotCommandStartTime(current_cycle_time, i));
 
     // 2. Send command to this robot
     std::string payload = "Message from robot " + std::to_string(i);
-    UART_PRINTF("[SendRobotCommands]: time is %d\r\n", GetCurrentCalibratedTimeSTM());
+    // UART_PRINTF("[SendRobotCommands]: time is %d\r\n", GetCurrentCalibratedTimeSTM());
     PrepareBaseStationRadioMsg(msg, (uint8_t)RadioMsgType::COMMAND, i, payload);
     if (SendRadioMsg(msg)) {
       UART_PRINTF(COLOR_GREEN "[SendRobotCommands]: Sent to robot %d" COLOR_RESET "\r\n", i);

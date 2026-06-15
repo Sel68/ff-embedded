@@ -93,6 +93,13 @@ bool ReceiveRobotCommand(uint32_t timeout) {
                (static_cast<int32_t>(msg[6]) << 8) | (static_cast<int32_t>(msg[7]));
       // offset *= -1;
       // SetTimeOffset(offset);
+
+      if (robot_time_synchronized && std::abs(offset - GetTimeOffset()) > 4) {
+        UART_PRINTF(COLOR_RED "[ReceiveRobotCommand]: TIME OFFSET DIFFERENCE" COLOR_RESET "\r\n");
+        robot_time_synchronized = false;
+        return false;
+      }
+
       UpdateTimeOffset(offset, !robot_time_synchronized);
 
       UART_PRINTF(COLOR_GREEN "[ReceiveRobotCommand]: T1 = %d. Offset: %d. offset: %d" COLOR_RESET
@@ -113,10 +120,11 @@ bool ReceiveRobotCommand(uint32_t timeout) {
       }
       return true;
     }
-    UART_PRINTF(COLOR_RED "[ReceiveRobotCommand]: FAILED" COLOR_RESET "\r\n");
-    robot_time_synchronized = false;
-    return false;
   }
+  UART_PRINTF(COLOR_RED "[ReceiveRobotCommand]: FAILED. t: %d" COLOR_RESET "\r\n",
+              GetCurrentTimeSTM());
+  robot_time_synchronized = false;
+  return false;
 }
 
 bool SendRobotResponse() {
@@ -141,7 +149,7 @@ bool ReceiveBeacon(uint32_t timeout) {
 
   while (GetCurrentTimeSTM() < end_time) {
     int time_remaining = end_time - GetCurrentTimeSTM();
-    UART_PRINTF("[ReceiveBeacon]: Time remaining is: %d\r\n", time_remaining);
+    // UART_PRINTF("[ReceiveBeacon]: Time remaining is: %d\r\n", time_remaining);
     if (ReceiveRadioMsg(msg, time_remaining)) {
       if (msg[8] != 0) {
         UART_PRINTF("[ReceiveBeacon]: Other msg. Ignore\r\n");
@@ -184,7 +192,7 @@ bool AttemptRegistration() {
   // 2. Wait until this robot responds (After receiving beacon, you wait beac+udp+cmd+resp)
   // When we receive the beacon, the cycle time is probably BEACON_TIME before the current time
   robot_current_cycle_time = GetCurrentTimeSTM() - 5;
-  UART_PRINTF("predicted new cycle time start: %d\r\n", robot_current_cycle_time);
+  // UART_PRINTF("predicted new cycle time start: %d\r\n", robot_current_cycle_time);
   t = NetworkTime::GetRobotResponseStartTime(robot_current_cycle_time, device_id);
   osDelayUntil(t);
 
