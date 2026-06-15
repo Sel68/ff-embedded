@@ -11,6 +11,9 @@ project(embedded)
 # C++20 has the designator initialize (.member = value) for struct
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_EXPORT_COMPILE_COMMANDS TRUE)
+
+set(TARGET_BOARD "motor_controller" CACHE STRING "Target embedded board")
 
 set(TARGET_BOARD "base_station" CACHE STRING "Target embedded board")
 

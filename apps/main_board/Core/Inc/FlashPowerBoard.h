@@ -6,8 +6,7 @@
 #include "usart.h"
 #include "Uart.h"
 #include "stbootloader.h"
-#include "motor_blink_fw.h"
-#include "motor_spin_fw.h"
+#include "motor_controller_bin.h"
 
 /* Per-driver flash+run outcome (each *_ok is 1 = PASS). */
 typedef struct {
@@ -29,7 +28,7 @@ typedef struct {
   uint8_t reset_pin;
   uint8_t boot_pin;
   const uint8_t* image;      /* firmware image flashed into this driver  */
-  const uint32_t* image_len; /* its length (points at the _len constant)  */
+  const unsigned int* image_len; /* its length (points at the _len constant)  */
   uint8_t flash_this_run;    /* 1 = (re)flash now; 0 = leave it running   */
 } motor_drv_t;
 
@@ -38,11 +37,11 @@ typedef struct {
    SPIN image. M1..M4 carry flash_this_run = 0 so they are never entered, erased,
    or rewritten — they keep running the blink app already in their flash. */
 static const motor_drv_t s_drivers[] = {
-    {"M1", &huart1, TCA9539_P1(4), TCA9539_P1(5), motor_blink_fw, &motor_blink_fw_len, 1},
-    {"M2", &huart7, TCA9539_P0(4), TCA9539_P0(5), motor_blink_fw, &motor_blink_fw_len, 1},
-    {"M3", &huart4, TCA9539_P1(0), TCA9539_P1(1), motor_blink_fw, &motor_blink_fw_len, 1},
-    {"M4", &huart3, TCA9539_P1(2), TCA9539_P1(3), motor_blink_fw, &motor_blink_fw_len, 1},
-    {"Dribbler", &huart5, TCA9539_P0(2), TCA9539_P0(3), motor_spin_fw, &motor_spin_fw_len, 1},
+    {"M1", &huart1, TCA9539_P1(4), TCA9539_P1(5), motor_controller_bin, &motor_controller_bin_len, 1},
+    {"M2", &huart7, TCA9539_P0(4), TCA9539_P0(5), motor_controller_bin, &motor_controller_bin_len, 1},
+    {"M3", &huart4, TCA9539_P1(0), TCA9539_P1(1), motor_controller_bin, &motor_controller_bin_len, 1},
+    {"M4", &huart3, TCA9539_P1(2), TCA9539_P1(3), motor_controller_bin, &motor_controller_bin_len, 1},
+    // {"Dribbler", &huart5, TCA9539_P0(2), TCA9539_P0(3), motor_spin_fw, &motor_spin_fw_len, 1},
 };
 #define MOTORBL_NUM_DRIVERS (sizeof(s_drivers) / sizeof(s_drivers[0]))
 
