@@ -10,6 +10,7 @@
 #include "RadioMsg.h"
 #include "Timing.h"
 #include "Uart.h"
+#include "semphr.h"
 #include "W5500_conf.h"
 #include "cmsis_os.h"
 #include "gpio.h"

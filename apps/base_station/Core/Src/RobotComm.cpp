@@ -7,16 +7,74 @@
 
 extern uint8_t device_id;
 
+bool robot_time_synchronized = false;
+uint32_t robot_next_cycle_time = 0;
 uint32_t robot_current_cycle_time = 0;
 int32_t delta_t = 0;
+int32_t offset = 0;
 
 void RunRobotScheduler() {
-  if (!AttemptRegistration()) {
-    UART_PRINTF(COLOR_RED "[RunRobotScheduler]: Failed to register the robot" COLOR_RESET "\r\n");
+  if (!robot_time_synchronized) {
+    bool robot_registered = AttemptRegistration();
+
+    if (robot_registered)
+      UART_PRINTF(COLOR_GREEN "[RunRobotScheduler]: Robot %d registered!\r\n", device_id);
+
+    else
+      UART_PRINTF(COLOR_RED "[RunRobotScheduler]: Failed to register the robot" COLOR_RESET
+                            "\r\n");
+
     return;
   }
 
-  UART_PRINTF(COLOR_GREEN "[RunRobotScheduler]: Robot %d registered!\r\n", device_id);
+  int receive_offset = 5;
+
+  {
+    robot_current_cycle_time = robot_next_cycle_time;
+    robot_next_cycle_time += NetworkTime::network_cycle_time;
+
+    // Now sync the time
+    int t = GetCurrentCalibratedTimeSTM();
+    // robot_current_cycle_time =
+    // t - (t % NetworkTime::network_cycle_time) + NetworkTime::network_cycle_time;
+    // t = robot_current_cycle_time;
+    // robot_current_cycle_time = ToDeviceTime(robot_current_cycle_time, offset);
+    // UART_PRINTF("new cycle time is : %d. host: %d\r\n", robot_current_cycle_time, t);
+    osDelayUntil(robot_current_cycle_time - receive_offset);
+    UART_PRINTF(COLOR_BLUE "\r\n[RunRobotScheduler]: [t: %d, t_host: %d]\r\n",
+                robot_current_cycle_time - receive_offset,
+                ToHostTime(robot_current_cycle_time - receive_offset, offset));
+  }
+
+  // 1. Receive beacon
+  ReceiveBeacon(NetworkTime::beacon_time + receive_offset);
+
+  // 2. Wait until the next step
+  uint32_t t =
+      NetworkTime::GetRobotCommandStartTime(robot_current_cycle_time, device_id) - receive_offset;
+  osDelayUntil(t);
+
+  {
+    UART_PRINTF(COLOR_BLUE "[RunRobotScheduler]: ROBOT COMMANDS [t: %d, t_host: %d]" COLOR_RESET
+                           "\r\n",
+                t, ToHostTime(t, offset));
+  }
+
+  // 3. Robot commands
+  ReceiveRobotCommand();
+
+  // 4. Wait until the next step
+  t = NetworkTime::GetRobotResponseStartTime(robot_current_cycle_time, device_id);
+  osDelayUntil(t);
+
+  {
+    UART_PRINTF(COLOR_BLUE "[RunRobotScheduler]: ROBOT RESPONSES [t: %d, t_host: %d]" COLOR_RESET
+                           "\r\n",
+                t, ToHostTime(t, offset));
+  }
+
+  // 5. Robot response
+  SendRobotResponse();
 }
 
 bool ReceiveRobotCommand(uint32_t timeout) {
@@ -25,20 +83,38 @@ bool ReceiveRobotCommand(uint32_t timeout) {
   while (GetCurrentTimeSTM() < end_time) {
     if (ReceiveRadioMsg(msg, end_time - GetCurrentTimeSTM())) {
       if (msg[8] != (uint8_t)RadioMsgType::COMMAND) {
-        UART_PRINTF("other msg. ignore\r\n");
+        UART_PRINTF("other msg. type: %d, dest: %d. ignore\r\n", msg[8], msg[9]);
         continue;
       }
 
       uint32_t t1 = ((uint32_t)msg[0] << 24) | ((uint32_t)msg[1] << 16) | ((uint32_t)msg[2] << 8) |
                     ((uint32_t)msg[3]);
-      int32_t offset = (static_cast<int32_t>(msg[4]) << 24) |
-                       (static_cast<int32_t>(msg[5]) << 16) | (static_cast<int32_t>(msg[6]) << 8) |
-                       (static_cast<int32_t>(msg[7]));
-      UART_PRINTF(COLOR_GREEN "[ReceiveRobotCommand]: T1 = %d. Offset: %d" COLOR_RESET "\r\n", t1,
-                  offset);
+      offset = (static_cast<int32_t>(msg[4]) << 24) | (static_cast<int32_t>(msg[5]) << 16) |
+               (static_cast<int32_t>(msg[6]) << 8) | (static_cast<int32_t>(msg[7]));
+      // offset *= -1;
+      // SetTimeOffset(offset);
+      UpdateTimeOffset(offset, !robot_time_synchronized);
+
+      UART_PRINTF(COLOR_GREEN "[ReceiveRobotCommand]: T1 = %d. Offset: %d. offset: %d" COLOR_RESET
+                              "\r\n",
+                  t1, offset, GetTimeOffset());
+      UART_PRINTF("i think host time is %d\r\n", GetCurrentCalibratedTimeSTM());
+
+      // Now sync the time
+      if (!robot_time_synchronized) {
+        int t = GetCurrentCalibratedTimeSTM();
+        robot_next_cycle_time =
+            t - (t % NetworkTime::network_cycle_time) + NetworkTime::network_cycle_time;
+        t = robot_next_cycle_time;
+        robot_next_cycle_time = ToDeviceTime(robot_next_cycle_time, offset);
+        UART_PRINTF("new cycle time is : %d. host: %d\r\n", robot_next_cycle_time, t);
+
+        robot_time_synchronized = true;
+      }
       return true;
     }
     UART_PRINTF(COLOR_RED "[ReceiveRobotCommand]: FAILED" COLOR_RESET "\r\n");
+    robot_time_synchronized = false;
     return false;
   }
 }
@@ -64,7 +140,9 @@ bool ReceiveBeacon(uint32_t timeout) {
   uint32_t end_time = current_time + timeout;
 
   while (GetCurrentTimeSTM() < end_time) {
-    if (ReceiveRadioMsg(msg, end_time - GetCurrentTimeSTM())) {
+    int time_remaining = end_time - GetCurrentTimeSTM();
+    UART_PRINTF("[ReceiveBeacon]: Time remaining is: %d\r\n", time_remaining);
+    if (ReceiveRadioMsg(msg, time_remaining)) {
       if (msg[8] != 0) {
         UART_PRINTF("[ReceiveBeacon]: Other msg. Ignore\r\n");
         continue;
@@ -101,7 +179,7 @@ bool AttemptRegistration() {
   }
 
   // 2. Receive Beacon
-  if (!ReceiveBeacon(NetworkTime::network_cycle_time)) return false;
+  if (!ReceiveBeacon(NetworkTime::network_cycle_time * 2)) return false;
 
   // 2. Wait until this robot responds (After receiving beacon, you wait beac+udp+cmd+resp)
   // When we receive the beacon, the cycle time is probably BEACON_TIME before the current time
@@ -120,22 +198,19 @@ bool AttemptRegistration() {
   if (!SendRobotResponse()) return false;
 
   // 4. Wait until base station sends command to this robot. IN THE NEXT CYCLE, NOT THE CURRENT ONE
-  t = robot_current_cycle_time + NetworkTime::network_cycle_time;
-  t = NetworkTime::GetRobotCommandStartTime(t, device_id);
-  UART_PRINTF("current time is %d. will wait till %d\r\n", GetCurrentTimeSTM(), t);
-  osDelayUntil(t);
+  // t = robot_current_cycle_time + NetworkTime::network_cycle_time;
+  // t = NetworkTime::GetRobotCommandStartTime(t, device_id);
+  // UART_PRINTF("current time is %d. will wait till %d\r\n", GetCurrentTimeSTM(), t);
+  // osDelayUntil(t);
 
-  {
-    UART_PRINTF(COLOR_BLUE
-                "[AttemptRegistration]: Receive robot command [t: %d, t_host: ]" COLOR_RESET
-                "\r\n",
-                t);
-  }
+  // {
+  //   UART_PRINTF(COLOR_BLUE
+  //               "[AttemptRegistration]: Receive robot command [t: %d, t_host: ]" COLOR_RESET
+  //               "\r\n",
+  //               t);
+  // }
 
-  if (!ReceiveRobotCommand()) return false;
-
-  static int counter = 0;
-  UART_PRINTF("atttemp reg %d\r\n", ++counter);
+  if (!ReceiveRobotCommand(NetworkTime::network_cycle_time * 2)) return false;
 
   return true;
 }

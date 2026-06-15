@@ -10,10 +10,15 @@
 
 // TODO: Remove when robot code is moved to main board
 uint8_t device_id = 1;
+extern SemaphoreHandle_t sx1280_rx_sem;
+extern SemaphoreHandle_t sx1280_tx_sem;
 
 void TaskManager::CommTask(void* argument) {
   // InitSx1280();
   // InitW5500();
+
+  sx1280_rx_sem = xSemaphoreCreateBinary();
+  sx1280_tx_sem = xSemaphoreCreateBinary();
 
   sx1280_first_contact();
   if (sx1280_config_gfsk() != 0) {
@@ -31,7 +36,6 @@ void TaskManager::CommTask(void* argument) {
     }
 
     if (device_id != 0) {
-      UART_PRINTF("rob\r\n");
       HAL_GPIO_TogglePin(LED_GPIO_Port, LED_Pin);
       /******************* ROBOT COMMS *********************/
 

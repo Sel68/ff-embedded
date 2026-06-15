@@ -27,7 +27,7 @@ uint32_t GetNextCalibratedCycleTime();
 void SetTimeOffset(int32_t new_offset);
 
 // Updates the offset which is subtracted when time is calculated
-void UpdateTimeOffset(int32_t new_offset);
+void UpdateTimeOffset(int32_t new_offset, bool registering = false);
 
 // Gets the time offset
 int32_t GetTimeOffset();
