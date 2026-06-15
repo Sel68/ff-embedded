@@ -11,6 +11,7 @@ int32_t device_offset[SystemConstants::num_robots + 1] = {0};
 int receive_offset = 5;
 
 void RunBaseStationScheduler() {
+  device_offset[0] = 0;
   uint32_t t = current_cycle_time;
 
   // 1. Wait until the current cycle time
@@ -81,7 +82,7 @@ void SendBeacon() {
     UART_PRINTF(COLOR_GREEN "[SendBeacon]: Sent beacon at t %d" COLOR_RESET "\r\n",
                 GetCurrentCalibratedTimeSTM());
   } else {
-    UART_PRINTF(COLOR_RED "[SendRobotCommands]: FAILED TRANSMISSION TO ROBOT" COLOR_RESET "\r\n");
+    UART_PRINTF(COLOR_RED "[SendBeacon]: FAILED BEACON TRANSMISSION" COLOR_RESET "\r\n");
   }
 }
 
@@ -101,7 +102,7 @@ void ProcessRobotResponse(uint8_t* msg, uint8_t robot_id) {
 }
 
 void GetRobotResponses() {
-  uint32_t timeout = 10 + receive_offset;
+  uint32_t timeout = NetworkTime::robot_response_time + receive_offset;
 
   // TODO: +1 not needed later when msg is not string but the encoded command
   uint8_t msg[NetworkConfig::radio_msg_payload_size + 1];
@@ -114,7 +115,7 @@ void GetRobotResponses() {
     // 2. Receive response from this robot
     if (ReceiveRadioMsg(msg, timeout)) {
       if (msg[8] != 2) {
-        UART_PRINTF("not a response msg\r\n");
+        UART_PRINTF("not a response msg: type %d\r\n", msg[8]);
         --i;
         continue;
       }
@@ -131,6 +132,8 @@ void GetRobotResponses() {
                   i, GetCurrentTimeSTM());
       // device_offset[i] = 0;
     }
+
+    timeout = NetworkTime::robot_response_time;
   }
 }
 
@@ -138,10 +141,12 @@ void SendRobotCommands() {
   uint8_t msg[NetworkConfig::radio_msg_payload_size];
   for (int i = 1; i <= SystemConstants::num_robots; ++i) {
     // 1. Wait until this robot's command start time
+    UART_PRINTF("[SendRobotCommands]: time is %d\r\n", GetCurrentCalibratedTimeSTM());
     osDelayUntil(NetworkTime::GetRobotCommandStartTime(current_cycle_time, i));
 
     // 2. Send command to this robot
     std::string payload = "Message from robot " + std::to_string(i);
+    UART_PRINTF("[SendRobotCommands]: time is %d\r\n", GetCurrentCalibratedTimeSTM());
     PrepareBaseStationRadioMsg(msg, (uint8_t)RadioMsgType::COMMAND, i, payload);
     if (SendRadioMsg(msg)) {
       UART_PRINTF(COLOR_GREEN "[SendRobotCommands]: Sent to robot %d" COLOR_RESET "\r\n", i);

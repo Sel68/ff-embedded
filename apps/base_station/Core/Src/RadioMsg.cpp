@@ -4,6 +4,11 @@ static uint8_t radio_msg_seq_id = 0;
 
 extern int32_t delta_t;
 extern int32_t device_offset[SystemConstants::num_robots + 1];
+volatile bool sx1280_rx_irq = false;
+SemaphoreHandle_t sx1280_rx_sem;
+SemaphoreHandle_t sx1280_tx_sem;
+volatile uint16_t irq = 0;
+bool is_waiting = false;
 
 void PrepareBaseStationRadioMsg(uint8_t* msg, uint8_t msg_type, uint8_t destination_id,
                                 const std::string& payload) {
@@ -60,21 +65,87 @@ bool SendRadioMsg(uint8_t* msg) {
   uint8_t tx[NetworkConfig::radio_msg_size];
   frame_build(tx, radio_msg_seq_id, msg);
   if (sx1280_tx_packet(tx, NetworkConfig::radio_msg_size) == 0) {
+    // Now wait for tx done irq
+    if (xSemaphoreTake(sx1280_tx_sem, pdMS_TO_TICKS(10)) != pdTRUE) {  // TODO: dynamic timeout
+      UART_PRINTF("tx timeout: %d\r\n", 10);
+      return false;
+    } else {
+      int t = GetCurrentTimeSTM();
+      UART_PRINTF("[SendRadioMsg]: getting out of sem. t = %d\r\n", t);
+    }
+
+    sx1280_port_def.sx1280_fem_off();
     ++radio_msg_seq_id;
     return true;
   }
+
   return false;
 }
 
 bool ReceiveRadioMsg(uint8_t* msg, uint32_t timeout) {
   uint32_t t = GetCurrentTimeSTM();
-  UART_PRINTF("receive start: t %d\r\n", t);
+  UART_PRINTF("[ReceiveRadioMsg]: t = %d\r\n", t);
   uint8_t rx[NetworkConfig::radio_msg_size];
   uint8_t n = 0;
+  uint8_t crc = 0;
   uint8_t rseq = 0;
+
   sx1280_start_rx();
-  if (sx1280_rx_wait(rx, &n, timeout) && frame_parse(rx, &rseq, msg)) return true;
-  t = GetCurrentTimeSTM();
-  UART_PRINTF("receive finis: t %d\r\n", t);
+
+  is_waiting = true;
+  if (xSemaphoreTake(sx1280_rx_sem, pdMS_TO_TICKS(timeout)) != pdTRUE) {
+    UART_PRINTF("rx timeout: %d\r\n", timeout);
+    is_waiting = false;
+    return false;
+  } else {
+    t = GetCurrentTimeSTM();
+    UART_PRINTF("[ReceiveRadioMsg]: getting out of sem. t = %d\r\n", t);
+  }
+  is_waiting = false;
+
+  if (sx1280_rx_irq) {
+    sx1280_rx_irq = false;
+
+    if (irq & SX1280_IRQ_RX_DONE) {
+      bool received = sx1280_poll_rx(rx, &n, &crc);
+      if (received && frame_parse(rx, &rseq, msg)) {
+        t = GetCurrentTimeSTM();
+        return true;
+      }
+    }
+  }
+  UART_PRINTF("rx irq value: %d\r\n", sx1280_rx_irq);
   return false;
+}
+
+void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin) {
+  if (GPIO_Pin == RADIO_IRQ_Pin) {
+    UART_PRINTF(COLOR_GREEN "interrupt" COLOR_RESET "\r\n");
+    irq = sx1280_get_irq();
+    if (!sx1280_rx_irq && is_waiting) {
+      UART_PRINTF("interrupt type: %02x\r\n", irq);
+      if (irq & SX1280_IRQ_RX_DONE) {
+        sx1280_rx_irq = true;
+        sx1280_clear_irq(SX1280_IRQ_RX_DONE);
+        BaseType_t woken = pdFALSE;
+        xSemaphoreGiveFromISR(sx1280_rx_sem, &woken);
+        portYIELD_FROM_ISR(woken);
+      }
+    } else {
+      sx1280_rx_irq = false;
+      UART_PRINTF("interrupt type: %02x\r\n", irq);
+
+      if (irq & SX1280_IRQ_RX_TX_TIMEOUT) {
+        sx1280_clear_irq(SX1280_IRQ_RX_TX_TIMEOUT);
+      }
+
+      if (irq & SX1280_IRQ_TX_DONE) {
+        UART_PRINTF("tx done\r\n");
+        sx1280_clear_irq(SX1280_IRQ_TX_DONE);
+        BaseType_t woken = pdFALSE;
+        xSemaphoreGiveFromISR(sx1280_tx_sem, &woken);
+        portYIELD_FROM_ISR(woken);
+      }
+    }
+  }
 }

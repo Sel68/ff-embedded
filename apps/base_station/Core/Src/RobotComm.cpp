@@ -42,14 +42,16 @@ void RunRobotScheduler() {
     // UART_PRINTF("new cycle time is : %d. host: %d\r\n", robot_current_cycle_time, t);
     osDelayUntil(robot_current_cycle_time - receive_offset);
     UART_PRINTF(COLOR_BLUE "\r\n[RunRobotScheduler]: [t: %d, t_host: %d]\r\n",
-                robot_current_cycle_time, ToHostTime(robot_current_cycle_time, offset));
+                robot_current_cycle_time - receive_offset,
+                ToHostTime(robot_current_cycle_time - receive_offset, offset));
   }
 
   // 1. Receive beacon
   ReceiveBeacon(NetworkTime::beacon_time + receive_offset);
 
   // 2. Wait until the next step
-  uint32_t t = NetworkTime::GetRobotCommandStartTime(robot_current_cycle_time, device_id);
+  uint32_t t =
+      NetworkTime::GetRobotCommandStartTime(robot_current_cycle_time, device_id) - receive_offset;
   osDelayUntil(t);
 
   {
@@ -93,8 +95,9 @@ bool ReceiveRobotCommand(uint32_t timeout) {
       // SetTimeOffset(offset);
       UpdateTimeOffset(offset, !robot_time_synchronized);
 
-      UART_PRINTF(COLOR_GREEN "[ReceiveRobotCommand]: T1 = %d. Offset: %d. offset: %d" COLOR_RESET "\r\n", t1,
-                  offset, GetTimeOffset());
+      UART_PRINTF(COLOR_GREEN "[ReceiveRobotCommand]: T1 = %d. Offset: %d. offset: %d" COLOR_RESET
+                              "\r\n",
+                  t1, offset, GetTimeOffset());
       UART_PRINTF("i think host time is %d\r\n", GetCurrentCalibratedTimeSTM());
 
       // Now sync the time
@@ -137,7 +140,9 @@ bool ReceiveBeacon(uint32_t timeout) {
   uint32_t end_time = current_time + timeout;
 
   while (GetCurrentTimeSTM() < end_time) {
-    if (ReceiveRadioMsg(msg, end_time - GetCurrentTimeSTM())) {
+    int time_remaining = end_time - GetCurrentTimeSTM();
+    UART_PRINTF("[ReceiveBeacon]: Time remaining is: %d\r\n", time_remaining);
+    if (ReceiveRadioMsg(msg, time_remaining)) {
       if (msg[8] != 0) {
         UART_PRINTF("[ReceiveBeacon]: Other msg. Ignore\r\n");
         continue;
