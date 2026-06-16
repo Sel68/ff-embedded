@@ -94,30 +94,10 @@ void HALUartTransmitFunction(const uint8_t* data, uint16_t len) {
  * @retval int
  */
 int main(void) {
-  /* USER CODE BEGIN 1 */
   RegisterUartTransmitFunction(HALUartTransmitFunction);
-  /* USER CODE END 1 */
-
-  /* MPU Configuration--------------------------------------------------------*/
   MPU_Config();
-
-  /* MCU Configuration--------------------------------------------------------*/
-
-  /* Reset of all peripherals, Initializes the Flash interface and the Systick. */
   HAL_Init();
-
-  /* USER CODE BEGIN Init */
-
-  /* USER CODE END Init */
-
-  /* Configure the system clock */
   SystemClock_Config();
-
-  /* USER CODE BEGIN SysInit */
-
-  /* USER CODE END SysInit */
-
-  /* Initialize all configured peripherals */
   MX_GPIO_Init();
   MX_USART2_UART_Init();
   MX_SPI1_Init();
@@ -131,18 +111,11 @@ int main(void) {
   HAL_Delay(1000);
   MX_USART6_UART_Init();
   setvbuf(stdout, NULL, _IONBF, 0);
-  /* USER CODE BEGIN 2 */
   if (flash_power_board) FlashPowerBoard();
-  /* USER CODE END 2 */
 
-  /* Init scheduler */
-  osKernelInitialize();  /* Call init function for freertos objects (in cmsis_os2.c) */
+  osKernelInitialize();
   MX_FREERTOS_Init();
-
-  /* Start scheduler */
   osKernelStart();
-
-  /* We should never get here as control is now taken by the scheduler */
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
@@ -156,30 +129,7 @@ int main(void) {
   while (1) {
     HAL_GPIO_TogglePin(GPIOE, LED1_Pin);
     UART_PRINTF("aaaaaaaaaaaaaa\r\n");
-    // HAL_UART_Transmit(&huart6, (uint8_t*)data, sizeof(data)/sizeof(char), 1000);
     HAL_Delay(1000);
-    // /* USER CODE END WHILE */
-    // /* USER CODE BEGIN 3 */
-    // uint8_t tx[32];
-    // uint8_t rx[32];
-    // uint8_t n = 0;
-    // uint8_t rseq = 0;
-    // char reply[29];
-    // update_msg_from_input(curmsg);
-
-    // frame_build(tx, seq, curmsg);
-    // sx1280_tx_packet(tx, 32);
-
-    // /* Switch to RX immediately (sub-ms) so we're listening before base replies. */
-    // sx1280_start_rx();
-    // if (sx1280_rx_wait(rx, &n, 250) && frame_parse(rx, &rseq, reply)) {
-    //   UART_PRINTF("MB[%u] TX '%s' <- RX '%s' (rseq=%u %s) CRC=OK\r\n", seq, curmsg, reply, rseq,
-    //          (rseq == seq) ? "match" : "MISMATCH");
-    // } else {
-    //   UART_PRINTF("MB[%u] TX '%s' <- NO REPLY (out of range?)\r\n", seq, curmsg);
-    // }
-
-    // seq++;
   }
   /* USER CODE END 3 */
 }
