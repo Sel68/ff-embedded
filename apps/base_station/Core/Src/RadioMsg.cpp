@@ -165,20 +165,8 @@ void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin) {
 
     // PROBLEM TO IDENTIFY
     if (irq & SX1280_IRQ_RX_DONE && !is_waiting) {
-      UART_PRINT(COLOR_RED "RX fired but we weren't receiving. check the msg" COLOR_RESET "\r\n");
-      sx1280_clear_irq(SX1280_IRQ_RX_DONE | SX1280_IRQ_CRC_ERROR);
-      uint8_t rx[NetworkConfig::radio_msg_size];
-      uint8_t n = 0;
-      uint8_t crc = 0;
-      uint8_t rseq = 0;
-      uint8_t msg[NetworkConfig::radio_msg_payload_size + 1];
-
-      bool received = sx1280_poll_rx(rx, &n, &crc);
-      if (received && frame_parse(rx, &rseq, msg)) {
-        UART_PRINTF(COLOR_RED "the msg type: %d and destination %d\r\n", msg[8], msg[9]);
-        return;
-      }
-      UART_PRINTF("dddododododo\r\n");
+      UART_PRINT(COLOR_RED "SHOULD NEVER OCCUR" COLOR_RESET "\r\n");
+      return;
     }
 
     if (!sx1280_rx_irq && is_waiting) {
