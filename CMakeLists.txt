@@ -17,6 +17,9 @@ set(TARGET_BOARD "motor_controller" CACHE STRING "Target embedded board")
 
 set(TARGET_BOARD "base_station" CACHE STRING "Target embedded board")
 
+set(DEVICE_ID 1 CACHE STRING "Robot ID to use for the build")
+add_definitions(-DDEVICE_ID=${DEVICE_ID})
+
 add_subdirectory(libs)
 add_subdirectory(apps)
 
