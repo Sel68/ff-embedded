@@ -82,8 +82,8 @@ int sx1280_tx_packet(const uint8_t* payload, uint8_t len) {
   uint16_t irq = 0;
   uint32_t start;
 
-  if (sx1280_wait_busy(10) != 0) {
-    // UART_PRINTF("wait busy\r\n");
+  if (sx1280_wait_busy(2) != 0) {
+    UART_PRINTF(COLOR_RED "[sx1280_tx_packet]: wait busy" COLOR_RESET "\r\n");
     return -1;
   }
 
@@ -101,7 +101,7 @@ int sx1280_tx_packet(const uint8_t* payload, uint8_t len) {
   /* SetTx: timeout = PERIOD_1MS * 0x0064 = 100 ms. */
   p[0] = SX1280_PERIOD_1MS;
   p[1] = 0x00;
-  p[2] = 0x08; // TODO: IMPORTANT. I've set this to 8ms
+  p[2] = 0x08;  // TODO: IMPORTANT. I've set this to 8ms
   sx1280_cmd(SX1280_CMD_SET_TX, p, 3);
 
   return 0;
@@ -110,8 +110,8 @@ int sx1280_tx_packet(const uint8_t* payload, uint8_t len) {
 void sx1280_start_rx(uint32_t timeout_ms) {
   uint8_t p[3];
 
-  if (sx1280_wait_busy(10) == -1) {
-    UART_PRINT("[Sx1280StartRx]: Wait busy failed");
+  if (sx1280_wait_busy(2) == -1) {
+    UART_PRINTF(COLOR_RED "[sx1280_start_rx]: wait busy" COLOR_RESET "\r\n");
   }
   sx1280_clear_irq(0xFFFF);
   sx1280_port_def.sx1280_fem_rx();
@@ -209,8 +209,9 @@ void sx1280_cmd(uint8_t opcode, const uint8_t* params, uint8_t nparams) {
     tx[1 + i] = params[i];
   }
 
-  if (sx1280_wait_busy(10) == -1) {
-    UART_PRINTF("[sx1280_cmd]: wait busy failed\r\n");
+  if (sx1280_wait_busy(2) == -1) {
+    UART_PRINTF(COLOR_RED "[sx1280_cmd]: wait busy" COLOR_RESET "\r\n");
+    return;
   }
   sx1280_xfer(tx, rx, (uint16_t)(1 + nparams));
 }
@@ -226,7 +227,9 @@ void sx1280_write_register(uint16_t addr, const uint8_t* data, uint8_t len) {
     tx[3 + i] = data[i];
   }
 
-  sx1280_wait_busy(10);
+  if (sx1280_wait_busy(2) == -1) {
+    UART_PRINTF(COLOR_RED "[sx1280_write_register]: failed wait busy" COLOR_RESET "\r\n");
+  }
   sx1280_xfer(tx, rx, (uint16_t)(3 + len)); /* rx don't-care */
 }
 
@@ -239,7 +242,9 @@ void sx1280_read_register(uint16_t addr, uint8_t* out, uint8_t len) {
   tx[2] = (uint8_t)(addr & 0xFF);
   /* tx[3] is the mandatory dummy NOP byte; tx[4..] clock the data out (0x00). */
 
-  sx1280_wait_busy(10);
+  if (sx1280_wait_busy(2) == -1) {
+    UART_PRINTF(COLOR_RED "[sx1280_read_register]: wait busy" COLOR_RESET "\r\n");
+  }
   sx1280_xfer(tx, rx, (uint16_t)(4 + len));
 
   for (uint8_t i = 0; i < len; i++) {
@@ -293,7 +298,7 @@ int sx1280_config_gfsk(void) {
   p[2] = SX1280_GFSK_SYNCMATCH_1;
   p[3] = SX1280_GFSK_HEADER_FIXED;
   p[4] = SX1280_GFSK_PAYLOAD_LEN;
-  p[5] = SX1280_GFSK_CRC_OFF;  // Turn off the hardware crc
+  p[5] = SX1280_GFSK_CRC_OFF;           // Turn off the hardware crc
   p[6] = SX1280_GFSK_WHITENING_ENABLE;  // TODO: OFF/ENABLE. CRC ERRORS
   sx1280_cmd(SX1280_CMD_SET_PACKETPARAMS, p, 7);
   UART_PRINTF("[Sx1280ConfigGFSK]: CRC(hw)=OFF. GFSK Payload Len = %u\r\n",
@@ -389,7 +394,9 @@ uint16_t sx1280_get_irq(void) {
   uint8_t tx[4] = {SX1280_CMD_GET_IRQSTATUS, 0x00, 0x00, 0x00};
   uint8_t rx[4] = {0};
 
-  sx1280_wait_busy(10);
+  if (sx1280_wait_busy(2) == -1) {
+    UART_PRINTF(COLOR_RED "[sx1280_get_irq]: wait busy" COLOR_RESET "\r\n");
+  }
   sx1280_xfer(tx, rx, 4);
   return (uint16_t)(((uint16_t)rx[2] << 8) | rx[3]);
 }
