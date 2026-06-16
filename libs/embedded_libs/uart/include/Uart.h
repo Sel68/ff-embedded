@@ -19,6 +19,7 @@
 #define COLOR_BLUE "\033[0;36m"
 #define COLOR_GREEN "\033[0;32m"
 #define COLOR_RESET "\033[0m"
+#define COLOR_YELLOW "\033[33m"
 
 typedef void (*HALUartTransmitFunctionPtr)(const uint8_t* data, uint16_t length);
 void RegisterUartTransmitFunction(HALUartTransmitFunctionPtr function_name);

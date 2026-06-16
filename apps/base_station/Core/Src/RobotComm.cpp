@@ -110,7 +110,6 @@ bool ReceiveRobotCommand(uint32_t timeout) {
       UART_PRINTF(COLOR_GREEN "[ReceiveRobotCommand]: T1 = %d. Offset: %d. offset: %d" COLOR_RESET
                               "\r\n",
                   t1, offset, GetTimeOffset());
-      UART_PRINTF("i think host time is %d\r\n", GetCurrentCalibratedTimeSTM());
 
       // Now sync the time
       if (!robot_time_synchronized) {

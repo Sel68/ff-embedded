@@ -9,7 +9,7 @@
 #include "TaskManager.h"
 
 // TODO: Remove when robot code is moved to main board
-uint8_t device_id = 1;
+uint8_t device_id = DEVICE_ID;
 extern SemaphoreHandle_t sx1280_rx_sem;
 extern SemaphoreHandle_t sx1280_tx_sem;
 
