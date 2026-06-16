@@ -20,7 +20,8 @@ void RunRobotScheduler() {
     bool robot_registered = AttemptRegistration();
 
     if (robot_registered)
-      UART_PRINTF(COLOR_GREEN "[RunRobotScheduler]: Robot %d registered!\r\n", device_id);
+      UART_PRINTF(COLOR_GREEN "[RunRobotScheduler]: Robot %d registered! (%d)\r\n", device_id,
+                  DEVICE_ID);
 
     else
       UART_PRINTF(COLOR_RED "[RunRobotScheduler]: Failed to register the robot" COLOR_RESET
@@ -164,7 +165,9 @@ bool ReceiveBeacon(uint32_t timeout) {
                     ((uint32_t)msg[3]);
       uint32_t t2 = GetCurrentTimeSTM();
       delta_t = t2 - t1;
-      UART_PRINTF(COLOR_GREEN "[ReceiveBeacon]: T1 = %d, T2 = %d" COLOR_RESET "\r\n", t1, t2);
+      UART_PRINTF(COLOR_GREEN "[ReceiveBeacon]: Beacon received! (T1 = %d, T2 = %d)" COLOR_RESET
+                              "\r\n",
+                  t1, t2);
       return true;
     }
   }
@@ -184,7 +187,7 @@ bool AttemptRegistration() {
 
   {
     UART_PRINTF(
-        COLOR_BLUE
+        COLOR_YELLOW
         "\r\n\r\n[AttemptRegistration]: NEW CYCLE. BEACON [t: %d, t_host: TODO]" COLOR_RESET
         "\r\n",
         t);
@@ -192,10 +195,11 @@ bool AttemptRegistration() {
 
   // 2. Receive Beacon
   if (!ReceiveBeacon(NetworkTime::network_cycle_time * 2)) return false;
+  UART_PRINTF("time now is %d. device: %d\r\n", GetCurrentTimeSTM(), device_id);
 
   // 2. Wait until this robot responds (After receiving beacon, you wait beac+udp+cmd+resp)
   // When we receive the beacon, the cycle time is probably BEACON_TIME before the current time
-  robot_current_cycle_time = GetCurrentTimeSTM() - 5;
+  robot_current_cycle_time = GetCurrentTimeSTM() + 10; // - 10; // TODO: -5 works fine!
   // UART_PRINTF("predicted new cycle time start: %d\r\n", robot_current_cycle_time);
   t = NetworkTime::GetRobotResponseStartTime(robot_current_cycle_time, device_id);
   osDelayUntil(t);
@@ -207,6 +211,7 @@ bool AttemptRegistration() {
   }
 
   // 3. Beacon is received. Send response
+  UART_PRINTF("[sending robot response] time now is %d\r\n", GetCurrentTimeSTM());
   if (!SendRobotResponse()) return false;
 
   // 4. Wait until base station sends command to this robot. IN THE NEXT CYCLE, NOT THE CURRENT ONE

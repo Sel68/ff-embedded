@@ -45,7 +45,7 @@ void PrepareBaseStationRadioMsg(uint8_t* msg, uint8_t msg_type, uint8_t destinat
   // for (int i = header_len; i < n; ++i) {
   //   msg[i] = i;
   // }
-  
+
   std::memcpy(&msg[header_len], payload.data(), n);
   std::memset(&msg[header_len + n], 0, NetworkConfig::radio_msg_payload_size - header_len - n);
 
@@ -117,7 +117,7 @@ bool SendRadioMsg(uint8_t* msg) {
 
 bool ReceiveRadioMsg(uint8_t* msg, uint32_t timeout) {
   uint32_t t = GetCurrentTimeSTM();
-  // UART_PRINTF("[ReceiveRadioMsg]: t = %d\r\n", t);
+  UART_PRINTF("[ReceiveRadioMsg]: t = %d\r\n", t);
   uint8_t rx[NetworkConfig::radio_msg_size];
   uint8_t n = 0;
   uint8_t crc = 0;
@@ -129,6 +129,8 @@ bool ReceiveRadioMsg(uint8_t* msg, uint32_t timeout) {
 
   if (xSemaphoreTake(sx1280_rx_sem, pdMS_TO_TICKS(timeout)) != pdTRUE) {
     UART_PRINTF("rx timeout: %d\r\n", timeout);
+    t = GetCurrentTimeSTM();
+    UART_PRINTF("[ReceiveRadioMsg]: after timeout... t = %d\r\n", t);
     is_waiting = false;
     return false;
   } else {
@@ -140,7 +142,6 @@ bool ReceiveRadioMsg(uint8_t* msg, uint32_t timeout) {
   if (sx1280_rx_irq) {
     sx1280_rx_irq = false;
 
-    // TOOD: accept only when CRC passes. RIGHT NOW
     if (irq & SX1280_IRQ_RX_DONE) {
       bool sw_crc_ok = sx1280_poll_rx(rx, &n, &crc) && frame_parse(rx, &rseq, msg);
       // UART_PRINTF("sw_crc=%d type=%d dest=%d\r\n", sw_crc_ok, rx[10], rx[11]);
@@ -153,8 +154,14 @@ bool ReceiveRadioMsg(uint8_t* msg, uint32_t timeout) {
 
 void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin) {
   if (GPIO_Pin == RADIO_IRQ_Pin) {
-    // UART_PRINTF(COLOR_GREEN "interrupt" COLOR_RESET "\r\n");
+    UART_PRINTF(COLOR_GREEN "interrupt" COLOR_RESET "\r\n");
     irq = sx1280_get_irq();
+
+    if (irq & SX1280_IRQ_RX_TX_TIMEOUT) {
+      sx1280_clear_irq(SX1280_IRQ_RX_TX_TIMEOUT);
+      UART_PRINTF(COLOR_RED "interrupt: TIMEOUT. t: %d" COLOR_RESET "\r\n", GetCurrentTimeSTM());
+      return;
+    }
 
     // PROBLEM TO IDENTIFY
     if (irq & SX1280_IRQ_RX_DONE && !is_waiting) {
@@ -189,11 +196,8 @@ void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin) {
     } else {
       sx1280_rx_irq = false;
 
-      if (irq & SX1280_IRQ_RX_TX_TIMEOUT) {
-        sx1280_clear_irq(SX1280_IRQ_RX_TX_TIMEOUT);
-      }
-
       if (irq & SX1280_IRQ_TX_DONE) {
+        UART_PRINTF("tx done: t: %d\r\n", GetCurrentTimeSTM());
         sx1280_clear_irq(SX1280_IRQ_TX_DONE);
         BaseType_t woken = pdFALSE;
         xSemaphoreGiveFromISR(sx1280_tx_sem, &woken);

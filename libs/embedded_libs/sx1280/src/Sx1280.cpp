@@ -101,7 +101,7 @@ int sx1280_tx_packet(const uint8_t* payload, uint8_t len) {
   /* SetTx: timeout = PERIOD_1MS * 0x0064 = 100 ms. */
   p[0] = SX1280_PERIOD_1MS;
   p[1] = 0x00;
-  p[2] = 0x64;
+  p[2] = 0x08; // TODO: IMPORTANT. I've set this to 8ms
   sx1280_cmd(SX1280_CMD_SET_TX, p, 3);
 
   return 0;
