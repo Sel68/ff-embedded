@@ -19,6 +19,8 @@
 
 struct TaskSize {
   static constexpr int sensor_task_size_bytes = 2048;
+  static constexpr int imu_task_size_bytes = 2048;
+  static constexpr int mag_task_size_bytes = 2048;
   static constexpr int comm_task_size_bytes = 2048;
 };
 
@@ -31,13 +33,19 @@ class TaskManager {
 
   // Task handles
   static TaskHandle_t sensor_task_handle;
+  static TaskHandle_t imu_task_handle;
+  static TaskHandle_t mag_task_handle;
   static TaskHandle_t comm_task_handle;
 
  private:
   static void CreateSensorTask();
+  static void CreateImuTask();
+  static void CreateMagnetometerTask();
   static void CreateCommTask();
 
   static void SensorTask(void* argument);
+  static void ImuTask(void* argument);
+  static void MagnetometerTask(void* argument);
   static void CommTask(void* argument);
 };
 

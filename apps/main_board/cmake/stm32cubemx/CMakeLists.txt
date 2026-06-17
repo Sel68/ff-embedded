@@ -30,6 +30,10 @@ set(MX_Application_Src
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/Main.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/ColorSensor.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/SensorTask.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/IMU.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/ImuTask.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/Magnetometer.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/MagnetometerTask.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/CommTask.cpp    
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/TaskManager.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/FlashPowerBoard.cpp

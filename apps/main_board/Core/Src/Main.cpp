@@ -25,6 +25,7 @@
 #include "FlashPowerBoard.h"
 #include "FreeRTOS.h"
 // #include "Sx1280.h"
+// #include "Sx1280.h"
 #include "Uart.h"
 #include "cmsis_os2.h"
 #include "gpio.h"
@@ -53,7 +54,7 @@ void MX_FREERTOS_Init(void);
 /* USER CODE BEGIN 0 */
 
 void HALUartTransmitFunction(const uint8_t* data, uint16_t len) {
-  HAL_UART_Transmit(&huart6, (uint8_t*)data, len, 1000);
+  HAL_UART_Transmit(&huart8, (uint8_t*)data, len, 1000);
 }
 
 /* USER CODE END 0 */
@@ -70,6 +71,7 @@ int main(void) {
   MX_GPIO_Init();
   MX_USART2_UART_Init();
   MX_SPI1_Init();
+  MX_SPI4_Init();
   MX_I2C2_Init();
   MX_USART1_UART_Init();
   MX_UART4_Init();
