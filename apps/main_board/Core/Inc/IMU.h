@@ -39,15 +39,14 @@ class IMU {
   void Calibrate_Gyro(void);
   void ReadAll();
 
-private:
-  volatile uint8_t imu_whoami = 0;
   int16_t accel[3];
   int16_t gyro[3];
-
-  /* Gyroscope Drift Offsets */
   float gyroXOffset = 0.0f;
   float gyroYOffset = 0.0f;
   float gyroZOffset = 0.0f;
+
+private:
+  volatile uint8_t imu_whoami = 0;
 
   /* Moving Average Buffers */
   float ax_hist[MA_WINDOW] = {0}, ay_hist[MA_WINDOW] = {0}, az_hist[MA_WINDOW] = {0};

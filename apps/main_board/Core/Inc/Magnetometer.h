@@ -23,6 +23,17 @@
 #define LIS3MDL_WHOAMI_VALUE 0x3D
 #define CAL_MAX 1500
 
+
+#define MAG_CALIBRATE_MODE  0
+
+#define MAG_OFFSET_X  -29.4797f
+#define MAG_OFFSET_Y  35.8156f
+#define MAG_OFFSET_Z  -7.3736f
+#define MAG_SCALE_X   0.9863f
+#define MAG_SCALE_Y   1.0061f
+#define MAG_SCALE_Z   1.0080f
+
+
 typedef struct {
   float x;
   float y;
@@ -37,6 +48,10 @@ class MAG {
   void Calibrate(uint32_t duration_ms);
   void ReadMag();
 
+  Mag_t data;
+
+  float mag_offset[3] = {0.0f, 0.0f, 0.0f};
+  float mag_scale[3] = {1.0f, 1.0f, 1.0f};
  private:
   void ReadMulti(uint8_t reg, uint8_t* data, uint8_t len);
   void SetGPIO();
@@ -44,11 +59,6 @@ class MAG {
   void WriteReg(uint8_t reg, uint8_t val);
   uint8_t ReadReg(uint8_t reg);
   bool NewData(uint8_t* rx);
-
-  Mag_t data;
-
-  float mag_offset[3] = {0.0f, 0.0f, 0.0f};
-  float mag_scale[3] = {1.0f, 1.0f, 1.0f};
 };
 
 #endif /* LIS3MDL_H */

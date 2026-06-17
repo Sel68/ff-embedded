@@ -1,11 +1,5 @@
 #include "IMU.h"
 
-// /* Redirect printf to UART8 */
-// int __io_putchar(int ch) {
-//   HAL_UART_Transmit(&huart8, (uint8_t *)&ch, 1, HAL_MAX_DELAY);
-//   return ch;
-// }
-
 void IMU::SetGPIO()
 {
     HAL_GPIO_WritePin(IMU_GPIO_Port, IMU_LED1_Pin, GPIO_PIN_SET);
