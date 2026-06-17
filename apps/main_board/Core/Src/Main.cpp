@@ -32,37 +32,14 @@
 #include "spi.h"
 #include "tca9539.h"
 #include "usart.h"
+#include "motor_controller_bin.h"
 
-/* Private includes ----------------------------------------------------------*/
-/* USER CODE BEGIN Includes */
-bool flash_power_board = false;
-/* USER CODE END Includes */
+// #define FLASH_POWER_BOARD 0  // 0: Main board normal operation, 1: Main board flashes others
 
-/* Private typedef -----------------------------------------------------------*/
-/* USER CODE BEGIN PTD */
-
-/* USER CODE END PTD */
-
-/* Private define ------------------------------------------------------------*/
-/* USER CODE BEGIN PD */
-
-/* USER CODE END PD */
-
-/* Private macro -------------------------------------------------------------*/
-/* USER CODE BEGIN PM */
-
-/* USER CODE END PM */
-
-/* Private variables ---------------------------------------------------------*/
-
-/* USER CODE BEGIN PV */
-static volatile uint8_t s_uart_rx_byte;
-// static char s_line_accum[29];
-// static volatile uint8_t s_line_len = 0;
-static char s_line_ready[29];
-static volatile uint8_t s_line_ready_flag = 0;
-
-/* USER CODE END PV */
+#if (FLASH_POWER_BOARD == 0)
+unsigned char motor_controller_bin[] = {};
+unsigned int motor_controller_bin_len = 0;
+#endif
 
 /* Private function prototypes -----------------------------------------------*/
 void SystemClock_Config(void);
@@ -74,14 +51,6 @@ void MX_FREERTOS_Init(void);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
-static void update_msg_from_input(char curmsg[29]) {
-  if (s_line_ready_flag) {
-    __disable_irq();
-    strcpy(curmsg, s_line_ready);
-    s_line_ready_flag = 0;
-    __enable_irq();
-  }
-}
 
 void HALUartTransmitFunction(const uint8_t* data, uint16_t len) {
   HAL_UART_Transmit(&huart6, (uint8_t*)data, len, 1000);
@@ -111,7 +80,10 @@ int main(void) {
   HAL_Delay(1000);
   MX_USART6_UART_Init();
   setvbuf(stdout, NULL, _IONBF, 0);
-  if (flash_power_board) FlashPowerBoard();
+
+#ifdef FLASH_POWER_BOARD
+  FlashPowerBoard();
+#endif
 
   osKernelInitialize();
   MX_FREERTOS_Init();
