@@ -88,6 +88,14 @@ void Error_Handler(void);
 #define COLOR_DET_LED1_Pin GPIO_PIN_5
 #define COLOR_DET_GPIO_Port GPIOG
 
+// IMU Sensor
+#define IMU_LED1_Pin GPIO_PIN_7
+#define IMU_GPIO_Port GPIOB
+
+// Magnetometer Sensor
+#define MAG_LED1_Pin GPIO_PIN_13
+#define MAG_GPIO_Port GPIOC
+
 /* USER CODE END EFP */
 
 /* Private defines -----------------------------------------------------------*/

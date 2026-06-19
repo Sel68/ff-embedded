@@ -20,11 +20,10 @@
 #define SX1280_PACKET_TYPE_GFSK 0x00
 #define SX1280_XTAL_HZ 52000000UL
 #define SX1280_FREQ_HZ 2440000000UL
-// SAFE DEFAULT: minimum TX power. Safe to power on with NO antenna connected.
+
 // For range testing, raise toward 18 max (0 dBm SX1280 -> ~+21 dBm via FEM), and ONLY with an
 // antenna connected. Never exceed 18 (FEM RFIN abs-max +5 dBm).
-#define SX1280_TX_POWER \
-  0 /* SetTxParams power; Pout = -18 + power = -18 dBm (FEM output ~-4 dBm) */
+#define SX1280_TX_POWER 18 /* SetTxParams power; Pout = -18 + power = -18 dBm (FEM output ~-4 dBm) */
 #define SX1280_RAMP_20US 0xE0
 
 /* ---- GFSK configuration (IDENTICAL values on mainboard + base station) ---- */
@@ -51,6 +50,7 @@ static_assert(NetworkConfig::radio_msg_size == SX1280_GFSK_PAYLOAD_LEN,
 #define SX1280_GFSK_CRC_2B 0x20
 #define SX1280_GFSK_CRC_OFF 0x00
 #define SX1280_GFSK_WHITENING_OFF 0x08
+#define SX1280_GFSK_WHITENING_ENABLE 0x00
 
 /* GFSK sync word (5 bytes), written to regs 0x09CE..0x09D2. */
 #define SX1280_SYNC0 0x91

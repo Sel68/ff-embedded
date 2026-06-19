@@ -25,6 +25,7 @@
 #include "flashBoards.h"
 #include "FreeRTOS.h"
 // #include "Sx1280.h"
+// #include "Sx1280.h"
 #include "Uart.h"
 #include "cmsis_os2.h"
 #include "gpio.h"
@@ -32,36 +33,16 @@
 #include "spi.h"
 #include "tca9539.h"
 #include "usart.h"
+#include "motor_controller_bin.h"
 
-/* Private includes ----------------------------------------------------------*/
-/* USER CODE BEGIN Includes */
-/* USER CODE END Includes */
+// #define FLASH_POWER_BOARD 0  // 0: Main board normal operation, 1: Main board flashes others
 
-/* Private typedef -----------------------------------------------------------*/
-/* USER CODE BEGIN PTD */
-
-/* USER CODE END PTD */
-
-/* Private define ------------------------------------------------------------*/
-/* USER CODE BEGIN PD */
-
-/* USER CODE END PD */
-
-/* Private macro -------------------------------------------------------------*/
-/* USER CODE BEGIN PM */
-
-/* USER CODE END PM */
-
-/* Private variables ---------------------------------------------------------*/
-
-/* USER CODE BEGIN PV */
-static volatile uint8_t s_uart_rx_byte;
-// static char s_line_accum[29];
-// static volatile uint8_t s_line_len = 0;
-static char s_line_ready[29];
-static volatile uint8_t s_line_ready_flag = 0;
-
-/* USER CODE END PV */
+#if (FLASH_POWER_BOARD == 0)
+unsigned char motor_controller_bin[] = {};
+unsigned int motor_controller_bin_len = 0;
+unsigned char ir_controller_bin[] = {};
+unsigned int ir_controller_bin_len = 0;
+#endif
 
 /* Private function prototypes -----------------------------------------------*/
 void SystemClock_Config(void);
@@ -73,14 +54,6 @@ void MX_FREERTOS_Init(void);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
-static void update_msg_from_input(char curmsg[29]) {
-  if (s_line_ready_flag) {
-    __disable_irq();
-    strcpy(curmsg, s_line_ready);
-    s_line_ready_flag = 0;
-    __enable_irq();
-  }
-}
 
 void HALUartTransmitFunction(const uint8_t* data, uint16_t len) {
   HAL_UART_Transmit(&huart6, (uint8_t*)data, len, 1000);
@@ -93,33 +66,14 @@ void HALUartTransmitFunction(const uint8_t* data, uint16_t len) {
  * @retval int
  */
 int main(void) {
-  /* USER CODE BEGIN 1 */
   RegisterUartTransmitFunction(HALUartTransmitFunction);
-  /* USER CODE END 1 */
-
-  /* MPU Configuration--------------------------------------------------------*/
   MPU_Config();
-
-  /* MCU Configuration--------------------------------------------------------*/
-
-  /* Reset of all peripherals, Initializes the Flash interface and the Systick. */
   HAL_Init();
-
-  /* USER CODE BEGIN Init */
-
-  /* USER CODE END Init */
-
-  /* Configure the system clock */
   SystemClock_Config();
-
-  /* USER CODE BEGIN SysInit */
-
-  /* USER CODE END SysInit */
-
-  /* Initialize all configured peripherals */
   MX_GPIO_Init();
   MX_USART2_UART_Init();
   MX_SPI1_Init();
+  MX_SPI4_Init();
   MX_I2C2_Init();
   MX_USART1_UART_Init();
   MX_UART4_Init();
@@ -131,17 +85,16 @@ int main(void) {
   MX_USART6_UART_Init();
   setvbuf(stdout, NULL, _IONBF, 0);
   /* USER CODE BEGIN 2 */
+
+#ifdef FLASH_POWER_BOARD
   flash_power_board(); // This only flashes those boards which have the last bit true in their structs.
+#endif
   /* USER CODE END 2 */
 
-  /* Init scheduler */
-  osKernelInitialize();  /* Call init function for freertos objects (in cmsis_os2.c) */
+
+  osKernelInitialize();
   MX_FREERTOS_Init();
-
-  /* Start scheduler */
   osKernelStart();
-
-  /* We should never get here as control is now taken by the scheduler */
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
@@ -155,30 +108,7 @@ int main(void) {
   while (1) {
     HAL_GPIO_TogglePin(GPIOE, LED1_Pin);
     UART_PRINTF("aaaaaaaaaaaaaa\r\n");
-    // HAL_UART_Transmit(&huart6, (uint8_t*)data, sizeof(data)/sizeof(char), 1000);
     HAL_Delay(1000);
-    // /* USER CODE END WHILE */
-    // /* USER CODE BEGIN 3 */
-    // uint8_t tx[32];
-    // uint8_t rx[32];
-    // uint8_t n = 0;
-    // uint8_t rseq = 0;
-    // char reply[29];
-    // update_msg_from_input(curmsg);
-
-    // frame_build(tx, seq, curmsg);
-    // sx1280_tx_packet(tx, 32);
-
-    // /* Switch to RX immediately (sub-ms) so we're listening before base replies. */
-    // sx1280_start_rx();
-    // if (sx1280_rx_wait(rx, &n, 250) && frame_parse(rx, &rseq, reply)) {
-    //   UART_PRINTF("MB[%u] TX '%s' <- RX '%s' (rseq=%u %s) CRC=OK\r\n", seq, curmsg, reply, rseq,
-    //          (rseq == seq) ? "match" : "MISMATCH");
-    // } else {
-    //   UART_PRINTF("MB[%u] TX '%s' <- NO REPLY (out of range?)\r\n", seq, curmsg);
-    // }
-
-    // seq++;
   }
   /* USER CODE END 3 */
 }

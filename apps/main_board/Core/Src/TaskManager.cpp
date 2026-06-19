@@ -1,13 +1,15 @@
 #include "TaskManager.h"
 
 TaskHandle_t TaskManager::sensor_task_handle = nullptr;
+TaskHandle_t TaskManager::position_task_handle = nullptr;
 TaskHandle_t TaskManager::comm_task_handle = nullptr;
 
 TaskManager::TaskManager() {}
 
 void TaskManager::CreateTasks() {
-  CreateSensorTask();
-  CreateCommTask();
+  // CreateSensorTask();
+  CreatePositionTask();
+  // CreateCommTask();
   // CreateRadioTask(); TODO: later
   // CreateOtherTask();
 }
@@ -22,6 +24,17 @@ void TaskManager::CreateSensorTask() {
   }
 }
 
+void TaskManager::CreatePositionTask()
+{
+  // NOTE: Task size is taken in words
+  BaseType_t position_task_status =
+      xTaskCreate(PositionTask, "PositionTask", TaskSize::fusion_task_size_bytes / 4, NULL,
+                  tskIDLE_PRIORITY + 3, &position_task_handle);
+  if (position_task_status != pdPASS) {
+    UART_PRINT("[stm::TaskManager::CreatePositionTask]: Failed to create position task\r\n");
+  }
+}
+
 void TaskManager::CreateCommTask() {
   // NOTE: Task size is taken in words
   BaseType_t comm_task_status =
@@ -32,4 +45,8 @@ void TaskManager::CreateCommTask() {
   }
 }
 
-TaskManager::~TaskManager() { TaskManager::sensor_task_handle = nullptr; }
+TaskManager::~TaskManager() { 
+  TaskManager::sensor_task_handle = nullptr; 
+  TaskManager::position_task_handle = nullptr;
+  TaskManager::comm_task_handle = nullptr;
+}

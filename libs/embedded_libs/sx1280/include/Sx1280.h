@@ -42,7 +42,7 @@ uint16_t sx1280_get_irq(void);
 int sx1280_tx_packet(const uint8_t* payload, uint8_t len);
 
 /* Put the radio into continuous RX (FEM switched to RX). */
-void sx1280_start_rx(void);
+void sx1280_start_rx(uint32_t timeout);
 
 /* Non-blocking RX poll. Returns 1 if a packet was received (payload copied to
  * out, length in *outlen, *crc_ok set), 0 if nothing yet. */
@@ -66,4 +66,5 @@ int frame_parse(const uint8_t buf[NetworkConfig::radio_msg_size], uint8_t* seq,
  * out (length via outlen), or 0 once timeout_ms has elapsed. */
 int sx1280_rx_wait(uint8_t* out, uint8_t* outlen, uint32_t timeout_ms);
 
+void sx1280_get_status();
 #endif /* SX1280_H */
