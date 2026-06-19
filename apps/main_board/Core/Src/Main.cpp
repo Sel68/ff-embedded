@@ -22,7 +22,7 @@
 #include <stdio.h>
 #include <string.h>
 
-#include "FlashPowerBoard.h"
+#include "flashBoards.h"
 #include "FreeRTOS.h"
 // #include "Sx1280.h"
 #include "Uart.h"
@@ -35,7 +35,6 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-bool flash_power_board = false;
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -132,7 +131,7 @@ int main(void) {
   MX_USART6_UART_Init();
   setvbuf(stdout, NULL, _IONBF, 0);
   /* USER CODE BEGIN 2 */
-  if (flash_power_board) FlashPowerBoard();
+  flash_power_board(); // This only flashes those boards which have the last bit true in their structs.
   /* USER CODE END 2 */
 
   /* Init scheduler */

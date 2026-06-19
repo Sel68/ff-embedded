@@ -2,33 +2,39 @@
   "version": 3,
   "configurePresets": [
     {
-      "name": "main_board",
-      "binaryDir": "${sourceDir}/build/main_board",
+      "name": "base",
+      "hidden": true,
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/${presetName}",
       "cacheVariables": {
-        "TARGET_BOARD": "main_board",
         "CMAKE_BUILD_TYPE": "Debug"
       }
+    },
+    {
+      "name": "main_board",
+      "inherits": "base",
+      "cacheVariables": { "TARGET_BOARD": "main_board" }
     },
     {
       "name": "motor_controller",
-      "binaryDir": "${sourceDir}/build/motor_controller",
-      "cacheVariables": {
-        "TARGET_BOARD": "motor_controller",
-        "CMAKE_BUILD_TYPE": "Debug"
-      }
+      "inherits": "base",
+      "cacheVariables": { "TARGET_BOARD": "motor_controller" }
     },
     {
       "name": "base_station",
-      "binaryDir": "${sourceDir}/build/base_station",
-      "cacheVariables": {
-        "TARGET_BOARD": "base_station",
-        "CMAKE_BUILD_TYPE": "Debug"
-      }
+      "inherits": "base",
+      "cacheVariables": { "TARGET_BOARD": "base_station" }
+    },
+    {
+      "name": "ir_controller",
+      "inherits": "base",
+      "cacheVariables": { "TARGET_BOARD": "ir_controller" }
     }
   ],
   "buildPresets": [
     { "name": "main_board",       "configurePreset": "main_board" },
     { "name": "motor_controller", "configurePreset": "motor_controller" },
-    { "name": "base_station",     "configurePreset": "base_station" }
+    { "name": "base_station",     "configurePreset": "base_station" },
+    { "name": "ir_controller",    "configurePreset": "ir_controller" }
   ]
 }
