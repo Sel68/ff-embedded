@@ -22,7 +22,7 @@
 #include <stdio.h>
 #include <string.h>
 
-#include "FlashPowerBoard.h"
+#include "flashBoards.h"
 #include "FreeRTOS.h"
 // #include "Sx1280.h"
 // #include "Sx1280.h"
@@ -40,6 +40,8 @@
 #if (FLASH_POWER_BOARD == 0)
 unsigned char motor_controller_bin[] = {};
 unsigned int motor_controller_bin_len = 0;
+unsigned char ir_controller_bin[] = {};
+unsigned int ir_controller_bin_len = 0;
 #endif
 
 /* Private function prototypes -----------------------------------------------*/
@@ -54,7 +56,7 @@ void MX_FREERTOS_Init(void);
 /* USER CODE BEGIN 0 */
 
 void HALUartTransmitFunction(const uint8_t* data, uint16_t len) {
-  HAL_UART_Transmit(&huart8, (uint8_t*)data, len, 1000);
+  HAL_UART_Transmit(&huart6, (uint8_t*)data, len, 1000);
 }
 
 /* USER CODE END 0 */
@@ -82,10 +84,13 @@ int main(void) {
   HAL_Delay(1000);
   MX_USART6_UART_Init();
   setvbuf(stdout, NULL, _IONBF, 0);
+  /* USER CODE BEGIN 2 */
 
 #ifdef FLASH_POWER_BOARD
-  FlashPowerBoard();
+  flash_power_board(); // This only flashes those boards which have the last bit true in their structs.
 #endif
+  /* USER CODE END 2 */
+
 
   osKernelInitialize();
   MX_FREERTOS_Init();

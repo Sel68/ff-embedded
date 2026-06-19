@@ -36,8 +36,8 @@ set(MX_Application_Src
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/PositionTask.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/CommTask.cpp    
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/TaskManager.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/FlashPowerBoard.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/stbootloader.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/flashBoards.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/bootloader.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/tca9539.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/usart.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/i2c.c
