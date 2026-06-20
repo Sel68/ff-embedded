@@ -66,6 +66,7 @@ target_link_libraries(${CMAKE_PROJECT_NAME}
     uart_lib
     timing_lib
     cfg_lib
+    mag_lib
     # Add user defined libraries
 )
 

@@ -5,11 +5,9 @@
 #include <stdint.h>
 #include <stdio.h>
 
-#include "TaskManager.h"
-#include "main.h"
-#include "spi.h"
-#include "usart.h"
 #include <cmath>
+
+#include "Uart.h"
 
 #define LIS3MDL_WHO_AM_I_REG 0x0F
 #define LIS3MDL_CTRL_REG1 0x20
@@ -23,22 +21,20 @@
 #define LIS3MDL_WHOAMI_VALUE 0x3D
 #define CAL_MAX 1500
 
+#define MAG_CALIBRATE_MODE 0
 
-#define MAG_CALIBRATE_MODE  0
-
-#define MAG_OFFSET_X  -29.4797f
-#define MAG_OFFSET_Y  35.8156f
-#define MAG_OFFSET_Z  -7.3736f
-#define MAG_SCALE_X   0.9863f
-#define MAG_SCALE_Y   1.0061f
-#define MAG_SCALE_Z   1.0080f
-
+#define MAG_OFFSET_X -29.4797f
+#define MAG_OFFSET_Y 35.8156f
+#define MAG_OFFSET_Z -7.3736f
+#define MAG_SCALE_X 0.9863f
+#define MAG_SCALE_Y 1.0061f
+#define MAG_SCALE_Z 1.0080f
 
 typedef struct {
   float x;
   float y;
   float z;
-} Mag_t; 
+} Mag_t;
 
 class MAG {
  public:
@@ -53,6 +49,7 @@ class MAG {
 
   float mag_offset[3] = {0.0f, 0.0f, 0.0f};
   float mag_scale[3] = {1.0f, 1.0f, 1.0f};
+
  private:
   void ReadMulti(uint8_t reg, uint8_t* data, uint8_t len);
   void SetGPIO();
