@@ -26,6 +26,8 @@ extern "C" {
 #endif
 
 /* Includes ------------------------------------------------------------------*/
+
+#include <stdint.h>
 #include "main.h"
 
 /* USER CODE BEGIN Includes */
@@ -41,7 +43,7 @@ extern UART_HandleTypeDef huart2;
 void MX_USART2_UART_Init(void);
 
 /* USER CODE BEGIN Prototypes */
-
+void HALUartTransmitFunction(const uint8_t* data, uint16_t len);
 /* USER CODE END Prototypes */
 
 #ifdef __cplusplus
