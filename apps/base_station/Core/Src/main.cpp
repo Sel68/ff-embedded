@@ -19,7 +19,7 @@ void HALUartTransmitFunction(const uint8_t* data, uint16_t len) {
 bool enabled_rtos = false;
 
 int main(void) {
-  RegisterTickFunction(osKernelGetTickCount);
+  RegisterClock(osKernelGetTickCount);
   RegisterUartTransmitFunction(HALUartTransmitFunction);
  
   HAL_Init();
@@ -35,11 +35,6 @@ int main(void) {
     UART_PRINT("[BaseStation::Main]: Error initializing w5500\r\n");
     Error_Handler();
   }
-
-  // if (!Sx1280Init(&sx1280_port_def)) {
-  //   UART_PRINT("[BaseStation::Main]: Error initializing sx1280\r\n");
-  //   Error_Handler();
-  // }
 
   enabled_rtos = true;
 

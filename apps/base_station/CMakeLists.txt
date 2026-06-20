@@ -67,5 +67,7 @@ target_link_libraries(${CMAKE_PROJECT_NAME}
     w5500_lib
     cfg_lib
     sx1280_lib
+    msg_lib
+    debug_lib
     # Add user defined libraries
 )

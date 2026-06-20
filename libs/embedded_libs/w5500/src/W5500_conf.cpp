@@ -1,5 +1,8 @@
 #include "W5500_conf.h"
 
+#include "NetworkConfig.h"
+#include "Uart.h"
+
 bool W5500_init(W5500_def* w5500_def) {
   w5500_def->msDelay(150);
 
@@ -77,29 +80,38 @@ communicate with the client.
 // of packet loss and would have to deal with fragmentation. Right now, the recv
 // would always get the entire packet.
 
-bool W5500_recv_buf_ethernet(uint8_t sn, uint16_t listen_port, uint8_t* buf, uint16_t buflen) {
-  uint8_t from_ip[4] = {192, 168, 1, 101};
-  uint16_t from_port = 8080;
+bool W5500_recv_buf_ethernet(uint8_t sn, const uint8_t* ip_, const uint16_t port_, uint8_t* buf,
+                             uint16_t& buflen) {
+  static uint8_t ip[] = {ip_[0], ip_[1], ip_[2], ip_[3]};
+  static uint16_t port = port_;
 
   switch (getSn_SR(sn)) {
     case SOCK_CLOSED: {
-      socket(sn, Sn_MR_UDP, 8081, 0);
+      socket(sn, Sn_MR_UDP, port, 0);
+      UART_PRINTF(COLOR_RED
+                  "[W5500_recv_buf_ethernet]: socket closed. Reopening socket" COLOR_RESET "\r\n");
       return false;
     }
     case SOCK_UDP: {
       int received_size = getSn_RX_RSR(0);
       if (received_size > 0) {
-        int32_t len = recvfrom(sn, buf, received_size, from_ip, &from_port);
+        int32_t len = recvfrom(sn, buf, received_size, ip, &port);
 
         if (len > 0) {
           buf[len] = '\0';
           buflen = len;
           return true;
         } else {
-          close(sn);
+          UART_PRINTF(COLOR_RED "[W5500_recv_buf_ethernet]: recvfrom failed. len = %d" COLOR_RESET
+                                "\r\n",
+                      len);
           return false;
         }
       } else {
+        UART_PRINTF(COLOR_RED
+                    "[W5500_recv_buf_ethernet]: No data received. received_size = %d" COLOR_RESET
+                    "\r\n",
+                    received_size);
         return false;
       }
       break;
@@ -111,16 +123,19 @@ bool W5500_recv_buf_ethernet(uint8_t sn, uint16_t listen_port, uint8_t* buf, uin
   return true;
 }
 
-bool W5500_send_buf_ethernet(uint8_t sn, uint8_t* buf, uint16_t buflen, uint8_t* targetIP,
-                             uint16_t targetPORT) {
+bool W5500_send_buf_ethernet(uint8_t sn, uint8_t* buf, uint16_t buflen, const uint8_t* targetIP,
+                             const uint16_t targetPORT) {
+  static uint8_t target_ip[] = {targetIP[0], targetIP[1], targetIP[2], targetIP[3]};
+  static uint16_t target_port = targetPORT;
+
   switch (getSn_SR(sn)) {
     case SOCK_CLOSED: {
-      socket(sn, Sn_MR_UDP, 8081, 0);
+      socket(sn, Sn_MR_UDP, NetworkConfig::base_station_port, 0);
       return false;
     } break;
 
     case SOCK_UDP: {
-      int32_t rv = sendto(sn, buf, buflen, targetIP, targetPORT);
+      int32_t rv = sendto(sn, buf, buflen, target_ip, target_port);
       if (rv < 0) {
         close(sn);
         return false;

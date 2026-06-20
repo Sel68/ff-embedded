@@ -9,6 +9,7 @@
 uint32_t current_cycle_time = 0;
 int32_t device_offset[SystemConstants::num_robots + 1] = {0};
 int receive_offset = 10;
+std::array<std::string_view, SystemConstants::num_robots + 1> rob_cmd_ser;
 
 void RunBaseStationScheduler() {
   device_offset[0] = 0;
@@ -73,7 +74,66 @@ void RunBaseStationScheduler() {
   current_cycle_time = next_cycle_time;
 }
 
-void UdpComm() {}
+uint8_t recvBuf[NetworkConfig::udp_buffer_max_size];
+
+void UdpComm() {
+  // 1. Send ready to the host
+  uint8_t buf[] = "ready";
+  if (!W5500_send_buf_ethernet(0, buf, sizeof(buf) - 1, NetworkConfig::host_ip,
+                               NetworkConfig::host_port)) {
+    UART_PRINTF("[TaskManager::CommTask]: Send failed\r\n");
+  }
+  UART_PRINTF("sent: %s\n", buf);
+  osDelay(5);
+
+  // 2. Receive data from the host
+  uint16_t len = sizeof(recvBuf);
+  int retries = 0;
+  while (!W5500_recv_buf_ethernet(0, NetworkConfig::host_ip, NetworkConfig::host_port, recvBuf,
+                                  len)) {
+    UART_PRINT("[TaskManager::CommTask]: Received failed. Try again\r\n");
+    osDelay(20);
+    retries++;
+    if (retries > 10) {
+      UART_PRINTF("[TaskManager::CommTask]: Received failed. Exiting\r\n");
+      return;
+    }
+  }
+
+  const uint8_t* ptr = recvBuf;
+  for (int i = 1; i <= SystemConstants::num_robots; ++i) {
+    uint16_t len = 0;
+    memcpy(&len, ptr, sizeof(len));
+    ptr += sizeof(len);
+    UART_PRINTF("length of robot %d: %u\r\n", i, len);
+    rob_cmd_ser[i] = std::string_view(reinterpret_cast<const char*>(ptr), len);
+
+    if (i == 1) {
+      // print in hex
+      UART_PRINTF("Robot %d command: ", i);
+      for (int j = 0; j < len; ++j) {
+        UART_PRINTF("%02X ", static_cast<uint8_t>(rob_cmd_ser[i][j]));
+      }
+      UART_PRINTF("\r\n");
+    }
+
+    ptr += len;
+    UART_PRINTF("Ptr Robot %d: %d\r\n", i, ptr);
+  }
+
+  // for(int i=1;i<=SystemConstants::num_robots;i++){
+  //   std::string_view rob_i = rob_cmd_ser[i];
+
+  //   RobotCommandMsg rob_cmd;
+  //   if (!DeserializeRobotCommandMsg(rob_i, rob_cmd)) {
+  //     UART_PRINTF("[BaseStationComm:UdpComm]: Failed to deserialize robot command message\r\n");
+  //   }
+  //   UART_PRINTF("[BaseStationComm:UdpComm]: Deserialized robot command message for robot %d:
+  //   vx=%0.3f, vy=%0.3f, omega=%0.3f\r\n", rob_cmd.id, rob_cmd.vx, rob_cmd.vy, rob_cmd.w);
+  // }
+
+  UART_PRINTF("\r\n[TaskManager::CommTask]: Received: %s\r\n", recvBuf);
+}
 
 void SendBeacon() {
   uint8_t msg[NetworkConfig::radio_msg_payload_size];
@@ -102,7 +162,7 @@ void ProcessRobotResponse(uint8_t* msg, uint8_t robot_id) {
 }
 
 void GetRobotResponses() {
-  uint32_t timeout = NetworkTime::robot_response_time; //  + receive_offset;
+  uint32_t timeout = NetworkTime::robot_response_time;  //  + receive_offset;
 
   // TODO: +1 not needed later when msg is not string but the encoded command
   uint8_t msg[NetworkConfig::radio_msg_payload_size + 1];
@@ -110,7 +170,7 @@ void GetRobotResponses() {
   for (int i = 1; i <= SystemConstants::num_robots; ++i) {
     // 1. Wait until this robot's command start time
     osDelayUntil(NetworkTime::GetRobotResponseStartTime(current_cycle_time, i) - receive_offset);
-    UART_PRINTF("start receiving response at: %d\r\n", GetCurrentTimeSTM());
+    UART_PRINTF("start receiving response at: %d\r\n", GetCurrentTimeMs());
 
     // 2. Receive response from this robot
     if (ReceiveRadioMsg(msg, timeout)) {
@@ -129,7 +189,7 @@ void GetRobotResponses() {
     } else {
       UART_PRINTF(COLOR_RED "[GetRobotResponses]: FAILED RESPONSE OF ROBOT %d. t = %d" COLOR_RESET
                             "\r\n",
-                  i, GetCurrentTimeSTM());
+                  i, GetCurrentTimeMs());
       // device_offset[i] = 0;
     }
   }
@@ -143,9 +203,10 @@ void SendRobotCommands() {
     osDelayUntil(NetworkTime::GetRobotCommandStartTime(current_cycle_time, i));
 
     // 2. Send command to this robot
-    std::string payload = "Message from robot " + std::to_string(i);
-    // UART_PRINTF("[SendRobotCommands]: time is %d\r\n", GetCurrentCalibratedTimeSTM());
-    PrepareBaseStationRadioMsg(msg, (uint8_t)RadioMsgType::COMMAND, i, payload);
+    // std::string payload = "Message from robot " + std::to_string(i); // TODO: actual command
+    // serialized UART_PRINTF("[SendRobotCommands]: time is %d\r\n",
+    // GetCurrentCalibratedTimeSTM());
+    PrepareBaseStationRadioMsg(msg, (uint8_t)RadioMsgType::COMMAND, i, rob_cmd_ser[i]);
     if (SendRadioMsg(msg)) {
       UART_PRINTF(COLOR_GREEN "[SendRobotCommands]: Sent to robot %d" COLOR_RESET "\r\n", i);
     } else {

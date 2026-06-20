@@ -13,9 +13,10 @@ set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_EXPORT_COMPILE_COMMANDS TRUE)
 
-set(TARGET_BOARD "main_board" CACHE STRING "Target embedded board")
-set(DEVICE_ID 1 CACHE STRING "Robot ID to use for the build")
-set(FLASH_POWER_BOARD 1 CACHE STRING "Can flash other boards using main board")
+set(TARGET_BOARD "base_station" CACHE STRING "Target embedded board")
+set(DEVICE_ID 0 CACHE STRING "Robot ID to use for the build")
+set(FLASH_POWER_BOARD 0 CACHE STRING "Can flash other boards using main board")
+add_definitions(-DBUILD_ON_STM)  
 
 add_compile_definitions(
     -DDEVICE_ID=${DEVICE_ID}
