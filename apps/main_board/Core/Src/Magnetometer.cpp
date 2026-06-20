@@ -117,8 +117,7 @@ void MAG::ReadMag() {
 
   data.x = ((float)x_ * 100 / LIS3_LSB_PER_GAUSS - mag_offset[0]) * mag_scale[0];
   data.y = ((float)y_ * 100 / LIS3_LSB_PER_GAUSS - mag_offset[1]) * mag_scale[1];
-  data.z =
-      ((float)z_ * 100 / LIS3_LSB_PER_GAUSS - mag_offset[2]) * mag_scale[2];
+  data.z = ((float)z_ * 100 / LIS3_LSB_PER_GAUSS - mag_offset[2]) * mag_scale[2];
 }
 
 // diff from ReadMag gives degree (not directional field strengths)
