@@ -39,6 +39,7 @@ class IMU {
   void Calibrate_Gyro(void);
   void ReadAll();
 
+  // pre kalman getters
   float GetRoll() const { return rollComp; }
   float GetPitch() const { return pitchComp; }
   float GetYaw() const { return yawComp; }
