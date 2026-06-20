@@ -23,7 +23,7 @@ uint8_t MAG::WhoAmI() {
       UART_PRINTF("[Mag::WhoAmI]: ERROR!\r\n");
       osDelay(500);
     }
-  }
+  }-
   return id;
 }
 
@@ -117,12 +117,20 @@ void MAG::ReadMag() {
 
   data.x = ((float)x_ * 100 / LIS3_LSB_PER_GAUSS - mag_offset[0]) * mag_scale[0];
   data.y = ((float)y_ * 100 / LIS3_LSB_PER_GAUSS - mag_offset[1]) * mag_scale[1];
-  data.z = ((float)z_ * 100 / LIS3_LSB_PER_GAUSS - mag_offset[2]) * mag_scale[2];
-
+  data.z =
+      ((float)z_ * 100 / LIS3_LSB_PER_GAUSS - mag_offset[2]) * mag_scale[2];
 }
 
-void MAG::Calibrate(uint32_t duration_ms)
-{
+// diff from ReadMag gives degree (not directional field strengths)
+float MAG::GetHeading() {
+  float heading = atan2f(data.y, data.x) * 180.0f / M_PI;
+  if (heading < 0) {
+    heading += 360.0f;
+  }
+  return heading;
+}
+
+void MAG::Calibrate(uint32_t duration_ms) {
 #if MAG_CALIBRATE_MODE
 
     // ── CALIBRATION MODE: runs once, prints values to UART ───────────────

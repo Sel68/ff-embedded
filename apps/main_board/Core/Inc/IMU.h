@@ -39,6 +39,10 @@ class IMU {
   void Calibrate_Gyro(void);
   void ReadAll();
 
+  float GetRoll() const { return rollComp; }
+  float GetPitch() const { return pitchComp; }
+  float GetYaw() const { return yawComp; }
+
   int16_t accel[3];
   int16_t gyro[3];
   float gyroXOffset = 0.0f;

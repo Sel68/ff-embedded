@@ -47,6 +47,7 @@ class MAG {
   void Init(void);
   void Calibrate(uint32_t duration_ms);
   void ReadMag();
+  float GetHeading();
 
   Mag_t data;
 
