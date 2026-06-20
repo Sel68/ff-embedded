@@ -24,13 +24,28 @@
 
 /* USER CODE END 0 */
 
+// Motor 1
 UART_HandleTypeDef huart1;
+
+// FTDI - Flash the main board
 UART_HandleTypeDef huart2;
+
+// Motor 4
 UART_HandleTypeDef huart3;
+
+// Motor 3
 UART_HandleTypeDef huart4;
+
+// Dribbler Motor
 UART_HandleTypeDef huart5;
+
+// Logging
 UART_HandleTypeDef huart6;
+
+// Motor 2
 UART_HandleTypeDef huart7;
+
+// IR Board
 UART_HandleTypeDef huart8;
 
 /* UART8 init function */

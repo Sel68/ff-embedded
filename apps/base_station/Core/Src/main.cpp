@@ -1,3 +1,6 @@
+#include <stdbool.h>
+#include <stdint.h>
+
 #include "main.h"
 
 #include "FreeRTOS.h"
@@ -12,9 +15,7 @@
 void SystemClock_Config(void);
 void MX_FREERTOS_Init(void);
 
-void HALUartTransmitFunction(const uint8_t* data, uint16_t len) {
-  HAL_UART_Transmit(&huart2, (uint8_t*)data, len, 1000);
-}
+
 
 bool enabled_rtos = false;
 
@@ -42,10 +43,13 @@ int main(void) {
   MX_FREERTOS_Init();
   osKernelStart();
 
+  int count = 0;
+
   while (1) {
-    UART_PRINTF("hey\r\n");
-    HAL_GPIO_TogglePin(LED_GPIO_Port, LED_Pin);
-    HAL_Delay(1000);
+    UART_PRINTF("[Main]: %d\r\n", ++count);
+    // HAL_GPIO_TogglePin(LED_GPIO_Port, LED_Pin);
+
+    // HAL_Delay(1);
   }
 }
 
