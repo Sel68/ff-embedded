@@ -82,20 +82,22 @@ communicate with the client.
 
 bool W5500_recv_buf_ethernet(uint8_t sn, const uint8_t* ip_, const uint16_t port_, uint8_t* buf,
                              uint16_t& buflen) {
-  static uint8_t ip[] = {ip_[0], ip_[1], ip_[2], ip_[3]};
-  static uint16_t port = port_;
+static uint8_t src_ip[4];
+static uint16_t src_port;
 
   switch (getSn_SR(sn)) {
     case SOCK_CLOSED: {
-      socket(sn, Sn_MR_UDP, port, 0);
+      socket(sn, Sn_MR_UDP, NetworkConfig::base_station_port, 0);
       UART_PRINTF(COLOR_RED
                   "[W5500_recv_buf_ethernet]: socket closed. Reopening socket" COLOR_RESET "\r\n");
       return false;
     }
     case SOCK_UDP: {
       int received_size = getSn_RX_RSR(0);
+      // UART_PRINTF(COLOR_RED
+            // "[W5500_recv_buf_ethernet]: Received Size: %d" COLOR_RESET "\r\n", received_size);
       if (received_size > 0) {
-        int32_t len = recvfrom(sn, buf, received_size, ip, &port);
+        int32_t len = recvfrom(sn, buf, received_size, src_ip, &src_port);
 
         if (len > 0) {
           buf[len] = '\0';
