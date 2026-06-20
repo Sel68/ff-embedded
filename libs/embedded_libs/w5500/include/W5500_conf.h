@@ -128,8 +128,8 @@ bool W5500_init(W5500_def* w5500_def);
 
 
 // functionality
-bool W5500_send_buf_ethernet(uint8_t sn, uint8_t *buf, uint16_t buflen, uint8_t *targetIP, uint16_t targetPORT);
-bool W5500_recv_buf_ethernet(uint8_t sn, uint16_t listen_port, uint8_t *buf, uint16_t buflen);
+bool W5500_send_buf_ethernet(uint8_t sn, uint8_t *buf, uint16_t buflen, const uint8_t *targetIP, const uint16_t targetPORT);
+bool W5500_recv_buf_ethernet(uint8_t sn, const uint8_t* host_ip, const uint16_t listen_port, uint8_t *buf, uint16_t& buflen);
 
 
 

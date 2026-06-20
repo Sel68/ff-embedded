@@ -11,8 +11,8 @@ volatile uint16_t irq = 0;
 volatile bool is_waiting = false;
 
 void PrepareBaseStationRadioMsg(uint8_t* msg, uint8_t msg_type, uint8_t destination_id,
-                                const std::string& payload) {
-  int header_len = 10;
+                                const std::string_view& payload) {
+  int header_len = 12;
 
   // Time
   uint32_t t = GetCurrentCalibratedTimeSTM();
@@ -34,12 +34,16 @@ void PrepareBaseStationRadioMsg(uint8_t* msg, uint8_t msg_type, uint8_t destinat
   // Destination
   msg[9] = destination_id;
 
+  // Payload len
   int n = payload.size();
-
+  
   if (n > (NetworkConfig::radio_msg_payload_size - header_len)) {
     UART_PRINTF(COLOR_RED "[PrepareBaseStationRadioMsg]: TOO BIG PAYLOAD\r\n");
     n = NetworkConfig::radio_msg_payload_size - header_len;
   }
+
+  msg[10] = (static_cast<uint16_t>(n) >> 8) && 0xFF;
+  msg[11] = static_cast<uint16_t>(n) & 0xFF;
 
   // // TODO: sw crc bug
   // for (int i = header_len; i < n; ++i) {
@@ -54,10 +58,10 @@ void PrepareBaseStationRadioMsg(uint8_t* msg, uint8_t msg_type, uint8_t destinat
 }
 
 void PrepareRobotRadioMsg(uint8_t* msg, uint8_t msg_type, const std::string& payload) {
-  int header_len = 10;
+  int header_len = 12;
 
   // Time
-  uint32_t t = GetCurrentTimeSTM();
+  uint32_t t = GetCurrentTimeMs();
   msg[0] = (t >> 24) & 0xFF;
   msg[1] = (t >> 16) & 0xFF;
   msg[2] = (t >> 8) & 0xFF;
@@ -83,6 +87,9 @@ void PrepareRobotRadioMsg(uint8_t* msg, uint8_t msg_type, const std::string& pay
     n = NetworkConfig::radio_msg_payload_size - header_len;
   }
 
+  msg[10] = (static_cast<uint16_t>(n) >> 8) && 0xFF;
+  msg[11] = static_cast<uint16_t>(n) & 0xFF;
+
   // for (int i = header_len; i < n; ++i) {
   //   msg[i] = i;
   // }
@@ -97,13 +104,16 @@ bool SendRadioMsg(uint8_t* msg) {
   uint8_t tx[NetworkConfig::radio_msg_size];
   frame_build(tx, radio_msg_seq_id, msg);
   xSemaphoreTake(sx1280_tx_sem, 0);  // drop any stale 'give'
+  uint32_t t_start = GetCurrentTimeMs();
+  UART_PRINTF("t start: %d\r\n", t_start);
   if (sx1280_tx_packet(tx, NetworkConfig::radio_msg_size) == 0) {
     // Now wait for tx done irq
-    if (xSemaphoreTake(sx1280_tx_sem, pdMS_TO_TICKS(10)) != pdTRUE) {  // TODO: dynamic timeout
-      UART_PRINTF("tx timeout: %d\r\n", 10);
+    if (xSemaphoreTake(sx1280_tx_sem, pdMS_TO_TICKS(NetworkTime::robot_command_time)) !=
+        pdTRUE) {  // TODO: dynamic timeout
+      UART_PRINTF("tx timeout: %d\r\n", GetCurrentTimeMs() - t_start);
       return false;
     } else {
-      int t = GetCurrentTimeSTM();
+      // int t = GetCurrentTimeMs();
       // UART_PRINTF("[SendRadioMsg]: getting out of sem. t = %d\r\n", t);
     }
 
@@ -116,7 +126,7 @@ bool SendRadioMsg(uint8_t* msg) {
 }
 
 bool ReceiveRadioMsg(uint8_t* msg, uint32_t timeout) {
-  uint32_t t = GetCurrentTimeSTM();
+  uint32_t t = GetCurrentTimeMs();
   UART_PRINTF("[ReceiveRadioMsg]: t = %d\r\n", t);
   uint8_t rx[NetworkConfig::radio_msg_size];
   uint8_t n = 0;
@@ -129,12 +139,12 @@ bool ReceiveRadioMsg(uint8_t* msg, uint32_t timeout) {
 
   if (xSemaphoreTake(sx1280_rx_sem, pdMS_TO_TICKS(timeout)) != pdTRUE) {
     UART_PRINTF("rx timeout: %d\r\n", timeout);
-    t = GetCurrentTimeSTM();
+    t = GetCurrentTimeMs();
     UART_PRINTF("[ReceiveRadioMsg]: after timeout... t = %d\r\n", t);
     is_waiting = false;
     return false;
   } else {
-    t = GetCurrentTimeSTM();
+    t = GetCurrentTimeMs();
     // UART_PRINTF("[ReceiveRadioMsg]: getting out of sem. t = %d\r\n", t);
   }
   is_waiting = false;
@@ -143,7 +153,7 @@ bool ReceiveRadioMsg(uint8_t* msg, uint32_t timeout) {
     sx1280_rx_irq = false;
 
     if (irq & SX1280_IRQ_RX_DONE) {
-      bool sw_crc_ok = sx1280_poll_rx(rx, &n, &crc) && frame_parse(rx, &rseq, msg);
+      sx1280_poll_rx(rx, &n, &crc) && frame_parse(rx, &rseq, msg);
       // UART_PRINTF("sw_crc=%d type=%d dest=%d\r\n", sw_crc_ok, rx[10], rx[11]);
       return true;
     }
@@ -159,7 +169,7 @@ void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin) {
 
     if (irq & SX1280_IRQ_RX_TX_TIMEOUT) {
       sx1280_clear_irq(SX1280_IRQ_RX_TX_TIMEOUT);
-      UART_PRINTF(COLOR_RED "interrupt: TIMEOUT. t: %d" COLOR_RESET "\r\n", GetCurrentTimeSTM());
+      UART_PRINTF(COLOR_RED "interrupt: TIMEOUT. t: %d" COLOR_RESET "\r\n", GetCurrentTimeMs());
       return;
     }
 
@@ -185,7 +195,7 @@ void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin) {
       sx1280_rx_irq = false;
 
       if (irq & SX1280_IRQ_TX_DONE) {
-        UART_PRINTF("tx done: t: %d\r\n", GetCurrentTimeSTM());
+        UART_PRINTF("tx done: t: %d\r\n", GetCurrentTimeMs());
         sx1280_clear_irq(SX1280_IRQ_TX_DONE);
         BaseType_t woken = pdFALSE;
         xSemaphoreGiveFromISR(sx1280_tx_sem, &woken);

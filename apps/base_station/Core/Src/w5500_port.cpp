@@ -50,9 +50,10 @@ wiz_NetInfo wiznetInfo = {
     // 00:08:DC  is the OUI — Organizationally Unique Identifier — assigned to
     // wiznet by IEEE.
     // rest we choose randomly but that much be unique.
-    .mac = {0x00, 0x08, 0xDC, 0xAB, 0xCD, 0xEF}, // MCU MAC
-    .ip = {192, 168, 1, NetworkConfig::base_station_ip},                    // IP Of MCU
-    .sn = {255, 255, 255, 0},                    // subnet mast
+    .mac = {0x00, 0x08, 0xDC, 0xAB, 0xCD, 0xEF},  // MCU MAC
+    .ip = {NetworkConfig::base_station_ip[0], NetworkConfig::base_station_ip[1],
+           NetworkConfig::base_station_ip[2], NetworkConfig::base_station_ip[3]},  // IP Of MCU
+    .sn = {255, 255, 255, 0},                                                      // subnet mast
     // its just for our reference if we're usign DHCP or manually handling
     // domain names
     // other option is: NETINFO_DHCP
@@ -62,7 +63,6 @@ wiz_NetInfo wiznetInfo = {
     // .dns // we are not using DNS as well so no need for DNS server IP
     // address.
 };
-
 
 W5500_def w5500_port_def  = {
     .wizNetInfo = &wiznetInfo,   
