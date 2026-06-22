@@ -34,6 +34,7 @@
 #include "spi.h"
 #include "tca9539.h"
 #include "usart.h"
+#include "Timing.h"
 
 // #define FLASH_POWER_BOARD 0  // 0: Main board normal operation, 1: Main board flashes others
 
@@ -66,6 +67,7 @@ void HALUartTransmitFunction(const uint8_t* data, uint16_t len) {
  * @retval int
  */
 int main(void) {
+  RegisterClock(osKernelGetTickCount);
   RegisterUartTransmitFunction(HALUartTransmitFunction);
   MPU_Config();
   HAL_Init();
