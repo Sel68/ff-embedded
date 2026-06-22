@@ -8,6 +8,12 @@ typedef struct {
     float P[2][2];
 } KalmanState;
 
+typedef struct {
+    float roll;
+    float pitch;
+    float yaw;
+} Pose_t;
+
 class Position {
 public:
     Position(IMU& imu, MAG& mag) : imu_(imu), mag_(mag) {}
@@ -15,9 +21,14 @@ public:
     void Init();
     void Update();
 
+    // post kalman update getters
     float GetRoll()  const { return roll_;  }
     float GetPitch() const { return pitch_; }
     float GetYaw()   const { return yaw_;   }
+
+    Pose_t GetPose() const {
+        return {roll_, pitch_, yaw_};
+    }
 
 private:
     IMU& imu_;
