@@ -7,7 +7,8 @@
 #include "FreeRTOS.h"
 #include "FreeRTOSConfig.h"
 #include "NetworkConfig.h"
-// #include "Sx1280.h"
+#include "RadioMsg.h"
+#include "Sx1280.h"
 #include "SystemConstants.h"
 #include "Timing.h"
 #include "Uart.h"
@@ -16,6 +17,7 @@
 #include "gpio.h"
 #include "main.h"
 #include "task.h"
+#include "semphr.h"
 
 struct TaskSize {
   static constexpr int sensor_task_size_bytes = 2048;

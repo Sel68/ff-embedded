@@ -10,7 +10,6 @@
 #include "RadioMsg.h"
 #include "Timing.h"
 #include "Uart.h"
-#include "semphr.h"
 #include "W5500_conf.h"
 #include "cmsis_os.h"
 #include "gpio.h"
@@ -18,6 +17,7 @@
 #include "Sx1280Port.h"
 #include "Sx1280.h"
 #include "task.h"
+#include "semphr.h"
 
 struct TaskSize {
   static constexpr int comm_task_size_bytes = 3072;

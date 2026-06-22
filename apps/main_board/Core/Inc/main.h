@@ -59,6 +59,7 @@ void Error_Handler(void);
 #define LED1_GPIO_Port GPIOE
 
 // RADIO
+#define RADIO_GPIO_Port GPIOB
 #define RADIO_CS_Pin GPIO_PIN_10
 #define RADIO_CS_GPIO_Port GPIOF
 #define RADIO_IRQ_Pin GPIO_PIN_4
@@ -77,6 +78,8 @@ void Error_Handler(void);
 #define FEM_CRX_GPIO_Port GPIOF
 #define FEM_CTX_Pin GPIO_PIN_5
 #define FEM_CTX_GPIO_Port GPIOF
+#define FEM_ANTSEL_Pin GPIO_PIN_8
+#define FEM_ANTSEL_GPIO_Port GPIOB
 
 // TO PROGRAM THE POWER BOARD MCUs
 #define SMB_RST_Pin GPIO_PIN_13
@@ -95,6 +98,12 @@ void Error_Handler(void);
 // Magnetometer Sensor
 #define MAG_LED1_Pin GPIO_PIN_13
 #define MAG_GPIO_Port GPIOC
+
+// W5500 (ETHERNET)
+#define W5500_CS_Pin GPIO_PIN_4
+#define W5500_CS_GPIO_Port GPIOA
+#define W5500_RST_Pin GPIO_PIN_8
+#define W5500_RST_GPIO_Port GPIOA
 
 /* USER CODE END EFP */
 

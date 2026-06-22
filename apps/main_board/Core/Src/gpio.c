@@ -125,6 +125,19 @@ void MX_GPIO_Init(void) {
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
   HAL_GPIO_Init(MAG_GPIO_Port, &GPIO_InitStruct);
+
+    // Configure the GPIO pins for the radio
+  HAL_GPIO_WritePin(GPIOB,
+                    RADIO_PWR_Pin | FEM_CPS_Pin | FEM_CRX_Pin | FEM_CTX_Pin | FEM_ANTSEL_Pin,
+                    GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(RADIO_GPIO_Port, RADIO_CS_Pin | RADIO_RST_Pin, GPIO_PIN_SET);
+
+  GPIO_InitStruct.Pin = RADIO_PWR_Pin | RADIO_CS_Pin | RADIO_RST_Pin | FEM_CPS_Pin | FEM_CRX_Pin |
+                        FEM_CTX_Pin | FEM_ANTSEL_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+  HAL_GPIO_Init(RADIO_GPIO_Port, &GPIO_InitStruct);
 }
 
 /* USER CODE BEGIN 2 */

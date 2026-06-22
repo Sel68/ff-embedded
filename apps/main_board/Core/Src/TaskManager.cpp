@@ -8,8 +8,8 @@ TaskManager::TaskManager() {}
 
 void TaskManager::CreateTasks() {
   // CreateSensorTask();
-  CreatePositionTask();
-  // CreateCommTask();
+  // CreatePositionTask();
+  CreateCommTask();
   // CreateRadioTask(); TODO: later
   // CreateOtherTask();
 }
