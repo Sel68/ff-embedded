@@ -7,6 +7,7 @@ extern int32_t device_offset[SystemConstants::num_robots + 1];
 volatile bool sx1280_rx_irq = false;
 SemaphoreHandle_t sx1280_rx_sem;
 SemaphoreHandle_t sx1280_tx_sem;
+SemaphoreHandle_t sx1280_irq_sem;
 volatile uint16_t irq = 0;
 volatile bool is_waiting = false;
 
@@ -164,9 +165,12 @@ bool ReceiveRadioMsg(uint8_t* msg, uint32_t timeout) {
 
 void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin) {
   if (GPIO_Pin == RADIO_IRQ_Pin) {
-    UART_PRINTF(COLOR_GREEN "interrupt" COLOR_RESET "\r\n");
+    UART_PRINTF(COLOR_GREEN "[TaskManager::CommInterruptTask]: Interrupt" COLOR_RESET "\r\n");
+
+    // 1. Get interrupt status from the chip
     irq = sx1280_get_irq();
 
+    // 2. Is the chip showing Rx or Tx timeout?
     if (irq & SX1280_IRQ_RX_TX_TIMEOUT) {
       sx1280_clear_irq(SX1280_IRQ_RX_TX_TIMEOUT);
       UART_PRINTF(COLOR_RED "interrupt: TIMEOUT. t: %d" COLOR_RESET "\r\n", GetCurrentTimeMs());

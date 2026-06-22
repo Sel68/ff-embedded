@@ -49,42 +49,10 @@ void MX_GPIO_Init(void) {
   __HAL_RCC_GPIOH_CLK_ENABLE();
 
   /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(RADIO_PWR_GPIO_Port, RADIO_PWR_Pin, GPIO_PIN_RESET);
-  HAL_GPIO_WritePin(GPIOF, FEM_CPS_Pin | FEM_CRX_Pin | FEM_CTX_Pin, GPIO_PIN_RESET);
-
-  HAL_GPIO_WritePin(RADIO_CS_GPIO_Port, RADIO_CS_Pin | RADIO_RST_Pin, GPIO_PIN_SET);
-
   HAL_GPIO_WritePin(SMB_RST_GPIO_Port, SMB_RST_Pin, GPIO_PIN_SET);
 
   /*Configure GPIO pin Output Level */
   HAL_GPIO_WritePin(GPIOE, GPIO_PIN_12 | LED2_Pin | LED1_Pin, GPIO_PIN_RESET);
-
-  /*Configure GPIO pin : RADIO_CS_Pin */
-  GPIO_InitStruct.Pin = FEM_CPS_Pin | FEM_CRX_Pin | FEM_CTX_Pin | RADIO_CS_Pin | RADIO_RST_Pin;
-  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
-  GPIO_InitStruct.Pull = GPIO_NOPULL;
-  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
-  HAL_GPIO_Init(RADIO_CS_GPIO_Port, &GPIO_InitStruct);
-
-  GPIO_InitStruct.Pin = RADIO_PWR_Pin;
-  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
-  GPIO_InitStruct.Pull = GPIO_NOPULL;
-  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
-  HAL_GPIO_Init(RADIO_PWR_GPIO_Port, &GPIO_InitStruct);
-
-  /*Configure GPIO pin : PC4 */
-  GPIO_InitStruct.Pin = RADIO_IRQ_Pin;
-  GPIO_InitStruct.Mode = GPIO_MODE_IT_RISING;
-  GPIO_InitStruct.Pull = GPIO_PULLDOWN;
-  HAL_GPIO_Init(RADIO_IRQ_GPIO_Port, &GPIO_InitStruct);
-  HAL_NVIC_SetPriority(EXTI14_IRQn, 5, 0);
-  HAL_NVIC_EnableIRQ(EXTI14_IRQn);
-
-  /*Configure GPIO pin : PC5 */
-  GPIO_InitStruct.Pin = RADIO_BUSY_Pin;
-  GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
-  GPIO_InitStruct.Pull = GPIO_PULLUP;
-  HAL_GPIO_Init(RADIO_BUSY_GPIO_Port, &GPIO_InitStruct);
 
   /*Configure GPIO pins : LED2_Pin LED1_Pin */
   GPIO_InitStruct.Pin = LED2_Pin | LED1_Pin;
@@ -110,8 +78,8 @@ void MX_GPIO_Init(void) {
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
   HAL_GPIO_Init(COLOR_DET_GPIO_Port, &GPIO_InitStruct);
 
-    // IMU Sensor
-  HAL_GPIO_WritePin(IMU_GPIO_Port, IMU_LED1_Pin, GPIO_PIN_SET); 
+  // IMU Sensor
+  HAL_GPIO_WritePin(IMU_GPIO_Port, IMU_LED1_Pin, GPIO_PIN_SET);
 
   GPIO_InitStruct.Pin = IMU_LED1_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
@@ -120,7 +88,7 @@ void MX_GPIO_Init(void) {
   HAL_GPIO_Init(IMU_GPIO_Port, &GPIO_InitStruct);
 
   // Magnetometer Sensor
-  HAL_GPIO_WritePin(MAG_GPIO_Port, MAG_LED1_Pin, GPIO_PIN_SET); 
+  HAL_GPIO_WritePin(MAG_GPIO_Port, MAG_LED1_Pin, GPIO_PIN_SET);
 
   GPIO_InitStruct.Pin = MAG_LED1_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
@@ -128,18 +96,44 @@ void MX_GPIO_Init(void) {
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
   HAL_GPIO_Init(MAG_GPIO_Port, &GPIO_InitStruct);
 
-    // Configure the GPIO pins for the radio
-  HAL_GPIO_WritePin(GPIOB,
-                    RADIO_PWR_Pin | FEM_CPS_Pin | FEM_CRX_Pin | FEM_CTX_Pin | FEM_ANTSEL_Pin,
-                    GPIO_PIN_RESET);
-  HAL_GPIO_WritePin(RADIO_GPIO_Port, RADIO_CS_Pin | RADIO_RST_Pin, GPIO_PIN_SET);
+  // Configure the GPIO pins for the radio
+  HAL_GPIO_WritePin(RADIO_PWR_GPIO_Port, RADIO_PWR_Pin, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(FEM_GPIO_Port, FEM_CPS_Pin | FEM_CRX_Pin | FEM_CTX_Pin, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(RADIO_CS_GPIO_Port, RADIO_CS_Pin, GPIO_PIN_SET);
+  HAL_GPIO_WritePin(RADIO_RST_GPIO_Port, RADIO_RST_Pin, GPIO_PIN_SET);
 
-  GPIO_InitStruct.Pin = RADIO_PWR_Pin | RADIO_CS_Pin | RADIO_RST_Pin | FEM_CPS_Pin | FEM_CRX_Pin |
-                        FEM_CTX_Pin | FEM_ANTSEL_Pin;
+  /*Configure GPIO pin : RADIO_CS_Pin */
+  GPIO_InitStruct.Pin = RADIO_CS_Pin | RADIO_RST_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
-  HAL_GPIO_Init(RADIO_GPIO_Port, &GPIO_InitStruct);
+  HAL_GPIO_Init(RADIO_CS_GPIO_Port, &GPIO_InitStruct);
+
+  GPIO_InitStruct.Pin = FEM_CPS_Pin | FEM_CRX_Pin | FEM_CTX_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+  HAL_GPIO_Init(FEM_GPIO_Port, &GPIO_InitStruct);
+
+  GPIO_InitStruct.Pin = RADIO_PWR_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+  HAL_GPIO_Init(RADIO_PWR_GPIO_Port, &GPIO_InitStruct);
+
+  /*Configure GPIO pin : PC4 */
+  GPIO_InitStruct.Pin = RADIO_IRQ_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_IT_RISING;
+  GPIO_InitStruct.Pull = GPIO_PULLDOWN;
+  HAL_GPIO_Init(RADIO_IRQ_GPIO_Port, &GPIO_InitStruct);
+  HAL_NVIC_SetPriority(EXTI4_IRQn, 5, 0);
+  HAL_NVIC_EnableIRQ(EXTI4_IRQn);
+
+  /*Configure GPIO pin : PC5 */
+  GPIO_InitStruct.Pin = RADIO_BUSY_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
+  GPIO_InitStruct.Pull = GPIO_PULLUP;
+  HAL_GPIO_Init(RADIO_BUSY_GPIO_Port, &GPIO_InitStruct);
 }
 
 /* USER CODE BEGIN 2 */

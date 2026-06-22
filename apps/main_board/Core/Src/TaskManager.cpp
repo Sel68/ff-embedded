@@ -3,6 +3,7 @@
 TaskHandle_t TaskManager::sensor_task_handle = nullptr;
 TaskHandle_t TaskManager::position_task_handle = nullptr;
 TaskHandle_t TaskManager::comm_task_handle = nullptr;
+TaskHandle_t TaskManager::comm_interrupt_task_handle = nullptr;
 
 TaskManager::TaskManager() {}
 
@@ -10,6 +11,7 @@ void TaskManager::CreateTasks() {
   // CreateSensorTask();
   // CreatePositionTask();
   CreateCommTask();
+  CreateCommInterruptTask();
   // CreateRadioTask(); TODO: later
   // CreateOtherTask();
 }
@@ -24,14 +26,24 @@ void TaskManager::CreateSensorTask() {
   }
 }
 
-void TaskManager::CreatePositionTask()
-{
+void TaskManager::CreatePositionTask() {
   // NOTE: Task size is taken in words
   BaseType_t position_task_status =
       xTaskCreate(PositionTask, "PositionTask", TaskSize::fusion_task_size_bytes / 4, NULL,
                   tskIDLE_PRIORITY + 3, &position_task_handle);
   if (position_task_status != pdPASS) {
     UART_PRINT("[stm::TaskManager::CreatePositionTask]: Failed to create position task\r\n");
+  }
+}
+
+void TaskManager::CreateCommInterruptTask() {
+  // NOTE: Task size is taken in words
+  BaseType_t comm_interrupt_task_status = xTaskCreate(
+      CommInterruptTask, "CommInterruptTask", TaskSize::comm_interrupt_task_size_bytes / 4, NULL,
+      tskIDLE_PRIORITY + 3, &comm_interrupt_task_handle);
+  if (comm_interrupt_task_status != pdPASS) {
+    UART_PRINT(
+        "[stm::TaskManager::CreateCommInterruptTask]: Failed to create comm interrupt task\r\n");
   }
 }
 
@@ -45,8 +57,8 @@ void TaskManager::CreateCommTask() {
   }
 }
 
-TaskManager::~TaskManager() { 
-  TaskManager::sensor_task_handle = nullptr; 
+TaskManager::~TaskManager() {
+  TaskManager::sensor_task_handle = nullptr;
   TaskManager::position_task_handle = nullptr;
   TaskManager::comm_task_handle = nullptr;
 }

@@ -16,8 +16,8 @@
 #include "cmsis_os.h"
 #include "gpio.h"
 #include "main.h"
-#include "task.h"
 #include "semphr.h"
+#include "task.h"
 
 struct TaskSize {
   static constexpr int sensor_task_size_bytes = 2048;
@@ -25,6 +25,7 @@ struct TaskSize {
   static constexpr int mag_task_size_bytes = 2048;
   static constexpr int fusion_task_size_bytes = 2048;
   static constexpr int comm_task_size_bytes = 2048;
+  static constexpr int comm_interrupt_task_size_bytes = 1024;
 };
 
 class TaskManager {
@@ -38,15 +39,18 @@ class TaskManager {
   static TaskHandle_t sensor_task_handle;
   static TaskHandle_t position_task_handle;
   static TaskHandle_t comm_task_handle;
+  static TaskHandle_t comm_interrupt_task_handle;
 
  private:
   static void CreateSensorTask();
   static void CreatePositionTask();
   static void CreateCommTask();
+  static void CreateCommInterruptTask();
 
   static void SensorTask(void* argument);
   static void PositionTask(void* argument);
   static void CommTask(void* argument);
+  static void CommInterruptTask(void* argument);
 };
 
 #endif  // TASK_MANAGER_H

@@ -80,6 +80,7 @@ void MX_GPIO_Init(void) {
                     RADIO_PWR_Pin | FEM_CPS_Pin | FEM_CRX_Pin | FEM_CTX_Pin | FEM_ANTSEL_Pin,
                     GPIO_PIN_RESET);
   HAL_GPIO_WritePin(RADIO_GPIO_Port, RADIO_CS_Pin | RADIO_RST_Pin, GPIO_PIN_SET);
+  HAL_GPIO_WritePin(GPIOF, FEM_CPS_Pin | FEM_CRX_Pin | FEM_CTX_Pin, GPIO_PIN_RESET);
 
   GPIO_InitStruct.Pin = RADIO_PWR_Pin | RADIO_CS_Pin | RADIO_RST_Pin | FEM_CPS_Pin | FEM_CRX_Pin |
                         FEM_CTX_Pin | FEM_ANTSEL_Pin;

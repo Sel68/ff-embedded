@@ -62,9 +62,9 @@ void Error_Handler(void);
 #define RADIO_GPIO_Port GPIOB
 #define RADIO_CS_Pin GPIO_PIN_10
 #define RADIO_CS_GPIO_Port GPIOF
-#define RADIO_IRQ_Pin GPIO_PIN_4
+#define RADIO_IRQ_Pin GPIO_PIN_5
 #define RADIO_IRQ_GPIO_Port GPIOC
-#define RADIO_BUSY_Pin GPIO_PIN_5
+#define RADIO_BUSY_Pin GPIO_PIN_4
 #define RADIO_BUSY_GPIO_Port GPIOC
 #define RADIO_PWR_Pin GPIO_PIN_2
 #define RADIO_PWR_GPIO_Port GPIOB
@@ -73,13 +73,9 @@ void Error_Handler(void);
 
 // ANTENNA
 #define FEM_CPS_Pin GPIO_PIN_3
-#define FEM_CPS_GPIO_Port GPIOF
 #define FEM_CRX_Pin GPIO_PIN_4
-#define FEM_CRX_GPIO_Port GPIOF
 #define FEM_CTX_Pin GPIO_PIN_5
-#define FEM_CTX_GPIO_Port GPIOF
-#define FEM_ANTSEL_Pin GPIO_PIN_8
-#define FEM_ANTSEL_GPIO_Port GPIOB
+#define FEM_GPIO_Port GPIOF
 
 // TO PROGRAM THE POWER BOARD MCUs
 #define SMB_RST_Pin GPIO_PIN_13

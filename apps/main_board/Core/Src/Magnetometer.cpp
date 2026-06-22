@@ -23,7 +23,7 @@ uint8_t MAG::WhoAmI() {
       UART_PRINTF("[Mag::WhoAmI]: ERROR!\r\n");
       osDelay(500);
     }
-  }-
+  }
   return id;
 }
 
