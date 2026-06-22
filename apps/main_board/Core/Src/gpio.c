@@ -74,9 +74,11 @@ void MX_GPIO_Init(void) {
 
   /*Configure GPIO pin : PC4 */
   GPIO_InitStruct.Pin = RADIO_IRQ_Pin;
-  GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
+  GPIO_InitStruct.Mode = GPIO_MODE_IT_RISING;
   GPIO_InitStruct.Pull = GPIO_PULLDOWN;
   HAL_GPIO_Init(RADIO_IRQ_GPIO_Port, &GPIO_InitStruct);
+  HAL_NVIC_SetPriority(EXTI14_IRQn, 5, 0);
+  HAL_NVIC_EnableIRQ(EXTI14_IRQn);
 
   /*Configure GPIO pin : PC5 */
   GPIO_InitStruct.Pin = RADIO_BUSY_Pin;
