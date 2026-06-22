@@ -58,7 +58,7 @@
 extern TIM_HandleTypeDef htim6;
 
 /* USER CODE BEGIN EV */
-void EXTI4_IRQHandler(void) { HAL_GPIO_EXTI_IRQHandler(RADIO_IRQ_Pin); }
+void EXTI9_5_IRQHandler(void) { HAL_GPIO_EXTI_IRQHandler(RADIO_IRQ_Pin); }
 /* USER CODE END EV */
 
 /******************************************************************************/
