@@ -1,10 +1,6 @@
 #ifndef MOTOR_H
 #define MOTOR_H
 
-struct WheelSpeeds {
-  float w1, w2, w3, w4;
-};
-
 class Motor {
  public:
   void Init();
@@ -13,7 +9,6 @@ class Motor {
   void StopAll();  // failsafe
 
  private:
-  WheelSpeeds Kinematics(float vx, float vy, float w);
   void SendWheelSpeed(int wheel_id, float speed);
 };
 
