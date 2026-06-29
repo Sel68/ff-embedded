@@ -95,11 +95,15 @@ void Error_Handler(void);
 #define MAG_LED1_Pin GPIO_PIN_13
 #define MAG_GPIO_Port GPIOC
 
-// W5500 (ETHERNET)
-#define W5500_CS_Pin GPIO_PIN_4
-#define W5500_CS_GPIO_Port GPIOA
-#define W5500_RST_Pin GPIO_PIN_8
-#define W5500_RST_GPIO_Port GPIOA
+// Kicker Board
+#define KICK_CHG_Pin GPIO_PIN_11
+#define KICK_CHG_GPIO_Port GPIOG
+#define KICK_DONE_Pin GPIO_PIN_10
+#define KICK_DONE_GPIO_Port GPIOG
+#define KICK_DIS1_Pin GPIO_PIN_0   // TODO: Update with correct Pin
+#define KICK_DIS1_GPIO_Port GPIOA  // TODO: Update with correct Port
+#define KICK_DIS2_Pin GPIO_PIN_1   // TODO: Update with correct Pin
+#define KICK_DIS2_GPIO_Port GPIOA  // TODO: Update with correct Port
 
 /* USER CODE END EFP */
 
