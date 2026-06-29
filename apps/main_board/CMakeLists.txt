@@ -66,10 +66,8 @@ target_link_libraries(${CMAKE_PROJECT_NAME}
     uart_lib
     timing_lib
     cfg_lib
+    mag_lib
     msg_lib
-    debug_lib
-    sx1280_lib
-    # w5500_lib
     # Add user defined libraries
 )
 

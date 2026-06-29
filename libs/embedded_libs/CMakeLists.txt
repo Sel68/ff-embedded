@@ -6,6 +6,10 @@
 #     endif()
 # endforeach()
 
-add_subdirectory(w5500)
-add_subdirectory(sx1280)
-# add_subdirectory(radio)
+if(TARGET_BOARD STREQUAL "base_station")
+  add_subdirectory(w5500)
+  add_subdirectory(sx1280)
+else(TARGET_BOARD STREQUAL "main_board")
+  add_subdirectory(mag)
+  add_subdirectory(sx1280)
+endif()
