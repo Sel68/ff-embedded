@@ -34,7 +34,11 @@ set(MX_Application_Src
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/MagnetometerPort.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/Position.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/PositionTask.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/RobotComm.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/RadioMsg.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/Sx1280Port.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/CommTask.cpp    
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/freertos.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/TaskManager.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/flashBoards.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/bootloader.cpp
@@ -42,7 +46,6 @@ set(MX_Application_Src
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/usart.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/i2c.c
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/gpio.c
-    ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/freertos.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/spi.c
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/stm32h7xx_it.c
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/stm32h7xx_hal_msp.c

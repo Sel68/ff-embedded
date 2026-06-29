@@ -22,18 +22,19 @@
 #include <stdio.h>
 #include <string.h>
 
-#include "flashBoards.h"
 #include "FreeRTOS.h"
+#include "flashBoards.h"
 // #include "Sx1280.h"
-// #include "Sx1280.h"
+#include "Sx1280.h"
 #include "Uart.h"
 #include "cmsis_os2.h"
 #include "gpio.h"
 #include "i2c.h"
+#include "motor_controller_bin.h"
 #include "spi.h"
 #include "tca9539.h"
 #include "usart.h"
-#include "motor_controller_bin.h"
+#include "Timing.h"
 
 // #define FLASH_POWER_BOARD 0  // 0: Main board normal operation, 1: Main board flashes others
 
@@ -66,6 +67,7 @@ void HALUartTransmitFunction(const uint8_t* data, uint16_t len) {
  * @retval int
  */
 int main(void) {
+  RegisterClock(osKernelGetTickCount);
   RegisterUartTransmitFunction(HALUartTransmitFunction);
   MPU_Config();
   HAL_Init();
@@ -87,10 +89,10 @@ int main(void) {
   /* USER CODE BEGIN 2 */
 
 #ifdef FLASH_POWER_BOARD
-  flash_power_board(); // This only flashes those boards which have the last bit true in their structs.
+  flash_power_board();  // This only flashes those boards which have the last bit true in their
+                        // structs.
 #endif
   /* USER CODE END 2 */
-
 
   osKernelInitialize();
   MX_FREERTOS_Init();
@@ -103,12 +105,13 @@ int main(void) {
   // uint8_t seq = 0;
   // sx1280_first_contact();
   // sx1280_config_gfsk();
+  int count = 0;
   const char* data = "aaaaa\r\n";
   int len = 10;
   while (1) {
     HAL_GPIO_TogglePin(GPIOE, LED1_Pin);
-    UART_PRINTF("aaaaaaaaaaaaaa\r\n");
-    HAL_Delay(1000);
+    UART_PRINTF("aaaaaaaaaaaaaa %d\r\n", count++);
+    HAL_Delay(10);
   }
   /* USER CODE END 3 */
 }
