@@ -1,17 +1,28 @@
 #include "BaseStationComm.h"
 
+#include <cmath>
 #include <string>
 
 #include "Sx1280.h"
 #include "TaskManager.h"
 #include "Uart.h"
 
+bool time_synchronized = false;
 uint32_t current_cycle_time = 0;
 int32_t device_offset[SystemConstants::num_robots + 1] = {0};
 int receive_offset = 10;
 std::array<std::string_view, SystemConstants::num_robots + 1> rob_cmd_ser;
 
 void RunBaseStationScheduler() {
+  if (!time_synchronized) {
+    int a = NetworkTime::network_cycle_time;
+    int b = GetCurrentTimeMs();
+    // TODO: Make it start from proper next 1000th step
+    current_cycle_time = b + (a - (b % a));
+    time_synchronized = true;
+    return;
+  }
+
   device_offset[0] = 0;
   uint32_t t = current_cycle_time;
 
@@ -19,11 +30,10 @@ void RunBaseStationScheduler() {
   osDelayUntil(t);
 
   {
-    UART_PRINTF(
-        COLOR_BLUE
-        "\r\n\r\n[RunBaseStationScheduler]: NEW CYCLE. BEACON [t: %d, t_host: TODO]" COLOR_RESET
-        "\r\n",
-        t);
+    UART_PRINTF(COLOR_BLUE
+                "\r\n\r\n[RunBaseStationScheduler]: NEW CYCLE. BEACON [t: %d, t_host: TODO, "
+                "t_curr: %d]" COLOR_RESET "\r\n",
+                t, GetCurrentTimeMs());
   }
 
   // 2. Send beacon
@@ -34,8 +44,10 @@ void RunBaseStationScheduler() {
   osDelayUntil(t);
 
   {
-    UART_PRINTF(
-        COLOR_BLUE "[RunBaseStationScheduler]: UDP [t: %d, t_host: TODO]" COLOR_RESET "\r\n", t);
+    UART_PRINTF(COLOR_BLUE
+                "[RunBaseStationScheduler]: UDP [t: %d, t_host: TODO, t_curr: %d]" COLOR_RESET
+                "\r\n",
+                t, GetCurrentTimeMs());
   }
 
   // 4.
@@ -43,13 +55,18 @@ void RunBaseStationScheduler() {
 
   // 5. Wait until the next step
   t = NetworkTime::GetRobotCommandStartTime(current_cycle_time);
+  UART_PRINTF(COLOR_BLUE
+              "[RunBaseStationScheduler]: Delay time [t: %d, t_host: TODO, t_curr: %d]" COLOR_RESET
+              "\r\n",
+              t, GetCurrentTimeMs());
   osDelayUntil(t);
 
   {
-    UART_PRINTF(COLOR_BLUE
-                "[RunBaseStationScheduler]: ROBOT COMMANDS [t: %d, t_host: TODO]" COLOR_RESET
-                "\r\n",
-                t);
+    UART_PRINTF(
+        COLOR_BLUE
+        "[RunBaseStationScheduler]: ROBOT COMMANDS [t: %d, t_host: TODO, t_curr: %d]" COLOR_RESET
+        "\r\n",
+        t, GetCurrentTimeMs());
   }
 
   // 6.
@@ -77,13 +94,21 @@ void RunBaseStationScheduler() {
 uint8_t recvBuf[NetworkConfig::udp_buffer_max_size];
 
 void UdpComm() {
+  // Check link
+  if (wizphy_getphylink() != PHY_LINK_ON) {
+    UART_PRINTF(COLOR_RED "[UdpComm]: ETHERNET NOT CONNECTED!!!" COLOR_RESET "\r\n");
+    return;
+  }
+
   // 1. Send ready to the host
   uint8_t buf[] = "ready";
   if (!W5500_send_buf_ethernet(0, buf, sizeof(buf) - 1, NetworkConfig::host_ip,
                                NetworkConfig::host_port)) {
-    UART_PRINTF("[TaskManager::CommTask]: Send failed\r\n");
+    UART_PRINTF(COLOR_RED
+                "[TaskManager::CommTask]: Send failed. CHECK ETHERNET CONNECTION" COLOR_RESET
+                "\r\n");
   }
-  UART_PRINTF("sent: %s\n", buf);
+  UART_PRINTF("sent: %s. t_curr: %d\n", buf, GetCurrentTimeMs());
   osDelay(5);
 
   // 2. Receive data from the host
@@ -91,11 +116,13 @@ void UdpComm() {
   int retries = 0;
   while (!W5500_recv_buf_ethernet(0, NetworkConfig::host_ip, NetworkConfig::host_port, recvBuf,
                                   len)) {
-    UART_PRINT("[TaskManager::CommTask]: Received failed. Try again\r\n");
-    osDelay(20);
+    UART_PRINTF("[TaskManager::CommTask]: Received failed. Try again. t_curr: %d\r\n",
+                GetCurrentTimeMs());
+    osDelay(2);
     retries++;
-    if (retries > 10) {
-      UART_PRINTF("[TaskManager::CommTask]: Received failed. Exiting\r\n");
+    if (retries > 5) {
+      UART_PRINTF("[TaskManager::CommTask]: Received failed. Exiting. t_curr: %d\r\n",
+                  GetCurrentTimeMs());
       return;
     }
   }

@@ -9,8 +9,7 @@
 #include "TaskManager.h"
 
 // TODO: Remove when robot code is moved to main board
-uint8_t device_id = DEVICE_ID;
-// uint8_t device_id = 0;
+uint8_t device_id = 0;
 extern SemaphoreHandle_t sx1280_rx_sem;
 extern SemaphoreHandle_t sx1280_tx_sem;  // ,
 
@@ -24,24 +23,17 @@ void TaskManager::CommTask(void* argument) {
   sx1280_rx_sem = xSemaphoreCreateBinary();
   sx1280_tx_sem = xSemaphoreCreateBinary();
 
+  osDelay(10);
   sx1280_first_contact();
   if (sx1280_config_gfsk() != 0) {
     UART_PRINTF(COLOR_RED "[TaskManager::CommTask]: Failed GFSK config");
   }
+  osDelay(10);
 
   while (1) {
-    if (device_id == 0) {
-      /******************** BASE STATION COMMS *************/
-      HAL_GPIO_TogglePin(LED_GPIO_Port, LED_Pin);
+    /******************** BASE STATION COMMS *************/
+    HAL_GPIO_TogglePin(LED_GPIO_Port, LED_Pin);
 
-      RunBaseStationScheduler();
-    }
-
-    if (device_id != 0) {
-      HAL_GPIO_TogglePin(LED_GPIO_Port, LED_Pin);
-      /******************* ROBOT COMMS *********************/
-
-      RunRobotScheduler();
-    }
+    RunBaseStationScheduler();
   }
 }
