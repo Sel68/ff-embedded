@@ -42,11 +42,12 @@ void TaskManager::CommInterruptTask(void* argument) {
 
     // 1. Get interrupt status from the chip
     irq = sx1280_get_irq();
-    UART_PRINTF("[TaskManager::CommInterruptTask]: irq value: %02x\r\n", irq);
+    // UART_PRINTF("[TaskManager::CommInterruptTask]: irq value: %02x\r\n", irq);
     sx1280_clear_irq(0xFFFF);
     sx1280_port_def.sx1280_fem_off();
     // Already in RX?
-    UART_PRINTF("[TaskManager::CommInterruptTask]: current status: %2x\r\n", sx1280_get_mode());
+    sx1280_get_mode();
+    // UART_PRINTF("[TaskManager::CommInterruptTask]: current status: %2x\r\n", sx1280_get_mode());
 
     // 1. TIMEOUT
     if (irq & SX1280_IRQ_RX_TX_TIMEOUT) {

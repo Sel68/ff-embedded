@@ -90,9 +90,8 @@ bool ReceiveRadioMsg(uint8_t* msg, uint32_t timeout) {
 
   uint32_t notification;
 
-  UART_PRINTF("aaaa\r\n");
-  GPIO_PinState s = HAL_GPIO_ReadPin(RADIO_BUSY_GPIO_Port, RADIO_BUSY_Pin);
-  UART_PRINTF("busy peek 1: %d\r\n", (int)s);
+  // UART_PRINTF("aaaa\r\n");
+  // GPIO_PinState s = HAL_GPIO_ReadPin(RADIO_BUSY_GPIO_Port, RADIO_BUSY_Pin);
   if (!sx1280_start_rx(timeout)) {
     UART_PRINTF(COLOR_RED "[ReceiveRadioMsg]: Couldn't Start RX" COLOR_RESET "\r\n");
     GPIO_PinState s = HAL_GPIO_ReadPin(RADIO_BUSY_GPIO_Port, RADIO_BUSY_Pin);
@@ -106,7 +105,7 @@ bool ReceiveRadioMsg(uint8_t* msg, uint32_t timeout) {
     sx1280_config_gfsk();
     return false;
   }
-  UART_PRINTF("ddd\r\n");
+  // UART_PRINTF("ddd\r\n");
   xTaskNotifyWait(0,           // Don't clear bits on entry
                   UINT32_MAX,  // Clear all bits on exit
                   &notification, portMAX_DELAY);
