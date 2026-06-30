@@ -4,11 +4,6 @@ static uint8_t radio_msg_seq_id = 0;
 
 extern int32_t delta_t;
 extern int32_t device_offset[SystemConstants::num_robots + 1];
-volatile bool sx1280_rx_irq = false;
-SemaphoreHandle_t sx1280_rx_sem;
-SemaphoreHandle_t sx1280_tx_sem;
-volatile uint16_t irq = 0;
-volatile bool is_waiting = false;
 
 void PrepareBaseStationRadioMsg(uint8_t* msg, uint8_t msg_type, uint8_t destination_id,
                                 const std::string_view& payload) {
@@ -60,27 +55,35 @@ void PrepareBaseStationRadioMsg(uint8_t* msg, uint8_t msg_type, uint8_t destinat
 bool SendRadioMsg(uint8_t* msg) {
   uint8_t tx[NetworkConfig::radio_msg_size];
   frame_build(tx, radio_msg_seq_id, msg);
-  xSemaphoreTake(sx1280_tx_sem, 0);  // drop any stale 'give'
+  
   uint32_t t_start = GetCurrentTimeMs();
-  UART_PRINTF("t start: %d\r\n", t_start);
-  if (sx1280_tx_packet(tx, NetworkConfig::radio_msg_size) == 0) {
-    // Now wait for tx done irq
-    UART_PRINTF("tx wait A: %d\r\n", GetCurrentTimeMs());
-    if (xSemaphoreTake(sx1280_tx_sem, pdMS_TO_TICKS(NetworkTime::robot_command_time * 5)) !=
-        pdTRUE) {  // TODO: dynamic timeout
-      UART_PRINTF("tx timeout B: %d\r\n", GetCurrentTimeMs());
-      sx1280_port_def.sx1280_fem_off();
-      ++radio_msg_seq_id;
-      return false;
-    } else {
-      // int t = GetCurrentTimeMs();
-      // UART_PRINTF("[SendRadioMsg]: getting out of sem. t = %d\r\n", t);
-    }
+  UART_PRINTF("[SendRadioMsg]: t = %d\r\n", t_start);
 
+  bool sent = (sx1280_tx_packet(tx, NetworkConfig::radio_msg_size) == 0);
+
+  if (!sent) {
     sx1280_port_def.sx1280_fem_off();
-    ++radio_msg_seq_id;
-    return true;
+    return false;
   }
+
+  UART_PRINTF("[SendRadioMsg]: Sent\r\n");
+
+  // Now wait for tx done irq
+  uint32_t notification;
+  xTaskNotifyWait(0,           // Don't clear bits on entry
+                  UINT32_MAX,  // Clear all bits on exit
+                  &notification, portMAX_DELAY);
+
+  sx1280_port_def.sx1280_fem_off();
+
+  if (notification & NetworkConfig::radio_tx_irq) return true;
+
+  if (notification & NetworkConfig::radio_timeout_irq) {
+    UART_PRINTF("[SendRadioMsg]: Timeout\r\n");
+    return false;
+  }
+
+  UART_PRINTF(COLOR_RED "[SendRadioMsg]: BAD IRQ" COLOR_RESET "\r\n");
 
   return false;
 }
@@ -92,81 +95,27 @@ bool ReceiveRadioMsg(uint8_t* msg, uint32_t timeout) {
   uint8_t n = 0;
   uint8_t rseq = 0;
 
-  xSemaphoreTake(sx1280_rx_sem, 0);  // drop any stale 'give'
-  is_waiting = true;
-  sx1280_start_rx(timeout);
+  uint32_t notification;
 
-  if (xSemaphoreTake(sx1280_rx_sem, pdMS_TO_TICKS(timeout * 5)) != pdTRUE) {
-    UART_PRINTF("rx timeout: %d\r\n", timeout);
-    t = GetCurrentTimeMs();
-    UART_PRINTF("[ReceiveRadioMsg]: after timeout... t = %d\r\n", t);
-    is_waiting = false;
-    sx1280_port_def.sx1280_fem_off();
-    return false;
-  } else {
-    t = GetCurrentTimeMs();
-    // UART_PRINTF("[ReceiveRadioMsg]: getting out of sem. t = %d\r\n", t);
-  }
-  is_waiting = false;
-
-  if (sx1280_rx_irq) {
-    sx1280_rx_irq = false;
-
-    if (irq & SX1280_IRQ_RX_DONE) {
-      sx1280_port_def.sx1280_fem_off();
-      sx1280_poll_rx(rx, &n) && FrameParse(rx, &rseq, msg);
-      // UART_PRINTF("sw_crc=%d type=%d dest=%d\r\n", sw_crc_ok, rx[10], rx[11]);
-      return true;
-    }
-  }
-  UART_PRINTF("rx irq value: %d\r\n", sx1280_rx_irq);
-  return false;
-}
-
-void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin) {
-  if (GPIO_Pin == RADIO_IRQ_Pin) {
-    UART_PRINTF(COLOR_GREEN "interrupt" COLOR_RESET "\r\n");
-    irq = sx1280_get_irq();
+  if (!sx1280_start_rx(timeout)) {
+    UART_PRINTF(COLOR_RED "[ReceiveRadioMsg]: Couldn't Start RX" COLOR_RESET "\r\n");
+    osDelay(1000);
     sx1280_clear_irq(0xFFFF);
-
-    if (irq & SX1280_IRQ_RX_TX_TIMEOUT) {
-      sx1280_clear_irq(SX1280_IRQ_RX_TX_TIMEOUT);
-      UART_PRINTF(COLOR_RED "interrupt: TIMEOUT. t: %d" COLOR_RESET "\r\n", GetCurrentTimeMs());
-      BaseType_t woken = pdFALSE;
-      xSemaphoreGiveFromISR(sx1280_rx_sem, &woken);
-      xSemaphoreGiveFromISR(sx1280_tx_sem, &woken);
-      portYIELD_FROM_ISR(woken);
-      return;
-    }
-
-    // PROBLEM TO IDENTIFY
-    if (irq & SX1280_IRQ_RX_DONE && !is_waiting) {
-      UART_PRINT(COLOR_RED "SHOULD NEVER OCCUR" COLOR_RESET "\r\n");
-      return;
-    }
-
-    if (!sx1280_rx_irq && is_waiting) {
-      if (irq & SX1280_IRQ_RX_DONE) {
-        if (irq & SX1280_IRQ_CRC_ERROR) {
-          UART_PRINTF("rx has crc error\r\n");
-          sx1280_clear_irq(SX1280_IRQ_CRC_ERROR);
-        }
-        sx1280_rx_irq = true;
-        sx1280_clear_irq(SX1280_IRQ_RX_DONE);
-        BaseType_t woken = pdFALSE;
-        xSemaphoreGiveFromISR(sx1280_rx_sem, &woken);
-        portYIELD_FROM_ISR(woken);
-      }
-    } else {
-      sx1280_rx_irq = false;
-
-      if (irq & SX1280_IRQ_TX_DONE) {
-        UART_PRINTF("tx done: t: %d\r\n", GetCurrentTimeMs());
-        sx1280_clear_irq(SX1280_IRQ_TX_DONE);
-        BaseType_t woken = pdFALSE;
-        xSemaphoreGiveFromISR(sx1280_tx_sem, &woken);
-        portYIELD_FROM_ISR(woken);
-      }
-    }
+    return false;
   }
+
+  xTaskNotifyWait(0,           // Don't clear bits on entry
+                  UINT32_MAX,  // Clear all bits on exit
+                  &notification, portMAX_DELAY);
+
+  if (notification & NetworkConfig::radio_rx_irq) {
+    bool status = sx1280_poll_rx(rx, &n) && FrameParse(rx, &rseq, msg);
+    return status;
+  }
+
+  if (notification & NetworkConfig::radio_timeout_irq) {
+    UART_PRINTF("[ReceiveRadioMsg]: Timeout\r\n");
+  }
+
+  return false;
 }

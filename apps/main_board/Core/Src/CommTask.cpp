@@ -13,8 +13,11 @@ uint8_t device_id = DEVICE_ID;
 // static_assert(device_id != 0 && "DEVICE ID OF ROBOT CANNOT BE ZERO\r\n");
 
 int sent = 0;
+SemaphoreHandle_t sx1280_busy_sem;
 
 void TaskManager::CommTask(void* argument) {
+  sx1280_busy_sem = xSemaphoreCreateBinary();
+
   sx1280_first_contact();
   if (sx1280_config_gfsk() != 0) {
     UART_PRINTF(COLOR_RED "[TaskManager::CommTask]: Failed GFSK config" COLOR_RESET "\r\n");
@@ -65,13 +68,20 @@ void TaskManager::CommInterruptTask(void* argument) {
 }
 
 void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin) {
+  BaseType_t higherPriorityTaskWoken = pdFALSE;
+
   if (GPIO_Pin == RADIO_IRQ_Pin) {
     UART_PRINTF("interrupt\r\n");
-    BaseType_t higherPriorityTaskWoken = pdFALSE;
     vTaskNotifyGiveFromISR(TaskManager::comm_interrupt_task_handle, &higherPriorityTaskWoken);
-    portYIELD_FROM_ISR(higherPriorityTaskWoken);
+  } else if (GPIO_Pin == RADIO_BUSY_Pin) {
+    if (sx1280_busy_sem) {
+      xSemaphoreGiveFromISR(sx1280_busy_sem, &higherPriorityTaskWoken);
+    } else
+      UART_PRINTF("noooooo bsy\r\n");
   } else {
     UART_PRINTF(COLOR_RED "[TaskManager::CommInterruptTask]: UNKNOWN INTERRUPT" COLOR_RESET
                           "\r\n");
   }
+
+  portYIELD_FROM_ISR(higherPriorityTaskWoken);
 }

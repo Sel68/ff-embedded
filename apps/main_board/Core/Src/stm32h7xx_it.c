@@ -62,6 +62,7 @@ extern DMA_HandleTypeDef hdma_usart6_tx;
 
 /* USER CODE BEGIN EV */
 void EXTI9_5_IRQHandler(void) { HAL_GPIO_EXTI_IRQHandler(RADIO_IRQ_Pin); }
+void EXTI4_IRQHandler(void) { HAL_GPIO_EXTI_IRQHandler(RADIO_BUSY_Pin); }
 /* USER CODE END EV */
 void DMA2_Stream1_IRQHandler(void) { HAL_DMA_IRQHandler(&hdma_usart6_rx); }
 void DMA2_Stream7_IRQHandler(void) { HAL_DMA_IRQHandler(&hdma_usart6_tx); }

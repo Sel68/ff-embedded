@@ -10,6 +10,7 @@ struct Sx1280Def {
   bool (*sx1280_read_busy)(void);
   void (*sx1280_transmit_receive)(const uint8_t* tx, uint8_t* rx, uint16_t len);
   uint32_t (*hal_get_tick)();
+  int (*sx1280_wait_busy)(uint32_t);
   void (*fem_write_cps)(bool set);
   void (*fem_write_crx)(bool set);
   void (*fem_write_ctx)(bool set);

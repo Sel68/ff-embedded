@@ -32,7 +32,7 @@ int sx1280_first_contact(void) {
   UART_PRINTF("[Sx1280FirstContact]: Reset Finish\r\n");
 
   /* 3. Wait for the chip to come out of reset (BUSY low). */
-  if (sx1280_wait_busy(10) != 0) {
+  if (sx1280_port_def.sx1280_wait_busy(10) != 0) {
     UART_PRINTF(COLOR_RED
                 "[Sx1280FirstContact]: ERROR - BUSY stuck high, chip not responding" COLOR_RESET
                 "\r\n");
@@ -48,7 +48,7 @@ int sx1280_first_contact(void) {
               rx[1]);
 
   /* 5. Let SetStandby complete. */
-  if (sx1280_wait_busy(10) != 0) {
+  if (sx1280_port_def.sx1280_wait_busy(10) != 0) {
     UART_PRINTF(COLOR_RED
                 "[Sx1280FirstContact]: ERROR - BUSY stuck high while waiting for completion of "
                 "standby." COLOR_RESET "\r\n");
@@ -81,7 +81,7 @@ int sx1280_tx_packet(const uint8_t* payload, uint8_t len) {
   uint8_t rx[2 + NetworkConfig::radio_msg_size];
   uint8_t p[3];
 
-  if (sx1280_wait_busy(2) != 0) {
+  if (sx1280_port_def.sx1280_wait_busy(2) != 0) {
     UART_PRINTF(COLOR_RED "[sx1280_tx_packet]: wait busy" COLOR_RESET "\r\n");
     return -1;
   }
@@ -100,24 +100,22 @@ int sx1280_tx_packet(const uint8_t* payload, uint8_t len) {
   p[0] = SX1280_PERIOD_1MS;
   p[1] = 0x00;
   p[2] = 0x08;  // TODO: IMPORTANT. I've set this to 8ms
-  
-  if(sx1280_cmd(SX1280_CMD_SET_TX, p, 3)) return 0;
+
+  if (sx1280_cmd(SX1280_CMD_SET_TX, p, 3)) return 0;
 
   return -1;
 }
 
 bool sx1280_start_rx(uint32_t timeout_ms) {
-  UART_PRINTF("bbbbb\r\n");
   uint8_t p[3];
   sx1280_clear_irq(0xFFFF);
 
-  if (sx1280_wait_busy(2) == -1) {
+  if (sx1280_port_def.sx1280_wait_busy(2) == -1) {
     UART_PRINTF(COLOR_RED "[sx1280_start_rx]: wait busy" COLOR_RESET "\r\n");
     sx1280_port_def.sx1280_fem_off();
     return false;
   }
 
-  UART_PRINTF("cccc\r\n");
   sx1280_port_def.sx1280_fem_rx();
 
   uint16_t count;
@@ -171,16 +169,7 @@ int sx1280_poll_rx(uint8_t* out, uint8_t* outlen) {
 }
 
 /* Poll RADIO_BUSY until it reads low, or timeout. 0 = ready, -1 = timeout. */
-int sx1280_wait_busy(uint32_t timeout_ms) {
-  uint32_t start = sx1280_port_def.hal_get_tick();
 
-  while (sx1280_port_def.sx1280_read_busy() != 0) {
-    if (sx1280_port_def.hal_get_tick() - start >= timeout_ms) {
-      return -1;
-    }
-  }
-  return 0;
-}
 
 /* Full-duplex blocking transfer with software CS framing. */
 void sx1280_xfer(const uint8_t* tx, uint8_t* rx, uint16_t len) {
@@ -191,7 +180,7 @@ void sx1280_xfer(const uint8_t* tx, uint8_t* rx, uint16_t len) {
   sx1280_port_def.sx1280_write_cs(1);
   --counter;
   if (counter != 0) {
-    UART_PRINTF(COLOR_RED"COUNTER IS NOT ZERO!!!!!!\r\n");
+    UART_PRINTF(COLOR_RED "COUNTER IS NOT ZERO!!!!!!\r\n");
   }
 }
 
@@ -206,7 +195,7 @@ bool sx1280_cmd(uint8_t opcode, const uint8_t* params, uint8_t nparams) {
     tx[1 + i] = params[i];
   }
 
-  if (sx1280_wait_busy(2) == -1) {
+  if (sx1280_port_def.sx1280_wait_busy(2) == -1) {
     UART_PRINTF(COLOR_RED "[sx1280_cmda]: wait busy" COLOR_RESET "\r\n");
     sx1280_port_def.sx1280_fem_off();
     return false;
@@ -226,7 +215,7 @@ void sx1280_write_register(uint16_t addr, const uint8_t* data, uint8_t len) {
     tx[3 + i] = data[i];
   }
 
-  if (sx1280_wait_busy(2) == -1) {
+  if (sx1280_port_def.sx1280_wait_busy(2) == -1) {
     UART_PRINTF(COLOR_RED "[sx1280_write_register]: failed wait busy" COLOR_RESET "\r\n");
   }
   sx1280_xfer(tx, rx, (uint16_t)(3 + len)); /* rx don't-care */
@@ -241,7 +230,7 @@ void sx1280_read_register(uint16_t addr, uint8_t* out, uint8_t len) {
   tx[2] = (uint8_t)(addr & 0xFF);
   /* tx[3] is the mandatory dummy NOP byte; tx[4..] clock the data out (0x00). */
 
-  if (sx1280_wait_busy(2) == -1) {
+  if (sx1280_port_def.sx1280_wait_busy(2) == -1) {
     UART_PRINTF(COLOR_RED "[sx1280_read_register]: wait busy" COLOR_RESET "\r\n");
   }
   sx1280_xfer(tx, rx, (uint16_t)(4 + len));
@@ -353,7 +342,7 @@ int sx1280_config_gfsk(void) {
   /* Verify: status / circuit mode (expect STDBY_RC = 0x2). */
   tx[0] = SX1280_CMD_GET_STATUS;
   tx[1] = 0x00;
-  sx1280_wait_busy(10);
+  sx1280_port_def.sx1280_wait_busy(10);
   sx1280_xfer(tx, status, 2);
   mode = (status[0] >> 5) & 0x7;
   UART_PRINTF("[Sx1280ConfigGFSK]: post-config status 0x%02X -> mode 0x%X\r\n", status[0], mode);
@@ -376,7 +365,7 @@ void sx1280_print_config_check(void) {
 
   tx[0] = SX1280_CMD_GET_STATUS;
   tx[1] = 0x00;
-  sx1280_wait_busy(10);
+  sx1280_port_def.sx1280_wait_busy(10);
   sx1280_xfer(tx, status, 2);
   mode = (status[0] >> 5) & 0x7;
 
@@ -393,7 +382,7 @@ uint16_t sx1280_get_irq(void) {
   uint8_t tx[4] = {SX1280_CMD_GET_IRQSTATUS, 0x00, 0x00, 0x00};
   uint8_t rx[4] = {0};
 
-  if (sx1280_wait_busy(2) == -1) {
+  if (sx1280_port_def.sx1280_wait_busy(2) == -1) {
     UART_PRINTF(COLOR_RED "[sx1280_get_irq]: wait busy" COLOR_RESET "\r\n");
   }
   sx1280_xfer(tx, rx, 4);

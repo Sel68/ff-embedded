@@ -55,10 +55,10 @@ void RunBaseStationScheduler() {
 
   // 5. Wait until the next step
   t = NetworkTime::GetRobotCommandStartTime(current_cycle_time);
-  UART_PRINTF(COLOR_BLUE
-              "[RunBaseStationScheduler]: Delay time [t: %d, t_host: TODO, t_curr: %d]" COLOR_RESET
-              "\r\n",
-              t, GetCurrentTimeMs());
+  // UART_PRINTF(COLOR_BLUE
+  //             "[RunBaseStationScheduler]: Delay time [t: %d, t_host: TODO, t_curr: %d]" COLOR_RESET
+  //             "\r\n",
+  //             t, GetCurrentTimeMs());
   osDelayUntil(t);
 
   {
@@ -197,7 +197,7 @@ void GetRobotResponses() {
   for (int i = 1; i <= SystemConstants::num_robots; ++i) {
     // 1. Wait until this robot's command start time
     osDelayUntil(NetworkTime::GetRobotResponseStartTime(current_cycle_time, i) - receive_offset);
-    UART_PRINTF("start receiving response at: %d\r\n", GetCurrentTimeMs());
+    // UART_PRINTF("start receiving response at: %d\r\n", GetCurrentTimeMs());
 
     // 2. Receive response from this robot
     if (ReceiveRadioMsg(msg, timeout)) {

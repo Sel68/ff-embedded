@@ -4,59 +4,6 @@ static uint8_t radio_msg_seq_id = 0;
 
 extern int32_t delta_t;
 extern int32_t device_offset[SystemConstants::num_robots + 1];
-volatile bool sx1280_rx_irq = false;
-SemaphoreHandle_t sx1280_rx_sem;
-SemaphoreHandle_t sx1280_tx_sem;
-SemaphoreHandle_t sx1280_irq_sem;
-volatile uint16_t irq = 0;
-volatile bool is_waiting = false;
-
-void PrepareBaseStationRadioMsg(uint8_t* msg, uint8_t msg_type, uint8_t destination_id,
-                                const std::string_view& payload) {
-  int header_len = 12;
-
-  // Time
-  uint32_t t = GetCurrentCalibratedTimeSTM();
-  msg[0] = (t >> 24) & 0xFF;
-  msg[1] = (t >> 16) & 0xFF;
-  msg[2] = (t >> 8) & 0xFF;
-  msg[3] = (t >> 0) & 0xFF;
-
-  // Offset
-  uint32_t offset = device_offset[destination_id];  // device_offset[device_id];
-  msg[4] = (offset >> 24) & 0xFF;
-  msg[5] = (offset >> 16) & 0xFF;
-  msg[6] = (offset >> 8) & 0xFF;
-  msg[7] = (offset >> 0) & 0xFF;
-
-  // Type
-  msg[8] = msg_type;
-
-  // Destination
-  msg[9] = destination_id;
-
-  // Payload len
-  int n = payload.size();
-
-  if (n > (NetworkConfig::radio_msg_payload_size - header_len)) {
-    UART_PRINTF(COLOR_RED "[PrepareBaseStationRadioMsg]: TOO BIG PAYLOAD\r\n");
-    n = NetworkConfig::radio_msg_payload_size - header_len;
-  }
-
-  msg[10] = (static_cast<uint16_t>(n) >> 8) & 0xFF;
-  msg[11] = static_cast<uint16_t>(n) & 0xFF;
-
-  // // TODO: sw crc bug
-  // for (int i = header_len; i < n; ++i) {
-  //   msg[i] = i;
-  // }
-
-  std::memcpy(&msg[header_len], payload.data(), n);
-  std::memset(&msg[header_len + n], 0, NetworkConfig::radio_msg_payload_size - header_len - n);
-
-  UART_PRINTF("[PrepareBaseStationRadioMsg]: T: %d. Offset: %d\r\n", t,
-              device_offset[destination_id]);
-}
 
 void PrepareRobotRadioMsg(uint8_t* msg, uint8_t msg_type, const std::string& payload) {
   int header_len = 13;

@@ -5,7 +5,6 @@
 
 #include "Sx1280Flags.h"
 
-int sx1280_wait_busy(uint32_t timeout_ms);
 void sx1280_xfer(const uint8_t* tx, uint8_t* rx, uint16_t len);
 bool sx1280_cmd(uint8_t opcode, const uint8_t* params, uint8_t nparams);
 
