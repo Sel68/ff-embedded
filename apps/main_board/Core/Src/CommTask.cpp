@@ -1,51 +1,77 @@
 #include <string>
 
 #include "FreeRTOS.h"
-#include "semphr.h"
 #include "NetworkConfig.h"
 #include "RobotComm.h"
 #include "Sx1280.h"
 #include "SystemConstants.h"
 #include "TaskManager.h"
+#include "semphr.h"
 
 uint8_t device_id = DEVICE_ID;
 
 // static_assert(device_id != 0 && "DEVICE ID OF ROBOT CANNOT BE ZERO\r\n");
 
-extern volatile bool is_waiting;
-extern volatile bool sx1280_rx_irq;
-extern SemaphoreHandle_t sx1280_rx_sem;
-extern SemaphoreHandle_t sx1280_tx_sem;
-extern SemaphoreHandle_t sx1280_irq_sem;
+int sent = 0;
 
 void TaskManager::CommTask(void* argument) {
-  sx1280_rx_sem = xSemaphoreCreateBinary();
-  sx1280_tx_sem = xSemaphoreCreateBinary();
-
   sx1280_first_contact();
   if (sx1280_config_gfsk() != 0) {
     UART_PRINTF(COLOR_RED "[TaskManager::CommTask]: Failed GFSK config" COLOR_RESET "\r\n");
   }
 
   while (1) {
+    sent++;
+    UART_PRINTF(COLOR_BLUE "[TaskManager::CommTask]: Sent %d messages" COLOR_RESET "\r\n", sent);
     RunRobotScheduler();
+    UBaseType_t wordsRemaining = uxTaskGetStackHighWaterMark(nullptr);
+    UART_PRINTF("Stack remaining: %lu words\r\n", wordsRemaining);
   }
 }
 
 void TaskManager::CommInterruptTask(void* argument) {
-  sx1280_irq_sem = xSemaphoreCreateBinary();
   uint16_t irq = 0;
 
   while (1) {
-    // Drop any stale given
-    xSemaphoreTake(sx1280_irq_sem, 0);  // drop any stale 'give'
+    ulTaskNotifyTake(pdTRUE, portMAX_DELAY);
 
-    // Wait for interrupt
-    if (xSemaphoreTake(sx1280_irq_sem, portMAX_DELAY) != pdTRUE) {
-      UART_PRINTF(COLOR_RED "[TaskManager::CommInterruptTask]: ERROR! ENDING!!!" COLOR_RESET
-                            "\r\n");
+    // 1. Get interrupt status from the chip
+    irq = sx1280_get_irq();
+    UART_PRINTF("[TaskManager::CommInterruptTask]: irq value: %02x\r\n", irq);
+    sx1280_clear_irq(0xFFFF);
+    sx1280_port_def.sx1280_fem_off();
+
+    // 1. TIMEOUT
+    if (irq & SX1280_IRQ_RX_TX_TIMEOUT) {
+      UART_PRINTF(COLOR_RED "[TaskManager::CommInterruptTask]: TIMEOUT. t: %d" COLOR_RESET "\r\n",
+                  GetCurrentTimeMs());
+      xTaskNotify(comm_task_handle, NetworkConfig::radio_timeout_irq, eSetBits);
       continue;
     }
 
+    // 2. RX
+    if (irq & SX1280_IRQ_RX_DONE) {
+      if (irq & SX1280_IRQ_CRC_ERROR)
+        UART_PRINTF(COLOR_RED "[TaskManager::CommInterruptTask]: RX has crc error" COLOR_RESET
+                              "\r\n");
+      xTaskNotify(comm_task_handle, NetworkConfig::radio_rx_irq, eSetBits);
+    }
+
+    // 3. TX
+    if (irq & SX1280_IRQ_TX_DONE) {
+      xTaskNotify(comm_task_handle, NetworkConfig::radio_tx_irq, eSetBits);
+    }
+  }
+}
+
+void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin) {
+  if (GPIO_Pin == RADIO_IRQ_Pin) {
+    UART_PRINTF("interrupt\r\n");
+    BaseType_t higherPriorityTaskWoken = pdFALSE;
+    vTaskNotifyGiveFromISR(TaskManager::comm_interrupt_task_handle, &higherPriorityTaskWoken);
+    portYIELD_FROM_ISR(higherPriorityTaskWoken);
+  } else {
+    UART_PRINTF(COLOR_RED "[TaskManager::CommInterruptTask]: UNKNOWN INTERRUPT" COLOR_RESET
+                          "\r\n");
   }
 }

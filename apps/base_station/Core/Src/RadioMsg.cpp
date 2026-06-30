@@ -12,7 +12,7 @@ volatile bool is_waiting = false;
 
 void PrepareBaseStationRadioMsg(uint8_t* msg, uint8_t msg_type, uint8_t destination_id,
                                 const std::string_view& payload) {
-  int header_len = 12;
+  uint8_t header_len = 13;
 
   // Time
   uint32_t t = GetCurrentCalibratedTimeSTM();
@@ -36,68 +36,25 @@ void PrepareBaseStationRadioMsg(uint8_t* msg, uint8_t msg_type, uint8_t destinat
 
   // Payload len
   int n = payload.size();
-  
+
   if (n > (NetworkConfig::radio_msg_payload_size - header_len)) {
     UART_PRINTF(COLOR_RED "[PrepareBaseStationRadioMsg]: TOO BIG PAYLOAD\r\n");
     n = NetworkConfig::radio_msg_payload_size - header_len;
   }
 
-  msg[10] = (static_cast<uint16_t>(n) >> 8) && 0xFF;
+  msg[10] = (static_cast<uint16_t>(n) >> 8) & 0xFF;
   msg[11] = static_cast<uint16_t>(n) & 0xFF;
 
-  // // TODO: sw crc bug
-  // for (int i = header_len; i < n; ++i) {
-  //   msg[i] = i;
-  // }
+  static uint8_t seq = 0;
+  ++seq;
+  msg[12] = seq;
+  UART_PRINTF("sent seq %d\r\n", seq);
 
   std::memcpy(&msg[header_len], payload.data(), n);
   std::memset(&msg[header_len + n], 0, NetworkConfig::radio_msg_payload_size - header_len - n);
 
   UART_PRINTF("[PrepareBaseStationRadioMsg]: T: %d. Offset: %d\r\n", t,
               device_offset[destination_id]);
-}
-
-void PrepareRobotRadioMsg(uint8_t* msg, uint8_t msg_type, const std::string& payload) {
-  int header_len = 12;
-
-  // Time
-  uint32_t t = GetCurrentTimeMs();
-  msg[0] = (t >> 24) & 0xFF;
-  msg[1] = (t >> 16) & 0xFF;
-  msg[2] = (t >> 8) & 0xFF;
-  msg[3] = (t >> 0) & 0xFF;
-
-  // Offset
-  int32_t t2_t1 = delta_t;  // device_offset[device_id];
-  msg[4] = (t2_t1 >> 24) & 0xFF;
-  msg[5] = (t2_t1 >> 16) & 0xFF;
-  msg[6] = (t2_t1 >> 8) & 0xFF;
-  msg[7] = (t2_t1 >> 0) & 0xFF;
-
-  // Type
-  msg[8] = msg_type;
-
-  // Destination id (0 for base station)
-  msg[9] = 0;
-
-  int n = payload.size();
-
-  if (n > (NetworkConfig::radio_msg_payload_size - header_len)) {
-    UART_PRINTF(COLOR_RED "[PrepareRobotRadioMsg]: TOO BIG PAYLOAD\r\n");
-    n = NetworkConfig::radio_msg_payload_size - header_len;
-  }
-
-  msg[10] = (static_cast<uint16_t>(n) >> 8) && 0xFF;
-  msg[11] = static_cast<uint16_t>(n) & 0xFF;
-
-  // for (int i = header_len; i < n; ++i) {
-  //   msg[i] = i;
-  // }
-
-  std::memcpy(&msg[header_len], payload.data(), n);
-  std::memset(&msg[header_len + n], 0, NetworkConfig::radio_msg_payload_size - header_len - n);
-
-  UART_PRINTF("[PrepareRobotRadioMsg]: T: %d\r\n", t);
 }
 
 bool SendRadioMsg(uint8_t* msg) {
@@ -108,9 +65,12 @@ bool SendRadioMsg(uint8_t* msg) {
   UART_PRINTF("t start: %d\r\n", t_start);
   if (sx1280_tx_packet(tx, NetworkConfig::radio_msg_size) == 0) {
     // Now wait for tx done irq
-    if (xSemaphoreTake(sx1280_tx_sem, pdMS_TO_TICKS(NetworkTime::robot_command_time)) !=
+    UART_PRINTF("tx wait A: %d\r\n", GetCurrentTimeMs());
+    if (xSemaphoreTake(sx1280_tx_sem, pdMS_TO_TICKS(NetworkTime::robot_command_time * 5)) !=
         pdTRUE) {  // TODO: dynamic timeout
-      UART_PRINTF("tx timeout: %d\r\n", GetCurrentTimeMs() - t_start);
+      UART_PRINTF("tx timeout B: %d\r\n", GetCurrentTimeMs());
+      sx1280_port_def.sx1280_fem_off();
+      ++radio_msg_seq_id;
       return false;
     } else {
       // int t = GetCurrentTimeMs();
@@ -130,18 +90,18 @@ bool ReceiveRadioMsg(uint8_t* msg, uint32_t timeout) {
   UART_PRINTF("[ReceiveRadioMsg]: t = %d\r\n", t);
   uint8_t rx[NetworkConfig::radio_msg_size];
   uint8_t n = 0;
-  uint8_t crc = 0;
   uint8_t rseq = 0;
 
   xSemaphoreTake(sx1280_rx_sem, 0);  // drop any stale 'give'
   is_waiting = true;
   sx1280_start_rx(timeout);
 
-  if (xSemaphoreTake(sx1280_rx_sem, pdMS_TO_TICKS(timeout)) != pdTRUE) {
+  if (xSemaphoreTake(sx1280_rx_sem, pdMS_TO_TICKS(timeout * 5)) != pdTRUE) {
     UART_PRINTF("rx timeout: %d\r\n", timeout);
     t = GetCurrentTimeMs();
     UART_PRINTF("[ReceiveRadioMsg]: after timeout... t = %d\r\n", t);
     is_waiting = false;
+    sx1280_port_def.sx1280_fem_off();
     return false;
   } else {
     t = GetCurrentTimeMs();
@@ -153,7 +113,8 @@ bool ReceiveRadioMsg(uint8_t* msg, uint32_t timeout) {
     sx1280_rx_irq = false;
 
     if (irq & SX1280_IRQ_RX_DONE) {
-      sx1280_poll_rx(rx, &n, &crc) && frame_parse(rx, &rseq, msg);
+      sx1280_port_def.sx1280_fem_off();
+      sx1280_poll_rx(rx, &n) && FrameParse(rx, &rseq, msg);
       // UART_PRINTF("sw_crc=%d type=%d dest=%d\r\n", sw_crc_ok, rx[10], rx[11]);
       return true;
     }
@@ -166,10 +127,15 @@ void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin) {
   if (GPIO_Pin == RADIO_IRQ_Pin) {
     UART_PRINTF(COLOR_GREEN "interrupt" COLOR_RESET "\r\n");
     irq = sx1280_get_irq();
+    sx1280_clear_irq(0xFFFF);
 
     if (irq & SX1280_IRQ_RX_TX_TIMEOUT) {
       sx1280_clear_irq(SX1280_IRQ_RX_TX_TIMEOUT);
       UART_PRINTF(COLOR_RED "interrupt: TIMEOUT. t: %d" COLOR_RESET "\r\n", GetCurrentTimeMs());
+      BaseType_t woken = pdFALSE;
+      xSemaphoreGiveFromISR(sx1280_rx_sem, &woken);
+      xSemaphoreGiveFromISR(sx1280_tx_sem, &woken);
+      portYIELD_FROM_ISR(woken);
       return;
     }
 

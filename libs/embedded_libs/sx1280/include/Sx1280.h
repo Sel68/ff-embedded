@@ -7,7 +7,7 @@
 
 int sx1280_wait_busy(uint32_t timeout_ms);
 void sx1280_xfer(const uint8_t* tx, uint8_t* rx, uint16_t len);
-void sx1280_cmd(uint8_t opcode, const uint8_t* params, uint8_t nparams);
+bool sx1280_cmd(uint8_t opcode, const uint8_t* params, uint8_t nparams);
 
 /* Power up, reset, wait for ready, read status (SetStandby + GetStatus) and
  * print each step over the debug console. Returns 0 on success, -1 if BUSY
@@ -42,11 +42,11 @@ uint16_t sx1280_get_irq(void);
 int sx1280_tx_packet(const uint8_t* payload, uint8_t len);
 
 /* Put the radio into continuous RX (FEM switched to RX). */
-void sx1280_start_rx(uint32_t timeout);
+bool sx1280_start_rx(uint32_t timeout);
 
 /* Non-blocking RX poll. Returns 1 if a packet was received (payload copied to
  * out, length in *outlen, *crc_ok set), 0 if nothing yet. */
-int sx1280_poll_rx(uint8_t* out, uint8_t* outlen, uint8_t* crc_ok);
+int sx1280_poll_rx(uint8_t* out, uint8_t* outlen);
 
 /* ---- Software framing + CRC (identical on both boards) ---- */
 
@@ -59,8 +59,8 @@ void frame_build(uint8_t buf[32], uint8_t seq, const uint8_t* msg);
 
 /* Parse a 32-byte frame. Returns 1 and fills *seq + msg_out (null-terminated) if
  * the CRC matches, 0 otherwise. */
-int frame_parse(const uint8_t buf[NetworkConfig::radio_msg_size], uint8_t* seq,
-                uint8_t msg_out[NetworkConfig::radio_msg_payload_size + 1]);
+int FrameParse(const uint8_t buf[NetworkConfig::radio_msg_size], uint8_t* seq,
+               uint8_t msg_out[NetworkConfig::radio_msg_payload_size + 1]);
 
 /* Wait (busy-poll) for a packet while already in RX. Returns 1 with payload in
  * out (length via outlen), or 0 once timeout_ms has elapsed. */

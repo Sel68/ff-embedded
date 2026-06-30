@@ -1,8 +1,9 @@
 #include "Sx1280Conf.h"
+#include "Uart.h"
 #include "main.h"
 #include "spi.h"
-#include "Uart.h"
 #include "stm32f4xx_hal_conf.h"
+#include "NetworkConfig.h"
 
 static void sx1280_write_pwr(bool set) {
   HAL_GPIO_WritePin(RADIO_GPIO_Port, RADIO_PWR_Pin, set ? GPIO_PIN_SET : GPIO_PIN_RESET);
@@ -23,9 +24,10 @@ static bool sx1280_read_busy(void) {
 }
 
 static void sx1280_transmit_receive(const uint8_t* tx, uint8_t* rx, uint16_t len) {
-  HAL_StatusTypeDef status = HAL_SPI_TransmitReceive(&hspi2, (uint8_t*)tx, rx, len, 100);
+  HAL_StatusTypeDef status =
+      HAL_SPI_TransmitReceive(&hspi2, tx, rx, len, NetworkTime::spi_timeout);
   if (status != HAL_OK) {
-    UART_PRINTF("[Sx1280TransmitReceive]: Failed\r\n");
+    UART_PRINTF(COLOR_RED "[Sx1280TransmitReceive]: Failed" COLOR_RESET "\r\n");
   }
 }
 

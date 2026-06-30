@@ -26,6 +26,7 @@
 #include "flashBoards.h"
 // #include "Sx1280.h"
 #include "Sx1280.h"
+#include "Timing.h"
 #include "Uart.h"
 #include "cmsis_os2.h"
 #include "gpio.h"
@@ -34,7 +35,6 @@
 #include "spi.h"
 #include "tca9539.h"
 #include "usart.h"
-#include "Timing.h"
 
 // #define FLASH_POWER_BOARD 0  // 0: Main board normal operation, 1: Main board flashes others
 
@@ -56,9 +56,9 @@ void MX_FREERTOS_Init(void);
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
 
-void HALUartTransmitFunction(const uint8_t* data, uint16_t len) {
-  HAL_UART_Transmit(&huart6, (uint8_t*)data, len, 1000);
-}
+// void HALUartTransmitFunction(const uint8_t* data, uint16_t len) {
+//   HAL_UART_Transmit(&huart6, (uint8_t*)data, len, 1000);
+// }
 
 /* USER CODE END 0 */
 
@@ -84,34 +84,29 @@ int main(void) {
   MX_UART8_Init();
   MX_USART3_UART_Init();
   HAL_Delay(1000);
+  SCB_EnableDCache();
   MX_USART6_UART_Init();
-  setvbuf(stdout, NULL, _IONBF, 0);
+  // setvbuf(stdout, NULL, _IONBF, 0);
   /* USER CODE BEGIN 2 */
 
 #ifdef FLASH_POWER_BOARD
   flash_power_board();  // This only flashes those boards which have the last bit true in their
                         // structs.
 #endif
-  /* USER CODE END 2 */
+
+  UART_PRINTF(COLOR_GREEN
+              "############################## MAIN BOARD STARTED "
+              "##############################" COLOR_RESET "\r\n");
 
   osKernelInitialize();
   MX_FREERTOS_Init();
   osKernelStart();
 
-  /* Infinite loop */
-  /* USER CODE BEGIN WHILE */
-  // int a = 0;
-  // char curmsg[29] = "PING";
-  // uint8_t seq = 0;
-  // sx1280_first_contact();
-  // sx1280_config_gfsk();
   int count = 0;
-  const char* data = "aaaaa\r\n";
-  int len = 10;
   while (1) {
     HAL_GPIO_TogglePin(GPIOE, LED1_Pin);
     UART_PRINTF("aaaaaaaaaaaaaa %d\r\n", count++);
-    HAL_Delay(10);
+    HAL_Delay(1000);
   }
   /* USER CODE END 3 */
 }

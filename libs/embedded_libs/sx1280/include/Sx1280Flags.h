@@ -42,10 +42,6 @@
 #define SX1280_GFSK_SYNCLEN_5B 0x08
 #define SX1280_GFSK_SYNCMATCH_1 0x10
 #define SX1280_GFSK_HEADER_FIXED 0x00
-#define SX1280_GFSK_PAYLOAD_LEN 255
-
-static_assert(NetworkConfig::radio_msg_size == SX1280_GFSK_PAYLOAD_LEN,
-              "radio_msg_size must equal the SX1280 GFSK fixed payload length");
 
 #define SX1280_GFSK_CRC_2B 0x20
 #define SX1280_GFSK_CRC_OFF 0x00
