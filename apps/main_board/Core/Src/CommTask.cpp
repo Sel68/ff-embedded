@@ -18,10 +18,12 @@ SemaphoreHandle_t sx1280_busy_sem;
 void TaskManager::CommTask(void* argument) {
   sx1280_busy_sem = xSemaphoreCreateBinary();
 
+  osDelay(100);
   sx1280_first_contact();
   if (sx1280_config_gfsk() != 0) {
     UART_PRINTF(COLOR_RED "[TaskManager::CommTask]: Failed GFSK config" COLOR_RESET "\r\n");
   }
+  osDelay(100);
 
   while (1) {
     sent++;
@@ -43,6 +45,8 @@ void TaskManager::CommInterruptTask(void* argument) {
     UART_PRINTF("[TaskManager::CommInterruptTask]: irq value: %02x\r\n", irq);
     sx1280_clear_irq(0xFFFF);
     sx1280_port_def.sx1280_fem_off();
+    // Already in RX?
+    UART_PRINTF("[TaskManager::CommInterruptTask]: current status: %2x\r\n", sx1280_get_mode());
 
     // 1. TIMEOUT
     if (irq & SX1280_IRQ_RX_TX_TIMEOUT) {
@@ -71,13 +75,18 @@ void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin) {
   BaseType_t higherPriorityTaskWoken = pdFALSE;
 
   if (GPIO_Pin == RADIO_IRQ_Pin) {
-    UART_PRINTF("interrupt\r\n");
+    // GPIO_PinState s = HAL_GPIO_ReadPin(RADIO_IRQ_GPIO_Port, RADIO_IRQ_Pin);
+    // UART_PRINTF("interrupt: %d\r\n", (int)s);
     vTaskNotifyGiveFromISR(TaskManager::comm_interrupt_task_handle, &higherPriorityTaskWoken);
   } else if (GPIO_Pin == RADIO_BUSY_Pin) {
+    // GPIO_PinState s = HAL_GPIO_ReadPin(RADIO_BUSY_GPIO_Port, RADIO_BUSY_Pin);
+    // UART_PRINTF("interrupt (busy): %d\r\n", (int)s);
     if (sx1280_busy_sem) {
       xSemaphoreGiveFromISR(sx1280_busy_sem, &higherPriorityTaskWoken);
     } else
       UART_PRINTF("noooooo bsy\r\n");
+    // s = HAL_GPIO_ReadPin(RADIO_BUSY_GPIO_Port, RADIO_BUSY_Pin);
+    // UART_PRINTF("interrupt (busy) leaving: %d\r\n", (int)s);
   } else {
     UART_PRINTF(COLOR_RED "[TaskManager::CommInterruptTask]: UNKNOWN INTERRUPT" COLOR_RESET
                           "\r\n");

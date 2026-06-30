@@ -83,8 +83,11 @@ int sx1280_tx_packet(const uint8_t* payload, uint8_t len) {
 
   if (sx1280_port_def.sx1280_wait_busy(2) != 0) {
     UART_PRINTF(COLOR_RED "[sx1280_tx_packet]: wait busy" COLOR_RESET "\r\n");
+    sx1280_port_def.sx1280_fem_off();
     return -1;
   }
+
+  sx1280_clear_irq(0xFFFF);
 
   /* WriteBuffer at offset 0. */
   tx[0] = SX1280_CMD_WRITE_BUFFER;
@@ -102,13 +105,13 @@ int sx1280_tx_packet(const uint8_t* payload, uint8_t len) {
   p[2] = 0x08;  // TODO: IMPORTANT. I've set this to 8ms
 
   if (sx1280_cmd(SX1280_CMD_SET_TX, p, 3)) return 0;
+  sx1280_port_def.sx1280_fem_off();
 
   return -1;
 }
 
 bool sx1280_start_rx(uint32_t timeout_ms) {
   uint8_t p[3];
-  sx1280_clear_irq(0xFFFF);
 
   if (sx1280_port_def.sx1280_wait_busy(2) == -1) {
     UART_PRINTF(COLOR_RED "[sx1280_start_rx]: wait busy" COLOR_RESET "\r\n");
@@ -116,6 +119,7 @@ bool sx1280_start_rx(uint32_t timeout_ms) {
     return false;
   }
 
+  sx1280_clear_irq(0xFFFF);
   sx1280_port_def.sx1280_fem_rx();
 
   uint16_t count;
@@ -133,6 +137,14 @@ bool sx1280_start_rx(uint32_t timeout_ms) {
   p[2] = (uint8_t)(count & 0xFF);
 
   return sx1280_cmd(SX1280_CMD_SET_RX, p, 3);
+}
+
+uint8_t sx1280_get_mode(void) {
+  uint8_t tx[2] = {SX1280_CMD_GET_STATUS, 0};
+  uint8_t rx[2];
+  if (sx1280_port_def.sx1280_wait_busy(2) != 0) return 0xFF;  // can't read -> unknown
+  sx1280_xfer(tx, rx, 2);
+  return (rx[0] >> 5) & 0x7;
 }
 
 int sx1280_poll_rx(uint8_t* out, uint8_t* outlen) {
@@ -170,7 +182,6 @@ int sx1280_poll_rx(uint8_t* out, uint8_t* outlen) {
 
 /* Poll RADIO_BUSY until it reads low, or timeout. 0 = ready, -1 = timeout. */
 
-
 /* Full-duplex blocking transfer with software CS framing. */
 void sx1280_xfer(const uint8_t* tx, uint8_t* rx, uint16_t len) {
   static int counter = 0;
@@ -205,8 +216,8 @@ bool sx1280_cmd(uint8_t opcode, const uint8_t* params, uint8_t nparams) {
 }
 
 void sx1280_write_register(uint16_t addr, const uint8_t* data, uint8_t len) {
-  uint8_t tx[3 + 255];
-  uint8_t rx[3 + 255];
+  uint8_t tx[3 + NetworkConfig::radio_msg_size];
+  uint8_t rx[3 + NetworkConfig::radio_msg_size];
 
   tx[0] = SX1280_CMD_WRITE_REGISTER;
   tx[1] = (uint8_t)((addr >> 8) & 0xFF);
@@ -222,8 +233,8 @@ void sx1280_write_register(uint16_t addr, const uint8_t* data, uint8_t len) {
 }
 
 void sx1280_read_register(uint16_t addr, uint8_t* out, uint8_t len) {
-  uint8_t tx[4 + 255] = {0};
-  uint8_t rx[4 + 255] = {0};
+  uint8_t tx[4 + NetworkConfig::radio_msg_size] = {0};
+  uint8_t rx[4 + NetworkConfig::radio_msg_size] = {0};
 
   tx[0] = SX1280_CMD_READ_REGISTER;
   tx[1] = (uint8_t)((addr >> 8) & 0xFF);

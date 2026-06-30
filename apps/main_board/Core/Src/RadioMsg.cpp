@@ -91,10 +91,19 @@ bool ReceiveRadioMsg(uint8_t* msg, uint32_t timeout) {
   uint32_t notification;
 
   UART_PRINTF("aaaa\r\n");
+  GPIO_PinState s = HAL_GPIO_ReadPin(RADIO_BUSY_GPIO_Port, RADIO_BUSY_Pin);
+  UART_PRINTF("busy peek 1: %d\r\n", (int)s);
   if (!sx1280_start_rx(timeout)) {
     UART_PRINTF(COLOR_RED "[ReceiveRadioMsg]: Couldn't Start RX" COLOR_RESET "\r\n");
+    GPIO_PinState s = HAL_GPIO_ReadPin(RADIO_BUSY_GPIO_Port, RADIO_BUSY_Pin);
+    UART_PRINTF("busy peek 2: %d\r\n", (int)s);
+    if (__HAL_GPIO_EXTI_GET_FLAG(RADIO_IRQ_Pin)) {
+      UART_PRINTF("edge latched, ISR not running\r\n");
+    }
     osDelay(1000);
     sx1280_clear_irq(0xFFFF);
+    sx1280_first_contact();  // SX_RESET pulse
+    sx1280_config_gfsk();
     return false;
   }
   UART_PRINTF("ddd\r\n");
