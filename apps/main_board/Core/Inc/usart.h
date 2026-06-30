@@ -51,6 +51,7 @@ void MX_USART1_UART_Init(void);
 void MX_USART6_UART_Init(void);
 void MX_USART2_UART_Init(void);
 void MX_USART3_UART_Init(void);
+void HALUartTransmitFunction(const uint8_t* data, uint16_t len);
 
 /* USER CODE BEGIN Prototypes */
 

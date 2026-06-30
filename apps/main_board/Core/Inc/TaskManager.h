@@ -24,8 +24,8 @@ struct TaskSize {
   static constexpr int imu_task_size_bytes = 2048;
   static constexpr int mag_task_size_bytes = 2048;
   static constexpr int fusion_task_size_bytes = 2048;
-  static constexpr int comm_task_size_bytes = 2048;
-  static constexpr int comm_interrupt_task_size_bytes = 1024;
+  static constexpr int comm_task_size_bytes = 3072;
+  static constexpr int comm_interrupt_task_size_bytes = 3072;
 };
 
 class TaskManager {

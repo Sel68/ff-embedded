@@ -1,4 +1,6 @@
 **/Debug/
 **/.metadata/
 **/build/
+**/build2/
 others
+**/.vscode/

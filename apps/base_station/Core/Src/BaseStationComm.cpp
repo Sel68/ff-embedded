@@ -132,20 +132,20 @@ void UdpComm() {
     uint16_t len = 0;
     memcpy(&len, ptr, sizeof(len));
     ptr += sizeof(len);
-    UART_PRINTF("length of robot %d: %u\r\n", i, len);
+    // UART_PRINTF("length of robot %d: %u\r\n", i, len);
     rob_cmd_ser[i] = std::string_view(reinterpret_cast<const char*>(ptr), len);
 
     if (i == 1) {
       // print in hex
-      UART_PRINTF("Robot %d command: ", i);
-      for (int j = 0; j < len; ++j) {
-        UART_PRINTF("%02X ", static_cast<uint8_t>(rob_cmd_ser[i][j]));
-      }
-      UART_PRINTF("\r\n");
+      // UART_PRINTF("Robot %d command: ", i);
+      // for (int j = 0; j < len; ++j) {
+      //   UART_PRINTF("%02X ", static_cast<uint8_t>(rob_cmd_ser[i][j]));
+      // }
+      // UART_PRINTF("\r\n");
     }
 
     ptr += len;
-    UART_PRINTF("Ptr Robot %d: %d\r\n", i, ptr);
+    // UART_PRINTF("Ptr Robot %d: %d\r\n", i, ptr);
   }
 
   // for(int i=1;i<=SystemConstants::num_robots;i++){
@@ -209,9 +209,9 @@ void GetRobotResponses() {
       uint32_t t3 = ((uint32_t)msg[0] << 24) | ((uint32_t)msg[1] << 16) | ((uint32_t)msg[2] << 8) |
                     ((uint32_t)msg[3]);
 
-      UART_PRINTF(COLOR_GREEN "[GetRobotResponses]: Response from robot %d. T3: %d" COLOR_RESET
+      UART_PRINTF(COLOR_GREEN "[GetRobotResponses]: Response from robot %d. T3: %d (t_curr %d)" COLOR_RESET
                               "\r\n",
-                  i, t3);
+                  i, t3, GetCurrentTimeMs());
       ProcessRobotResponse(msg, i);
     } else {
       UART_PRINTF(COLOR_RED "[GetRobotResponses]: FAILED RESPONSE OF ROBOT %d. t = %d" COLOR_RESET

@@ -35,5 +35,8 @@ void TaskManager::CommTask(void* argument) {
     HAL_GPIO_TogglePin(LED_GPIO_Port, LED_Pin);
 
     RunBaseStationScheduler();
+
+    UBaseType_t wordsRemaining = uxTaskGetStackHighWaterMark(nullptr);
+    UART_PRINTF("Stack remaining: %lu words\r\n", wordsRemaining);
   }
 }

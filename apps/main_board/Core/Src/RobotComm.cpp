@@ -13,11 +13,15 @@ uint32_t robot_next_cycle_time = 0;
 uint32_t robot_current_cycle_time = 0;
 int32_t delta_t = 0;
 int32_t offset = 0;
-
-int receive_offset;
+int received = 0;
+int receive_offset = 10;
+;
 
 void RunRobotScheduler() {
   if (!robot_time_synchronized) {
+    UART_PRINTF(
+        "\r\n\r\n\r\n############################# REGISTRATION START "
+        "###########################\r\n");
     bool robot_registered = AttemptRegistration();
 
     if (robot_registered)
@@ -28,6 +32,8 @@ void RunRobotScheduler() {
       UART_PRINTF(COLOR_RED "[RunRobotScheduler]: Failed to register the robot" COLOR_RESET
                             "\r\n");
 
+    UART_PRINTF(
+        "############################# REGISTRATION FINISH ###########################\r\n");
     return;
   }
 
@@ -43,9 +49,11 @@ void RunRobotScheduler() {
     // robot_current_cycle_time = ToDeviceTime(robot_current_cycle_time, offset);
     // UART_PRINTF("new cycle time is : %d. host: %d\r\n", robot_current_cycle_time, t);
     osDelayUntil(robot_current_cycle_time - receive_offset);
-    UART_PRINTF(COLOR_BLUE "\r\n[RunRobotScheduler]: [t: %d, t_host: %d]\r\n",
+    UART_PRINTF(COLOR_BLUE
+                "\r\n############################################## [RunRobotScheduler]: [t: %d, "
+                "t_host: %d, t_curr: %d]\r\n",
                 robot_current_cycle_time - receive_offset,
-                ToHostTime(robot_current_cycle_time - receive_offset, offset));
+                ToHostTime(robot_current_cycle_time - receive_offset, offset), GetCurrentTimeMs());
   }
 
   // 1. Receive beacon
@@ -57,9 +65,10 @@ void RunRobotScheduler() {
   osDelayUntil(t);
 
   {
-    UART_PRINTF(COLOR_BLUE "[RunRobotScheduler]: ROBOT COMMANDS [t: %d, t_host: %d]" COLOR_RESET
-                           "\r\n",
-                t, ToHostTime(t, offset));
+    UART_PRINTF(COLOR_BLUE
+                "[RunRobotScheduler]: ROBOT COMMANDS [t: %d, t_host: %d, t_curr: %d]" COLOR_RESET
+                "\r\n",
+                t, ToHostTime(t, offset), GetCurrentTimeMs());
   }
 
   // 3. Robot commands
@@ -70,9 +79,10 @@ void RunRobotScheduler() {
   osDelayUntil(t);
 
   {
-    UART_PRINTF(COLOR_BLUE "[RunRobotScheduler]: ROBOT RESPONSES [t: %d, t_host: %d]" COLOR_RESET
-                           "\r\n",
-                t, ToHostTime(t, offset));
+    UART_PRINTF(COLOR_BLUE
+                "[RunRobotScheduler]: ROBOT RESPONSES [t: %d, t_host: %d, t_curr: %d]" COLOR_RESET
+                "\r\n",
+                t, ToHostTime(t, offset), GetCurrentTimeMs());
   }
 
   // 5. Robot response
@@ -81,9 +91,11 @@ void RunRobotScheduler() {
 
 bool ReceiveRobotCommand(uint32_t timeout) {
   uint8_t msg[NetworkConfig::radio_msg_payload_size + 1];
-  uint32_t end_time = GetCurrentTimeMs() + timeout;
+  uint32_t end_time = GetCurrentTimeMs() + timeout + receive_offset;
   while (GetCurrentTimeMs() < end_time) {
+    UART_PRINTF("[ReceiveRobotCommand]: Time remaining is: %d\r\n", end_time - GetCurrentTimeMs());
     if (ReceiveRadioMsg(msg, end_time - GetCurrentTimeMs())) {
+      UART_PRINTF("seq id: %d\r\n", msg[12]);
       if (msg[8] != (uint8_t)RadioMsgType::COMMAND) {
         UART_PRINTF("other msg. type: %d, dest: %d. ignore\r\n", msg[8], msg[9]);
         continue;
@@ -99,10 +111,11 @@ bool ReceiveRobotCommand(uint32_t timeout) {
       offset = (static_cast<int32_t>(msg[4]) << 24) | (static_cast<int32_t>(msg[5]) << 16) |
                (static_cast<int32_t>(msg[6]) << 8) | (static_cast<int32_t>(msg[7]));
 
-      uint16_t payload_len = (static_cast<uint16_t>(msg[10]) << 8) | static_cast<uint16_t>(msg[11]);
+      uint16_t payload_len =
+          (static_cast<uint16_t>(msg[10]) << 8) | static_cast<uint16_t>(msg[11]);
 
-      std::string_view rob_i(reinterpret_cast<const char*>(&msg[12]), payload_len);
-            
+      std::string_view rob_i(reinterpret_cast<const char*>(&msg[13]), payload_len);
+
       RobotCommandMsg rob_cmd;
       if (!DeserializeRobotCommandMsg(rob_i, rob_cmd)) {
         UART_PRINTF("[RobotComm:UdpComm]: Failed to deserialize robot command message\r\n");
@@ -111,8 +124,6 @@ bool ReceiveRobotCommand(uint32_t timeout) {
           "[RobotComm:UdpComm]: Deserialized robot command message for robot %d: vx=%0.3f, "
           "vy=%0.3f, omega=%0.3f\r\n",
           rob_cmd.id, rob_cmd.vx, rob_cmd.vy, rob_cmd.w);
-
-          
 
       // offset *= -1;
       // SetTimeOffset(offset);
@@ -128,7 +139,8 @@ bool ReceiveRobotCommand(uint32_t timeout) {
       UART_PRINTF(COLOR_GREEN "[ReceiveRobotCommand]: T1 = %d. Offset: %d. offset: %d" COLOR_RESET
                               "\r\n",
                   t1, offset, GetTimeOffset());
-
+      received++;
+      UART_PRINTF("[ReceiveRobotCommand]: received packets: %d\r\n", received);
       // Now sync the time
       if (!robot_time_synchronized) {
         int t = GetCurrentCalibratedTimeSTM();
@@ -145,6 +157,7 @@ bool ReceiveRobotCommand(uint32_t timeout) {
   }
   UART_PRINTF(COLOR_RED "[ReceiveRobotCommand]: FAILED. t: %d" COLOR_RESET "\r\n",
               GetCurrentTimeMs());
+  sx1280_get_status();
   robot_time_synchronized = false;
   return false;
 }
@@ -160,6 +173,7 @@ bool SendRobotResponse() {
 
   UART_PRINTF(COLOR_RED "[SendRobotResponse]: FAILED TRANSMISSION TO BASE STATION" COLOR_RESET
                         "\r\n");
+  sx1280_get_status();
 
   return false;
 }
@@ -171,8 +185,9 @@ bool ReceiveBeacon(uint32_t timeout) {
 
   while (GetCurrentTimeMs() < end_time) {
     int time_remaining = end_time - GetCurrentTimeMs();
-    // UART_PRINTF("[ReceiveBeacon]: Time remaining is: %d\r\n", time_remaining);
+    UART_PRINTF("[ReceiveBeacon]: Time remaining is: %d\r\n", time_remaining);
     if (ReceiveRadioMsg(msg, time_remaining)) {
+      UART_PRINTF("Becon seq id: %d\r\n", msg[12]);
       if (msg[8] != 0) {
         UART_PRINTF("[ReceiveBeacon]: Other msg. Ignore\r\n");
         continue;
@@ -190,6 +205,7 @@ bool ReceiveBeacon(uint32_t timeout) {
   }
 
   UART_PRINTF(COLOR_RED "[ReceivedBeacon]: FAILED" COLOR_RESET "\r\n");
+  sx1280_get_status();
   return false;
 }
 
@@ -203,11 +219,10 @@ bool AttemptRegistration() {
   osDelayUntil(t);
 
   {
-    UART_PRINTF(
-        COLOR_YELLOW
-        "\r\n\r\n[AttemptRegistration]: NEW CYCLE. BEACON [t: %d, t_host: TODO]" COLOR_RESET
-        "\r\n",
-        t);
+    UART_PRINTF(COLOR_YELLOW
+                "[AttemptRegistration]: NEW CYCLE. BEACON [t: %d, t_host: TODO]" COLOR_RESET
+                "\r\n",
+                t);
   }
 
   // 2. Receive Beacon

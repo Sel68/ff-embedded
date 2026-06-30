@@ -68,6 +68,7 @@ target_link_libraries(${CMAKE_PROJECT_NAME}
     cfg_lib
     mag_lib
     msg_lib
+    sx1280_lib
     # Add user defined libraries
 )
 
