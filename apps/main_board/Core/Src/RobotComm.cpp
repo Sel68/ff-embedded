@@ -20,8 +20,8 @@ int receive_offset = 10;
 void RunRobotScheduler() {
   if (!robot_time_synchronized) {
     UART_PRINTF(
-        "\r\n\r\n\r\n############################# REGISTRATION START "
-        "###########################\r\n");
+        "\r\n\r\n\r\n################## REGISTRATION START "
+        "###################\r\n");
     bool robot_registered = AttemptRegistration();
 
     if (robot_registered)
@@ -50,8 +50,8 @@ void RunRobotScheduler() {
     // UART_PRINTF("new cycle time is : %d. host: %d\r\n", robot_current_cycle_time, t);
     osDelayUntil(robot_current_cycle_time - receive_offset);
     UART_PRINTF(COLOR_BLUE
-                "\r\n############################################## [RunRobotScheduler]: [t: %d, "
-                "t_host: %d, t_curr: %d]\r\n",
+                "\r\n\r\n\r\n\r\n######### [RunRobotScheduler]: [t: %d, "
+                "t_host: %d, t_curr: %d] #########\r\n",
                 robot_current_cycle_time - receive_offset,
                 ToHostTime(robot_current_cycle_time - receive_offset, offset), GetCurrentTimeMs());
   }
@@ -93,9 +93,10 @@ bool ReceiveRobotCommand(uint32_t timeout) {
   uint8_t msg[NetworkConfig::radio_msg_payload_size + 1];
   uint32_t end_time = GetCurrentTimeMs() + timeout + receive_offset;
   while (GetCurrentTimeMs() < end_time) {
-    UART_PRINTF("[ReceiveRobotCommand]: Time remaining is: %d\r\n", end_time - GetCurrentTimeMs());
+    // UART_PRINTF("[ReceiveRobotCommand]: Time remaining is: %d\r\n", end_time -
+    // GetCurrentTimeMs());
     if (ReceiveRadioMsg(msg, end_time - GetCurrentTimeMs())) {
-      UART_PRINTF("seq id: %d\r\n", msg[12]);
+      // UART_PRINTF("seq id: %d\r\n", msg[12]);
       if (msg[8] != (uint8_t)RadioMsgType::COMMAND) {
         UART_PRINTF("other msg. type: %d, dest: %d. ignore\r\n", msg[8], msg[9]);
         continue;
@@ -121,7 +122,7 @@ bool ReceiveRobotCommand(uint32_t timeout) {
         UART_PRINTF("[RobotComm:UdpComm]: Failed to deserialize robot command message\r\n");
       }
       UART_PRINTF(
-          "[RobotComm:UdpComm]: Deserialized robot command message for robot %d: vx=%0.3f, "
+          "[RobotComm:UdpComm]: Deserialized. Robot %d: vx=%0.3f, "
           "vy=%0.3f, omega=%0.3f\r\n",
           rob_cmd.id, rob_cmd.vx, rob_cmd.vy, rob_cmd.w);
 
@@ -185,9 +186,9 @@ bool ReceiveBeacon(uint32_t timeout) {
 
   while (GetCurrentTimeMs() < end_time) {
     int time_remaining = end_time - GetCurrentTimeMs();
-    UART_PRINTF("[ReceiveBeacon]: Time remaining is: %d\r\n", time_remaining);
+    // UART_PRINTF("[ReceiveBeacon]: Time remaining is: %d\r\n", time_remaining);
     if (ReceiveRadioMsg(msg, time_remaining)) {
-      UART_PRINTF("Becon seq id: %d\r\n", msg[12]);
+      // UART_PRINTF("Becon seq id: %d\r\n", msg[12]);
       if (msg[8] != 0) {
         UART_PRINTF("[ReceiveBeacon]: Other msg. Ignore\r\n");
         continue;

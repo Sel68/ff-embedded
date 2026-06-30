@@ -99,20 +99,19 @@ bool ReceiveRobotCommand(uint32_t timeout) {
       offset = (static_cast<int32_t>(msg[4]) << 24) | (static_cast<int32_t>(msg[5]) << 16) |
                (static_cast<int32_t>(msg[6]) << 8) | (static_cast<int32_t>(msg[7]));
 
-      uint16_t payload_len = (static_cast<uint16_t>(msg[10]) << 8) | static_cast<uint16_t>(msg[11]);
+      uint16_t payload_len =
+          (static_cast<uint16_t>(msg[10]) << 8) | static_cast<uint16_t>(msg[11]);
 
       std::string_view rob_i(reinterpret_cast<const char*>(&msg[12]), payload_len);
-            
+
       RobotCommandMsg rob_cmd;
       if (!DeserializeRobotCommandMsg(rob_i, rob_cmd)) {
         UART_PRINTF("[RobotComm:UdpComm]: Failed to deserialize robot command message\r\n");
       }
       UART_PRINTF(
-          "[RobotComm:UdpComm]: Deserialized robot command message for robot %d: vx=%0.3f, "
+          "[RobotComm:UdpComm]: Deserialized. Robot %d: vx=%0.3f, "
           "vy=%0.3f, omega=%0.3f\r\n",
           rob_cmd.id, rob_cmd.vx, rob_cmd.vy, rob_cmd.w);
-
-          
 
       // offset *= -1;
       // SetTimeOffset(offset);

@@ -30,14 +30,16 @@ extern DMA_HandleTypeDef hdma_usart2_rx;
 extern DMA_HandleTypeDef hdma_usart2_tx;
 
 /* USER CODE BEGIN EV */
-void EXTI15_10_IRQHandler(void) { HAL_GPIO_EXTI_IRQHandler(RADIO_IRQ_Pin); }
+void EXTI15_10_IRQHandler(void) {
+  HAL_GPIO_EXTI_IRQHandler(RADIO_IRQ_Pin);
+  HAL_GPIO_EXTI_IRQHandler(RADIO_BUSY_Pin);
+}
 
 void DMA1_Stream5_IRQHandler(void) { HAL_DMA_IRQHandler(&hdma_usart2_rx); }
 void DMA1_Stream6_IRQHandler(void) { HAL_DMA_IRQHandler(&hdma_usart2_tx); }
 void USART2_IRQHandler(void) { HAL_UART_IRQHandler(&huart2); }
 
 /* USER CODE END EV */
-
 /******************************************************************************/
 /*           Cortex-M4 Processor Interruption and Exception Handlers          */
 /******************************************************************************/

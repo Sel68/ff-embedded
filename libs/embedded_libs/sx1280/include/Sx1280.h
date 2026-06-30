@@ -5,7 +5,6 @@
 
 #include "Sx1280Flags.h"
 
-int sx1280_wait_busy(uint32_t timeout_ms);
 void sx1280_xfer(const uint8_t* tx, uint8_t* rx, uint16_t len);
 bool sx1280_cmd(uint8_t opcode, const uint8_t* params, uint8_t nparams);
 
@@ -30,6 +29,8 @@ int sx1280_config_gfsk(void);
 /* Lightweight re-verify (read-only): reads the sync word + GetStatus and prints
  * a single-line summary. Does NOT re-configure the radio. */
 void sx1280_print_config_check(void);
+
+uint8_t sx1280_get_mode(void);
 
 /* Clear the IRQ status bits in mask (mask=0xFFFF clears all). */
 void sx1280_clear_irq(uint16_t mask);
