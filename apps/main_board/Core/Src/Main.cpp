@@ -1,22 +1,3 @@
-/* USER CODE BEGIN Header */
-/**
- ******************************************************************************
- * @file           : main.c
- * @brief          : Main program body
- ******************************************************************************
- * @attention
- *
- * Copyright (c) 2026 STMicroelectronics.
- * All rights reserved.
- *
- * This software is licensed under terms that can be found in the LICENSE file
- * in the root directory of this software component.
- * If no LICENSE file comes with this software, it is provided AS-IS.
- *
- ******************************************************************************
- */
-/* USER CODE END Header */
-/* Includes ------------------------------------------------------------------*/
 #include "main.h"
 
 #include <stdio.h>
@@ -24,7 +5,6 @@
 
 #include "FreeRTOS.h"
 #include "flashBoards.h"
-// #include "Sx1280.h"
 #include "Sx1280.h"
 #include "Timing.h"
 #include "Uart.h"
@@ -35,41 +15,31 @@
 #include "spi.h"
 #include "tca9539.h"
 #include "usart.h"
+#include "dma.h"
+#include "UartDMA.h"
 
 // #define FLASH_POWER_BOARD 0  // 0: Main board normal operation, 1: Main board flashes others
 
 #if (FLASH_POWER_BOARD == 0)
-unsigned char motor_controller_bin[] = {};
-unsigned int motor_controller_bin_len = 0;
-unsigned char ir_controller_bin[] = {};
-unsigned int ir_controller_bin_len = 0;
+    unsigned char motor_controller_bin[] = {};
+    unsigned int motor_controller_bin_len = 0;
+    unsigned char ir_controller_bin[] = {};
+    unsigned int ir_controller_bin_len = 0;
 #endif
 
-/* Private function prototypes -----------------------------------------------*/
 void SystemClock_Config(void);
 static void MPU_Config(void);
 void MX_FREERTOS_Init(void);
-/* USER CODE BEGIN PFP */
 
-/* USER CODE END PFP */
 
-/* Private user code ---------------------------------------------------------*/
-/* USER CODE BEGIN 0 */
-
-// void HALUartTransmitFunction(const uint8_t* data, uint16_t len) {
-//   HAL_UART_Transmit(&huart6, (uint8_t*)data, len, 1000);
-// }
-
-/* USER CODE END 0 */
-
-/**
- * @brief  The application entry point.
- * @retval int
- */
 int main(void) {
   RegisterClock(osKernelGetTickCount);
-  RegisterUartTransmitFunction(HALUartTransmitFunction);
   MPU_Config();
+
+  // Cache
+  SCB_EnableICache(); 
+  SCB_EnableDCache();
+
   HAL_Init();
   SystemClock_Config();
   MX_GPIO_Init();
@@ -84,37 +54,30 @@ int main(void) {
   MX_UART8_Init();
   MX_USART3_UART_Init();
   HAL_Delay(1000);
-  SCB_EnableDCache();
+  MX_DMA_Init();
   MX_USART6_UART_Init();
-  // setvbuf(stdout, NULL, _IONBF, 0);
-  /* USER CODE BEGIN 2 */
 
 #ifdef FLASH_POWER_BOARD
   flash_power_board();  // This only flashes those boards which have the last bit true in their
                         // structs.
 #endif
 
-  UART_PRINTF(COLOR_GREEN
-              "############################## MAIN BOARD STARTED "
-              "##############################" COLOR_RESET "\r\n");
+//   UART_PRINTF(COLOR_GREEN
+//               "############################## MAIN BOARD STARTED "
+//               "##############################" COLOR_RESET "\r\n");
 
   osKernelInitialize();
   MX_FREERTOS_Init();
+
+  RegisterUartTransmitFunction(UART_TX_Send);
+
   osKernelStart();
 
-  int count = 0;
+  // --- Scheduler has taken control, we'll never reach here
   while (1) {
-    HAL_GPIO_TogglePin(GPIOE, LED1_Pin);
-    UART_PRINTF("aaaaaaaaaaaaaa %d\r\n", count++);
-    HAL_Delay(1000);
   }
-  /* USER CODE END 3 */
 }
 
-/**
- * @brief System Clock Configuration
- * @retval None
- */
 void SystemClock_Config(void) {
   RCC_OscInitTypeDef RCC_OscInitStruct = {0};
   RCC_ClkInitTypeDef RCC_ClkInitStruct = {0};
@@ -167,9 +130,6 @@ void SystemClock_Config(void) {
   }
 }
 
-/* USER CODE BEGIN 4 */
-
-/* USER CODE END 4 */
 
 /* MPU Configuration */
 
@@ -178,6 +138,8 @@ void MPU_Config(void) {
 
   /* Disables the MPU */
   HAL_MPU_Disable();
+
+  // TODO: Study this
 
   /** Initializes and configures the Region and the memory to be protected
    */
@@ -192,6 +154,16 @@ void MPU_Config(void) {
   MPU_InitStruct.IsShareable = MPU_ACCESS_SHAREABLE;
   MPU_InitStruct.IsCacheable = MPU_ACCESS_NOT_CACHEABLE;
   MPU_InitStruct.IsBufferable = MPU_ACCESS_NOT_BUFFERABLE;
+
+  HAL_MPU_ConfigRegion(&MPU_InitStruct);
+  /* Enables the MPU */
+  /** Initializes and configures the Region and the memory to be protected
+  */
+  MPU_InitStruct.Number = MPU_REGION_NUMBER1;
+  MPU_InitStruct.BaseAddress = 0x30000000;
+  MPU_InitStruct.Size = MPU_REGION_SIZE_128B;
+  MPU_InitStruct.SubRegionDisable = 0x0;
+  MPU_InitStruct.AccessPermission = MPU_REGION_FULL_ACCESS;
 
   HAL_MPU_ConfigRegion(&MPU_InitStruct);
   /* Enables the MPU */
