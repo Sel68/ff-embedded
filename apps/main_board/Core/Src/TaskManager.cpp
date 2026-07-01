@@ -1,9 +1,12 @@
 #include "TaskManager.h"
+#include "usart.h"
+#include "UartDMA.h"
 
 TaskHandle_t TaskManager::sensor_task_handle = nullptr;
 TaskHandle_t TaskManager::position_task_handle = nullptr;
 TaskHandle_t TaskManager::comm_task_handle = nullptr;
 TaskHandle_t TaskManager::comm_interrupt_task_handle = nullptr;
+TaskHandle_t TaskManager::uart_task_handle = nullptr;
 
 TaskManager::TaskManager() {}
 
@@ -57,8 +60,20 @@ void TaskManager::CreateCommTask() {
   }
 }
 
+void TaskManager::CreateUartTask() {
+  // NOTE: Task size is taken in words
+  UART_TX_Init(&huart6);
+  BaseType_t comm_task_status =
+      xTaskCreate(UART_TX_Task, "UartTXTask", TaskSize::uart_task_bytes, NULL,
+                  tskIDLE_PRIORITY + 3, &uart_task_handle);
+  if (comm_task_status != pdPASS) {
+    UART_PRINT("[stm::TaskManager::CreateUartTask]: Failed to create uart task\r\n");
+  }
+}
+
 TaskManager::~TaskManager() {
   TaskManager::sensor_task_handle = nullptr;
   TaskManager::position_task_handle = nullptr;
   TaskManager::comm_task_handle = nullptr;
+  TaskManager::uart_task_handle= nullptr;
 }
