@@ -15,7 +15,7 @@ std::array<std::string_view, SystemConstants::num_robots + 1> rob_cmd_ser;
 void RunBaseStationScheduler() {
   if (!time_synchronized) {
     int a = NetworkTime::network_cycle_time;
-    int b = GetCurrentTimeUs();
+    int b = GetCurrentTimeMs();
     // TODO: Make it start from proper next 1000th step
     current_cycle_time = b + (a - (b % a));
     time_synchronized = true;

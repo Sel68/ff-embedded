@@ -15,6 +15,18 @@ SemaphoreHandle_t sx1280_busy_sem;
 
 void UDPInit() { socket(0, Sn_MR_UDP, NetworkConfig::base_station_port, 0); }
 
+void RunDummyScheduler() {
+  int wait = 100;
+  static uint32_t t_last = GetUs();
+  uint32_t t_now = GetUs();
+  int gap = (t_now - t_last) - (wait);
+  t_last = t_now;
+  UART_PRINTF("[RunDummyScheduler]: Cycle t_us = %d, gap = %d, t_ms %d\r\n", t_now, gap,
+              GetCurrentTimeMs());
+  WaitUs(wait);
+  // osDelay(1000);
+}
+
 void TaskManager::CommTask(void* argument) {
   if (device_id == 0) {
     UDPInit();
@@ -31,12 +43,13 @@ void TaskManager::CommTask(void* argument) {
 
   while (1) {
     /******************** BASE STATION COMMS *************/
-    HAL_GPIO_TogglePin(LED_GPIO_Port, LED_Pin);
+    // HAL_GPIO_TogglePin(LED_GPIO_Port, LED_Pin);
 
-    RunBaseStationScheduler();
+    // RunBaseStationScheduler();
+    RunDummyScheduler();
 
-    UBaseType_t wordsRemaining = uxTaskGetStackHighWaterMark(nullptr);
-    UART_PRINTF("Stack remaining: %lu words\r\n", wordsRemaining);
+    // UBaseType_t wordsRemaining = uxTaskGetStackHighWaterMark(nullptr);
+    // UART_PRINTF("Stack remaining: %lu words\r\n", wordsRemaining);
   }
 }
 

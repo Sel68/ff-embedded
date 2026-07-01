@@ -1,7 +1,7 @@
+#include "main.h"
+
 #include <stdbool.h>
 #include <stdint.h>
-
-#include "main.h"
 
 #include "FreeRTOS.h"
 #include "Sx1280Port.h"
@@ -10,19 +10,72 @@
 #include "cmsis_os.h"
 #include "gpio.h"
 #include "spi.h"
+#include "tim.h"
 #include "w5500_port.h"
 
 void SystemClock_Config(void);
 void MX_FREERTOS_Init(void);
 
+void MicrosTimerInit(void) {
+  __HAL_RCC_TIM5_CLK_ENABLE();
+  TIM5->PSC = 83;  // 84 MHz / 84 = 1 MHz
+  TIM5->ARR = 0xFFFFFFFF;
+  TIM5->EGR = TIM_EGR_UG;
+  TIM5->CNT = 0;
+  TIM5->CR1 = TIM_CR1_CEN;
+}
 
+uint32_t GetUs(void) { return TIM5->CNT; }
+static volatile TaskHandle_t s_waitingTask = NULL;
+
+// Block the calling task for `us` microseconds (yields the CPU).
+// Returns true if the timeout elapsed. For µs-scale precision.
+bool WaitUs(uint32_t us) {
+  if (us == 0) return true;
+  s_waitingTask = xTaskGetCurrentTaskHandle();
+  ulTaskNotifyValueClear(NULL, 0xFFFFFFFF);
+
+  __HAL_TIM_SET_AUTORELOAD(&htim2, us);
+  __HAL_TIM_SET_COUNTER(&htim2, 0);
+  HAL_TIM_Base_Start_IT(&htim2);  // OPM makes it one-shot; HAL enables UIE + clears flags
+
+  // UART_PRINTF("he1y\r\n");
+  uint32_t n = ulTaskNotifyTake(pdTRUE, portMAX_DELAY);
+  // UART_PRINTF("hey\r\n");
+  if (n == 0) {
+    HAL_TIM_Base_Stop_IT(&htim2);
+    s_waitingTask = NULL;
+    return false;
+  }
+  return true;
+}
+
+// void TIM2_IRQHandler(void) {
+//   HAL_GPIO_TogglePin(LED_GPIO_Port, LED_Pin);
+//   // UART_PRINTF("in tim\r\n");
+//   if (TIM2->SR & TIM_SR_UIF) {
+//     TIM2->SR = ~TIM_SR_UIF;  // clear flag
+//     BaseType_t hpw = pdFALSE;
+//     if (s_waitingTask) {
+//       vTaskNotifyGiveFromISR(s_waitingTask, &hpw);
+//       s_waitingTask = NULL;
+//     }
+//     portYIELD_FROM_ISR(hpw);
+//   }
+// }
+
+// inline void DelayMicros(uint32_t us) {
+//   uint32_t t0 = GetUs();
+//   while ((GetUs() - t0) < us) {
+//     // UART_PRINTF("curr: %d\r\n", GetUs());
+//   }  // unsigned sub handles wraparound
+// }
 
 bool enabled_rtos = false;
 
 int main(void) {
   RegisterClock(osKernelGetTickCount);
   RegisterUartTransmitFunction(HALUartTransmitFunction);
- 
   HAL_Init();
 
   SystemClock_Config();
@@ -31,22 +84,28 @@ int main(void) {
   MX_USART2_UART_Init();
   MX_SPI1_Init();
   MX_SPI2_Init();
-
+  MX_TIM2_Init();
+ 
   if (!W5500_init(&w5500_port_def)) {
     UART_PRINT("[BaseStation::Main]: Error initializing w5500\r\n");
     Error_Handler();
   }
 
   enabled_rtos = true;
+  MicrosTimerInit();
 
   osKernelInitialize();
   MX_FREERTOS_Init();
   osKernelStart();
 
   int count = 0;
+  uint32_t t_curr = 0;
 
   while (1) {
-    UART_PRINTF("[Main]: %d\r\n", ++count);
+    t_curr = GetUs();
+    UART_PRINTF("[Main]: %d, %d\r\n", ++count, t_curr);
+
+    // DelayMicros(1000 * 1000);
     // HAL_GPIO_TogglePin(LED_GPIO_Port, LED_Pin);
 
     // HAL_Delay(1);
@@ -94,6 +153,13 @@ void SystemClock_Config(void) {
 void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef* htim) {
   if (htim->Instance == TIM6) {
     HAL_IncTick();
+  } else if (htim->Instance == TIM2) {
+    // UART_PRINTF("fdsfd\r\n");
+    BaseType_t hpw = pdFALSE;
+    TaskHandle_t t = s_waitingTask;
+    s_waitingTask = NULL;
+    if (t) vTaskNotifyGiveFromISR(t, &hpw);
+    portYIELD_FROM_ISR(hpw);
   }
 }
 
