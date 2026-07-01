@@ -99,7 +99,7 @@ bool ReceiveRadioMsg(uint8_t* msg, uint32_t timeout) {
 
   if (!sx1280_start_rx(timeout)) {
     UART_PRINTF(COLOR_RED "[ReceiveRadioMsg]: Couldn't Start RX" COLOR_RESET "\r\n");
-    osDelay(1000);
+    osDelay(pdMS_TO_TICKS(1000));
     sx1280_clear_irq(0xFFFF);
     return false;
   }

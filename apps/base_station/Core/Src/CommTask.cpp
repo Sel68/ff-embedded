@@ -22,12 +22,12 @@ void TaskManager::CommTask(void* argument) {
 
   sx1280_busy_sem = xSemaphoreCreateBinary();
 
-  osDelay(10);
+  osDelay(pdMS_TO_TICKS(10));
   sx1280_first_contact();
   if (sx1280_config_gfsk() != 0) {
     UART_PRINTF(COLOR_RED "[TaskManager::CommTask]: Failed GFSK config");
   }
-  osDelay(10);
+  osDelay(pdMS_TO_TICKS(10));
 
   while (1) {
     /******************** BASE STATION COMMS *************/

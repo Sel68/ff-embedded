@@ -55,6 +55,9 @@ extern uint32_t SystemCoreClock;
 #define CMSIS_device_header "stm32h7xx.h"
 #endif /* CMSIS_device_header */
 
+// TODO: give it cfg_lib somehow
+// #include "NetworkConfig.h"
+
 #define configENABLE_FPU                         0
 #define configENABLE_MPU                         0
 
@@ -64,7 +67,7 @@ extern uint32_t SystemCoreClock;
 #define configUSE_IDLE_HOOK                      0
 #define configUSE_TICK_HOOK                      0
 #define configCPU_CLOCK_HZ                       ( SystemCoreClock )
-#define configTICK_RATE_HZ                       ((TickType_t)1000)
+#define configTICK_RATE_HZ                       ((TickType_t)(1000 * 4))
 #define configMAX_PRIORITIES                     ( 56 )
 #define configUSE_SB_COMPLETED_CALLBACK          ( 0 )
 #define configUSE_MINI_LIST_ITEM                ( 1 )

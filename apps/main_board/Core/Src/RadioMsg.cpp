@@ -105,7 +105,7 @@ bool ReceiveRadioMsg(uint8_t* msg, uint32_t timeout) {
     sx1280_config_gfsk();
     return false;
   }
-  // UART_PRINTF("ddd\r\n");
+
   xTaskNotifyWait(0,           // Don't clear bits on entry
                   UINT32_MAX,  // Clear all bits on exit
                   &notification, portMAX_DELAY);

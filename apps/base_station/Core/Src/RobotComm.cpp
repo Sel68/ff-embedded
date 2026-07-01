@@ -14,8 +14,6 @@ uint32_t robot_current_cycle_time = 0;
 int32_t delta_t = 0;
 int32_t offset = 0;
 
-extern int receive_offset;
-
 void RunRobotScheduler() {
   if (!robot_time_synchronized) {
     bool robot_registered = AttemptRegistration();
@@ -42,19 +40,20 @@ void RunRobotScheduler() {
     // t = robot_current_cycle_time;
     // robot_current_cycle_time = ToDeviceTime(robot_current_cycle_time, offset);
     // UART_PRINTF("new cycle time is : %d. host: %d\r\n", robot_current_cycle_time, t);
-    osDelayUntil(robot_current_cycle_time - receive_offset);
+    uint32_t t_wait = robot_current_cycle_time - NetworkTime::receive_offset;
+    osDelayUntil(pdMS_TO_TICKS(t_wait));
     UART_PRINTF(COLOR_BLUE "\r\n[RunRobotScheduler]: [t: %d, t_host: %d]\r\n",
-                robot_current_cycle_time - receive_offset,
-                ToHostTime(robot_current_cycle_time - receive_offset, offset));
+                robot_current_cycle_time - NetworkTime::receive_offset,
+                ToHostTime(robot_current_cycle_time - NetworkTime::receive_offset, offset));
   }
 
   // 1. Receive beacon
-  ReceiveBeacon(NetworkTime::beacon_time + receive_offset);
+  ReceiveBeacon(NetworkTime::beacon_time + NetworkTime::receive_offset);
 
   // 2. Wait until the next step
-  uint32_t t =
-      NetworkTime::GetRobotCommandStartTime(robot_current_cycle_time, device_id) - receive_offset;
-  osDelayUntil(t);
+  uint32_t t = NetworkTime::GetRobotCommandStartTime(robot_current_cycle_time, device_id) -
+               NetworkTime::receive_offset;
+  osDelayUntil(pdMS_TO_TICKS(t));
 
   {
     UART_PRINTF(COLOR_BLUE "[RunRobotScheduler]: ROBOT COMMANDS [t: %d, t_host: %d]" COLOR_RESET
@@ -67,7 +66,7 @@ void RunRobotScheduler() {
 
   // 4. Wait until the next step
   t = NetworkTime::GetRobotResponseStartTime(robot_current_cycle_time, device_id);
-  osDelayUntil(t);
+  osDelayUntil(pdMS_TO_TICKS(t));
 
   {
     UART_PRINTF(COLOR_BLUE "[RunRobotScheduler]: ROBOT RESPONSES [t: %d, t_host: %d]" COLOR_RESET
@@ -199,7 +198,7 @@ bool AttemptRegistration() {
   uint32_t t = robot_current_cycle_time;
 
   // 1. Wait until the current cycle time
-  osDelayUntil(t);
+  osDelayUntil(pdMS_TO_TICKS(t));
 
   {
     UART_PRINTF(
@@ -218,7 +217,7 @@ bool AttemptRegistration() {
   robot_current_cycle_time = GetCurrentTimeMs() + 10;  // - 10; // TODO: -5 works fine!
   // UART_PRINTF("predicted new cycle time start: %d\r\n", robot_current_cycle_time);
   t = NetworkTime::GetRobotResponseStartTime(robot_current_cycle_time, device_id);
-  osDelayUntil(t);
+  osDelayUntil(pdMS_TO_TICKS(t));
 
   {
     UART_PRINTF(COLOR_BLUE
@@ -234,7 +233,7 @@ bool AttemptRegistration() {
   // t = robot_current_cycle_time + NetworkTime::network_cycle_time;
   // t = NetworkTime::GetRobotCommandStartTime(t, device_id);
   // UART_PRINTF("current time is %d. will wait till %d\r\n", GetCurrentTimeMs(), t);
-  // osDelayUntil(t);
+  // osDelayUntil(pdMS_TO_TICKS(t));
 
   // {
   //   UART_PRINTF(COLOR_BLUE
