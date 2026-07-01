@@ -70,11 +70,12 @@ int main(void) {
   MX_FREERTOS_Init();
 
   RegisterUartTransmitFunction(UART_TX_Send);
-
+  
   osKernelStart();
 
   // --- Scheduler has taken control, we'll never reach here
   while (1) {
+    osDelay(pdMS_TO_TICKS(1000));
   }
 }
 

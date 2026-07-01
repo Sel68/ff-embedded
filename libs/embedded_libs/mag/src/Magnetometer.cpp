@@ -147,7 +147,7 @@ void MAG::Calibrate(uint32_t duration_ms) {
       n++;
     }
     if ((k % 100) == 0) UART_PRINTF("[MAG] samples: %lu\r\n", (unsigned long)n);
-    osDelay(20);
+    osDelay(pdMS_TO_TICKS(20));
   }
   UART_PRINTF("[MAG] collected %lu samples\r\n", (unsigned long)n);
 
@@ -222,7 +222,7 @@ void MAG::Calibrate(uint32_t duration_ms) {
   // Halt here so you can read the output before the main loop starts
   UART_PRINTF("[MAG] Done. Set MAG_CALIBRATE_MODE 0 and reflash.\r\n");
   while (1) {
-    osDelay(1000);
+    osDelay(pdMS_TO_TICKS(1000));
   }
 
 #else

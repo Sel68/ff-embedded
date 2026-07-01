@@ -99,7 +99,7 @@ bool ReceiveRadioMsg(uint8_t* msg, uint32_t timeout) {
     if (__HAL_GPIO_EXTI_GET_FLAG(RADIO_IRQ_Pin)) {
       UART_PRINTF("edge latched, ISR not running\r\n");
     }
-    osDelay(1000);
+    osDelay(pdMS_TO_TICKS(1000));
     sx1280_clear_irq(0xFFFF);
     sx1280_first_contact();  // SX_RESET pulse
     sx1280_config_gfsk();

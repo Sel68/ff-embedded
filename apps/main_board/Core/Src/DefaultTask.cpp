@@ -2,6 +2,6 @@
 
 void TaskManager::DefaultTask(void* argument) {
   for (;;) {
-    osDelay(1);
+    osDelay(pdMS_TO_TICKS(1));
   }
 }

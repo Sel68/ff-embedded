@@ -6,9 +6,9 @@ ColorSensor color_sensor;
 void TaskManager::SensorTask(void* argument) {
   color_sensor.TurnOnLEDs();
   color_sensor.Init();
-  
+
   while (1) {
     color_sensor.ReadAll();
-    osDelay(100);
+    osDelay(pdMS_TO_TICKS(100));
   }
 }
