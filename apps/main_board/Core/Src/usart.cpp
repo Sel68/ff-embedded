@@ -296,7 +296,7 @@ void MX_USART6_UART_Init(void) {
 
   /* USER CODE END USART6_Init 1 */
   huart6.Instance = USART6;
-  huart6.Init.BaudRate = 1500000;
+  huart6.Init.BaudRate = 2000000;
   huart6.Init.WordLength = UART_WORDLENGTH_8B;
   huart6.Init.StopBits = UART_STOPBITS_1;
   huart6.Init.Parity = UART_PARITY_NONE;
@@ -306,7 +306,6 @@ void MX_USART6_UART_Init(void) {
   huart6.Init.OneBitSampling = UART_ONE_BIT_SAMPLE_DISABLE;
   huart6.Init.ClockPrescaler = UART_PRESCALER_DIV1;
   huart6.AdvancedInit.AdvFeatureInit = UART_ADVFEATURE_NO_INIT;
-
   if (HAL_UART_Init(&huart6) != HAL_OK) {
     HAL_GPIO_TogglePin(GPIOE, LED1_Pin);
     Error_Handler();

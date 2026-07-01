@@ -38,7 +38,7 @@ int main(void) {
 
   // Cache
   SCB_EnableICache(); 
-
+  SCB_EnableDCache();
 
   HAL_Init();
   SystemClock_Config();
@@ -54,7 +54,6 @@ int main(void) {
   MX_UART8_Init();
   MX_USART3_UART_Init();
   HAL_Delay(1000);
-  SCB_EnableDCache();
   MX_DMA_Init();
   MX_USART6_UART_Init();
 
@@ -139,6 +138,8 @@ void MPU_Config(void) {
 
   /* Disables the MPU */
   HAL_MPU_Disable();
+
+  // TODO: Study this
 
   /** Initializes and configures the Region and the memory to be protected
    */

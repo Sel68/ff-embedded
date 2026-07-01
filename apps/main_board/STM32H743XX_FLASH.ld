@@ -50,6 +50,7 @@
 */
 
 /* Entry Point */
+/* TODO: Look into in which section of RAM should we use DMA
 ENTRY(Reset_Handler)
 
 /* Specify the memory areas */
