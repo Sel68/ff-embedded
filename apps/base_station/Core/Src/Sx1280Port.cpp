@@ -27,6 +27,7 @@ static bool sx1280_read_busy(void) {
 }
 
 static void sx1280_transmit_receive(const uint8_t* tx, uint8_t* rx, uint16_t len) {
+  // TODO: Use DMA
   HAL_StatusTypeDef status =
       HAL_SPI_TransmitReceive(&hspi2, tx, rx, len, NetworkTime::spi_timeout);
   if (status != HAL_OK) {
