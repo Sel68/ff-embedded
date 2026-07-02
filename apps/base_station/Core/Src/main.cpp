@@ -5,6 +5,7 @@
 
 #include "FreeRTOS.h"
 #include "Sx1280Port.h"
+#include "Timer.h"
 #include "Timing.h"
 #include "Uart.h"
 #include "cmsis_os.h"
@@ -16,65 +17,14 @@
 void SystemClock_Config(void);
 void MX_FREERTOS_Init(void);
 
-void MicrosTimerInit(void) {
-  __HAL_RCC_TIM5_CLK_ENABLE();
-  TIM5->PSC = 83;  // 84 MHz / 84 = 1 MHz
-  TIM5->ARR = 0xFFFFFFFF;
-  TIM5->EGR = TIM_EGR_UG;
-  TIM5->CNT = 0;
-  TIM5->CR1 = TIM_CR1_CEN;
-}
-
-uint32_t GetUs(void) { return TIM5->CNT; }
-static volatile TaskHandle_t s_waitingTask = NULL;
-
-// Block the calling task for `us` microseconds (yields the CPU).
-// Returns true if the timeout elapsed. For µs-scale precision.
-bool WaitUs(uint32_t us) {
-  if (us == 0) return true;
-  s_waitingTask = xTaskGetCurrentTaskHandle();
-  ulTaskNotifyValueClear(NULL, 0xFFFFFFFF);
-
-  __HAL_TIM_SET_AUTORELOAD(&htim2, us);
-  __HAL_TIM_SET_COUNTER(&htim2, 0);
-  HAL_TIM_Base_Start_IT(&htim2);  // OPM makes it one-shot; HAL enables UIE + clears flags
-
-  // UART_PRINTF("he1y\r\n");
-  uint32_t n = ulTaskNotifyTake(pdTRUE, portMAX_DELAY);
-  // UART_PRINTF("hey\r\n");
-  if (n == 0) {
-    HAL_TIM_Base_Stop_IT(&htim2);
-    s_waitingTask = NULL;
-    return false;
-  }
-  return true;
-}
-
-bool WaitUntilUs(uint32_t target_time_us) {
-  uint32_t now = GetCurrentTimeUs();
-
-  // Already at or past the target.
-  if (now >= target_time_us) {
-    return true;
-  }
-
-  uint32_t remaining = target_time_us - now;
-
-  // WaitUs() only accepts uint32_t.
-  if (remaining > UINT32_MAX) {
-    remaining = UINT32_MAX;
-  }
-
-  return WaitUs((uint32_t)remaining);
-}
-
+volatile TaskHandle_t waiting_task = NULL;
 bool enabled_rtos = false;
 
 int main(void) {
   RegisterClock(GetUs);
   RegisterUartTransmitFunction(HALUartTransmitFunction);
   HAL_Init();
-  MicrosTimerInit();
+  MicrosecondTimerInit();
 
   SystemClock_Config();
 
@@ -83,7 +33,7 @@ int main(void) {
   MX_SPI1_Init();
   MX_SPI2_Init();
   MX_TIM2_Init();
- 
+
   if (!W5500_init(&w5500_port_def)) {
     UART_PRINT("[BaseStation::Main]: Error initializing w5500\r\n");
     Error_Handler();
@@ -151,10 +101,9 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef* htim) {
   if (htim->Instance == TIM6) {
     HAL_IncTick();
   } else if (htim->Instance == TIM2) {
-    // UART_PRINTF("fdsfd\r\n");
     BaseType_t hpw = pdFALSE;
-    TaskHandle_t t = s_waitingTask;
-    s_waitingTask = NULL;
+    TaskHandle_t t = waiting_task;
+    waiting_task = NULL;
     if (t) vTaskNotifyGiveFromISR(t, &hpw);
     portYIELD_FROM_ISR(hpw);
   }

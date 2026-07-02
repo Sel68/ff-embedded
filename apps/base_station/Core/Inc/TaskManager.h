@@ -4,6 +4,7 @@
 #include <cstring>
 #include <string>
 
+#include "Timer.h"
 #include "FreeRTOS.h"
 #include "FreeRTOSConfig.h"
 #include "NetworkConfig.h"
