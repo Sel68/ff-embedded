@@ -1,28 +1,5 @@
-/* USER CODE BEGIN Header */
-/**
- ******************************************************************************
- * @file    usart.c
- * @brief   This file provides code for the configuration
- *          of the USART instances.
- ******************************************************************************
- * @attention
- *
- * Copyright (c) 2026 STMicroelectronics.
- * All rights reserved.
- *
- * This software is licensed under terms that can be found in the LICENSE file
- * in the root directory of this software component.
- * If no LICENSE file comes with this software, it is provided AS-IS.
- *
- ******************************************************************************
- */
-/* USER CODE END Header */
-/* Includes ------------------------------------------------------------------*/
 #include "usart.h"
 
-/* USER CODE BEGIN 0 */
-
-/* USER CODE END 0 */
 
 // Motor 1
 UART_HandleTypeDef huart1;
@@ -319,7 +296,7 @@ void MX_USART6_UART_Init(void) {
 
   /* USER CODE END USART6_Init 1 */
   huart6.Instance = USART6;
-  huart6.Init.BaudRate = 1500000;
+  huart6.Init.BaudRate = 2000000;
   huart6.Init.WordLength = UART_WORDLENGTH_8B;
   huart6.Init.StopBits = UART_STOPBITS_1;
   huart6.Init.Parity = UART_PARITY_NONE;
@@ -327,8 +304,8 @@ void MX_USART6_UART_Init(void) {
   huart6.Init.HwFlowCtl = UART_HWCONTROL_NONE;
   huart6.Init.OverSampling = UART_OVERSAMPLING_16;
   huart6.Init.OneBitSampling = UART_ONE_BIT_SAMPLE_DISABLE;
-  // huart6.Init.ClockPrescaler = UART_PRESCALER_DIV1;
-  // huart6.AdvancedInit.AdvFeatureInit = UART_ADVFEATURE_NO_INIT;
+  huart6.Init.ClockPrescaler = UART_PRESCALER_DIV1;
+  huart6.AdvancedInit.AdvFeatureInit = UART_ADVFEATURE_NO_INIT;
   if (HAL_UART_Init(&huart6) != HAL_OK) {
     HAL_GPIO_TogglePin(GPIOE, LED1_Pin);
     Error_Handler();
@@ -460,7 +437,6 @@ void HAL_UART_MspInit(UART_HandleTypeDef* uartHandle) {
     }
     __HAL_LINKDMA(uartHandle, hdmarx, hdma_usart6_rx);
 
-    /* USART2_TX -> DMA1 Stream6 Ch4 */
     hdma_usart6_tx.Instance = DMA2_Stream7;
     // hdma_usart6_tx.Init.Channel = DMA_CHANNEL_4;
     hdma_usart6_tx.Init.Request = DMA_REQUEST_USART6_TX;
@@ -471,7 +447,10 @@ void HAL_UART_MspInit(UART_HandleTypeDef* uartHandle) {
     hdma_usart6_tx.Init.MemDataAlignment = DMA_MDATAALIGN_BYTE;
     hdma_usart6_tx.Init.Mode = DMA_NORMAL;
     hdma_usart6_tx.Init.Priority = DMA_PRIORITY_LOW;
-    hdma_usart6_tx.Init.FIFOMode = DMA_FIFOMODE_DISABLE;
+    hdma_usart6_tx.Init.FIFOMode = DMA_FIFOMODE_ENABLE;
+    hdma_usart6_tx.Init.FIFOThreshold = DMA_FIFO_THRESHOLD_FULL;
+    hdma_usart6_tx.Init.MemBurst = DMA_MBURST_SINGLE;
+    hdma_usart6_tx.Init.PeriphBurst = DMA_PBURST_SINGLE;
 
     if (HAL_DMA_Init(&hdma_usart6_tx) != HAL_OK) {
       Error_Handler();
@@ -709,7 +688,6 @@ void HAL_UART_MspDeInit(UART_HandleTypeDef* uartHandle) {
     */
     HAL_GPIO_DeInit(GPIOG, GPIO_PIN_9 | GPIO_PIN_14);
     HAL_DMA_DeInit(uartHandle->hdmarx);
-    HAL_DMA_DeInit(uartHandle->hdmatx);
     HAL_NVIC_DisableIRQ(USART6_IRQn);
 
     /* USER CODE BEGIN UART5_MspDeInit 1 */

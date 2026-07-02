@@ -28,8 +28,10 @@ set(MX_Include_Dirs
 # STM32CubeMX generated application sources
 set(MX_Application_Src
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/Main.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/DefaultTask.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/ColorSensor.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/Dma.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/UartDMA.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/SensorTask.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/IMU.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/MagnetometerPort.cpp
