@@ -40,7 +40,7 @@ void RunRobotScheduler() {
     robot_next_cycle_time += NetworkTime::network_cycle_time;
 
     // Now sync the time
-    int t = GetCurrentCalibratedTimeSTM();
+    int t = GetCurrentCalibratedTimeUs();
     // robot_current_cycle_time =
     // t - (t % NetworkTime::network_cycle_time) + NetworkTime::network_cycle_time;
     // t = robot_current_cycle_time;
@@ -143,7 +143,7 @@ bool ReceiveRobotCommand(uint32_t timeout) {
       UART_PRINTF("[ReceiveRobotCommand]: received packets: %d\r\n", received);
       // Now sync the time
       if (!robot_time_synchronized) {
-        int t = GetCurrentCalibratedTimeSTM();
+        int t = GetCurrentCalibratedTimeUs();
         robot_next_cycle_time =
             t - (t % NetworkTime::network_cycle_time) + NetworkTime::network_cycle_time;
         t = robot_next_cycle_time;

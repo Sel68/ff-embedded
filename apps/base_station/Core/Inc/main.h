@@ -33,6 +33,7 @@ extern "C" {
 void Error_Handler(void);
 
 bool WaitUs(uint32_t us);
+bool WaitUntilUs(uint32_t target_time_us);
 uint32_t GetUs( void);
 
 #define LED_Pin GPIO_PIN_0

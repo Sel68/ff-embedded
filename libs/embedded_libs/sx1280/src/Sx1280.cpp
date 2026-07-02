@@ -110,7 +110,7 @@ int sx1280_tx_packet(const uint8_t* payload, uint8_t len) {
   return -1;
 }
 
-bool sx1280_start_rx(uint32_t timeout_ms) {
+bool sx1280_start_rx(uint32_t timeout_us) {
   uint8_t p[3];
 
   if (sx1280_port_def.sx1280_wait_busy(2) == -1) {
@@ -122,17 +122,18 @@ bool sx1280_start_rx(uint32_t timeout_ms) {
   sx1280_clear_irq(0xFFFF);
   sx1280_port_def.sx1280_fem_rx();
 
+  // SX1280 RX timeout: periodBase * count.
+  // Using the 15.625 µs base so the API argument stays in microseconds.
   uint16_t count;
-  if (timeout_ms == 0) {
-    count = 1;
-  } else if (timeout_ms >= 0xFFFF) {
-    count = 0xFFFE;
+  if (timeout_us == 0) {
+    count = 0x0000;  // 0 = single RX, no timeout (see note below)
   } else {
-    count = (uint16_t)timeout_ms;
+    uint32_t ticks = timeout_us / 16;  // 15.625 µs base ≈ /16
+    if (ticks == 0) ticks = 1;
+    if (ticks >= 0xFFFF) ticks = 0xFFFE;
+    count = (uint16_t)ticks;
   }
-
-  /* SetRx continuous (timeout 0xFFFF). */
-  p[0] = SX1280_PERIOD_1MS;
+  p[0] = SX1280_PERIOD_15_625_US;  // <-- was SX1280_PERIOD_1MS
   p[1] = (uint8_t)((count >> 8) & 0xFF);
   p[2] = (uint8_t)(count & 0xFF);
 

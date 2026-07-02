@@ -50,33 +50,31 @@ bool WaitUs(uint32_t us) {
   return true;
 }
 
-// void TIM2_IRQHandler(void) {
-//   HAL_GPIO_TogglePin(LED_GPIO_Port, LED_Pin);
-//   // UART_PRINTF("in tim\r\n");
-//   if (TIM2->SR & TIM_SR_UIF) {
-//     TIM2->SR = ~TIM_SR_UIF;  // clear flag
-//     BaseType_t hpw = pdFALSE;
-//     if (s_waitingTask) {
-//       vTaskNotifyGiveFromISR(s_waitingTask, &hpw);
-//       s_waitingTask = NULL;
-//     }
-//     portYIELD_FROM_ISR(hpw);
-//   }
-// }
+bool WaitUntilUs(uint32_t target_time_us) {
+  uint32_t now = GetCurrentTimeUs();
 
-// inline void DelayMicros(uint32_t us) {
-//   uint32_t t0 = GetUs();
-//   while ((GetUs() - t0) < us) {
-//     // UART_PRINTF("curr: %d\r\n", GetUs());
-//   }  // unsigned sub handles wraparound
-// }
+  // Already at or past the target.
+  if (now >= target_time_us) {
+    return true;
+  }
+
+  uint32_t remaining = target_time_us - now;
+
+  // WaitUs() only accepts uint32_t.
+  if (remaining > UINT32_MAX) {
+    remaining = UINT32_MAX;
+  }
+
+  return WaitUs((uint32_t)remaining);
+}
 
 bool enabled_rtos = false;
 
 int main(void) {
-  RegisterClock(osKernelGetTickCount);
+  RegisterClock(GetUs);
   RegisterUartTransmitFunction(HALUartTransmitFunction);
   HAL_Init();
+  MicrosTimerInit();
 
   SystemClock_Config();
 
@@ -92,7 +90,6 @@ int main(void) {
   }
 
   enabled_rtos = true;
-  MicrosTimerInit();
 
   osKernelInitialize();
   MX_FREERTOS_Init();

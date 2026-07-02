@@ -10,7 +10,7 @@ void PrepareBaseStationRadioMsg(uint8_t* msg, uint8_t msg_type, uint8_t destinat
   uint8_t header_len = 13;
 
   // Time
-  uint32_t t = GetCurrentCalibratedTimeSTM();
+  uint32_t t = GetCurrentCalibratedTimeUs();
   msg[0] = (t >> 24) & 0xFF;
   msg[1] = (t >> 16) & 0xFF;
   msg[2] = (t >> 8) & 0xFF;
@@ -55,18 +55,19 @@ void PrepareBaseStationRadioMsg(uint8_t* msg, uint8_t msg_type, uint8_t destinat
 bool SendRadioMsg(uint8_t* msg) {
   uint8_t tx[NetworkConfig::radio_msg_size];
   frame_build(tx, radio_msg_seq_id, msg);
+
+  uint32_t t_start = GetCurrentTimeUs();
   
-  uint32_t t_start = GetCurrentTimeMs();
-  UART_PRINTF("[SendRadioMsg]: t = %d\r\n", t_start);
-
+  UART_PRINTF("[SendRadioMsg]: START t = %d\r\n", t_start);
   bool sent = (sx1280_tx_packet(tx, NetworkConfig::radio_msg_size) == 0);
-
+  
   if (!sent) {
     sx1280_port_def.sx1280_fem_off();
     return false;
   }
 
-  UART_PRINTF("[SendRadioMsg]: Sent\r\n");
+  uint32_t t_finish = GetCurrentTimeUs();
+  UART_PRINTF("[SendRadioMsg]: FINIS gap = %d\r\n", t_finish - t_start);
 
   // Now wait for tx done irq
   uint32_t notification;
@@ -89,7 +90,7 @@ bool SendRadioMsg(uint8_t* msg) {
 }
 
 bool ReceiveRadioMsg(uint8_t* msg, uint32_t timeout) {
-  uint32_t t = GetCurrentTimeMs();
+  uint32_t t = GetCurrentTimeUs();
   UART_PRINTF("[ReceiveRadioMsg]: t = %d\r\n", t);
   uint8_t rx[NetworkConfig::radio_msg_size];
   uint8_t n = 0;
@@ -98,7 +99,8 @@ bool ReceiveRadioMsg(uint8_t* msg, uint32_t timeout) {
   uint32_t notification;
 
   if (!sx1280_start_rx(timeout)) {
-    UART_PRINTF(COLOR_RED "[ReceiveRadioMsg]: Couldn't Start RX" COLOR_RESET "\r\n");
+    UART_PRINTF(COLOR_RED
+                "\r\n\r\n\r\n[ReceiveRadioMsg]: Couldn't Start RX\r\n\r\n\r\n" COLOR_RESET "\r\n");
     osDelay(pdMS_TO_TICKS(1000));
     sx1280_clear_irq(0xFFFF);
     return false;

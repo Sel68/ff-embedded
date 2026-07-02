@@ -77,6 +77,7 @@
 #define SX1280_IRQ_CRC_ERROR 0x0040
 #define SX1280_IRQ_RX_TX_TIMEOUT 0x4000
 
+#define SX1280_PERIOD_15_625_US 0x00;
 #define SX1280_PERIOD_1MS 0x02 /* SetTx/SetRx timeout base = 1 ms */
 
 #endif  // SX1280_FLAGS_H

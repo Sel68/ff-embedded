@@ -27,7 +27,6 @@ set(MX_Application_Src
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/Dma.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/CommTask.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/RadioMsg.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/RobotComm.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/main.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/gpio.c
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/spi.c
