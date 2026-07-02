@@ -1,0 +1,49 @@
+#include "Timer.h"
+
+#include "TaskManager.h"
+#include "main.h"
+#include "tim.h"
+
+volatile TaskHandle_t waiting_task = NULL;
+
+uint32_t GetUs(void) { return TIM2->CNT; }
+
+// Block the calling task for `us` microseconds (yields the CPU).
+// Returns true if the timeout elapsed. For µs-scale precision.
+bool WaitUs(uint32_t us) {
+  if (us == 0) return true;
+  waiting_task = xTaskGetCurrentTaskHandle();
+  ulTaskNotifyValueClear(NULL, 0xFFFFFFFF);
+
+  uint32_t target = TIM2->CNT + us;
+  __HAL_TIM_SET_COMPARE(&htim2, TIM_CHANNEL_1, target);
+  __HAL_TIM_CLEAR_FLAG(&htim2, TIM_FLAG_CC1);
+  ulTaskNotifyTake(pdTRUE, portMAX_DELAY);
+  return true;
+}
+
+bool WaitUntilUs(uint32_t target_time_us) {
+  uint32_t now = GetCurrentTimeUs();
+
+  // Already at or past the target.
+  if (now >= target_time_us) {
+    return true;
+  }
+
+  uint32_t remaining = target_time_us - now;
+
+  // WaitUs() only accepts uint32_t.
+  if (remaining > UINT32_MAX) {
+    remaining = UINT32_MAX;
+  }
+
+  return WaitUs((uint32_t)remaining);
+}
+
+void HAL_TIM_OC_DelayElapsedCallback(TIM_HandleTypeDef* htim) {
+  if (htim->Instance == TIM2 && htim->Channel == HAL_TIM_ACTIVE_CHANNEL_1) {
+    BaseType_t xHigherPriorityTaskWoken = pdFALSE;
+    vTaskNotifyGiveFromISR(waiting_task, &xHigherPriorityTaskWoken);
+    portYIELD_FROM_ISR(xHigherPriorityTaskWoken);
+  }
+}

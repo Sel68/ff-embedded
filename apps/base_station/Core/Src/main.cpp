@@ -100,12 +100,6 @@ void SystemClock_Config(void) {
 void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef* htim) {
   if (htim->Instance == TIM6) {
     HAL_IncTick();
-  } else if (htim->Instance == TIM2) {
-    BaseType_t hpw = pdFALSE;
-    TaskHandle_t t = waiting_task;
-    waiting_task = NULL;
-    if (t) vTaskNotifyGiveFromISR(t, &hpw);
-    portYIELD_FROM_ISR(hpw);
   }
 }
 

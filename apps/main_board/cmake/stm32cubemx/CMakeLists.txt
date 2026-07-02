@@ -32,6 +32,7 @@ set(MX_Application_Src
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/ColorSensor.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/Dma.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/UartDMA.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/tim.c
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/SensorTask.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/IMU.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/MagnetometerPort.cpp
@@ -40,7 +41,8 @@ set(MX_Application_Src
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/RobotComm.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/RadioMsg.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/Sx1280Port.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/CommTask.cpp    
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/CommTask.cpp 
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/Timer.cpp    
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/freertos.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/TaskManager.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/flashBoards.cpp

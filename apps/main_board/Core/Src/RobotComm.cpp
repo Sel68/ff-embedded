@@ -210,7 +210,7 @@ bool ReceiveBeacon(uint32_t timeout) {
 
 bool AttemptRegistration() {
   // ASSUMPTION
-  robot_current_cycle_time = GetCurrentTimeMs();
+  robot_current_cycle_time = GetCurrentTimeUs();
 
   uint32_t t = robot_current_cycle_time;
 

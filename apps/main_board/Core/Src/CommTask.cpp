@@ -27,7 +27,9 @@ void TaskManager::CommTask(void* argument) {
 
   while (1) {
     sent++;
-    UART_PRINTF(COLOR_BLUE "[TaskManager::CommTask]: Sent %d messages" COLOR_RESET "\r\n", sent);
+    HAL_GPIO_TogglePin(LED1_GPIO_Port, LED1_Pin);
+    UART_PRINTF(COLOR_BLUE "[TaskManager::CommTask]: Sent %d messages. t = %d" COLOR_RESET "\r\n",
+                sent, GetCurrentTimeUs());
     RunRobotScheduler();
     UBaseType_t wordsRemaining = uxTaskGetStackHighWaterMark(nullptr);
     UART_PRINTF("Stack remaining: %lu words\r\n", wordsRemaining);

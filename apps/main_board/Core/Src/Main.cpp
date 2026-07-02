@@ -4,40 +4,41 @@
 #include <string.h>
 
 #include "FreeRTOS.h"
-#include "flashBoards.h"
 #include "Sx1280.h"
 #include "Timing.h"
 #include "Uart.h"
+#include "UartDMA.h"
 #include "cmsis_os2.h"
+#include "dma.h"
+#include "flashBoards.h"
 #include "gpio.h"
 #include "i2c.h"
 #include "motor_controller_bin.h"
 #include "spi.h"
 #include "tca9539.h"
 #include "usart.h"
-#include "dma.h"
-#include "UartDMA.h"
+#include "tim.h"
+#include "Timer.h"
 
 // #define FLASH_POWER_BOARD 0  // 0: Main board normal operation, 1: Main board flashes others
 
 #if (FLASH_POWER_BOARD == 0)
-    unsigned char motor_controller_bin[] = {};
-    unsigned int motor_controller_bin_len = 0;
-    unsigned char ir_controller_bin[] = {};
-    unsigned int ir_controller_bin_len = 0;
+unsigned char motor_controller_bin[] = {};
+unsigned int motor_controller_bin_len = 0;
+unsigned char ir_controller_bin[] = {};
+unsigned int ir_controller_bin_len = 0;
 #endif
 
 void SystemClock_Config(void);
 static void MPU_Config(void);
 void MX_FREERTOS_Init(void);
 
-
 int main(void) {
-  RegisterClock(osKernelGetTickCount);
+  RegisterClock(GetUs);
   MPU_Config();
 
   // Cache
-  SCB_EnableICache(); 
+  SCB_EnableICache();
   SCB_EnableDCache();
 
   HAL_Init();
@@ -56,21 +57,22 @@ int main(void) {
   HAL_Delay(1000);
   MX_DMA_Init();
   MX_USART6_UART_Init();
+  MX_TIM2_Init();
 
 #ifdef FLASH_POWER_BOARD
   flash_power_board();  // This only flashes those boards which have the last bit true in their
                         // structs.
 #endif
 
-//   UART_PRINTF(COLOR_GREEN
-//               "############################## MAIN BOARD STARTED "
-//               "##############################" COLOR_RESET "\r\n");
+  //   UART_PRINTF(COLOR_GREEN
+  //               "############################## MAIN BOARD STARTED "
+  //               "##############################" COLOR_RESET "\r\n");
 
   osKernelInitialize();
   MX_FREERTOS_Init();
 
   RegisterUartTransmitFunction(UART_TX_Send);
-  
+
   osKernelStart();
 
   // --- Scheduler has taken control, we'll never reach here
@@ -131,7 +133,6 @@ void SystemClock_Config(void) {
   }
 }
 
-
 /* MPU Configuration */
 
 void MPU_Config(void) {
@@ -159,7 +160,7 @@ void MPU_Config(void) {
   HAL_MPU_ConfigRegion(&MPU_InitStruct);
   /* Enables the MPU */
   /** Initializes and configures the Region and the memory to be protected
-  */
+   */
   MPU_InitStruct.Number = MPU_REGION_NUMBER1;
   MPU_InitStruct.BaseAddress = 0x30000000;
   MPU_InitStruct.Size = MPU_REGION_SIZE_128B;

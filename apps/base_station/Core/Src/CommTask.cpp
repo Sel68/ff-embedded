@@ -54,7 +54,7 @@ void TaskManager::CommTask(void* argument) {
 
   while (1) {
     /******************** BASE STATION COMMS *************/
-    // HAL_GPIO_TogglePin(LED_GPIO_Port, LED_Pin);
+    HAL_GPIO_TogglePin(LED_GPIO_Port, LED_Pin);
 
     RunBaseStationScheduler();
     // RunDummyScheduler();
