@@ -109,7 +109,7 @@ void UdpComm() {
                 "[TaskManager::CommTask]: Send failed. CHECK ETHERNET CONNECTION" COLOR_RESET
                 "\r\n");
   }
-  UART_PRINTF("sent: %s. t_curr: %d\n", buf, GetCurrentTimeMs());
+  UART_PRINTF("sent: %s. t_curr: %d\n", buf, GetCurrentTimeUs());
   osDelay(pdMS_TO_TICKS(5));
 
   // 2. Receive data from the host
@@ -118,12 +118,12 @@ void UdpComm() {
   while (!W5500_recv_buf_ethernet(0, NetworkConfig::host_ip, NetworkConfig::host_port, recvBuf,
                                   len)) {
     UART_PRINTF("[TaskManager::CommTask]: Received failed. Try again. t_curr: %d\r\n",
-                GetCurrentTimeMs());
+                GetCurrentTimeUs());
     osDelay(pdMS_TO_TICKS(2));
     retries++;
     if (retries > 5) {
       UART_PRINTF("[TaskManager::CommTask]: Received failed. Exiting. t_curr: %d\r\n",
-                  GetCurrentTimeMs());
+                  GetCurrentTimeUs());
       return;
     }
   }

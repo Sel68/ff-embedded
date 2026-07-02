@@ -56,7 +56,8 @@ void PrepareBaseStationRadioMsg(uint8_t* msg, uint8_t msg_type, uint8_t destinat
 uint8_t tx[NetworkConfig::radio_msg_size];
 
 bool SendRadioMsg(uint8_t* msg) {
-  UART_PRINTF("[SendRadioMsg]: START tz = %d\r\n", GetCurrentTimeUs());
+  uint32_t t_start = GetCurrentTimeUs();
+  UART_PRINTF("[SendRadioMsg]: START tz = %d\r\n", t_start);
   frame_build(tx, radio_msg_seq_id, msg);
   bool sent = (sx1280_tx_packet(tx, NetworkConfig::radio_msg_size) == 0);
   
@@ -73,7 +74,8 @@ bool SendRadioMsg(uint8_t* msg) {
 
   sx1280_port_def.sx1280_fem_off();
 
-  UART_PRINTF("[SendRadioMsg]: START tb = %d\r\n", GetCurrentTimeUs());
+  uint32_t t_finish = GetCurrentTimeUs();
+  UART_PRINTF("[SendRadioMsg]: START tb = %d, gap = %d\r\n", t_finish, t_finish - t_start);
 
   if (notification & NetworkConfig::radio_tx_irq) return true;
 

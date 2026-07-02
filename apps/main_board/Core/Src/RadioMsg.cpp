@@ -9,7 +9,7 @@ void PrepareRobotRadioMsg(uint8_t* msg, uint8_t msg_type, const std::string& pay
   int header_len = 13;
 
   // Time
-  uint32_t t = GetCurrentTimeMs();
+  uint32_t t = GetCurrentTimeUs();
   msg[0] = (t >> 24) & 0xFF;
   msg[1] = (t >> 16) & 0xFF;
   msg[2] = (t >> 8) & 0xFF;
@@ -49,7 +49,7 @@ bool SendRadioMsg(uint8_t* msg) {
   uint8_t tx[NetworkConfig::radio_msg_size];
   frame_build(tx, radio_msg_seq_id++, msg);
 
-  uint32_t t_start = GetCurrentTimeMs();
+  uint32_t t_start = GetCurrentTimeUs();
   UART_PRINTF("[SendRadioMsg]: t = %d\r\n", t_start);
 
   bool sent = (sx1280_tx_packet(tx, NetworkConfig::radio_msg_size) == 0);
@@ -59,7 +59,7 @@ bool SendRadioMsg(uint8_t* msg) {
     return false;
   }
 
-  UART_PRINTF("[SendRadioMsg]: Sent\r\n");
+  UART_PRINTF("[SendRadioMsg]: Sent. t = %d\r\n", GetCurrentTimeUs());
 
   // Now wait for tx done irq
   uint32_t notification;
@@ -82,7 +82,7 @@ bool SendRadioMsg(uint8_t* msg) {
 }
 
 bool ReceiveRadioMsg(uint8_t* msg, uint32_t timeout) {
-  uint32_t t = GetCurrentTimeMs();
+  uint32_t t = GetCurrentTimeUs();
   UART_PRINTF("[ReceiveRadioMsg]: t = %d\r\n", t);
   uint8_t rx[NetworkConfig::radio_msg_size];
   uint8_t n = 0;
@@ -90,8 +90,6 @@ bool ReceiveRadioMsg(uint8_t* msg, uint32_t timeout) {
 
   uint32_t notification;
 
-  // UART_PRINTF("aaaa\r\n");
-  // GPIO_PinState s = HAL_GPIO_ReadPin(RADIO_BUSY_GPIO_Port, RADIO_BUSY_Pin);
   if (!sx1280_start_rx(timeout)) {
     UART_PRINTF(COLOR_RED "[ReceiveRadioMsg]: Couldn't Start RX" COLOR_RESET "\r\n");
     GPIO_PinState s = HAL_GPIO_ReadPin(RADIO_BUSY_GPIO_Port, RADIO_BUSY_Pin);

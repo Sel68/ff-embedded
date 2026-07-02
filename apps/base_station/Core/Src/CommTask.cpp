@@ -30,7 +30,7 @@ void RunDummyScheduler() {
   ++counter;
   if (counter == num) {
     UART_PRINTF("[RunDummyScheduler]: Cycle t_us = %d, gap = %d, t_ms %d\r\n", t_now, gap / num,
-      GetCurrentTimeMs());
+      GetCurrentTimeUs());
       counter = 0;
       gap = 0;
   }

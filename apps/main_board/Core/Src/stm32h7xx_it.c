@@ -1,8 +1,10 @@
 #include "main.h"
 #include "stm32h7xx_it.h"
+#include "tim.h"
 
 /* External variables --------------------------------------------------------*/
 extern TIM_HandleTypeDef htim6;
+extern TIM_HandleTypeDef htim2;
 extern UART_HandleTypeDef huart6;
 extern DMA_HandleTypeDef hdma_usart6_rx;
 extern DMA_HandleTypeDef hdma_usart6_tx;
@@ -13,6 +15,7 @@ void EXTI4_IRQHandler(void) { HAL_GPIO_EXTI_IRQHandler(RADIO_BUSY_Pin); }
 void DMA2_Stream1_IRQHandler(void) { HAL_DMA_IRQHandler(&hdma_usart6_rx); }
 void DMA2_Stream7_IRQHandler(void) { HAL_DMA_IRQHandler(&hdma_usart6_tx); }
 void USART6_IRQHandler(void) { HAL_UART_IRQHandler(&huart6); }
+void TIM2_IRQHandler(void) { HAL_TIM_IRQHandler(&htim2); }
 /******************************************************************************/
 /*           Cortex Processor Interruption and Exception Handlers          */
 /******************************************************************************/

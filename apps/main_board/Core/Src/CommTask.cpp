@@ -16,23 +16,27 @@ int sent = 0;
 SemaphoreHandle_t sx1280_busy_sem;
 
 void TaskManager::CommTask(void* argument) {
+  UART_PRINTF("[TaskManager::CommTask]: Started\r\n");
   sx1280_busy_sem = xSemaphoreCreateBinary();
 
   osDelay(pdMS_TO_TICKS(100));
+  // WaitUs(100 * 1000);
   sx1280_first_contact();
   if (sx1280_config_gfsk() != 0) {
     UART_PRINTF(COLOR_RED "[TaskManager::CommTask]: Failed GFSK config" COLOR_RESET "\r\n");
   }
   osDelay(pdMS_TO_TICKS(100));
+  // WaitUs(100 * 1000);
 
   while (1) {
     sent++;
     HAL_GPIO_TogglePin(LED1_GPIO_Port, LED1_Pin);
     UART_PRINTF(COLOR_BLUE "[TaskManager::CommTask]: Sent %d messages. t = %d" COLOR_RESET "\r\n",
                 sent, GetCurrentTimeUs());
+    // WaitUs(1000 * 1000);
     RunRobotScheduler();
-    UBaseType_t wordsRemaining = uxTaskGetStackHighWaterMark(nullptr);
-    UART_PRINTF("Stack remaining: %lu words\r\n", wordsRemaining);
+    // UBaseType_t wordsRemaining = uxTaskGetStackHighWaterMark(nullptr);
+    // UART_PRINTF("Stack remaining: %lu words\r\n", wordsRemaining);
   }
 }
 
@@ -54,7 +58,7 @@ void TaskManager::CommInterruptTask(void* argument) {
     // 1. TIMEOUT
     if (irq & SX1280_IRQ_RX_TX_TIMEOUT) {
       UART_PRINTF(COLOR_RED "[TaskManager::CommInterruptTask]: TIMEOUT. t: %d" COLOR_RESET "\r\n",
-                  GetCurrentTimeMs());
+                  GetCurrentTimeUs());
       xTaskNotify(comm_task_handle, NetworkConfig::radio_timeout_irq, eSetBits);
       continue;
     }
