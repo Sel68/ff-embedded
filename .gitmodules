@@ -2,3 +2,6 @@
 	path = libs/soccer
 	url = git@github.com:robocup-pakistan/soccer.git
 	branch = main
+[submodule "apps/nucleo_f103rb_demo"]
+	path = apps/nucleo_f103rb_demo
+	url = https://github.com/sonu405/nucleo_f103rb_demo
