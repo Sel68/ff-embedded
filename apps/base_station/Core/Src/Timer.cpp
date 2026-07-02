@@ -15,7 +15,7 @@ void MicrosecondTimerInit(void) {
   TIM5->CR1 = TIM_CR1_CEN;
 }
 
-uint32_t GetUs(void) { return TIM5->CNT; }
+uint32_t GetUs(void) { return TIM2->CNT; }
 
 // Block the calling task for `us` microseconds (yields the CPU).
 // Returns true if the timeout elapsed. For µs-scale precision.
@@ -24,18 +24,10 @@ bool WaitUs(uint32_t us) {
   waiting_task = xTaskGetCurrentTaskHandle();
   ulTaskNotifyValueClear(NULL, 0xFFFFFFFF);
 
-  __HAL_TIM_SET_AUTORELOAD(&htim2, us);
-  __HAL_TIM_SET_COUNTER(&htim2, 0);
-  HAL_TIM_Base_Start_IT(&htim2);  // OPM makes it one-shot; HAL enables UIE + clears flags
-
-  // UART_PRINTF("he1y\r\n");
-  uint32_t n = ulTaskNotifyTake(pdTRUE, portMAX_DELAY);
-  // UART_PRINTF("hey\r\n");
-  if (n == 0) {
-    HAL_TIM_Base_Stop_IT(&htim2);
-    waiting_task = NULL;
-    return false;
-  }
+  uint32_t target = TIM2->CNT + us;
+  __HAL_TIM_SET_COMPARE(&htim2, TIM_CHANNEL_1, target);
+  __HAL_TIM_CLEAR_FLAG(&htim2, TIM_FLAG_CC1);
+  ulTaskNotifyTake(pdTRUE, portMAX_DELAY);
   return true;
 }
 
@@ -55,4 +47,12 @@ bool WaitUntilUs(uint32_t target_time_us) {
   }
 
   return WaitUs((uint32_t)remaining);
+}
+
+void HAL_TIM_OC_DelayElapsedCallback(TIM_HandleTypeDef* htim) {
+  if (htim->Instance == TIM2 && htim->Channel == HAL_TIM_ACTIVE_CHANNEL_1) {
+    BaseType_t xHigherPriorityTaskWoken = pdFALSE;
+    vTaskNotifyGiveFromISR(waiting_task, &xHigherPriorityTaskWoken);
+    portYIELD_FROM_ISR(xHigherPriorityTaskWoken);
+  }
 }

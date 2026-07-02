@@ -7,6 +7,7 @@
 #include "NetworkConfig.h"
 #include "Sx1280Conf.h"
 #include "SystemConstants.h"
+#include "Timing.h"
 #include "Uart.h"
 
 extern Sx1280Def sx1280_port_def;
@@ -404,16 +405,11 @@ uint16_t sx1280_get_irq(void) {
 uint16_t crc16_ccitt(const uint8_t* data, uint8_t len) {
   uint16_t crc = 0xFFFF;
 
-  for (uint8_t i = 0; i < len; i++) {
-    crc ^= (uint16_t)data[i] << 8;
-    for (uint8_t b = 0; b < 8; b++) {
-      if (crc & 0x8000) {
-        crc = (uint16_t)((crc << 1) ^ 0x1021);
-      } else {
-        crc = (uint16_t)(crc << 1);
-      }
-    }
+  while (len--) {
+    uint8_t index = (crc >> 8) ^ *data++;
+    crc = (crc << 8) ^ crc16_table[index];
   }
+
   return crc;
 }
 
@@ -437,9 +433,6 @@ void frame_build(uint8_t buf[NetworkConfig::radio_msg_size], uint8_t seq, const 
 
   buf[NetworkConfig::radio_msg_size - 2] = (uint8_t)(crc >> 8);
   buf[NetworkConfig::radio_msg_size - 1] = (uint8_t)(crc & 0xFF);
-
-  // for (int i = 0; i < 255; i++) UART_PRINTF("%02X ", buf[i]);
-  // UART_PRINTF("\r\n");
 }
 
 int FrameParse(const uint8_t buf[NetworkConfig::radio_msg_size], uint8_t* seq,

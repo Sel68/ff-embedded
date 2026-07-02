@@ -15,15 +15,26 @@ SemaphoreHandle_t sx1280_busy_sem;
 
 void UDPInit() { socket(0, Sn_MR_UDP, NetworkConfig::base_station_port, 0); }
 
+int counter = 0;
+int gap = 0;
+int num = 10000;
+
 void RunDummyScheduler() {
   int wait = 100;
   static uint32_t t_last = GetUs();
   uint32_t t_now = GetUs();
-  int gap = (t_now - t_last) - (wait);
+  gap += ((t_now - t_last) - wait);
   t_last = t_now;
-  UART_PRINTF("[RunDummyScheduler]: Cycle t_us = %d, gap = %d, t_ms %d\r\n", t_now, gap,
-              GetCurrentTimeMs());
   WaitUs(wait);
+
+  ++counter;
+  if (counter == num) {
+    UART_PRINTF("[RunDummyScheduler]: Cycle t_us = %d, gap = %d, t_ms %d\r\n", t_now, gap / num,
+      GetCurrentTimeMs());
+      counter = 0;
+      gap = 0;
+  }
+
   // osDelay(1000);
 }
 
@@ -48,8 +59,8 @@ void TaskManager::CommTask(void* argument) {
     RunBaseStationScheduler();
     // RunDummyScheduler();
 
-    UBaseType_t wordsRemaining = uxTaskGetStackHighWaterMark(nullptr);
-    UART_PRINTF("Stack remaining: %lu words\r\n", wordsRemaining);
+    // UBaseType_t wordsRemaining = uxTaskGetStackHighWaterMark(nullptr);
+    // UART_PRINTF("Stack remaining: %lu words\r\n", wordsRemaining);
   }
 }
 
@@ -92,7 +103,6 @@ void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin) {
   BaseType_t higherPriorityTaskWoken = pdFALSE;
 
   if (GPIO_Pin == RADIO_IRQ_Pin) {
-    // UART_PRINTF("interrupt\r\n");
     vTaskNotifyGiveFromISR(TaskManager::comm_interrupt_task_handle, &higherPriorityTaskWoken);
   } else if (GPIO_Pin == RADIO_BUSY_Pin) {
     BaseType_t woken = pdFALSE;

@@ -40,9 +40,6 @@ void DMA1_Stream5_IRQHandler(void) { HAL_DMA_IRQHandler(&hdma_usart2_rx); }
 void DMA1_Stream6_IRQHandler(void) { HAL_DMA_IRQHandler(&hdma_usart2_tx); }
 void USART2_IRQHandler(void) { HAL_UART_IRQHandler(&huart2); }
 
-/**
- * @brief This function handles TIM2 global interrupt.
- */
 void TIM2_IRQHandler(void) {
   /* USER CODE BEGIN TIM2_IRQn 0 */
 

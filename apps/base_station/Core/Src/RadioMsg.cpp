@@ -7,6 +7,7 @@ extern int32_t device_offset[SystemConstants::num_robots + 1];
 
 void PrepareBaseStationRadioMsg(uint8_t* msg, uint8_t msg_type, uint8_t destination_id,
                                 const std::string_view& payload) {
+  UART_PRINTF("[PrepareBaseStationRadioMsg]: t_start = %d\r\n", GetCurrentTimeUs());
   uint8_t header_len = 13;
 
   // Time
@@ -50,24 +51,19 @@ void PrepareBaseStationRadioMsg(uint8_t* msg, uint8_t msg_type, uint8_t destinat
 
   UART_PRINTF("[PrepareBaseStationRadioMsg]: T: %d. Offset: %d\r\n", t,
               device_offset[destination_id]);
+  UART_PRINTF("[PrepareBaseStationRadioMsg]: t_finis = %d\r\n", GetCurrentTimeUs());
 }
+uint8_t tx[NetworkConfig::radio_msg_size];
 
 bool SendRadioMsg(uint8_t* msg) {
-  uint8_t tx[NetworkConfig::radio_msg_size];
+  UART_PRINTF("[SendRadioMsg]: START tz = %d\r\n", GetCurrentTimeUs());
   frame_build(tx, radio_msg_seq_id, msg);
-
-  uint32_t t_start = GetCurrentTimeUs();
-  
-  UART_PRINTF("[SendRadioMsg]: START t = %d\r\n", t_start);
   bool sent = (sx1280_tx_packet(tx, NetworkConfig::radio_msg_size) == 0);
   
   if (!sent) {
     sx1280_port_def.sx1280_fem_off();
     return false;
   }
-
-  uint32_t t_finish = GetCurrentTimeUs();
-  UART_PRINTF("[SendRadioMsg]: FINIS gap = %d\r\n", t_finish - t_start);
 
   // Now wait for tx done irq
   uint32_t notification;
@@ -76,6 +72,8 @@ bool SendRadioMsg(uint8_t* msg) {
                   &notification, portMAX_DELAY);
 
   sx1280_port_def.sx1280_fem_off();
+
+  UART_PRINTF("[SendRadioMsg]: START tb = %d\r\n", GetCurrentTimeUs());
 
   if (notification & NetworkConfig::radio_tx_irq) return true;
 
