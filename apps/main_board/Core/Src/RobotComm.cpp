@@ -23,25 +23,24 @@ void RunRobotScheduler() {
         "###################\r\n");
     bool robot_registered = AttemptRegistration();
 
-    if (robot_registered)
+    if (robot_registered) {
       UART_PRINTF(COLOR_GREEN "[RunRobotScheduler]: Robot %d registered! (%d)\r\n", device_id,
                   DEVICE_ID);
-
-    else
+      robot_current_cycle_time = robot_next_cycle_time;
+      robot_next_cycle_time += NetworkTime::network_cycle_time;
+    } else
       UART_PRINTF(COLOR_RED "[RunRobotScheduler]: Failed to register the robot" COLOR_RESET
                             "\r\n");
 
     UART_PRINTF(
         "############################# REGISTRATION FINISH ###########################\r\n");
+
     return;
   }
 
   {
-    robot_current_cycle_time = robot_next_cycle_time;
-    robot_next_cycle_time += NetworkTime::network_cycle_time;
-
     // Now sync the time
-    int t = GetCurrentCalibratedTimeUs();
+    // int t = GetCurrentCalibratedTimeUs();
     // robot_current_cycle_time =
     // t - (t % NetworkTime::network_cycle_time) + NetworkTime::network_cycle_time;
     // t = robot_current_cycle_time;
@@ -90,6 +89,15 @@ void RunRobotScheduler() {
 
   // 5. Robot response
   SendRobotResponse();
+
+  // 6. Next cycle
+  t = GetCurrentCalibratedTimeUs();
+  robot_next_cycle_time =
+      t - (t % NetworkTime::network_cycle_time) + NetworkTime::network_cycle_time;
+  t = robot_next_cycle_time;
+  robot_next_cycle_time = ToDeviceTime(robot_next_cycle_time, offset);
+  robot_current_cycle_time = robot_next_cycle_time;
+  UART_PRINTF("for next cycle. t_host now is %d. my cycle will be %d\r\n", t, robot_next_cycle_time);
 }
 
 bool ReceiveRobotCommand(uint32_t timeout) {
