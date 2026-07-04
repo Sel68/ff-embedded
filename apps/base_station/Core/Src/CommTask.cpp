@@ -15,6 +15,29 @@ SemaphoreHandle_t sx1280_busy_sem;
 
 void UDPInit() { socket(0, Sn_MR_UDP, NetworkConfig::base_station_port, 0); }
 
+int counter = 0;
+int gap = 0;
+int num = 10000;
+
+void RunDummyScheduler() {
+  int wait = 100;
+  static uint32_t t_last = GetUs();
+  uint32_t t_now = GetUs();
+  gap += ((t_now - t_last) - wait);
+  t_last = t_now;
+  WaitUs(wait);
+
+  ++counter;
+  if (counter == num) {
+    UART_PRINTF("[RunDummyScheduler]: Cycle t_us = %d, gap = %d, t_ms %d\r\n", t_now, gap / num,
+      GetCurrentTimeUs());
+      counter = 0;
+      gap = 0;
+  }
+
+  // osDelay(1000);
+}
+
 void TaskManager::CommTask(void* argument) {
   if (device_id == 0) {
     UDPInit();
@@ -22,21 +45,22 @@ void TaskManager::CommTask(void* argument) {
 
   sx1280_busy_sem = xSemaphoreCreateBinary();
 
-  osDelay(10);
+  osDelay(pdMS_TO_TICKS(10));
   sx1280_first_contact();
   if (sx1280_config_gfsk() != 0) {
     UART_PRINTF(COLOR_RED "[TaskManager::CommTask]: Failed GFSK config");
   }
-  osDelay(10);
+  osDelay(pdMS_TO_TICKS(10));
 
   while (1) {
     /******************** BASE STATION COMMS *************/
     HAL_GPIO_TogglePin(LED_GPIO_Port, LED_Pin);
 
     RunBaseStationScheduler();
+    // RunDummyScheduler();
 
-    UBaseType_t wordsRemaining = uxTaskGetStackHighWaterMark(nullptr);
-    UART_PRINTF("Stack remaining: %lu words\r\n", wordsRemaining);
+    // UBaseType_t wordsRemaining = uxTaskGetStackHighWaterMark(nullptr);
+    // UART_PRINTF("Stack remaining: %lu words\r\n", wordsRemaining);
   }
 }
 
@@ -55,7 +79,7 @@ void TaskManager::CommInterruptTask(void* argument) {
     // 1. TIMEOUT
     if (irq & SX1280_IRQ_RX_TX_TIMEOUT) {
       UART_PRINTF(COLOR_RED "[TaskManager::CommInterruptTask]: TIMEOUT. t: %d" COLOR_RESET "\r\n",
-                  GetCurrentTimeMs());
+                  GetCurrentTimeUs());
       xTaskNotify(comm_task_handle, NetworkConfig::radio_timeout_irq, eSetBits);
       continue;
     }
@@ -79,7 +103,6 @@ void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin) {
   BaseType_t higherPriorityTaskWoken = pdFALSE;
 
   if (GPIO_Pin == RADIO_IRQ_Pin) {
-    // UART_PRINTF("interrupt\r\n");
     vTaskNotifyGiveFromISR(TaskManager::comm_interrupt_task_handle, &higherPriorityTaskWoken);
   } else if (GPIO_Pin == RADIO_BUSY_Pin) {
     BaseType_t woken = pdFALSE;

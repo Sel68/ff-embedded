@@ -2,7 +2,7 @@
 
 void ColorSensor::Init() {
   TCA9548A_SelectChannel(0xFF);  // Disable all channels first
-  osDelay(10);
+  osDelay(pdMS_TO_TICKS(10));
 
   for (uint8_t i = 0; i < num_sensors; i++) {
     sensor_data[i].channel = i;
@@ -13,21 +13,21 @@ void ColorSensor::Init() {
     sensor_data[i].blue = 0;
 
     TCA9548A_SelectChannel(i);
-    osDelay(10);
+    osDelay(pdMS_TO_TICKS(10));
 
     for (uint8_t retry = 0; retry < 3; retry++) {
       if (HAL_I2C_IsDeviceReady(&hi2c2, TCS34727_ADDR, 3, 20) == HAL_OK) {
         if (TCS34727_Init() == HAL_OK) sensor_data[i].present = 1;
         break;
       }
-      osDelay(5);
+      osDelay(pdMS_TO_TICKS(5));
     }
 
     TCA9548A_SelectChannel(0xFF);
-    osDelay(5);
+    osDelay(pdMS_TO_TICKS(5));
   }
 
-  osDelay(60);  // Wait for first integration cycle
+  osDelay(pdMS_TO_TICKS(60));  // Wait for first integration cycle
 }
 
 void ColorSensor::TurnOnLEDs() {
@@ -45,9 +45,9 @@ void ColorSensor::ReadAll() {
 
   for (uint8_t i = 0; i < num_sensors; i++) {
     TCA9548A_SelectChannel(0xFF);
-    osDelay(2);
+    osDelay(pdMS_TO_TICKS(2));
     TCA9548A_SelectChannel(i);
-    osDelay(10);
+    osDelay(pdMS_TO_TICKS(10));
 
     if (sensor_data[i].present) {
       if (TCS34727_ReadRGBC(&sensor_data[i]) == HAL_OK) {
@@ -65,7 +65,7 @@ void ColorSensor::ReadAll() {
       if (HAL_I2C_IsDeviceReady(&hi2c2, TCS34727_ADDR, 3, 20) == HAL_OK) {
         if (TCS34727_Init() == HAL_OK) {
           sensor_data[i].present = 1;
-          osDelay(60);
+          osDelay(pdMS_TO_TICKS(60));
         }
       }
     }
@@ -91,7 +91,7 @@ HAL_StatusTypeDef ColorSensor::TCS34727_ReadReg(uint8_t reg, uint8_t* data, uint
 
 HAL_StatusTypeDef ColorSensor::TCS34727_Init(void) {
   if (TCS34727_WriteReg(TCS34727_ENABLE, TCS34727_ENABLE_PON) != HAL_OK) return HAL_ERROR;
-  osDelay(3);
+  osDelay(pdMS_TO_TICKS(3));
 
   if (TCS34727_WriteReg(TCS34727_ENABLE, TCS34727_ENABLE_PON | TCS34727_ENABLE_AEN) != HAL_OK)
     return HAL_ERROR;

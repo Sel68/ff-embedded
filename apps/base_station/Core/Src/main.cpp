@@ -1,29 +1,30 @@
+#include "main.h"
+
 #include <stdbool.h>
 #include <stdint.h>
 
-#include "main.h"
-
 #include "FreeRTOS.h"
 #include "Sx1280Port.h"
+#include "Timer.h"
 #include "Timing.h"
 #include "Uart.h"
 #include "cmsis_os.h"
 #include "gpio.h"
 #include "spi.h"
+#include "tim.h"
 #include "w5500_port.h"
 
 void SystemClock_Config(void);
 void MX_FREERTOS_Init(void);
 
-
-
+volatile TaskHandle_t waiting_task = NULL;
 bool enabled_rtos = false;
 
 int main(void) {
-  RegisterClock(osKernelGetTickCount);
+  RegisterClock(GetUs);
   RegisterUartTransmitFunction(HALUartTransmitFunction);
- 
   HAL_Init();
+  MicrosecondTimerInit();
 
   SystemClock_Config();
 
@@ -31,6 +32,7 @@ int main(void) {
   MX_USART2_UART_Init();
   MX_SPI1_Init();
   MX_SPI2_Init();
+  MX_TIM2_Init();
 
   if (!W5500_init(&w5500_port_def)) {
     UART_PRINT("[BaseStation::Main]: Error initializing w5500\r\n");
@@ -44,9 +46,13 @@ int main(void) {
   osKernelStart();
 
   int count = 0;
+  uint32_t t_curr = 0;
 
   while (1) {
-    UART_PRINTF("[Main]: %d\r\n", ++count);
+    t_curr = GetUs();
+    UART_PRINTF("[Main]: %d, %d\r\n", ++count, t_curr);
+
+    // DelayMicros(1000 * 1000);
     // HAL_GPIO_TogglePin(LED_GPIO_Port, LED_Pin);
 
     // HAL_Delay(1);

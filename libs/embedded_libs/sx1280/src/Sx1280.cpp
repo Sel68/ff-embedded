@@ -7,6 +7,7 @@
 #include "NetworkConfig.h"
 #include "Sx1280Conf.h"
 #include "SystemConstants.h"
+#include "Timing.h"
 #include "Uart.h"
 
 extern Sx1280Def sx1280_port_def;
@@ -99,6 +100,7 @@ int sx1280_tx_packet(const uint8_t* payload, uint8_t len) {
 
   sx1280_port_def.sx1280_fem_tx();
 
+  // TODO: MICROSECONDS
   /* SetTx: timeout = PERIOD_1MS * 0x0064 = 100 ms. */
   p[0] = SX1280_PERIOD_1MS;
   p[1] = 0x00;
@@ -110,7 +112,7 @@ int sx1280_tx_packet(const uint8_t* payload, uint8_t len) {
   return -1;
 }
 
-bool sx1280_start_rx(uint32_t timeout_ms) {
+bool sx1280_start_rx(uint32_t timeout_us) {
   uint8_t p[3];
 
   if (sx1280_port_def.sx1280_wait_busy(2) == -1) {
@@ -122,19 +124,21 @@ bool sx1280_start_rx(uint32_t timeout_ms) {
   sx1280_clear_irq(0xFFFF);
   sx1280_port_def.sx1280_fem_rx();
 
+  // SX1280 RX timeout: periodBase * count.
+  // Using the 15.625 µs base so the API argument stays in microseconds.
   uint16_t count;
-  if (timeout_ms == 0) {
-    count = 1;
-  } else if (timeout_ms >= 0xFFFF) {
-    count = 0xFFFE;
+  if (timeout_us == 0) {
+    count = 0x0000;  // 0 = single RX, no timeout (see note below)
   } else {
-    count = (uint16_t)timeout_ms;
+    uint32_t ticks = timeout_us / 16;  // 15.625 µs base ≈ /16
+    if (ticks == 0) ticks = 1;
+    if (ticks >= 0xFFFF) ticks = 0xFFFE;
+    count = (uint16_t)ticks;
   }
-
-  /* SetRx continuous (timeout 0xFFFF). */
-  p[0] = SX1280_PERIOD_1MS;
+  p[0] = SX1280_PERIOD_15_625_US;  // <-- was SX1280_PERIOD_1MS
   p[1] = (uint8_t)((count >> 8) & 0xFF);
   p[2] = (uint8_t)(count & 0xFF);
+  UART_PRINTF("timeout will be %d\r\n", timeout_us);
 
   return sx1280_cmd(SX1280_CMD_SET_RX, p, 3);
 }
@@ -403,16 +407,11 @@ uint16_t sx1280_get_irq(void) {
 uint16_t crc16_ccitt(const uint8_t* data, uint8_t len) {
   uint16_t crc = 0xFFFF;
 
-  for (uint8_t i = 0; i < len; i++) {
-    crc ^= (uint16_t)data[i] << 8;
-    for (uint8_t b = 0; b < 8; b++) {
-      if (crc & 0x8000) {
-        crc = (uint16_t)((crc << 1) ^ 0x1021);
-      } else {
-        crc = (uint16_t)(crc << 1);
-      }
-    }
+  while (len--) {
+    uint8_t index = (crc >> 8) ^ *data++;
+    crc = (crc << 8) ^ crc16_table[index];
   }
+
   return crc;
 }
 
@@ -436,9 +435,6 @@ void frame_build(uint8_t buf[NetworkConfig::radio_msg_size], uint8_t seq, const 
 
   buf[NetworkConfig::radio_msg_size - 2] = (uint8_t)(crc >> 8);
   buf[NetworkConfig::radio_msg_size - 1] = (uint8_t)(crc & 0xFF);
-
-  // for (int i = 0; i < 255; i++) UART_PRINTF("%02X ", buf[i]);
-  // UART_PRINTF("\r\n");
 }
 
 int FrameParse(const uint8_t buf[NetworkConfig::radio_msg_size], uint8_t* seq,

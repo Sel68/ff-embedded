@@ -12,7 +12,7 @@ void MAG::WriteReg(uint8_t reg, uint8_t val) {
   ResetGPIO();
   HAL_SPI_Transmit(&hspi4, buf, 2, HAL_MAX_DELAY);
   SetGPIO();
-  osDelay(10);
+  osDelay(pdMS_TO_TICKS(10));
 }
 
 uint8_t MAG::WhoAmI() {
@@ -21,7 +21,7 @@ uint8_t MAG::WhoAmI() {
   if (id != LIS3MDL_WHOAMI_VALUE) {
     while (1) {
       UART_PRINTF("[Mag::WhoAmI]: ERROR!\r\n");
-      osDelay(500);
+      osDelay(pdMS_TO_TICKS(500));
     }
   }
   return id;
@@ -42,7 +42,7 @@ uint8_t MAG::ReadReg(uint8_t reg) {
   // snprintf(line, sizeof(line), "rx[1] 0x%02X: ,rx[0] 0x%02X: , tx[1] 0x%02X: , tx[0] 0x%02X:
   // \r\n", rxBuf[1], rxBuf[0], txBuf[1], txBuf[0]); HAL_UART_Transmit(&huart8, (uint8_t*)line,
   // strlen(line), 100);
-  osDelay(10);
+  osDelay(pdMS_TO_TICKS(10));
   return rxBuf[1];
 }
 
@@ -132,122 +132,121 @@ float MAG::GetHeading() {
 void MAG::Calibrate(uint32_t duration_ms) {
 #if MAG_CALIBRATE_MODE
 
-    // ── CALIBRATION MODE: runs once, prints values to UART ───────────────
-    static float bx[CAL_MAX], by[CAL_MAX], bz[CAL_MAX];
+  // ── CALIBRATION MODE: runs once, prints values to UART ───────────────
+  static float bx[CAL_MAX], by[CAL_MAX], bz[CAL_MAX];
 
-    for (int i = 0; i < 3; i++) {
-        mag_offset[i] = 0.0f;
-        mag_scale[i]  = 1.0f;
+  for (int i = 0; i < 3; i++) {
+    mag_offset[i] = 0.0f;
+    mag_scale[i] = 1.0f;
+  }
+
+  UART_PRINTF("[MAG] Calibrating: rotate through ALL orientations...\r\n");
+
+  uint32_t n = 0;
+  const uint32_t samples = duration_ms / 20;
+  for (uint32_t k = 0; k < samples && n < CAL_MAX; k++) {
+    uint8_t rx[8];
+    if (NewData(rx)) {
+      int16_t x_ = (int16_t)(rx[3] << 8 | rx[2]);
+      int16_t y_ = (int16_t)(rx[5] << 8 | rx[4]);
+      int16_t z_ = (int16_t)(rx[7] << 8 | rx[6]);
+      bx[n] = (float)x_ * 100.0f / LIS3_LSB_PER_GAUSS;
+      by[n] = (float)y_ * 100.0f / LIS3_LSB_PER_GAUSS;
+      bz[n] = (float)z_ * 100.0f / LIS3_LSB_PER_GAUSS;
+      n++;
     }
+    if ((k % 100) == 0) UART_PRINTF("[MAG] samples: %lu\r\n", (unsigned long)n);
+    osDelay(pdMS_TO_TICKS(20));
+  }
+  UART_PRINTF("[MAG] collected %lu samples\r\n", (unsigned long)n);
 
-    UART_PRINTF("[MAG] Calibrating: rotate through ALL orientations...\r\n");
+  // Outlier gate (2.5 sigma on |B|)
+  double mean = 0;
+  for (uint32_t j = 0; j < n; j++) mean += sqrt(bx[j] * bx[j] + by[j] * by[j] + bz[j] * bz[j]);
+  mean /= n;
+  double var = 0;
+  for (uint32_t j = 0; j < n; j++) {
+    double d = sqrt(bx[j] * bx[j] + by[j] * by[j] + bz[j] * bz[j]) - mean;
+    var += d * d;
+  }
+  double sd = sqrt(var / n);
+  double lo = mean - 2.5 * sd, hi = mean + 2.5 * sd;
 
-    uint32_t n = 0;
-    const uint32_t samples = duration_ms / 20;
-    for (uint32_t k = 0; k < samples && n < CAL_MAX; k++) {
-        uint8_t rx[8];
-        if (NewData(rx)) {
-            int16_t x_ = (int16_t)(rx[3] << 8 | rx[2]);
-            int16_t y_ = (int16_t)(rx[5] << 8 | rx[4]);
-            int16_t z_ = (int16_t)(rx[7] << 8 | rx[6]);
-            bx[n] = (float)x_ * 100.0f / LIS3_LSB_PER_GAUSS;
-            by[n] = (float)y_ * 100.0f / LIS3_LSB_PER_GAUSS;
-            bz[n] = (float)z_ * 100.0f / LIS3_LSB_PER_GAUSS;
-            n++;
-        }
-        if ((k % 100) == 0) UART_PRINTF("[MAG] samples: %lu\r\n", (unsigned long)n);
-        osDelay(20);
+  float vmin[3] = {1e9f, 1e9f, 1e9f};
+  float vmax[3] = {-1e9f, -1e9f, -1e9f};
+  uint32_t used = 0;
+  for (uint32_t j = 0; j < n; j++) {
+    double m = sqrt(bx[j] * bx[j] + by[j] * by[j] + bz[j] * bz[j]);
+    if (m < lo || m > hi) continue;
+    if (bx[j] < vmin[0]) vmin[0] = bx[j];
+    if (bx[j] > vmax[0]) vmax[0] = bx[j];
+    if (by[j] < vmin[1]) vmin[1] = by[j];
+    if (by[j] > vmax[1]) vmax[1] = by[j];
+    if (bz[j] < vmin[2]) vmin[2] = bz[j];
+    if (bz[j] > vmax[2]) vmax[2] = bz[j];
+    used++;
+  }
+  UART_PRINTF("[MAG] inliers: %lu / %lu\r\n", (unsigned long)used, (unsigned long)n);
+
+  float range[3], avg = 0.0f;
+  for (int i = 0; i < 3; i++) {
+    mag_offset[i] = (vmax[i] + vmin[i]) * 0.5f;
+    range[i] = (vmax[i] - vmin[i]) * 0.5f;
+    if (range[i] < 1e-6f) {
+      UART_PRINTF("[MAG] axis %d never moved — bad coverage\r\n", i);
+      return;
     }
-    UART_PRINTF("[MAG] collected %lu samples\r\n", (unsigned long)n);
+    avg += range[i];
+  }
+  avg /= 3.0f;
+  for (int i = 0; i < 3; i++) mag_scale[i] = avg / range[i];
 
-    // Outlier gate (2.5 sigma on |B|)
-    double mean = 0;
-    for (uint32_t j = 0; j < n; j++)
-        mean += sqrt(bx[j]*bx[j] + by[j]*by[j] + bz[j]*bz[j]);
-    mean /= n;
-    double var = 0;
-    for (uint32_t j = 0; j < n; j++) {
-        double d = sqrt(bx[j]*bx[j] + by[j]*by[j] + bz[j]*bz[j]) - mean;
-        var += d * d;
-    }
-    double sd = sqrt(var / n);
-    double lo = mean - 2.5 * sd, hi = mean + 2.5 * sd;
+  // Self-check
+  double bmin = 1e9, bmax = -1e9, bsum = 0;
+  for (uint32_t j = 0; j < n; j++) {
+    float cx = (bx[j] - mag_offset[0]) * mag_scale[0];
+    float cy = (by[j] - mag_offset[1]) * mag_scale[1];
+    float cz = (bz[j] - mag_offset[2]) * mag_scale[2];
+    double m = sqrt((double)(cx * cx + cy * cy + cz * cz));
+    if (m < bmin) bmin = m;
+    if (m > bmax) bmax = m;
+    bsum += m;
+  }
+  double bavg = bsum / n;
+  double spread = 100.0 * (bmax - bmin) / bavg;
 
-    float vmin[3] = { 1e9f,  1e9f,  1e9f};
-    float vmax[3] = {-1e9f, -1e9f, -1e9f};
-    uint32_t used = 0;
-    for (uint32_t j = 0; j < n; j++) {
-        double m = sqrt(bx[j]*bx[j] + by[j]*by[j] + bz[j]*bz[j]);
-        if (m < lo || m > hi) continue;
-        if (bx[j] < vmin[0]) vmin[0] = bx[j];
-        if (bx[j] > vmax[0]) vmax[0] = bx[j];
-        if (by[j] < vmin[1]) vmin[1] = by[j];
-        if (by[j] > vmax[1]) vmax[1] = by[j];
-        if (bz[j] < vmin[2]) vmin[2] = bz[j];
-        if (bz[j] > vmax[2]) vmax[2] = bz[j];
-        used++;
-    }
-    UART_PRINTF("[MAG] inliers: %lu / %lu\r\n", (unsigned long)used, (unsigned long)n);
+  // ── Print everything so you can paste directly into the header ───────
+  UART_PRINTF("[MAG] |B| avg=%.2f spread=%.1f%%\r\n", bavg, spread);
+  UART_PRINTF("[MAG] =============================================\r\n");
+  UART_PRINTF("[MAG] Copy these into Magnetometer.h and set\r\n");
+  UART_PRINTF("[MAG] MAG_CALIBRATE_MODE 0 to skip next time:\r\n");
+  UART_PRINTF("[MAG] #define MAG_OFFSET_X  %.4ff\r\n", mag_offset[0]);
+  UART_PRINTF("[MAG] #define MAG_OFFSET_Y  %.4ff\r\n", mag_offset[1]);
+  UART_PRINTF("[MAG] #define MAG_OFFSET_Z  %.4ff\r\n", mag_offset[2]);
+  UART_PRINTF("[MAG] #define MAG_SCALE_X   %.4ff\r\n", mag_scale[0]);
+  UART_PRINTF("[MAG] #define MAG_SCALE_Y   %.4ff\r\n", mag_scale[1]);
+  UART_PRINTF("[MAG] #define MAG_SCALE_Z   %.4ff\r\n", mag_scale[2]);
+  UART_PRINTF("[MAG] =============================================\r\n");
 
-    float range[3], avg = 0.0f;
-    for (int i = 0; i < 3; i++) {
-        mag_offset[i] = (vmax[i] + vmin[i]) * 0.5f;
-        range[i]      = (vmax[i] - vmin[i]) * 0.5f;
-        if (range[i] < 1e-6f) {
-            UART_PRINTF("[MAG] axis %d never moved — bad coverage\r\n", i);
-            return;
-        }
-        avg += range[i];
-    }
-    avg /= 3.0f;
-    for (int i = 0; i < 3; i++) mag_scale[i] = avg / range[i];
-
-    // Self-check
-    double bmin = 1e9, bmax = -1e9, bsum = 0;
-    for (uint32_t j = 0; j < n; j++) {
-        float cx = (bx[j] - mag_offset[0]) * mag_scale[0];
-        float cy = (by[j] - mag_offset[1]) * mag_scale[1];
-        float cz = (bz[j] - mag_offset[2]) * mag_scale[2];
-        double m = sqrt((double)(cx*cx + cy*cy + cz*cz));
-        if (m < bmin) bmin = m;
-        if (m > bmax) bmax = m;
-        bsum += m;
-    }
-    double bavg   = bsum / n;
-    double spread = 100.0 * (bmax - bmin) / bavg;
-
-    // ── Print everything so you can paste directly into the header ───────
-    UART_PRINTF("[MAG] |B| avg=%.2f spread=%.1f%%\r\n", bavg, spread);
-    UART_PRINTF("[MAG] =============================================\r\n");
-    UART_PRINTF("[MAG] Copy these into Magnetometer.h and set\r\n");
-    UART_PRINTF("[MAG] MAG_CALIBRATE_MODE 0 to skip next time:\r\n");
-    UART_PRINTF("[MAG] #define MAG_OFFSET_X  %.4ff\r\n", mag_offset[0]);
-    UART_PRINTF("[MAG] #define MAG_OFFSET_Y  %.4ff\r\n", mag_offset[1]);
-    UART_PRINTF("[MAG] #define MAG_OFFSET_Z  %.4ff\r\n", mag_offset[2]);
-    UART_PRINTF("[MAG] #define MAG_SCALE_X   %.4ff\r\n", mag_scale[0]);
-    UART_PRINTF("[MAG] #define MAG_SCALE_Y   %.4ff\r\n", mag_scale[1]);
-    UART_PRINTF("[MAG] #define MAG_SCALE_Z   %.4ff\r\n", mag_scale[2]);
-    UART_PRINTF("[MAG] =============================================\r\n");
-
-    // Halt here so you can read the output before the main loop starts
-    UART_PRINTF("[MAG] Done. Set MAG_CALIBRATE_MODE 0 and reflash.\r\n");
-    while (1) { osDelay(1000); }
+  // Halt here so you can read the output before the main loop starts
+  UART_PRINTF("[MAG] Done. Set MAG_CALIBRATE_MODE 0 and reflash.\r\n");
+  while (1) {
+    osDelay(pdMS_TO_TICKS(1000));
+  }
 
 #else
 
-    // ── NORMAL MODE: load saved values, skip calibration entirely ────────
-    mag_offset[0] = MAG_OFFSET_X;
-    mag_offset[1] = MAG_OFFSET_Y;
-    mag_offset[2] = MAG_OFFSET_Z;
-    mag_scale[0]  = MAG_SCALE_X;
-    mag_scale[1]  = MAG_SCALE_Y;
-    mag_scale[2]  = MAG_SCALE_Z;
+  // ── NORMAL MODE: load saved values, skip calibration entirely ────────
+  mag_offset[0] = MAG_OFFSET_X;
+  mag_offset[1] = MAG_OFFSET_Y;
+  mag_offset[2] = MAG_OFFSET_Z;
+  mag_scale[0] = MAG_SCALE_X;
+  mag_scale[1] = MAG_SCALE_Y;
+  mag_scale[2] = MAG_SCALE_Z;
 
-    UART_PRINTF("[MAG] Using saved calibration:\r\n");
-    UART_PRINTF("[MAG] offset: %.4f  %.4f  %.4f\r\n",
-                mag_offset[0], mag_offset[1], mag_offset[2]);
-    UART_PRINTF("[MAG] scale : %.4f  %.4f  %.4f\r\n",
-                mag_scale[0],  mag_scale[1],  mag_scale[2]);
+  UART_PRINTF("[MAG] Using saved calibration:\r\n");
+  UART_PRINTF("[MAG] offset: %.4f  %.4f  %.4f\r\n", mag_offset[0], mag_offset[1], mag_offset[2]);
+  UART_PRINTF("[MAG] scale : %.4f  %.4f  %.4f\r\n", mag_scale[0], mag_scale[1], mag_scale[2]);
 
 #endif
 }

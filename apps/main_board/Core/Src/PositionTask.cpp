@@ -19,7 +19,7 @@ void TaskManager::PositionTask(void* argument) {
 
   for (;;) {
     position.Update();
-    osDelay(100);  // 100 Hz
+    osDelay(pdMS_TO_TICKS(100));  // 100 Hz
   }
 }
 

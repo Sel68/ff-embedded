@@ -9,7 +9,7 @@ void PrepareRobotRadioMsg(uint8_t* msg, uint8_t msg_type, const std::string& pay
   int header_len = 13;
 
   // Time
-  uint32_t t = GetCurrentTimeMs();
+  uint32_t t = GetCurrentTimeUs();
   msg[0] = (t >> 24) & 0xFF;
   msg[1] = (t >> 16) & 0xFF;
   msg[2] = (t >> 8) & 0xFF;
@@ -49,7 +49,7 @@ bool SendRadioMsg(uint8_t* msg) {
   uint8_t tx[NetworkConfig::radio_msg_size];
   frame_build(tx, radio_msg_seq_id++, msg);
 
-  uint32_t t_start = GetCurrentTimeMs();
+  uint32_t t_start = GetCurrentTimeUs();
   UART_PRINTF("[SendRadioMsg]: t = %d\r\n", t_start);
 
   bool sent = (sx1280_tx_packet(tx, NetworkConfig::radio_msg_size) == 0);
@@ -59,7 +59,7 @@ bool SendRadioMsg(uint8_t* msg) {
     return false;
   }
 
-  UART_PRINTF("[SendRadioMsg]: Sent\r\n");
+  UART_PRINTF("[SendRadioMsg]: Sent. t = %d\r\n", GetCurrentTimeUs());
 
   // Now wait for tx done irq
   uint32_t notification;
@@ -82,7 +82,7 @@ bool SendRadioMsg(uint8_t* msg) {
 }
 
 bool ReceiveRadioMsg(uint8_t* msg, uint32_t timeout) {
-  uint32_t t = GetCurrentTimeMs();
+  uint32_t t = GetCurrentTimeUs();
   UART_PRINTF("[ReceiveRadioMsg]: t = %d\r\n", t);
   uint8_t rx[NetworkConfig::radio_msg_size];
   uint8_t n = 0;
@@ -90,8 +90,6 @@ bool ReceiveRadioMsg(uint8_t* msg, uint32_t timeout) {
 
   uint32_t notification;
 
-  // UART_PRINTF("aaaa\r\n");
-  // GPIO_PinState s = HAL_GPIO_ReadPin(RADIO_BUSY_GPIO_Port, RADIO_BUSY_Pin);
   if (!sx1280_start_rx(timeout)) {
     UART_PRINTF(COLOR_RED "[ReceiveRadioMsg]: Couldn't Start RX" COLOR_RESET "\r\n");
     GPIO_PinState s = HAL_GPIO_ReadPin(RADIO_BUSY_GPIO_Port, RADIO_BUSY_Pin);
@@ -99,13 +97,13 @@ bool ReceiveRadioMsg(uint8_t* msg, uint32_t timeout) {
     if (__HAL_GPIO_EXTI_GET_FLAG(RADIO_IRQ_Pin)) {
       UART_PRINTF("edge latched, ISR not running\r\n");
     }
-    osDelay(1000);
+    osDelay(pdMS_TO_TICKS(1000));
     sx1280_clear_irq(0xFFFF);
     sx1280_first_contact();  // SX_RESET pulse
     sx1280_config_gfsk();
     return false;
   }
-  // UART_PRINTF("ddd\r\n");
+
   xTaskNotifyWait(0,           // Don't clear bits on entry
                   UINT32_MAX,  // Clear all bits on exit
                   &notification, portMAX_DELAY);
