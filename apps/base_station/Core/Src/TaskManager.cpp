@@ -2,14 +2,27 @@
 
 TaskHandle_t TaskManager::comm_task_handle = nullptr;
 TaskHandle_t TaskManager::comm_interrupt_task_handle = nullptr;
+TaskHandle_t TaskManager::uart_task_handle = nullptr;
 
 TaskManager::TaskManager() {}
 
 void TaskManager::CreateTasks() {
+  CreateUartTask();
   CreateCommInterruptTask();
   CreateCommTask();
   // CreateRadioTask(); TODO: later
   // CreateOtherTask();
+}
+
+void TaskManager::CreateUartTask() {
+  // NOTE: Task size is taken in words
+  UART_TX_Init(&huart2);  // TODO: Might have to move
+  BaseType_t uart_task_status =
+      xTaskCreate(UART_TX_Task, "UartTXTask", TaskSize::uart_task_size_bytes / 4, NULL,
+                  tskIDLE_PRIORITY + 2, &uart_task_handle);
+  if (uart_task_status != pdPASS) {
+    UART_PRINT("[stm::TaskManager::CreateUartTask]: Failed to create uart task\r\n");
+  }
 }
 
 void TaskManager::CreateCommTask() {

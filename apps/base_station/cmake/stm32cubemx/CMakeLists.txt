@@ -24,6 +24,7 @@ set(MX_Include_Dirs
 set(MX_Application_Src
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/BaseStationComm.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/tim.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/UartDMA.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/Dma.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/CommTask.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/RadioMsg.cpp

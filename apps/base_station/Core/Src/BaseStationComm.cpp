@@ -53,7 +53,7 @@ void RunBaseStationScheduler() {
   }
 
   // 4.
-  UdpComm();
+  // UdpComm();
 
   // 5. Wait until the next step
   t = NetworkTime::GetRobotCommandStartTime(current_cycle_time);
@@ -110,7 +110,7 @@ void UdpComm() {
                 "\r\n");
   }
   UART_PRINTF("sent: %s. t_curr: %d\n", buf, GetCurrentTimeUs());
-  osDelay(pdMS_TO_TICKS(5));
+  osDelay(pdMS_TO_TICKS(1));
 
   // 2. Receive data from the host
   uint16_t len = sizeof(recvBuf);
@@ -119,9 +119,9 @@ void UdpComm() {
                                   len)) {
     UART_PRINTF("[TaskManager::CommTask]: Received failed. Try again. t_curr: %d\r\n",
                 GetCurrentTimeUs());
-    osDelay(pdMS_TO_TICKS(2));
+    osDelay(pdMS_TO_TICKS(1));
     retries++;
-    if (retries > 5) {
+    if (retries > 1) {
       UART_PRINTF("[TaskManager::CommTask]: Received failed. Exiting. t_curr: %d\r\n",
                   GetCurrentTimeUs());
       return;

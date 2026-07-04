@@ -60,7 +60,7 @@ bool SendRadioMsg(uint8_t* msg) {
   UART_PRINTF("[SendRadioMsg]: START tz = %d\r\n", t_start);
   frame_build(tx, radio_msg_seq_id, msg);
   bool sent = (sx1280_tx_packet(tx, NetworkConfig::radio_msg_size) == 0);
-  
+
   if (!sent) {
     sx1280_port_def.sx1280_fem_off();
     return false;
@@ -90,8 +90,6 @@ bool SendRadioMsg(uint8_t* msg) {
 }
 
 bool ReceiveRadioMsg(uint8_t* msg, uint32_t timeout) {
-  uint32_t t = GetCurrentTimeUs();
-  UART_PRINTF("[ReceiveRadioMsg]: t = %d\r\n", t);
   uint8_t rx[NetworkConfig::radio_msg_size];
   uint8_t n = 0;
   uint8_t rseq = 0;
@@ -105,6 +103,9 @@ bool ReceiveRadioMsg(uint8_t* msg, uint32_t timeout) {
     sx1280_clear_irq(0xFFFF);
     return false;
   }
+
+  uint32_t t = GetCurrentTimeUs();
+  UART_PRINTF("[ReceiveRadioMsg]: t = %d\r\n", t);
 
   xTaskNotifyWait(0,           // Don't clear bits on entry
                   UINT32_MAX,  // Clear all bits on exit

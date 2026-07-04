@@ -19,6 +19,7 @@
 #include "main.h"
 #include "semphr.h"
 #include "task.h"
+#include "UartDMA.h"
 
 struct TaskSize {
   static constexpr int sensor_task_size_bytes = 2048;

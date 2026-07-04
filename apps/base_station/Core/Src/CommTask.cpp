@@ -59,8 +59,8 @@ void TaskManager::CommTask(void* argument) {
     RunBaseStationScheduler();
     // RunDummyScheduler();
 
-    // UBaseType_t wordsRemaining = uxTaskGetStackHighWaterMark(nullptr);
-    // UART_PRINTF("Stack remaining: %lu words\r\n", wordsRemaining);
+    UBaseType_t wordsRemaining = uxTaskGetStackHighWaterMark(nullptr);
+    UART_PRINTF("Stack remaining: %lu words\r\n", wordsRemaining);
   }
 }
 

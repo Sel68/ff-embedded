@@ -6,7 +6,12 @@
 
 volatile TaskHandle_t waiting_task = NULL;
 
-uint32_t GetUs(void) { return TIM2->CNT; }
+static int times = 0;
+
+uint32_t GetUs(void) {
+  return TIM2->CNT;
+  ;
+}
 
 // Block the calling task for `us` microseconds (yields the CPU).
 // Returns true if the timeout elapsed. For µs-scale precision.

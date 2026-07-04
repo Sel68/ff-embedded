@@ -138,7 +138,6 @@ bool sx1280_start_rx(uint32_t timeout_us) {
   p[0] = SX1280_PERIOD_15_625_US;  // <-- was SX1280_PERIOD_1MS
   p[1] = (uint8_t)((count >> 8) & 0xFF);
   p[2] = (uint8_t)(count & 0xFF);
-  UART_PRINTF("timeout will be %d\r\n", timeout_us);
 
   return sx1280_cmd(SX1280_CMD_SET_RX, p, 3);
 }

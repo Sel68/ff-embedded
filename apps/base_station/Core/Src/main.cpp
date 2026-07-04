@@ -12,6 +12,8 @@
 #include "gpio.h"
 #include "spi.h"
 #include "tim.h"
+#include "dma.h"
+#include "UartDMA.h"
 #include "w5500_port.h"
 
 void SystemClock_Config(void);
@@ -22,18 +24,19 @@ bool enabled_rtos = false;
 
 int main(void) {
   RegisterClock(GetUs);
-  RegisterUartTransmitFunction(HALUartTransmitFunction);
   HAL_Init();
   MicrosecondTimerInit();
 
   SystemClock_Config();
 
   MX_GPIO_Init();
-  MX_USART2_UART_Init();
   MX_SPI1_Init();
   MX_SPI2_Init();
   MX_TIM2_Init();
+  MX_DMA_Init();
+  MX_USART2_UART_Init();
 
+  // TODO: Move it into a task. UART is not initialized yet
   if (!W5500_init(&w5500_port_def)) {
     UART_PRINT("[BaseStation::Main]: Error initializing w5500\r\n");
     Error_Handler();
@@ -43,6 +46,9 @@ int main(void) {
 
   osKernelInitialize();
   MX_FREERTOS_Init();
+
+  RegisterUartTransmitFunction(UART_TX_Send);
+
   osKernelStart();
 
   int count = 0;

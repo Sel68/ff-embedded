@@ -97,33 +97,39 @@ void RunRobotScheduler() {
   t = robot_next_cycle_time;
   robot_next_cycle_time = ToDeviceTime(robot_next_cycle_time, offset);
   robot_current_cycle_time = robot_next_cycle_time;
-  UART_PRINTF("for next cycle. t_host now is %d. my cycle will be %d\r\n", t, robot_next_cycle_time);
+  UART_PRINTF("for next cycle. t_host now is %d. my cycle will be %d\r\n", t,
+              robot_next_cycle_time);
 }
 
+uint8_t cmd_msg[NetworkConfig::radio_msg_payload_size + 1];
+
 bool ReceiveRobotCommand(uint32_t timeout) {
-  uint8_t msg[NetworkConfig::radio_msg_payload_size + 1];
   uint32_t end_time = GetCurrentTimeUs() + timeout + NetworkTime::receive_offset;
-  while (GetCurrentTimeUs() < end_time) {
-    if (ReceiveRadioMsg(msg, end_time - GetCurrentTimeUs())) {
-      if (msg[8] != (uint8_t)RadioMsgType::COMMAND) {
-        UART_PRINTF("other msg. type: %d, dest: %d. ignore\r\n", msg[8], msg[9]);
+  uint32_t t_now = GetCurrentTimeUs();
+  while (t_now < end_time) {
+    t_now = GetCurrentTimeUs();
+    if (ReceiveRadioMsg(cmd_msg, end_time - t_now)) {
+      if (cmd_msg[8] != (uint8_t)RadioMsgType::COMMAND) {
+        UART_PRINTF("other msg. type: %d, dest: %d. ignore\r\n", cmd_msg[8], cmd_msg[9]);
         continue;
       }
 
-      if (msg[9] != device_id) {
-        UART_PRINTF(COLOR_RED "Received robot %d's command. Ignore" COLOR_RESET "\r\n", msg[9]);
+      if (cmd_msg[9] != device_id) {
+        UART_PRINTF(COLOR_RED "Received robot %d's command. Ignore" COLOR_RESET "\r\n",
+                    cmd_msg[9]);
         continue;
       }
 
-      uint32_t t1 = ((uint32_t)msg[0] << 24) | ((uint32_t)msg[1] << 16) | ((uint32_t)msg[2] << 8) |
-                    ((uint32_t)msg[3]);
-      offset = (static_cast<int32_t>(msg[4]) << 24) | (static_cast<int32_t>(msg[5]) << 16) |
-               (static_cast<int32_t>(msg[6]) << 8) | (static_cast<int32_t>(msg[7]));
+      uint32_t t1 = ((uint32_t)cmd_msg[0] << 24) | ((uint32_t)cmd_msg[1] << 16) |
+                    ((uint32_t)cmd_msg[2] << 8) | ((uint32_t)cmd_msg[3]);
+      offset = (static_cast<int32_t>(cmd_msg[4]) << 24) |
+               (static_cast<int32_t>(cmd_msg[5]) << 16) | (static_cast<int32_t>(cmd_msg[6]) << 8) |
+               (static_cast<int32_t>(cmd_msg[7]));
 
       uint16_t payload_len =
-          (static_cast<uint16_t>(msg[10]) << 8) | static_cast<uint16_t>(msg[11]);
+          (static_cast<uint16_t>(cmd_msg[10]) << 8) | static_cast<uint16_t>(cmd_msg[11]);
 
-      std::string_view rob_i(reinterpret_cast<const char*>(&msg[13]), payload_len);
+      std::string_view rob_i(reinterpret_cast<const char*>(&cmd_msg[13]), payload_len);
 
       RobotCommandMsg rob_cmd;
       if (!DeserializeRobotCommandMsg(rob_i, rob_cmd)) {
@@ -144,6 +150,7 @@ bool ReceiveRobotCommand(uint32_t timeout) {
         return false;
       }
 
+      UART_PRINTF("change in offset: %d\r\n", (offset - GetTimeOffset()));
       UpdateTimeOffset(offset, !robot_time_synchronized);
 
       UART_PRINTF(COLOR_GREEN "[ReceiveRobotCommand]: T1 = %d. Offset: %d. offset: %d" COLOR_RESET
@@ -186,15 +193,16 @@ bool SendRobotResponse() {
   return false;
 }
 
+int num_beacons_received = 0;
+int num_beacons = 1;
+
 bool ReceiveBeacon(uint32_t timeout) {
   uint8_t msg[NetworkConfig::radio_msg_payload_size + 1];
   int current_time = GetCurrentTimeUs();
   uint32_t end_time = current_time + timeout;
-  UART_PRINTF("end time %d\r\n", end_time);
 
   while (GetCurrentTimeUs() < end_time) {
     int time_remaining = end_time - GetCurrentTimeUs();
-    UART_PRINTF("time remaining %d\r\n", time_remaining);
     if (ReceiveRadioMsg(msg, time_remaining)) {
       if (msg[8] != 0) {
         UART_PRINTF("[ReceiveBeacon]: Other msg. Ignore\r\n");
@@ -205,13 +213,17 @@ bool ReceiveBeacon(uint32_t timeout) {
                     ((uint32_t)msg[3]);
       uint32_t t2 = GetCurrentTimeUs();
       delta_t = t2 - t1;
-      UART_PRINTF(COLOR_GREEN "[ReceiveBeacon]: Beacon received! (T1 = %d, T2 = %d) Time taken: %d" COLOR_RESET
-                              "\r\n",
+      UART_PRINTF(COLOR_GREEN
+                  "[ReceiveBeacon]: Beacon received! (T1 = %d, T2 = %d) Time taken: %d" COLOR_RESET
+                  "\r\n",
                   t1, t2, t2 - robot_current_cycle_time);
+      num_beacons_received++;
+      num_beacons++;
+      UART_PRINTF("Beacon recieve rate %0.2f\r\n", (float)num_beacons_received / num_beacons);
       return true;
     }
   }
-
+  num_beacons++;
   UART_PRINTF(COLOR_RED "[ReceivedBeacon]: FAILED" COLOR_RESET "\r\n");
   sx1280_get_status();
   return false;
@@ -241,7 +253,7 @@ bool AttemptRegistration() {
   // 2. Wait until this robot responds (After receiving beacon, you wait beac+udp+cmd+resp)
   // When we receive the beacon, the cycle time is probably BEACON_TIME before the current time
   // TODO: Predict this properly!!!!!!!!!
-  robot_current_cycle_time = GetCurrentTimeUs() - 1300;  // - 10; // TODO: -5 works fine!
+  robot_current_cycle_time = GetCurrentTimeUs() - 1215;  // - 10; // TODO: -5 works fine!
   UART_PRINTF("predicted new cycle time start: %d\r\n", robot_current_cycle_time);
   t = NetworkTime::GetRobotResponseStartTime(robot_current_cycle_time, device_id);
   // osDelayUntil(pdMS_TO_TICKS(t));

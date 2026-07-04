@@ -1,6 +1,8 @@
 #ifndef BASE_STATION_COMM_H
 #define BASE_STATION_COMM_H
 
+#include <cstdint>
+
 void GetRobotResponses();
 void SendBeacon();
 void RunBaseStationScheduler();
