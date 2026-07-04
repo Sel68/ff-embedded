@@ -205,9 +205,9 @@ bool ReceiveBeacon(uint32_t timeout) {
                     ((uint32_t)msg[3]);
       uint32_t t2 = GetCurrentTimeUs();
       delta_t = t2 - t1;
-      UART_PRINTF(COLOR_GREEN "[ReceiveBeacon]: Beacon received! (T1 = %d, T2 = %d)" COLOR_RESET
+      UART_PRINTF(COLOR_GREEN "[ReceiveBeacon]: Beacon received! (T1 = %d, T2 = %d) Time taken: %d" COLOR_RESET
                               "\r\n",
-                  t1, t2);
+                  t1, t2, t2 - robot_current_cycle_time);
       return true;
     }
   }
@@ -241,7 +241,7 @@ bool AttemptRegistration() {
   // 2. Wait until this robot responds (After receiving beacon, you wait beac+udp+cmd+resp)
   // When we receive the beacon, the cycle time is probably BEACON_TIME before the current time
   // TODO: Predict this properly!!!!!!!!!
-  robot_current_cycle_time = GetCurrentTimeUs() + 10 * 1000;  // - 10; // TODO: -5 works fine!
+  robot_current_cycle_time = GetCurrentTimeUs() - 1300;  // - 10; // TODO: -5 works fine!
   UART_PRINTF("predicted new cycle time start: %d\r\n", robot_current_cycle_time);
   t = NetworkTime::GetRobotResponseStartTime(robot_current_cycle_time, device_id);
   // osDelayUntil(pdMS_TO_TICKS(t));
