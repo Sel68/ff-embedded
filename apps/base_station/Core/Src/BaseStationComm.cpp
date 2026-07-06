@@ -166,34 +166,32 @@ void ProcessRobotResponse(uint8_t* msg, uint8_t robot_id) {
   device_offset[robot_id] = offset;
 }
 
+uint8_t response_msg[NetworkConfig::radio_msg_payload_size + 1];
+
 void GetRobotResponses() {
-  uint32_t timeout = NetworkTime::robot_response_time;
-
-  // TODO: +1 not needed later when msg is not string but the encoded command
-  uint8_t msg[NetworkConfig::radio_msg_payload_size + 1];
-
   for (int i = 1; i <= SystemConstants::num_robots; ++i) {
     // 1. Wait until this robot's command start time
     uint32_t t = NetworkTime::GetRobotResponseStartTime(current_cycle_time, i) -
                  NetworkTime::receive_offset;
+    uint32_t timeout = t + NetworkTime::robot_response_time;
     // osDelayUntil(pdMS_TO_TICKS(t));
     WaitUntilUs(t);
 
     // 2. Receive response from this robot
-    if (ReceiveRadioMsg(msg, timeout)) {
-      if (msg[8] != 2) {
-        UART_PRINTF("not a response msg: type %d\r\n", msg[8]);
+    if (ReceiveRadioMsg(response_msg, timeout)) {
+      if (response_msg[8] != 2) {
+        UART_PRINTF("not a response msg: type %d\r\n", response_msg[8]);
         --i;
         continue;
       }
-      uint32_t t3 = ((uint32_t)msg[0] << 24) | ((uint32_t)msg[1] << 16) | ((uint32_t)msg[2] << 8) |
-                    ((uint32_t)msg[3]);
+      uint32_t t3 = ((uint32_t)response_msg[0] << 24) | ((uint32_t)response_msg[1] << 16) |
+                    ((uint32_t)response_msg[2] << 8) | ((uint32_t)response_msg[3]);
 
       UART_PRINTF(COLOR_GREEN
                   "[GetRobotResponses]: Response from robot %d. T3: %d (t_curr %d)" COLOR_RESET
                   "\r\n",
                   i, t3, GetCurrentTimeUs());
-      ProcessRobotResponse(msg, i);
+      ProcessRobotResponse(response_msg, i);
     } else {
       UART_PRINTF(COLOR_RED "[GetRobotResponses]: FAILED RESPONSE OF ROBOT %d. t = %d" COLOR_RESET
                             "\r\n",

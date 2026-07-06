@@ -2,7 +2,6 @@
 
 #include "TaskManager.h"
 #include "main.h"
-#include "tim.h"
 
 extern volatile TaskHandle_t waiting_task;
 
@@ -14,8 +13,6 @@ void MicrosecondTimerInit(void) {
   TIM5->CNT = 0;
   TIM5->CR1 = TIM_CR1_CEN;
 }
-
-uint32_t GetUs(void) { return TIM2->CNT; }
 
 // Block the calling task for `us` microseconds (yields the CPU).
 // Returns true if the timeout elapsed. For µs-scale precision.

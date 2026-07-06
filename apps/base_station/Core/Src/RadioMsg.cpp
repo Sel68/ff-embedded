@@ -3,6 +3,8 @@
 static uint8_t radio_msg_seq_id = 0;
 
 extern int32_t delta_t;
+extern uint8_t device_id;
+extern uint32_t current_cycle_time;
 extern int32_t device_offset[SystemConstants::num_robots + 1];
 
 void PrepareBaseStationRadioMsg(uint8_t* msg, uint8_t msg_type, uint8_t destination_id,
@@ -89,14 +91,10 @@ bool SendRadioMsg(uint8_t* msg) {
   return false;
 }
 
+uint32_t notification_rx;
+
 bool ReceiveRadioMsg(uint8_t* msg, uint32_t timeout) {
-  uint8_t rx[NetworkConfig::radio_msg_size];
-  uint8_t n = 0;
-  uint8_t rseq = 0;
-
-  uint32_t notification;
-
-  if (!sx1280_start_rx(timeout)) {
+  if (!sx1280_start_rx(timeout - NetworkTime::sx1280_timeout_delay)) {
     UART_PRINTF(COLOR_RED
                 "\r\n\r\n\r\n[ReceiveRadioMsg]: Couldn't Start RX\r\n\r\n\r\n" COLOR_RESET "\r\n");
     osDelay(pdMS_TO_TICKS(1000));
@@ -104,20 +102,21 @@ bool ReceiveRadioMsg(uint8_t* msg, uint32_t timeout) {
     return false;
   }
 
-  uint32_t t = GetCurrentTimeUs();
-  UART_PRINTF("[ReceiveRadioMsg]: t = %d\r\n", t);
-
   xTaskNotifyWait(0,           // Don't clear bits on entry
                   UINT32_MAX,  // Clear all bits on exit
-                  &notification, portMAX_DELAY);
+                  &notification_rx, portMAX_DELAY);
 
-  if (notification & NetworkConfig::radio_rx_irq) {
+  if (notification_rx & NetworkConfig::radio_rx_irq) {
+    uint8_t rx[NetworkConfig::radio_msg_size];
+    uint8_t n = 0;
+    uint8_t rseq = 0;
+    // TODO: We are first copying into rx and then msg. We can do better
     bool status = sx1280_poll_rx(rx, &n) && FrameParse(rx, &rseq, msg);
     return status;
   }
 
-  if (notification & NetworkConfig::radio_timeout_irq) {
-    UART_PRINTF("[ReceiveRadioMsg]: Timeout\r\n");
+  if (notification_rx & NetworkConfig::radio_timeout_irq) {
+    // UART_PRINTF("[ReceiveRadioMsg]: Timeout\r\n");
   }
 
   return false;
