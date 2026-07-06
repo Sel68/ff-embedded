@@ -8,7 +8,7 @@
 #include "TaskManager.h"
 #include "semphr.h"
 
-uint8_t device_id = DEVICE_ID;
+uint8_t device_id = 1;
 
 // static_assert(device_id != 0 && "DEVICE ID OF ROBOT CANNOT BE ZERO\r\n");
 

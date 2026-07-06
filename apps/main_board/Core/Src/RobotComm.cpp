@@ -104,10 +104,14 @@ void RunRobotScheduler() {
 uint8_t cmd_msg[NetworkConfig::radio_msg_payload_size + 1];
 
 bool ReceiveRobotCommand(uint32_t timeout) {
-  uint32_t end_time = GetCurrentTimeUs() + timeout + NetworkTime::receive_offset;
   uint32_t t_now = GetCurrentTimeUs();
+  uint32_t end_time = t_now + timeout + NetworkTime::receive_offset;
   while (t_now < end_time) {
     t_now = GetCurrentTimeUs();
+    uint32_t t_should = NetworkTime::GetRobotCommandStartTime(robot_current_cycle_time, device_id);
+    UART_PRINTF("[ReceiveRobotCommand]: t = %d (should be t = %d). gap t = %d\r\n", t_now,
+                t_should, t_now - t_should);
+
     if (ReceiveRadioMsg(cmd_msg, end_time)) {
       if (cmd_msg[8] != (uint8_t)RadioMsgType::COMMAND) {
         UART_PRINTF("other msg. type: %d, dest: %d. ignore\r\n", cmd_msg[8], cmd_msg[9]);
@@ -202,6 +206,10 @@ bool ReceiveBeacon(uint32_t timeout) {
   uint32_t end_time = current_time + timeout;
 
   while (GetCurrentTimeUs() < end_time) {
+    uint32_t t_should = NetworkTime::GetBeaconStartTime(robot_current_cycle_time);
+    uint32_t t = GetCurrentTimeUs();
+    UART_PRINTF("[ReceiveBeacon]: t = %d (should be t = %d). gap t = %d\r\n", t, t_should,
+                t - t_should);
     if (ReceiveRadioMsg(msg, end_time)) {
       if (msg[8] != 0) {
         UART_PRINTF("[ReceiveBeacon]: Other msg. Ignore\r\n");

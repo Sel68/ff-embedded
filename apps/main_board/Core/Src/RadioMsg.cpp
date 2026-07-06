@@ -86,11 +86,6 @@ bool SendRadioMsg(uint8_t* msg) {
 }
 
 bool ReceiveRadioMsg(uint8_t* msg, uint32_t timeout) {
-  uint32_t t_should = NetworkTime::GetRobotResponseStartTime(robot_current_cycle_time, device_id);
-  uint32_t t = GetCurrentTimeUs();
-  UART_PRINTF("[ReceiveRadioMsg]: t = %d (should be t = %d). gap t = %d\r\n", t, t_should,
-              t - t_should);
-
   if (!sx1280_start_rx(timeout)) {
     UART_PRINTF(COLOR_RED "[ReceiveRadioMsg]: Couldn't Start RX" COLOR_RESET "\r\n");
     GPIO_PinState s = HAL_GPIO_ReadPin(RADIO_BUSY_GPIO_Port, RADIO_BUSY_Pin);
