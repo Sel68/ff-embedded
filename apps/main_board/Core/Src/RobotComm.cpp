@@ -108,7 +108,7 @@ bool ReceiveRobotCommand(uint32_t timeout) {
   uint32_t t_now = GetCurrentTimeUs();
   while (t_now < end_time) {
     t_now = GetCurrentTimeUs();
-    if (ReceiveRadioMsg(cmd_msg, end_time - t_now)) {
+    if (ReceiveRadioMsg(cmd_msg, end_time)) {
       if (cmd_msg[8] != (uint8_t)RadioMsgType::COMMAND) {
         UART_PRINTF("other msg. type: %d, dest: %d. ignore\r\n", cmd_msg[8], cmd_msg[9]);
         continue;
@@ -202,8 +202,7 @@ bool ReceiveBeacon(uint32_t timeout) {
   uint32_t end_time = current_time + timeout;
 
   while (GetCurrentTimeUs() < end_time) {
-    int time_remaining = end_time - GetCurrentTimeUs();
-    if (ReceiveRadioMsg(msg, time_remaining)) {
+    if (ReceiveRadioMsg(msg, end_time)) {
       if (msg[8] != 0) {
         UART_PRINTF("[ReceiveBeacon]: Other msg. Ignore\r\n");
         continue;

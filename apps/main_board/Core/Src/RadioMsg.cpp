@@ -1,7 +1,11 @@
 #include "RadioMsg.h"
 
+#include "NetworkConfig.h"
+
 static uint8_t radio_msg_seq_id = 0;
 
+extern uint8_t device_id;
+extern uint32_t robot_current_cycle_time;
 extern int32_t delta_t;
 extern int32_t device_offset[SystemConstants::num_robots + 1];
 
@@ -82,13 +86,10 @@ bool SendRadioMsg(uint8_t* msg) {
 }
 
 bool ReceiveRadioMsg(uint8_t* msg, uint32_t timeout) {
+  uint32_t t_should = NetworkTime::GetRobotResponseStartTime(robot_current_cycle_time, device_id);
   uint32_t t = GetCurrentTimeUs();
-  UART_PRINTF("[ReceiveRadioMsg]: t = %d\r\n", t);
-  uint8_t rx[NetworkConfig::radio_msg_size];
-  uint8_t n = 0;
-  uint8_t rseq = 0;
-
-  uint32_t notification;
+  UART_PRINTF("[ReceiveRadioMsg]: t = %d (should be t = %d). gap t = %d\r\n", t, t_should,
+              t - t_should);
 
   if (!sx1280_start_rx(timeout)) {
     UART_PRINTF(COLOR_RED "[ReceiveRadioMsg]: Couldn't Start RX" COLOR_RESET "\r\n");
@@ -104,17 +105,22 @@ bool ReceiveRadioMsg(uint8_t* msg, uint32_t timeout) {
     return false;
   }
 
+  uint32_t notification;
+
   xTaskNotifyWait(0,           // Don't clear bits on entry
                   UINT32_MAX,  // Clear all bits on exit
                   &notification, portMAX_DELAY);
 
   if (notification & NetworkConfig::radio_rx_irq) {
+    uint8_t rx[NetworkConfig::radio_msg_size];
+    uint8_t n = 0;
+    uint8_t rseq = 0;
     bool status = sx1280_poll_rx(rx, &n) && FrameParse(rx, &rseq, msg);
     return status;
   }
 
   if (notification & NetworkConfig::radio_timeout_irq) {
-    UART_PRINTF("[ReceiveRadioMsg]: Timeout\r\n");
+    // UART_PRINTF("[ReceiveRadioMsg]: Timeout\r\n");
   }
 
   return false;
