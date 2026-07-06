@@ -5,6 +5,8 @@
 
 #include "FreeRTOS.h"
 #include "Sx1280.h"
+#include "TaskManager.h"
+#include "Timer.h"
 #include "Timing.h"
 #include "Uart.h"
 #include "UartDMA.h"
@@ -16,10 +18,10 @@
 #include "motor_controller_bin.h"
 #include "spi.h"
 #include "tca9539.h"
-#include "usart.h"
 #include "tim.h"
-#include "Timer.h"
+#include "usart.h"
 
+uint8_t device_id = DEVICE_ID;
 // #define FLASH_POWER_BOARD 0  // 0: Main board normal operation, 1: Main board flashes others
 
 #if (FLASH_POWER_BOARD == 0)

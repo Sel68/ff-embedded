@@ -4,6 +4,7 @@
 #include "EncodingDecoding.h"
 #include "KickerBoard.h"
 #include "Motor.h"
+#include "Radio.h"
 #include "Sensors.h"
 
 enum RobotState { IDLE = 0, MOVING = 1, KICKING = 2 };
@@ -15,6 +16,8 @@ class Robot {
 
   void ReceiveCommand(const RobotCommandMsg& cmd);
   RobotResponseMsg GetResponse() const;
+
+  Radio radio;
 
  private:
   Motor motor;
@@ -31,4 +34,4 @@ class Robot {
   void ProcessState();  // paremetrized if logic is more than just RobotState
 };
 
-#endif
+#endif  // ROBOT_H

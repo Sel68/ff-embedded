@@ -1,5 +1,5 @@
-#ifndef MOTOR_H
-#define MOTOR_H
+#ifndef ROBOT_MOTORS_H
+#define ROBOT_MOTORS_H
 
 class Motor {
  public:
@@ -12,4 +12,4 @@ class Motor {
   void SendWheelSpeed(int wheel_id, float speed);
 };
 
-#endif MOTOR_H
+#endif // ROBOT_MOTORS_H

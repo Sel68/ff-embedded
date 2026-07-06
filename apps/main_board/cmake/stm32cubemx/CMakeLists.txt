@@ -26,8 +26,15 @@ set(MX_Include_Dirs
 )
 
 # STM32CubeMX generated application sources
+# file(GLOB MX_Application_Src CONFIGURE_DEPENDS
+#     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/*.cpp
+#     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/*.c
+#     ${CMAKE_CURRENT_SOURCE_DIR}/../../startup_stm32h743xx.s
+# )
 set(MX_Application_Src
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/Main.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/Robot.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/Radio.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/DefaultTask.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/ColorSensor.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/Dma.cpp
@@ -38,8 +45,6 @@ set(MX_Application_Src
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/MagnetometerPort.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/Position.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/PositionTask.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/RobotComm.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/RadioMsg.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/Sx1280Port.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/CommTask.cpp 
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/Timer.cpp    

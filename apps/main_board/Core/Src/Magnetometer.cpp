@@ -1,4 +1,5 @@
 #include "Magnetometer.h"
+#include "TaskManager.h"
 
 void MAG::SetGPIO() { HAL_GPIO_WritePin(MAG_GPIO_Port, MAG_LED1_Pin, GPIO_PIN_SET); }
 

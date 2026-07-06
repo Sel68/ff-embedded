@@ -114,7 +114,6 @@ int sx1280_tx_packet(const uint8_t* payload, uint8_t len) {
 
 bool sx1280_start_rx(uint32_t timeout_us) {
   uint8_t p[3];
-
   if (sx1280_port_def.sx1280_wait_busy(2) == -1) {
     UART_PRINTF(COLOR_RED "[sx1280_start_rx]: wait busy" COLOR_RESET "\r\n");
     sx1280_port_def.sx1280_fem_off();

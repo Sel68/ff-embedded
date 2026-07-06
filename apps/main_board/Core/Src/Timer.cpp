@@ -5,6 +5,8 @@
 
 volatile TaskHandle_t waiting_task = NULL;
 
+bool WaitMs(uint32_t ms) { return WaitUs(ms * 1000); }
+
 // Block the calling task for `us` microseconds (yields the CPU).
 // Returns true if the timeout elapsed. For µs-scale precision.
 bool WaitUs(uint32_t us) {
@@ -47,8 +49,6 @@ bool WaitUntilUs(uint32_t target_time_us) {
 
 void HAL_TIM_OC_DelayElapsedCallback(TIM_HandleTypeDef* htim) {
   if (htim->Instance == TIM2 && htim->Channel == HAL_TIM_ACTIVE_CHANNEL_1) {
-    // UART_PRINTF("awake: %d\r\n", TIM2->CNT);
-    // HAL_GPIO_TogglePin(LED1_GPIO_Port, LED1_Pin);
     BaseType_t xHigherPriorityTaskWoken = pdFALSE;
     vTaskNotifyGiveFromISR(waiting_task, &xHigherPriorityTaskWoken);
     portYIELD_FROM_ISR(xHigherPriorityTaskWoken);

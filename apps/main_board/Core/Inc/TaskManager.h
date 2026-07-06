@@ -4,22 +4,28 @@
 #include <cstring>
 #include <string>
 
-#include "Timer.h"
 #include "FreeRTOS.h"
 #include "FreeRTOSConfig.h"
 #include "NetworkConfig.h"
+#include "Radio.h"
 #include "RadioMsg.h"
+#include "Robot.h"
 #include "Sx1280.h"
 #include "SystemConstants.h"
+#include "Timer.h"
 #include "Timing.h"
 #include "Uart.h"
-// #include "W5500_conf.h"
+#include "UartDMA.h"
 #include "cmsis_os.h"
 #include "gpio.h"
 #include "main.h"
 #include "semphr.h"
 #include "task.h"
-#include "UartDMA.h"
+
+class Robot;
+
+extern Robot robot;
+extern uint8_t device_id;
 
 struct TaskSize {
   static constexpr int sensor_task_size_bytes = 2048;
@@ -32,6 +38,7 @@ struct TaskSize {
   static constexpr int default_task_bytes = 256;
 };
 
+// We can call it kernel or OS
 class TaskManager {
  public:
   TaskManager();

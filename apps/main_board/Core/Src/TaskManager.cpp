@@ -10,6 +10,8 @@ TaskHandle_t TaskManager::comm_interrupt_task_handle = nullptr;
 TaskHandle_t TaskManager::uart_task_handle = nullptr;
 TaskHandle_t TaskManager::default_task_handle = nullptr;
 
+Robot robot;
+
 TaskManager::TaskManager() {}
 
 void TaskManager::CreateTasks() {

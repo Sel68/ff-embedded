@@ -5,8 +5,6 @@
 #include "stm32h7xx_hal_conf.h"
 #include "TaskManager.h"
 
-extern SemaphoreHandle_t sx1280_busy_sem;
-
 static void sx1280_write_pwr(bool set) {
   HAL_GPIO_WritePin(RADIO_PWR_GPIO_Port, RADIO_PWR_Pin, set ? GPIO_PIN_SET : GPIO_PIN_RESET);
 }
@@ -93,10 +91,10 @@ Sx1280Def sx1280_port_def = {.sx1280_write_pwr = sx1280_write_pwr,
 static int sx1280_wait_busy(uint32_t timeout_ms) {
   if (sx1280_read_busy() == 0) return 0;  // already ready (the common case)
 
-  xSemaphoreTake(sx1280_busy_sem, 0);     // drop any stale edge
+  xSemaphoreTake(robot.radio.chip_busy_sem, 0);     // drop any stale edge
   if (sx1280_read_busy() == 0) return 0;  // fell during the clear
 
-  if (xSemaphoreTake(sx1280_busy_sem, pdMS_TO_TICKS(timeout_ms)) == pdTRUE) return 0;
+  if (xSemaphoreTake(robot.radio.chip_busy_sem, pdMS_TO_TICKS(timeout_ms)) == pdTRUE) return 0;
 
   return -1;
 }

@@ -6,8 +6,8 @@
 #include "main.h"
 #include "tim.h"
 
-void MicrosecondTimerInit(void);
 bool WaitUs(uint32_t us);
+bool WaitMs(uint32_t ms);
 bool WaitUntilUs(uint32_t target_time_us);
 void HAL_TIM_OC_DelayElapsedCallback(TIM_HandleTypeDef* htim);
 
