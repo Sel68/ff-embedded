@@ -1,3 +1,4 @@
+#include "TaskManager.h"
 #include "IMU.h"
 
 void IMU::SetGPIO() { HAL_GPIO_WritePin(IMU_GPIO_Port, IMU_LED1_Pin, GPIO_PIN_SET); }
@@ -59,8 +60,8 @@ void IMU::Calibrate_Gyro(void) {
   gyroYOffset = sumY / (float)numPoints;
   gyroZOffset = sumZ / (float)numPoints;
 
-  printf("Gyro Calibrated! Offsets - X:%.2f, Y:%.2f, Z:%.2f\r\n", gyroXOffset, gyroYOffset,
-         gyroZOffset);
+  UART_PRINTF("Gyro Calibrated! Offsets - X:%.2f, Y:%.2f, Z:%.2f\r\n", gyroXOffset, gyroYOffset,
+              gyroZOffset);
   osDelay(pdMS_TO_TICKS(1000));
 }
 
@@ -82,14 +83,12 @@ void IMU::Init() {
     WriteReg(&hspi4, ICM42688_ACCEL_CONFIG1, 0x05);  // 16Hz LPF
   } else {
     UART_PRINTF("\r\nNot Working");
-    printf("IMU NOT FOUND. Halting.\r\n");
+    UART_PRINTF("IMU NOT FOUND. Halting.\r\n");
     while (1);
   }
 }
 
-void IMU::ReadAll() {
-  char line[80];
-
+float IMU::ReadAll() {
   /* 1. Get precise time delta */
   uint32_t now = HAL_GetTick();
   float dt = (float)(now - tStart) / 1000.0f;
@@ -146,12 +145,13 @@ void IMU::ReadAll() {
   /* 7. Apply Complementary Filter and integrate Yaw */
   float alpha = 0.75f;
 
-  // We fuse the integrated gyro average with the raw accel average
-  pitchComp = (alpha * (pitchComp + (gx_avg * dt))) + ((1.0f - alpha) * pitchRAW);
-  rollComp = (alpha * (rollComp + (gy_avg * dt))) + ((1.0f - alpha) * rollRAW);
+ 
+  pitchComp = (alpha * (pitchComp + (gy_avg * dt))) + ((1.0f - alpha) * pitchRAW);
+  rollComp  = (alpha * (rollComp  + (gx_avg * dt))) + ((1.0f - alpha) * rollRAW);
 
-  // Pure integration for Yaw
   yawComp += (gz_avg * dt);
+  if (yawComp >= 360.0f) yawComp -= 360.0f;
+  if (yawComp <    0.0f) yawComp += 360.0f;
 
   int roll_i = (int)rollComp;
   int roll_d = (int)(fabsf(rollComp - roll_i) * 100);
@@ -162,10 +162,8 @@ void IMU::ReadAll() {
   int yaw_i = (int)yawComp;
   int yaw_d = (int)(fabsf(yawComp - yaw_i) * 100);
 
-  snprintf(line, sizeof(line), "Roll:%d.%02d, Pitch:%d.%02d, Yaw:%d.%02d\r\n", roll_i, roll_d,
-           pitch_i, pitch_d, yaw_i, yaw_d);
+  UART_PRINTF("Roll:%d.%02d, Pitch:%d.%02d, Yaw:%d.%02d\r\n", roll_i, roll_d, pitch_i, pitch_d,
+              yaw_i, yaw_d);
 
-  HAL_UART_Transmit(&huart8, (uint8_t*)line, strlen(line), 100);
-
-  osDelay(pdMS_TO_TICKS(10));
+  return yawComp;
 }

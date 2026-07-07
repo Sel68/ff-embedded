@@ -12,5 +12,8 @@
         // "**/base_station/**": true,
         "**/build/**": true,
         "**/build2/**": true,
-    }
+    },
+    "C_Cpp.clang_format_style": "{BasedOnStyle: Google, IndentWidth: 2, ColumnLimit: 99, SortIncludes: false}",
+    "editor.formatOnSave": true,
+    "editor.tabSize": 2
 }

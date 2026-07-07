@@ -1,3 +1,4 @@
+#include "TaskManager.h"
 #include "ColorSensor.h"
 
 void ColorSensor::Init() {

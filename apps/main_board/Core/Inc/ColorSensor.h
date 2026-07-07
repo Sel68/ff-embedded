@@ -5,7 +5,7 @@
 
 #include "main.h"
 #include "i2c.h"
-#include "TaskManager.h"
+// #include "TaskManager.h"
 #include "usart.h"
 
 // TODO: Understand this properly. Might disturb motors I2C thing

@@ -3,19 +3,21 @@
 
 #include "Magnetometer.h"
 #include "IMU.h"
-
-struct SensorData {
-  float ax, ay, az;  // accel
-  float gx, gy, gz;  // gyro
-  float mx, my, mz;  // magnetometer
-};
+#include "ColorSensor.h"
 
 class Sensors {
  public:
-  void Init();  // call to IMU, Magneto libs
+  void Init();
   void Update();
-  SensorData GetRawData();
-  float GetHeading();
+
+  inline float GetTheta() { return theta; }  // theta is already in degrees
+
+ private:
+  IMU imu;
+  MAG mag;
+  ColorSensor color_sensor;
+
+  float x, y, theta;
 };
 
 #endif

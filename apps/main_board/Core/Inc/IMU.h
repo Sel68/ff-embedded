@@ -3,7 +3,7 @@
 
 #include <stdio.h>
 #include <math.h>
-#include "TaskManager.h"
+//#include "TaskManager.h"
 #include "usart.h"
 #include "main.h"
 #include "spi.h"
@@ -37,7 +37,7 @@ class IMU {
   void WriteReg(SPI_HandleTypeDef *hspi, uint8_t reg, uint8_t data);
   void ReadSensors(SPI_HandleTypeDef *hspi, int16_t *a, int16_t *g);
   void Calibrate_Gyro(void);
-  void ReadAll();
+  float ReadAll();
 
   // pre kalman getters
   float GetRoll() const { return rollComp; }

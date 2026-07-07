@@ -9,6 +9,7 @@ TaskHandle_t TaskManager::comm_task_handle = nullptr;
 TaskHandle_t TaskManager::comm_interrupt_task_handle = nullptr;
 TaskHandle_t TaskManager::uart_task_handle = nullptr;
 TaskHandle_t TaskManager::default_task_handle = nullptr;
+TaskHandle_t TaskManager::robot_task_handle = nullptr;
 
 Robot robot;
 
@@ -19,10 +20,19 @@ void TaskManager::CreateTasks() {
   CreateUartTask();
   // CreateSensorTask();
   // CreatePositionTask();
-  CreateCommInterruptTask();
-  CreateCommTask();
-  // CreateRadioTask(); TODO: later
-  // CreateOtherTask();
+  // CreateCommInterruptTask();
+  // CreateCommTask();
+  CreateRobotTask();
+}
+
+void TaskManager::CreateRobotTask() {
+  // NOTE: Task size is taken in words
+  BaseType_t robot_task_status =
+      xTaskCreate(RobotTask, "RobotTask", TaskSize::robot_task_size_bytes / 4, NULL,
+                  tskIDLE_PRIORITY + 3, &robot_task_handle);
+  if (robot_task_status != pdPASS) {
+    UART_PRINT("[stm::TaskManager::CreateRobotTask]: Failed to create robot task\r\n");
+  }
 }
 
 void TaskManager::CreateSensorTask() {

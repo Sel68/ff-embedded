@@ -21,6 +21,7 @@
 #include "main.h"
 #include "semphr.h"
 #include "task.h"
+#include "IMU.h"
 
 class Robot;
 
@@ -36,6 +37,7 @@ struct TaskSize {
   static constexpr int comm_interrupt_task_size_bytes = 3072;
   static constexpr int uart_task_bytes = 512;
   static constexpr int default_task_bytes = 256;
+  static constexpr int robot_task_size_bytes = 2048;
 };
 
 // We can call it kernel or OS
@@ -53,6 +55,7 @@ class TaskManager {
   static TaskHandle_t comm_interrupt_task_handle;
   static TaskHandle_t uart_task_handle;
   static TaskHandle_t default_task_handle;
+  static TaskHandle_t robot_task_handle;
 
  private:
   static void CreateSensorTask();
@@ -61,6 +64,7 @@ class TaskManager {
   static void CreateCommInterruptTask();
   static void CreateUartTask();
   static void CreateDefaultTask();
+  static void CreateRobotTask();
 
   static void SensorTask(void* argument);
   static void PositionTask(void* argument);
@@ -68,6 +72,7 @@ class TaskManager {
   static void CommInterruptTask(void* argument);
   static void UART_TX_Task(void* argument);
   static void DefaultTask(void* argument);
+  static void RobotTask(void* argument);
 };
 
 #endif  // TASK_MANAGER_H

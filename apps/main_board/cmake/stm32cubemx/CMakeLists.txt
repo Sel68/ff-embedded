@@ -34,17 +34,17 @@ set(MX_Include_Dirs
 set(MX_Application_Src
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/Main.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/Robot.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/RobotTask.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/Radio.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/DefaultTask.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/ColorSensor.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/Dma.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/UartDMA.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/tim.c
-    ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/SensorTask.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/Sensors.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/IMU.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/MagnetometerPort.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/Position.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/PositionTask.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/Sx1280Port.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/CommTask.cpp 
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/Timer.cpp    

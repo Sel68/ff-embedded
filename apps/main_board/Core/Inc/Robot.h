@@ -18,11 +18,11 @@ class Robot {
   RobotResponseMsg GetResponse() const;
 
   Radio radio;
+  Sensors sensors;
 
  private:
   Motor motor;
   KickerBoard kicker;
-  Sensors sensors;
 
   RobotState current_state;
   float x, y, theta;
