@@ -5,7 +5,6 @@
 #include "Sx1280.h"
 #include "SystemConstants.h"
 #include "TaskManager.h"
-#include "Interrupts.h"
 
 // static_assert(device_id != 0 && "DEVICE ID OF ROBOT CANNOT BE ZERO\r\n");
 
@@ -56,4 +55,20 @@ void TaskManager::CommInterruptTask(void* argument) {
       xTaskNotify(comm_task_handle, NetworkConfig::radio_tx_irq, eSetBits);
     }
   }
+}
+
+BaseType_t higher_priority_task_worken = pdFALSE;
+
+void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin) {
+  if (GPIO_Pin == RADIO_IRQ_Pin) {  // TX, RX, TIMEOUT
+    vTaskNotifyGiveFromISR(TaskManager::comm_interrupt_task_handle, &higher_priority_task_worken);
+  } else if (GPIO_Pin == RADIO_BUSY_Pin) {  // BUSY
+    if (robot.radio.chip_busy_sem)
+      xSemaphoreGiveFromISR(robot.radio.chip_busy_sem, &higher_priority_task_worken);
+  } else {
+    UART_PRINTF(COLOR_RED "[TaskManager::CommInterruptTask]: UNKNOWN INTERRUPT" COLOR_RESET
+                          "\r\n");
+  }
+
+  portYIELD_FROM_ISR(higher_priority_task_worken);
 }
