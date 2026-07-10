@@ -45,8 +45,10 @@ void Error_Handler(void);
 #define COLOR_DET_GPIO_Port GPIOG
 
 // IMU Sensor
-#define IMU_LED1_Pin GPIO_PIN_7
-#define IMU_GPIO_Port GPIOB
+#define IMU_CS_GPIO_Pin GPIO_PIN_7
+#define IMU_CS_GPIO_Port GPIOB
+#define IMU_INT_GPIO_Pin GPIO_PIN_4
+#define IMU_INT_GPIO_Port GPIOE
 
 // Magnetometer Sensor
 #define MAG_LED1_Pin GPIO_PIN_13

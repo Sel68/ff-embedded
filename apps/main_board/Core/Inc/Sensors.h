@@ -12,8 +12,8 @@ class Sensors {
 
   inline float GetTheta() { return theta; }  // theta is already in degrees
 
- private:
   IMU imu;
+ private:
   MAG mag;
   ColorSensor color_sensor;
 

@@ -51,7 +51,7 @@ void Position::Init() {
 
     // Seed roll/pitch from first accel reading so Kalman starts near truth
     // rather than always from 0
-    imu_.ReadSensors(&hspi4, imu_.accel, imu_.gyro);
+    // imu_.ReadSensors(&hspi4, imu_.accel, imu_.gyro);
 
     float ax = (float)imu_.accel[0] / 16384.0f;
     float ay = (float)imu_.accel[1] / 16384.0f;
@@ -76,7 +76,7 @@ void Position::Update()
     if (dt <= 0.0f || dt > 0.5f) dt = 0.01f;  // guard against stale tick
 
     // ── 1. Read IMU ──────────────────────────────────────────────────────
-    imu_.ReadSensors(&hspi4, imu_.accel, imu_.gyro);
+    // imu_.ReadSensors(&hspi4, imu_.accel, imu_.gyro);
 
     float ax = (float)imu_.accel[0] / 16384.0f;  // g
     float ay = (float)imu_.accel[1] / 16384.0f;
