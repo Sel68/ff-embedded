@@ -53,7 +53,7 @@ void RunBaseStationScheduler() {
   }
 
   // 4.
-  // UdpComm();
+  UdpComm();
 
   // 5. Wait until the next step
   t = NetworkTime::GetRobotCommandStartTime(current_cycle_time);

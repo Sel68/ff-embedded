@@ -127,8 +127,8 @@ static uint16_t src_port;
 
 bool W5500_send_buf_ethernet(uint8_t sn, uint8_t* buf, uint16_t buflen, const uint8_t* targetIP,
                              const uint16_t targetPORT) {
-  static uint8_t target_ip[] = {targetIP[0], targetIP[1], targetIP[2], targetIP[3]};
-  static uint16_t target_port = targetPORT;
+  uint8_t target_ip[] = {targetIP[0], targetIP[1], targetIP[2], targetIP[3]};
+  uint16_t target_port = targetPORT;
 
   switch (getSn_SR(sn)) {
     case SOCK_CLOSED: {
