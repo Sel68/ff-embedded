@@ -103,9 +103,8 @@ void TaskManager::CreateUartTask() {
 
 void TaskManager::CreateSpiTask() {
   // NOTE: Task size is taken in words
-  BaseType_t spi_task_status =
-      xTaskCreate(SpiTask, "SpiTask", TaskSize::spi_task_size_bytes / 4, NULL,
-                  tskIDLE_PRIORITY + 3, &spi_task_handle);
+  BaseType_t spi_task_status = xTaskCreate(SpiTask, "SpiTask", TaskSize::spi_task_size_bytes / 4,
+                                           NULL, tskIDLE_PRIORITY + 3, &spi_task_handle);
   if (spi_task_status != pdPASS) {
     UART_PRINT("[stm::TaskManager::CreateSpiTask]: Failed to create spi task\r\n");
   }

@@ -1,7 +1,7 @@
 #include "IMU.h"
 
-#include "TaskManager.h"
 #include "SpiTask.h"
+#include "TaskManager.h"
 
 static constexpr float GYRO_SENS_LSB_PER_DPS = 16.4f;  // 2000 dps
 static constexpr float ACCEL_SENS_LSB_PER_G = 4096.f;  // 8g
@@ -68,7 +68,6 @@ void IMU::Calibrate_Gyro(void) {
   int numPoints = 1000;
 
   for (int i = 0; i < numPoints; i++) {
-    UART_PRINTF("calibrating\r\n");
     ReadSensors(&hspi4, accel, gyro);
     sumX += (float)gyro[0] / GYRO_SENS_LSB_PER_DPS;
     sumY += (float)gyro[1] / GYRO_SENS_LSB_PER_DPS;
@@ -82,7 +81,7 @@ void IMU::Calibrate_Gyro(void) {
 
   UART_PRINTF("Gyro Calibrated! Offsets - X:%.2f, Y:%.2f, Z:%.2f\r\n", gyroXOffset, gyroYOffset,
               gyroZOffset);
-  osDelay(pdMS_TO_TICKS(1000));
+  osDelay(pdMS_TO_TICKS(5));
 }
 
 void IMU::Init() {
