@@ -52,18 +52,18 @@ void SpiTransfer(uint8_t* tx, uint8_t* rx, uint16_t len) {
   // rx is now valid
 }
 
-// void HAL_SPI_TxRxCpltCallback(SPI_HandleTypeDef* hspi) {
-//   if (hspi == &hspi4) {
-//     BaseType_t hpw = pdFALSE;
-//     xSemaphoreGiveFromISR(txDoneSem, &hpw);
-//     portYIELD_FROM_ISR(hpw);
-//   }
-// }
+void HAL_SPI_TxRxCpltCallback(SPI_HandleTypeDef* hspi) {
+  if (hspi == &hspi4) {
+    BaseType_t hpw = pdFALSE;
+    xSemaphoreGiveFromISR(txDoneSem, &hpw);
+    portYIELD_FROM_ISR(hpw);
+  }
+}
 
-// void HAL_SPI_TxCpltCallback(SPI_HandleTypeDef* hspi) {
-//   if (hspi == &hspi4) {
-//     BaseType_t hpw = pdFALSE;
-//     xSemaphoreGiveFromISR(txDoneSem, &hpw);
-//     portYIELD_FROM_ISR(hpw);
-//   }
-// }
+void HAL_SPI_TxCpltCallback(SPI_HandleTypeDef* hspi) {
+  if (hspi == &hspi4) {
+    BaseType_t hpw = pdFALSE;
+    xSemaphoreGiveFromISR(txDoneSem, &hpw);
+    portYIELD_FROM_ISR(hpw);
+  }
+}

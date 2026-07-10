@@ -20,37 +20,9 @@ void TaskManager::ImuTask(void* argument) {
       robot.sensors.imu.ReadAll();
     }
 
+    UART_PRINTF("[TaskManager::ImuTask]: Theta %0.2f\r\n", robot.sensors.GetTheta());
+
     // 1 KHz. Tigers do 2 KHz to decrease latency. Internal gyro timing is 1 KHz
-    // osDelay(pdMS_TO_TICKS(1000));
-    int t_cur = GetCurrentTimeUs();
-    diff[i++] = t_cur - t_last;
-    t_last = t_cur;
-    if (i == 100) {
-      i = 0;
-      int total = 0;
-      for (int j = 0; j < 90; ++j) {
-        total += diff[j];
-      }
-      UART_PRINTF("gap: %d\r\n", total / 90);
-    }
-    WaitUs(1000);
-  }
-}
-
-void HAL_SPI_TxRxCpltCallback(SPI_HandleTypeDef* hspi) {
-  if (hspi == &hspi4) {
-    BaseType_t hpw = pdFALSE;
-    // xSemaphoreGiveFromISR(txDoneSem, &hpw);
-    vTaskNotifyGiveFromISR(TaskManager::imu_task_handle, &hpw);
-    portYIELD_FROM_ISR(hpw);
-  }
-}
-
-void HAL_SPI_TxCpltCallback(SPI_HandleTypeDef* hspi) {
-  if (hspi == &hspi4) {
-    BaseType_t hpw = pdFALSE;
-    // xSemaphoreGiveFromISR(txDoneSem, &hpw);
-    vTaskNotifyGiveFromISR(TaskManager::imu_task_handle, &hpw);
-    portYIELD_FROM_ISR(hpw);
+    osDelay(pdMS_TO_TICKS(1));
   }
 }

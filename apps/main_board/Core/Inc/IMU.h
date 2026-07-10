@@ -44,7 +44,7 @@ class IMU {
 
   bool IsNewDataAvailable();
 
-  float GetYaw() const { return yawComp; }
+  inline float GetYaw() const { return yawComp; }
 
   int16_t accel[3];
   int16_t gyro[3];

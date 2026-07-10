@@ -22,9 +22,7 @@ uint8_t IMU::ReadReg(SPI_HandleTypeDef* hspi, uint8_t reg) {
   rxData_reg[1] = 0x00;
 
   ResetGPIO();
-  // SpiTransfer(txData_reg, rxData_reg, 2)
-  HAL_SPI_TransmitReceive_DMA(hspi, txData_reg, rxData_reg, 2);
-  ulTaskNotifyTake(pdTRUE, portMAX_DELAY);  // ISR wakes us;
+  SpiTransfer(txData_reg, rxData_reg, 2);
   SetGPIO();
 
   return rxData_reg[1];
@@ -34,9 +32,7 @@ void IMU::WriteReg(SPI_HandleTypeDef* hspi, uint8_t reg, uint8_t data) {
   txData_reg[1] = data;
 
   ResetGPIO();
-  // SpiTransfer(txData_reg, nullptr, 2);
-  HAL_SPI_Transmit_DMA(hspi, txData_reg, 2);
-  ulTaskNotifyTake(pdTRUE, portMAX_DELAY);
+  SpiTransfer(txData_reg, nullptr, 2);
   SetGPIO();
 }
 
@@ -47,9 +43,7 @@ void IMU::ReadSensors(SPI_HandleTypeDef* hspi, int16_t* a, int16_t* g) {
   txData_reg[0] = ICM42688_ACCEL_DATA_X1 | SPI_READ_BIT;
 
   ResetGPIO();
-  // SpiTransfer(txData_reg, rxData_reg, 13);
-  HAL_SPI_TransmitReceive_DMA(hspi, txData_reg, rxData_reg, 13);
-  ulTaskNotifyTake(pdTRUE, portMAX_DELAY);
+  SpiTransfer(txData_reg, rxData_reg, 13);
   SetGPIO();
 
   a[0] = (int16_t)((rxData_reg[1] << 8) | rxData_reg[2]);
