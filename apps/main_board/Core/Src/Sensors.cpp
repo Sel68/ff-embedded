@@ -6,15 +6,15 @@ void Sensors::Init() {
   imu.Calibrate_Gyro();
 
   // 2. Mag
-  mag.WhoAmI();
-  mag.Init();
+  // mag.WhoAmI();
+  // mag.Init();
   // mag.Calibrate(30000);  // 30 seconds, rotate through all orientations
 
   // Seed Kalman from first real reading
   // position.Init();
 
   // 3. Color Sensor
-  color_sensor.Init();
+  // color_sensor.Init();
 }
 
 void Sensors::Update() {

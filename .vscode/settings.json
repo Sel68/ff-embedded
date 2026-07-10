@@ -1,15 +1,15 @@
 {
     "C_Cpp.intelliSenseEngine": "enabled",
     "search.exclude": {
-        // "**/base_station/**": true,
+        "**/base_station/**": true,
         "**/build/**": true,
         "**/build2/**": true,
     },
-    // "files.exclude": {
-    //     "**/base_station/**": true
-    // },
+    "files.exclude": {
+        "**/base_station/**": true
+    },
     "search.quickOpen.exclude": {
-        // "**/base_station/**": true,
+        "**/base_station/**": true,
         "**/build/**": true,
         "**/build2/**": true,
     },

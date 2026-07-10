@@ -24,8 +24,14 @@
 
 /* USER CODE END 0 */
 
-SPI_HandleTypeDef hspi1;
-SPI_HandleTypeDef hspi4;
+SPI_HandleTypeDef hspi1;  // Radio
+SPI_HandleTypeDef hspi4;  // Gyro
+
+DMA_HandleTypeDef hdma_spi4_rx;
+DMA_HandleTypeDef hdma_spi4_tx;
+
+// extern DMA_HandleTypeDef hdma_spi4_rx;
+// extern DMA_HandleTypeDef hdma_spi4_tx;
 
 /* SPI1 init function */
 void MX_SPI1_Init(void) {
@@ -43,7 +49,7 @@ void MX_SPI1_Init(void) {
   hspi1.Init.CLKPolarity = SPI_POLARITY_LOW;
   hspi1.Init.CLKPhase = SPI_PHASE_1EDGE;
   hspi1.Init.NSS = SPI_NSS_SOFT;
-  hspi1.Init.BaudRatePrescaler = SPI_BAUDRATEPRESCALER_16; // CLOCK?
+  hspi1.Init.BaudRatePrescaler = SPI_BAUDRATEPRESCALER_16;  // CLOCK?
   hspi1.Init.FirstBit = SPI_FIRSTBIT_MSB;
   hspi1.Init.TIMode = SPI_TIMODE_DISABLE;
   hspi1.Init.CRCCalculation = SPI_CRCCALCULATION_DISABLE;
@@ -72,7 +78,9 @@ void MX_SPI4_Init(void) {
   hspi4.Init.CLKPolarity = SPI_POLARITY_HIGH;
   hspi4.Init.CLKPhase = SPI_PHASE_2EDGE;
   hspi4.Init.NSS = SPI_NSS_SOFT;
-  hspi4.Init.BaudRatePrescaler = SPI_BAUDRATEPRESCALER_16; // 100 / 16 = 6 Mhz
+  // Datasheet says 24 MHz. If I do prescalar as 4, then speed becomes 100 / 4 = 25 MHz. To be
+  // safe, it is 8
+  hspi4.Init.BaudRatePrescaler = SPI_BAUDRATEPRESCALER_8;  // 100 / 8 = 12.5 MHz
   hspi4.Init.FirstBit = SPI_FIRSTBIT_MSB;
   hspi4.Init.TIMode = SPI_TIMODE_DISABLE;
   hspi4.Init.CRCCalculation = SPI_CRCCALCULATION_DISABLE;
@@ -90,9 +98,6 @@ void MX_SPI4_Init(void) {
   if (HAL_SPI_Init(&hspi4) != HAL_OK) {
     Error_Handler();
   }
-  /* USER CODE BEGIN SPI4_Init 2 */
-
-  /* USER CODE END SPI4_Init 2 */
 }
 
 void HAL_SPI_MspInit(SPI_HandleTypeDef* spiHandle) {
@@ -151,9 +156,8 @@ void HAL_SPI_MspInit(SPI_HandleTypeDef* spiHandle) {
       Error_Handler();
     }
 
-    /* SPI4 clock enable */
+    // 1. Enable clocks
     __HAL_RCC_SPI4_CLK_ENABLE();
-
     __HAL_RCC_GPIOE_CLK_ENABLE();
     /**SPI4 GPIO Configuration
     PE2     ------> SPI4_SCK
@@ -167,9 +171,50 @@ void HAL_SPI_MspInit(SPI_HandleTypeDef* spiHandle) {
     GPIO_InitStruct.Alternate = GPIO_AF5_SPI4;
     HAL_GPIO_Init(GPIOE, &GPIO_InitStruct);
 
-    /* USER CODE BEGIN SPI4_MspInit 1 */
+    __HAL_RCC_DMA2_CLK_ENABLE();
 
-    /* USER CODE END SPI4_MspInit 1 */
+    // 2. Configure RX DMA
+    hdma_spi4_rx.Instance = DMA2_Stream2;
+    hdma_spi4_rx.Init.Request = DMA_REQUEST_SPI4_RX;
+    hdma_spi4_rx.Init.Direction = DMA_PERIPH_TO_MEMORY;
+    hdma_spi4_rx.Init.PeriphInc = DMA_PINC_DISABLE;
+    hdma_spi4_rx.Init.MemInc = DMA_MINC_ENABLE;
+    hdma_spi4_rx.Init.PeriphDataAlignment = DMA_PDATAALIGN_BYTE;
+    hdma_spi4_rx.Init.MemDataAlignment = DMA_MDATAALIGN_BYTE;
+    hdma_spi4_rx.Init.Mode = DMA_NORMAL;
+    hdma_spi4_rx.Init.Priority = DMA_PRIORITY_LOW;
+    hdma_spi4_rx.Init.FIFOMode = DMA_FIFOMODE_DISABLE;
+    if (HAL_DMA_Init(&hdma_spi4_rx) != HAL_OK) {
+      Error_Handler();
+    }
+    __HAL_LINKDMA(spiHandle, hdmarx, hdma_spi4_rx);
+
+    // 3. Configure TX DMA
+    hdma_spi4_tx.Instance = DMA2_Stream3;
+    hdma_spi4_tx.Init.Request = DMA_REQUEST_SPI4_TX;
+    hdma_spi4_tx.Init.Direction = DMA_MEMORY_TO_PERIPH;
+    hdma_spi4_tx.Init.PeriphInc = DMA_PINC_DISABLE;
+    hdma_spi4_tx.Init.MemInc = DMA_MINC_ENABLE;
+    hdma_spi4_tx.Init.PeriphDataAlignment = DMA_PDATAALIGN_BYTE;
+    hdma_spi4_tx.Init.MemDataAlignment = DMA_MDATAALIGN_BYTE;
+    hdma_spi4_tx.Init.Mode = DMA_NORMAL;
+    hdma_spi4_tx.Init.Priority = DMA_PRIORITY_LOW;
+    hdma_spi4_tx.Init.FIFOMode = DMA_FIFOMODE_ENABLE;
+    hdma_spi4_tx.Init.FIFOThreshold = DMA_FIFO_THRESHOLD_FULL;
+    hdma_spi4_tx.Init.MemBurst = DMA_MBURST_SINGLE;
+    hdma_spi4_tx.Init.PeriphBurst = DMA_PBURST_SINGLE;
+    if (HAL_DMA_Init(&hdma_spi4_tx) != HAL_OK) {
+      Error_Handler();
+    }
+    __HAL_LINKDMA(spiHandle, hdmatx, hdma_spi4_tx);
+
+    // 4. Enable NVIC for DMA
+    HAL_NVIC_SetPriority(DMA2_Stream2_IRQn, 5, 0);
+    HAL_NVIC_EnableIRQ(DMA2_Stream2_IRQn);
+    HAL_NVIC_SetPriority(DMA2_Stream3_IRQn, 5, 0);
+    HAL_NVIC_EnableIRQ(DMA2_Stream3_IRQn);
+    HAL_NVIC_SetPriority(SPI4_IRQn, 5, 0);
+    HAL_NVIC_EnableIRQ(SPI4_IRQn);
   }
 }
 
@@ -204,6 +249,8 @@ void HAL_SPI_MspDeInit(SPI_HandleTypeDef* spiHandle) {
     PE6     ------> SPI4_MOSI
     */
     HAL_GPIO_DeInit(GPIOE, GPIO_PIN_2 | GPIO_PIN_5 | GPIO_PIN_6);
+    HAL_DMA_DeInit(spiHandle->hdmarx);
+    HAL_NVIC_DisableIRQ(SPI4_IRQn);
 
     /* USER CODE BEGIN SPI4_MspDeInit 1 */
 

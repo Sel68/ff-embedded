@@ -58,8 +58,16 @@ MEMORY
 {
 DTCMRAM (xrw)      : ORIGIN = 0x20000000, LENGTH = 128K
 RAM (xrw)      : ORIGIN = 0x24000000, LENGTH = 512K
-RAM_D2_DMA  (xrw) : ORIGIN = 0x30000000, LENGTH = 128
-RAM_D2      (xrw) : ORIGIN = 0x30000080, LENGTH = 288K - 128
+
+RAM_D2_UART_DMA  (xrw) : ORIGIN = 0x30000000, LENGTH = 128
+/* RADIO */
+RAM_D2_SPI1_DMA  (xrw) : ORIGIN = 0x30000080, LENGTH = 512 
+/* IMU */
+RAM_D2_SPI4_DMA  (xrw) : ORIGIN = 0x30000280, LENGTH = 64
+
+/* Remaining D2 RAM */
+RAM_D2      (xrw) : ORIGIN = 0x300002C0, LENGTH = 288K - 128 - 512 - 64
+
 RAM_D3 (xrw)      : ORIGIN = 0x38000000, LENGTH = 64K
 ITCMRAM (xrw)      : ORIGIN = 0x00000000, LENGTH = 64K
 FLASH (rx)      : ORIGIN = 0x8000000, LENGTH = 2048K
@@ -235,7 +243,19 @@ SECTIONS
   .dma_buffers (NOLOAD) : ALIGN(128)
   {
     *(.dma_buffers)
-  } >RAM_D2_DMA
+  } >RAM_D2_UART_DMA
+
+  .spi4_dma (NOLOAD) : ALIGN(32)
+  {
+      *(.spi4_dma)
+  } >RAM_D2_SPI4_DMA
+
+  .spi1_dma (NOLOAD) :
+  {
+      . = ALIGN(32);
+      *(.spi1_dma)
+      . = ALIGN(32);
+  } >RAM_D2_SPI1_DMA
 
 
   /* User_heap_stack section, used to check that there is enough RAM left */

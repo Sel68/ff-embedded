@@ -1,19 +1,20 @@
 #ifndef SENSORS_H
 #define SENSORS_H
 
-#include "Magnetometer.h"
-#include "IMU.h"
 #include "ColorSensor.h"
+#include "IMU.h"
+#include "Magnetometer.h"
 
 class Sensors {
  public:
   void Init();
   void Update();
 
-  inline float GetTheta() { return theta; }  // theta is already in degrees
+  inline float GetTheta() { return imu.GetYaw(); }  // theta is already in degrees
+
+  IMU imu;
 
  private:
-  IMU imu;
   MAG mag;
   ColorSensor color_sensor;
 

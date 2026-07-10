@@ -1,3 +1,8 @@
+/*
+  Main Board STM32H743ZIT6
+
+*/
+
 #include "main.h"
 
 #include <stdio.h>
@@ -47,8 +52,6 @@ int main(void) {
   SystemClock_Config();
   MX_GPIO_Init();
   MX_USART2_UART_Init();
-  MX_SPI1_Init();
-  MX_SPI4_Init();
   MX_I2C2_Init();
   MX_USART1_UART_Init();
   MX_UART4_Init();
@@ -56,8 +59,8 @@ int main(void) {
   MX_UART7_Init();
   MX_UART8_Init();
   MX_USART3_UART_Init();
-  HAL_Delay(1000);
-  MX_DMA_Init();
+  MX_SPI1_Init();
+  MX_SPI4_Init();
   MX_USART6_UART_Init();
   MX_TIM2_Init();
 
@@ -148,6 +151,8 @@ void MPU_Config(void) {
   /** Initializes and configures the Region and the memory to be protected
    */
   MPU_InitStruct.Enable = MPU_REGION_ENABLE;
+
+  // Region 0
   MPU_InitStruct.Number = MPU_REGION_NUMBER0;
   MPU_InitStruct.BaseAddress = 0x0;
   MPU_InitStruct.Size = MPU_REGION_SIZE_4GB;
@@ -158,18 +163,32 @@ void MPU_Config(void) {
   MPU_InitStruct.IsShareable = MPU_ACCESS_SHAREABLE;
   MPU_InitStruct.IsCacheable = MPU_ACCESS_NOT_CACHEABLE;
   MPU_InitStruct.IsBufferable = MPU_ACCESS_NOT_BUFFERABLE;
-
   HAL_MPU_ConfigRegion(&MPU_InitStruct);
-  /* Enables the MPU */
-  /** Initializes and configures the Region and the memory to be protected
-   */
+
+  // Region 1 (UART6 DMA FOR LOGGING)
   MPU_InitStruct.Number = MPU_REGION_NUMBER1;
   MPU_InitStruct.BaseAddress = 0x30000000;
   MPU_InitStruct.Size = MPU_REGION_SIZE_128B;
   MPU_InitStruct.SubRegionDisable = 0x0;
   MPU_InitStruct.AccessPermission = MPU_REGION_FULL_ACCESS;
-
   HAL_MPU_ConfigRegion(&MPU_InitStruct);
+
+  // Region 2 (SPI1 DMA)
+  MPU_InitStruct.Number = MPU_REGION_NUMBER2;
+  MPU_InitStruct.BaseAddress = 0x30000080;  // AXI SRAM base
+  MPU_InitStruct.Size = MPU_REGION_SIZE_512B;
+  MPU_InitStruct.SubRegionDisable = 0x0;
+  MPU_InitStruct.AccessPermission = MPU_REGION_FULL_ACCESS;
+  HAL_MPU_ConfigRegion(&MPU_InitStruct);
+
+  // Region 3 (SPI4 DMA)
+  MPU_InitStruct.Number = MPU_REGION_NUMBER3;
+  MPU_InitStruct.BaseAddress = 0x30000280;
+  MPU_InitStruct.Size = MPU_REGION_SIZE_64B;
+  MPU_InitStruct.SubRegionDisable = 0x0;
+  MPU_InitStruct.AccessPermission = MPU_REGION_FULL_ACCESS;
+  HAL_MPU_ConfigRegion(&MPU_InitStruct);
+
   /* Enables the MPU */
   HAL_MPU_Enable(MPU_PRIVILEGED_DEFAULT);
 }

@@ -1,18 +1,17 @@
-#include "TaskManager.h"
 #include "Robot.h"
+#include "TaskManager.h"
 
 void TaskManager::RobotTask(void* argument) {
   UART_PRINT("[TaskManager::RobotTask]: Started\r\n");
-    robot.sensors.Init();
+  // robot.sensors.Init();
 
-    UART_PRINT("[TaskManager::RobotTask]: Init done\r\n");
+  UART_PRINT("[TaskManager::RobotTask]: Init done\r\n");
 
-    for (;;) {
-      UART_PRINT("[TaskManager::RobotTask]: Update\r\n");
-      robot.sensors.Update();
+  for (;;) {
+    // robot.sensors.Update();
 
-      UART_PRINTF("[TaskManager::RobotTask]: Pose theta %0.2f\r\n", robot.sensors.GetTheta());
+    // UART_PRINTF("[TaskManager::RobotTask]: Pose theta %0.2f\r\n", robot.sensors.GetTheta());
 
-      osDelay(pdMS_TO_TICKS(100));
-    }
+    osDelay(pdMS_TO_TICKS(10));
+  }
 }

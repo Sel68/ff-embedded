@@ -275,8 +275,8 @@ bool Radio::ProcessRobotCommand(uint8_t* command_msg) {
   // offset *= -1;
   // SetTimeOffset(offset);
   // TODO: see the payload...
-  if (robot_time_synchronized &&
-      std::abs(offset - GetTimeOffset()) > NetworkTime::time_offset_diff_thresh) {
+  uint32_t offset_diff = std::abs(offset - GetTimeOffset());
+  if (robot_time_synchronized && offset_diff > NetworkTime::time_offset_diff_thresh) {
     UART_PRINTF(COLOR_RED "[ReceiveRobotCommand]: TIME OFFSET DIFFERENCE" COLOR_RESET "\r\n");
     robot_time_synchronized = false;
     return false;

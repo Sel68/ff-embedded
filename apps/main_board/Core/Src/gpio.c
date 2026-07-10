@@ -79,13 +79,12 @@ void MX_GPIO_Init(void) {
   HAL_GPIO_Init(COLOR_DET_GPIO_Port, &GPIO_InitStruct);
 
   // IMU Sensor
-  HAL_GPIO_WritePin(IMU_GPIO_Port, IMU_LED1_Pin, GPIO_PIN_SET);
-
-  GPIO_InitStruct.Pin = IMU_LED1_Pin;
+  HAL_GPIO_WritePin(IMU_CS_GPIO_Port, IMU_CS_GPIO_Pin, GPIO_PIN_SET);
+  GPIO_InitStruct.Pin = IMU_CS_GPIO_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
-  HAL_GPIO_Init(IMU_GPIO_Port, &GPIO_InitStruct);
+  HAL_GPIO_Init(IMU_CS_GPIO_Port, &GPIO_InitStruct);
 
   // Magnetometer Sensor
   HAL_GPIO_WritePin(MAG_GPIO_Port, MAG_LED1_Pin, GPIO_PIN_SET);

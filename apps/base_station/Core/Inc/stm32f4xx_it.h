@@ -54,6 +54,7 @@ void UsageFault_Handler(void);
 void DebugMon_Handler(void);
 void TIM6_DAC_IRQHandler(void);
 void TIM2_IRQHandler(void);
+void HAL_SPI_TxRxCpltCallback(SPI_HandleTypeDef* hspi);
 /* USER CODE BEGIN EFP */
 
 /* USER CODE END EFP */
