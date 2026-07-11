@@ -70,12 +70,12 @@ void Radio::RunRobotScheduler() {
   // osDelayUntil(pdMS_TO_TICKS(t));
   WaitUntilUs(t);
 
-  {
-    UART_PRINTF(COLOR_BLUE
-                "[RunRobotScheduler]: ROBOT COMMANDS [t: %d, t_host: %d, t_curr: %d]" COLOR_RESET
-                "\r\n",
-                t, ToHostTime(t, offset), GetCurrentTimeUs());
-  }
+  // {
+    // UART_PRINTF(COLOR_BLUE
+                // "[RunRobotScheduler]: ROBOT COMMANDS [t: %d, t_host: %d, t_curr: %d]" COLOR_RESET
+                // "\r\n",
+                // t, ToHostTime(t, offset), GetCurrentTimeUs());
+  // }
 
   // 3. Robot commands
   ReceiveRobotCommand();
@@ -85,12 +85,12 @@ void Radio::RunRobotScheduler() {
   // osDelayUntil(pdMS_TO_TICKS(t));
   WaitUntilUs(t);
 
-  {
-    UART_PRINTF(COLOR_BLUE
-                "[RunRobotScheduler]: ROBOT RESPONSES [t: %d, t_host: %d, t_curr: %d]" COLOR_RESET
-                "\r\n",
-                t, ToHostTime(t, offset), GetCurrentTimeUs());
-  }
+  // {
+  //   UART_PRINTF(COLOR_BLUE
+  //               "[RunRobotScheduler]: ROBOT RESPONSES [t: %d, t_host: %d, t_curr: %d]" COLOR_RESET
+  //               "\r\n",
+  //               t, ToHostTime(t, offset), GetCurrentTimeUs());
+  // }
 
   // 5. Robot response
   SendRobotResponse();
@@ -102,8 +102,8 @@ void Radio::RunRobotScheduler() {
   t = robot_next_cycle_time;
   robot_next_cycle_time = ToDeviceTime(robot_next_cycle_time, offset);
   robot_current_cycle_time = robot_next_cycle_time;
-  UART_PRINTF("for next cycle. t_host now is %d. my cycle will be %d\r\n", t,
-              robot_next_cycle_time);
+  // UART_PRINTF("for next cycle. t_host now is %d. my cycle will be %d\r\n", t,
+              // robot_next_cycle_time);
 }
 
 bool Radio::ReceiveRobotCommand(uint32_t timeout) {
@@ -112,8 +112,8 @@ bool Radio::ReceiveRobotCommand(uint32_t timeout) {
   while (t_now < end_time) {
     t_now = GetCurrentTimeUs();
     uint32_t t_should = NetworkTime::GetRobotCommandStartTime(robot_current_cycle_time, device_id);
-    UART_PRINTF("[ReceiveRobotCommand]: t = %d (should be t = %d). gap t = %d\r\n", t_now,
-                t_should, t_now - t_should);
+    // UART_PRINTF("[ReceiveRobotCommand]: t = %d (should be t = %d). gap t = %d\r\n", t_now,
+                // t_should, t_now - t_should);
 
     if (ReceiveRadioMsg(command_msg, end_time)) {
       if (command_msg[8] != (uint8_t)RadioMsgType::COMMAND) {
@@ -130,8 +130,8 @@ bool Radio::ReceiveRobotCommand(uint32_t timeout) {
       return ProcessRobotCommand(command_msg);
     }
   }
-  UART_PRINTF(COLOR_RED "[ReceiveRobotCommand]: FAILED. t: %d" COLOR_RESET "\r\n",
-              GetCurrentTimeUs());
+  // UART_PRINTF(COLOR_RED "[ReceiveRobotCommand]: FAILED. t: %d" COLOR_RESET "\r\n",
+              // GetCurrentTimeUs());
   sx1280_get_status();
   robot_time_synchronized = false;
   return false;
@@ -164,8 +164,8 @@ bool Radio::ReceiveBeacon(uint32_t timeout) {
   while (GetCurrentTimeUs() < end_time) {
     uint32_t t_should = NetworkTime::GetBeaconStartTime(robot_current_cycle_time);
     uint32_t t = GetCurrentTimeUs();
-    UART_PRINTF("[ReceiveBeacon]: t = %d (should be t = %d). gap t = %d\r\n", t, t_should,
-                t - t_should);
+    // UART_PRINTF("[ReceiveBeacon]: t = %d (should be t = %d). gap t = %d\r\n", t, t_should,
+                // t - t_should);
     if (ReceiveRadioMsg(msg, end_time)) {
       if (msg[8] != 0) {
         UART_PRINTF("[ReceiveBeacon]: Other msg. Ignore\r\n");
@@ -180,13 +180,9 @@ bool Radio::ReceiveBeacon(uint32_t timeout) {
                   "[ReceiveBeacon]: Beacon received! (T1 = %d, T2 = %d) Time taken: %d" COLOR_RESET
                   "\r\n",
                   t1, t2, t2 - robot_current_cycle_time);
-      num_beacons_received++;
-      num_beacons++;
-      UART_PRINTF("Beacon recieve rate %0.2f\r\n", (float)num_beacons_received / num_beacons);
       return true;
     }
   }
-  num_beacons++;
   UART_PRINTF(COLOR_RED "[ReceivedBeacon]: FAILED" COLOR_RESET "\r\n");
   sx1280_get_status();
   return false;
@@ -282,12 +278,12 @@ bool Radio::ProcessRobotCommand(uint8_t* command_msg) {
     return false;
   }
 
-  UART_PRINTF("change in offset: %d\r\n", (offset - GetTimeOffset()));
+  // UART_PRINTF("change in offset: %d\r\n", (offset - GetTimeOffset()));
   UpdateTimeOffset(offset, !robot_time_synchronized);
 
-  UART_PRINTF(COLOR_GREEN "[ReceiveRobotCommand]: T1 = %d. Offset: %d. offset: %d" COLOR_RESET
-                          "\r\n",
-              t1, offset, GetTimeOffset());
+  // UART_PRINTF(COLOR_GREEN "[ReceiveRobotCommand]: T1 = %d. Offset: %d. offset: %d" COLOR_RESET
+                          // "\r\n",
+              // t1, offset, GetTimeOffset());
   // Now sync the time
   if (!robot_time_synchronized) {
     int t = GetCurrentCalibratedTimeUs();
@@ -339,7 +335,7 @@ void Radio::PrepareRobotRadioMsg(uint8_t* msg, uint8_t msg_type, const std::stri
   std::memcpy(&msg[header_len], payload.data(), n);
   std::memset(&msg[header_len + n], 0, NetworkConfig::radio_msg_payload_size - header_len - n);
 
-  UART_PRINTF("[PrepareRobotRadioMsg]: T: %d\r\n", t);
+  // UART_PRINTF("[PrepareRobotRadioMsg]: T: %d\r\n", t);
 }
 
 bool Radio::SendRadioMsg(uint8_t* msg) {
@@ -347,7 +343,7 @@ bool Radio::SendRadioMsg(uint8_t* msg) {
   frame_build(tx, radio_msg_seq_id++, msg);
 
   uint32_t t_start = GetCurrentTimeUs();
-  UART_PRINTF("[SendRadioMsg]: t = %d\r\n", t_start);
+  // UART_PRINTF("[SendRadioMsg]: t = %d\r\n", t_start);
 
   bool sent = (sx1280_tx_packet(tx, NetworkConfig::radio_msg_size) == 0);
 
@@ -356,7 +352,7 @@ bool Radio::SendRadioMsg(uint8_t* msg) {
     return false;
   }
 
-  UART_PRINTF("[SendRadioMsg]: Sent. t = %d\r\n", GetCurrentTimeUs());
+  // UART_PRINTF("[SendRadioMsg]: Sent. t = %d\r\n", GetCurrentTimeUs());
 
   // Now wait for tx done irq
   uint32_t notification;
@@ -369,7 +365,7 @@ bool Radio::SendRadioMsg(uint8_t* msg) {
   if (notification & NetworkConfig::radio_tx_irq) return true;
 
   if (notification & NetworkConfig::radio_timeout_irq) {
-    UART_PRINTF("[SendRadioMsg]: Timeout\r\n");
+    // UART_PRINTF("[SendRadioMsg]: Timeout\r\n");
     return false;
   }
 
