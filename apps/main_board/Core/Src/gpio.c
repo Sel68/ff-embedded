@@ -58,7 +58,9 @@ void MX_GPIO_Init(void) {
   GPIO_InitStruct.Pin = LED2_Pin | LED1_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
-  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+  // Switching rate using registers is 8 MHz. Using HAL is 4 MHz
+  // Setting this freq didn't change stuff. It only made the oscilloscope's waveform good
+  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_VERY_HIGH;
   HAL_GPIO_Init(GPIOE, &GPIO_InitStruct);
 
   GPIO_InitStruct.Pin = SMB_RST_Pin;
