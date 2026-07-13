@@ -57,6 +57,22 @@ void Error_Handler(void);
 /* USER CODE END EFP */
 
 /* Private defines -----------------------------------------------------------*/
+#define HallA_Pin GPIO_PIN_0
+#define HallA_GPIO_Port GPIOA
+#define HallB_Pin GPIO_PIN_1
+#define HallB_GPIO_Port GPIOA
+#define HallC_Pin GPIO_PIN_2
+#define HallC_GPIO_Port GPIOA
+#define M1_VOL_Pin GPIO_PIN_3
+#define M1_VOL_GPIO_Port GPIOA
+#define M1_CURR_Pin GPIO_PIN_4
+#define M1_CURR_GPIO_Port GPIOA
+#define OC_SEL_Pin GPIO_PIN_11
+#define OC_SEL_GPIO_Port GPIOA
+#define STBY_2_Pin GPIO_PIN_6
+#define STBY_2_GPIO_Port GPIOF
+#define STBY_1_Pin GPIO_PIN_7
+#define STBY_1_GPIO_Port GPIOF
 #define LED2_Pin GPIO_PIN_7
 #define LED2_GPIO_Port GPIOB
 
