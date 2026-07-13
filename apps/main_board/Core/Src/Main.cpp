@@ -78,11 +78,11 @@ int main(void) {
 
   RegisterUartTransmitFunction(UART_TX_Send);
 
+  uart_printf("UART Has been registed!!\r\n");
   osKernelStart();
 
   // --- Scheduler has taken control, we'll never reach here
   while (1) {
-    osDelay(pdMS_TO_TICKS(1000));
   }
 }
 
