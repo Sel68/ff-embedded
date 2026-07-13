@@ -9,6 +9,8 @@ class KickerBoard {
   KickerBoard();  // initialize with MAX_POWER and logging
   ~KickerBoard();
 
+  // void Init();
+
   void Charge();
   void Kick(float power);
   void Chip(float power);  // overhead kick like in vids

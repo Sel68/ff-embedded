@@ -14,6 +14,7 @@ TaskHandle_t TaskManager::default_task_handle = nullptr;
 TaskHandle_t TaskManager::robot_task_handle = nullptr;
 TaskHandle_t TaskManager::imu_task_handle = nullptr;
 TaskHandle_t TaskManager::spi_task_handle = nullptr;
+TaskHandle_t TaskManager::kicker_task_handle = nullptr;
 
 Robot robot;
 
@@ -30,7 +31,16 @@ void TaskManager::CreateTasks() {
   CreateCommInterruptTask();
   CreateCommTask();
   CreateRobotTask();
+  CreateKickerTask();
   // CreateImuTask();
+}
+
+void TaskManager::CreateKickerTask() {
+  BaseType_t status = xTaskCreate(KickerTask, "KickerTask", TaskSize::kicker_task_size_bytes / 4,
+                                  NULL, tskIDLE_PRIORITY + 2, &kicker_task_handle);
+  if (status != pdPASS) {
+    UART_PRINT("[stm::TaskManager::CreateKickerTask]: Failed to create kicker task\r\n");
+  }
 }
 
 void TaskManager::CreateRobotTask() {
@@ -138,7 +148,8 @@ TaskManager::~TaskManager() {
   TaskManager::sensor_task_handle = nullptr;
   TaskManager::position_task_handle = nullptr;
   TaskManager::comm_task_handle = nullptr;
-  TaskManager::logging_task_handle = nullptr;
+  TaskManager::uart_task_handle = nullptr;
+  TaskManager::kicker_task_handle = nullptr;
 }
 
 void TaskManager::DefaultTask(void* argument) {

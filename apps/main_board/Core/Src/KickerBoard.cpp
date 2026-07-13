@@ -8,6 +8,9 @@ static const uint32_t MIN_CHIP_TIME_MS = 2;
 static const uint32_t MAX_CHIP_TIME_MS = 8;
 
 KickerBoard::KickerBoard() {
+// }
+
+// void KickerBoard::Init() {
   // Ensure all control pins are in a safe (LOW) state on initialization
   HAL_GPIO_WritePin(KICK_CHG_GPIO_Port, KICK_CHG_Pin, GPIO_PIN_RESET);
   HAL_GPIO_WritePin(KICK_DIS1_GPIO_Port, KICK_DIS1_Pin, GPIO_PIN_RESET);
