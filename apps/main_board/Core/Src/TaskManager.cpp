@@ -21,14 +21,15 @@ TaskManager::TaskManager() {}
 
 void TaskManager::CreateTasks() {
   CreateDefaultTask();
-  CreateLoggingTask();
-  CreateMotorTask();
+  CreateUartTask();
+  osDelay(100);
+
+  // CreateSpiTask();
   // CreateSensorTask();
   // CreatePositionTask();
-  // CreateCommInterruptTask();
-  // CreateCommTask();
-  // CreateRobotTask();
-  // CreateSpiTask();
+  CreateCommInterruptTask();
+  CreateCommTask();
+  CreateRobotTask();
   // CreateImuTask();
 }
 
