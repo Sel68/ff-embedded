@@ -53,7 +53,25 @@
 /* Private variables ---------------------------------------------------------*/
 
 /* USER CODE BEGIN PV */
+// pick a free timer — TIM14, TIM3, whatever you're not using.
+// Timer clock = 48 MHz → prescaler 47 → 1 MHz → 1 tick = 1 µs
+static TIM_HandleTypeDef htim_us;
+void DelayUsInit(void) {
+  __HAL_RCC_TIM16_CLK_ENABLE();
+  htim_us.Instance = TIM16;
+  htim_us.Init.Prescaler = 48 - 1;  // 48 MHz / 48 = 1 MHz
+  htim_us.Init.CounterMode = TIM_COUNTERMODE_UP;
+  htim_us.Init.Period = 0xFFFF;  // free-running
+  htim_us.Init.ClockDivision = TIM_CLOCKDIVISION_DIV1;
+  HAL_TIM_Base_Init(&htim_us);
+  HAL_TIM_Base_Start(&htim_us);
+}
 
+static inline void DelayUs(uint16_t us) {
+  uint16_t start = __HAL_TIM_GET_COUNTER(&htim_us);
+  while ((uint16_t)(__HAL_TIM_GET_COUNTER(&htim_us) - start) < us) {
+  }
+}
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -95,7 +113,7 @@ int main(void) {
   /* Initialize all configured peripherals */
   MX_GPIO_Init();
   MX_DMA_Init();
-  // MX_TIM2_Init();
+  MX_TIM2_Init();
   // MX_TIM3_Init();
   // MX_TIM1_Init();
   // MX_ADC_Init();
@@ -103,6 +121,7 @@ int main(void) {
   MX_WWDG_Init();
   MX_USART1_UART_Init();
   // MX_TIM14_Init();
+  DelayUsInit();
   /* USER CODE BEGIN 2 */
 
   /* USER CODE END 2 */
@@ -117,40 +136,39 @@ int main(void) {
   // overrun/noise error on main board
   HAL_Delay(2000);
 
-  // BLDC_Init();
+  bool sanity_test = false;
+
+  if (!sanity_test) BLDC_Init();
   // char msg[] = "HELLO FROM MOTORS\r\n";
   while (1) {
-    /* USER CODE END WHILE */ 
+    /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
-    // Debugging uart
-    // DMA_UART_Send((uint8_t*)msg, strlen(msg));
-    // HAL_GPIO_TogglePin(LED2_GPIO_Port, LED2_Pin);
-    // HAL_Delay(500);
+    if (sanity_test) {
+      char msg[60];
+      int n = snprintf(msg, sizeof(msg), "[Motor3::Main]: Hello %d\r\n", counter++);
+      DMA_UART_Send((uint8_t*)msg, (uint16_t)n);
+      DelayUs(300);
+      continue;
+    }
 
-    // while (hallLogHead != hallLogTail) {
-    //   uint8_t sector = hallLogBuf[hallLogHead];
-    //   hallLogHead = (hallLogHead + 1) % HALL_LOG_SIZE;
-    //   char msg1[16];
-    //   int n = snprintf(msg1, sizeof(msg1), "hall %u\r\n", sector);
-    //   DMA_UART_Send((uint8_t*)msg1, (uint16_t)n);
+    while (hallLogHead != hallLogTail) {
+      HAL_GPIO_TogglePin(LED2_GPIO_Port, LED2_Pin);
+      uint8_t sector = hallLogBuf[hallLogHead];
+      hallLogHead = (hallLogHead + 1) % HALL_LOG_SIZE;
+      char msg1[16];
+      int n = snprintf(msg1, sizeof(msg1), "hall %u\r\n", sector);
+      DMA_UART_Send((uint8_t*)msg1, (uint16_t)n);
 
-    //   char msg[96];
-    //   int32_t speed_whole = g_speed_mrad_s / 1000;
-    //   int32_t speed_frac = g_speed_mrad_s % 1000;
-    //   if (speed_frac < 0) speed_frac = -speed_frac;
-    //   n = snprintf(msg, sizeof(msg), "VOLT=%u CURR=%u CURR_SPEED=%ld.%03ld CURR_ENC=%ld\r\n",
-    //                g_adc_voltage_raw, g_adc_current_raw, (long)speed_whole, (long)speed_frac,
-    //                (long)TIM3->CNT);
-    //   DMA_UART_Send((uint8_t*)msg, (uint16_t)n);
-    // }
-
-    HAL_GPIO_TogglePin(LED2_GPIO_Port, LED2_Pin);
-
-    char msg[60];
-    int n = snprintf(msg, sizeof(msg), "I am motor %d\r\n", counter++);
-    DMA_UART_Send((uint8_t*)msg, (uint16_t)n);
-    HAL_Delay(1);
+      char msg[96];
+      int32_t speed_whole = g_speed_mrad_s / 1000;
+      int32_t speed_frac = g_speed_mrad_s % 1000;
+      if (speed_frac < 0) speed_frac = -speed_frac;
+      n = snprintf(msg, sizeof(msg), "VOLT=%u CURR=%u CURR_SPEED=%ld.%03ld CURR_ENC=%ld\r\n",
+                   g_adc_voltage_raw, g_adc_current_raw, (long)speed_whole, (long)speed_frac,
+                   (long)TIM3->CNT);
+      DMA_UART_Send((uint8_t*)msg, (uint16_t)n);
+    }
 
     // if (breakFaultPending) {
     //   breakFaultPending = 0;

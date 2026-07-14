@@ -178,20 +178,20 @@ void BLDC_Init(void) {
   HAL_TIM_IC_Start_IT(&htim2, TIM_CHANNEL_3);
 
   // start the encoder
-  HAL_TIM_Encoder_Start(&htim3, TIM_CHANNEL_ALL);
-  enc_last_cnt = __HAL_TIM_GET_COUNTER(&htim3);
+  // HAL_TIM_Encoder_Start(&htim3, TIM_CHANNEL_ALL);
+  // enc_last_cnt = __HAL_TIM_GET_COUNTER(&htim3);
 
   // PID speed control
   // TODO: FIX THESE GAINS BY TESTING
-  speed_controller.Kp = 0.2f;
-  speed_controller.Ki = speed_controller.Kp / 10.0f;
-  speed_controller.T = 0.001f;  // since our speed control loop is 1KHz
-  speed_controller.limMin = 0.0f;
-  speed_controller.limMax = 0.0f;  // start at 0 so ramp begins from 0 speed.
-  PIDController_Init(&speed_controller);
+  // speed_controller.Kp = 0.2f;
+  // speed_controller.Ki = speed_controller.Kp / 10.0f;
+  // speed_controller.T = 0.001f;  // since our speed control loop is 1KHz
+  // speed_controller.limMin = 0.0f;
+  // speed_controller.limMax = 0.0f;  // start at 0 so ramp begins from 0 speed.
+  // PIDController_Init(&speed_controller);
 
   // start the speed loop  --- 1KHz
-  HAL_TIM_Base_Start_IT(&htim14);
+  // HAL_TIM_Base_Start_IT(&htim14);
 
   // read the value of current and voltage
   s_adc_seq_rank = 0;

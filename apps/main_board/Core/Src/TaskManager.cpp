@@ -25,11 +25,11 @@ void TaskManager::CreateTasks() {
   CreateMotorTask();
   // CreateSensorTask();
   // CreatePositionTask();
-  CreateCommInterruptTask();
-  CreateCommTask();
+  // CreateCommInterruptTask();
+  // CreateCommTask();
   // CreateRobotTask();
-  CreateSpiTask();
-  CreateImuTask();
+  // CreateSpiTask();
+  // CreateImuTask();
 }
 
 void TaskManager::CreateRobotTask() {

@@ -32,7 +32,8 @@ void SanityCheck() {
                     lastCount, count, missedTotal);
       } else {
         // delta <= 0: duplicate or reset/rollback
-        UART_PRINTF(COLOR_RED"[Motor] OUT-OF-ORDER: %lu after %lu\r\nCOLOR_RESET", count, lastCount);
+        UART_PRINTF(COLOR_RED "[Motor] OUT-OF-ORDER: %lu after %lu" COLOR_RESET "\r\n", count,
+                    lastCount);
       }
     }
     lastCount = count;
@@ -62,6 +63,11 @@ void TaskManager::MotorTask(void* argument) {
   uint32_t t_last = GetCurrentTimeUs();
 
   for (;;) {
+    UBaseType_t wordsRemaining = uxTaskGetStackHighWaterMark(TaskManager::motor_task_handle);
+    // if (wordsRemaining < 100) {
+      // UART_PRINTF("Stack remaining: %lu words. t = %d\r\n", wordsRemaining, GetCurrentTimeUs());
+    // }
+
     // DMA IDLE LINE
     if (xTaskNotifyWait(0, 0xFFFFFFFF, nullptr, portMAX_DELAY) != pdTRUE) continue;
     // t_curr = GetCurrentTimeUs();
@@ -74,7 +80,7 @@ void TaskManager::MotorTask(void* argument) {
       rxTail = (rxTail + 1u) & RX_MASK;  // rxTail = (rxTail + 1) % RX_SZ;
       if (c == '\n') {
         asm_buf[asm_len] = '\0';
-        UART_PRINTF("[TaskManager::MotorTask]: %s\r\n", asm_buf);
+        UART_PRINTF(COLOR_GREEN "[TaskManager::MotorTask]: %s" COLOR_RESET "\r\n", asm_buf);
         SanityCheck();
         asm_len = 0;
       } else if (c != '\r' && asm_len < ASM_SZ - 1u) {
