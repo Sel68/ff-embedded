@@ -19,11 +19,11 @@ static const flash_driver_def f_drivers[] = {
      &motor_controller_bin_len, false},
 };
 
-void flash_power_board() {
+bool FlashPowerBoard() {
   uint32_t num_drivers = (sizeof(f_drivers) / sizeof(f_drivers[0]));
 
   if (tca9539_init() != HAL_OK) {
-    return;
+    return false;
   }
 
   for (uint32_t i = 0; i < num_drivers; i++) {
@@ -34,8 +34,10 @@ void flash_power_board() {
                            (uint8_t*)f_drivers[i].image, (uint32_t*)(f_drivers[i].image_len));
       if (rv != BL_OKAY) {
         uart_printf("Couldn't flash: %s\r\n", f_drivers[i].name);
+        return false;
       } else {
         uart_printf("Successfully flashed: %s\r\n", f_drivers[i].name);
+        return true;
       }
     }
   }

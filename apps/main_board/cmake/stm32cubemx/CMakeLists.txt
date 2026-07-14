@@ -51,7 +51,7 @@ set(MX_Application_Src
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/Timer.cpp    
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/freertos.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/TaskManager.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/flashBoards.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/FlashBoards.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/bootloader.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/tca9539.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/usart.cpp

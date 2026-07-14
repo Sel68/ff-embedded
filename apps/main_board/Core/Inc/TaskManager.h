@@ -6,6 +6,7 @@
 
 #include "FreeRTOS.h"
 #include "FreeRTOSConfig.h"
+#include "IMU.h"
 #include "NetworkConfig.h"
 #include "Radio.h"
 #include "RadioMsg.h"
@@ -21,7 +22,6 @@
 #include "main.h"
 #include "semphr.h"
 #include "task.h"
-#include "IMU.h"
 
 class Robot;
 
@@ -39,6 +39,7 @@ struct TaskSize {
   static constexpr int default_task_bytes = 256;
   static constexpr int robot_task_size_bytes = 2048;
   static constexpr int spi_task_size_bytes = 512;
+  static constexpr int motor_task_size_bytes = 2048;
 };
 
 // We can call it kernel or OS
@@ -59,6 +60,7 @@ class TaskManager {
   static TaskHandle_t imu_task_handle;
   static TaskHandle_t robot_task_handle;
   static TaskHandle_t spi_task_handle;
+  static TaskHandle_t motor_task_handle;
 
  private:
   static void CreateSensorTask();
@@ -70,6 +72,7 @@ class TaskManager {
   static void CreateRobotTask();
   static void CreateImuTask();
   static void CreateSpiTask();
+  static void CreateMotorTask();
 
   static void SensorTask(void* argument);
   static void PositionTask(void* argument);
@@ -80,6 +83,7 @@ class TaskManager {
   static void RobotTask(void* argument);
   static void ImuTask(void* argument);
   static void SpiTask(void* argument);
+  static void MotorTask(void* argument);
 };
 
 #endif  // TASK_MANAGER_H

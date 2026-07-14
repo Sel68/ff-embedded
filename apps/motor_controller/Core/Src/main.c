@@ -18,20 +18,21 @@
 /* USER CODE END Header */
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
+
 #include "adc.h"
 #include "dma.h"
+#include "gpio.h"
 #include "iwdg.h"
 #include "tim.h"
 #include "usart.h"
 #include "wwdg.h"
-#include "gpio.h"
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-#include "bldc.h"
 #include "DmaUart.h"
-#include "string.h"
+#include "bldc.h"
 #include "stdio.h"
+#include "string.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -94,14 +95,14 @@ int main(void) {
   /* Initialize all configured peripherals */
   MX_GPIO_Init();
   MX_DMA_Init();
-  MX_TIM2_Init();
-  MX_TIM3_Init();
-  MX_TIM1_Init();
-  MX_ADC_Init();
+  // MX_TIM2_Init();
+  // MX_TIM3_Init();
+  // MX_TIM1_Init();
+  // MX_ADC_Init();
   MX_IWDG_Init();
   MX_WWDG_Init();
   MX_USART1_UART_Init();
-  MX_TIM14_Init();
+  // MX_TIM14_Init();
   /* USER CODE BEGIN 2 */
 
   /* USER CODE END 2 */
@@ -110,11 +111,16 @@ int main(void) {
   /* USER CODE BEGIN WHILE */
 
   DMA_UART_Init(&huart1);
+  int counter = 0;
 
-  BLDC_Init();
+  // Wait until main board reinitializes its uart. If you send too fast, it will cause
+  // overrun/noise error on main board
+  HAL_Delay(2000);
+
+  // BLDC_Init();
   // char msg[] = "HELLO FROM MOTORS\r\n";
   while (1) {
-    /* USER CODE END WHILE */
+    /* USER CODE END WHILE */ 
 
     /* USER CODE BEGIN 3 */
     // Debugging uart
@@ -122,35 +128,42 @@ int main(void) {
     // HAL_GPIO_TogglePin(LED2_GPIO_Port, LED2_Pin);
     // HAL_Delay(500);
 
-    while (hallLogHead != hallLogTail) {
-      uint8_t sector = hallLogBuf[hallLogHead];
-      hallLogHead = (hallLogHead + 1) % HALL_LOG_SIZE;
-      char msg1[16];
-      int n = snprintf(msg1, sizeof(msg1), "hall %u\r\n", sector);
-      DMA_UART_Send((uint8_t*)msg1, (uint16_t)n);
+    // while (hallLogHead != hallLogTail) {
+    //   uint8_t sector = hallLogBuf[hallLogHead];
+    //   hallLogHead = (hallLogHead + 1) % HALL_LOG_SIZE;
+    //   char msg1[16];
+    //   int n = snprintf(msg1, sizeof(msg1), "hall %u\r\n", sector);
+    //   DMA_UART_Send((uint8_t*)msg1, (uint16_t)n);
 
-      char msg[96];
-      int32_t speed_whole = g_speed_mrad_s / 1000;
-      int32_t speed_frac = g_speed_mrad_s % 1000;
-      if (speed_frac < 0) speed_frac = -speed_frac;
-      n = snprintf(msg, sizeof(msg), "VOLT=%u CURR=%u CURR_SPEED=%ld.%03ld CURR_ENC=%ld\r\n",
-                   g_adc_voltage_raw, g_adc_current_raw, (long)speed_whole, (long)speed_frac,
-                   (long)TIM3->CNT);
-      DMA_UART_Send((uint8_t*)msg, (uint16_t)n);
-    }
+    //   char msg[96];
+    //   int32_t speed_whole = g_speed_mrad_s / 1000;
+    //   int32_t speed_frac = g_speed_mrad_s % 1000;
+    //   if (speed_frac < 0) speed_frac = -speed_frac;
+    //   n = snprintf(msg, sizeof(msg), "VOLT=%u CURR=%u CURR_SPEED=%ld.%03ld CURR_ENC=%ld\r\n",
+    //                g_adc_voltage_raw, g_adc_current_raw, (long)speed_whole, (long)speed_frac,
+    //                (long)TIM3->CNT);
+    //   DMA_UART_Send((uint8_t*)msg, (uint16_t)n);
+    // }
 
-    if (breakFaultPending) {
-      breakFaultPending = 0;
-      DMA_UART_Send((uint8_t*)"BREAK FAULT\r\n", 13);
-    }
-    if (adcFaultPending) {
-      adcFaultPending = 0;
-      DMA_UART_Send((uint8_t*)"ADC OVERCURRENT\r\n", 17);
-    }
-    if (s_fault_active) {
-      if (keep_printing) DMA_UART_Send((uint8_t*)"SFA ACTIVERRENT\r\n", 17);
-      keep_printing = false;
-    }
+    HAL_GPIO_TogglePin(LED2_GPIO_Port, LED2_Pin);
+
+    char msg[96];
+    int n = snprintf(msg, sizeof(msg), "I am motor %d\r\n", counter++);
+    DMA_UART_Send((uint8_t*)msg, (uint16_t)n);
+    HAL_Delay(1000);
+
+    // if (breakFaultPending) {
+    //   breakFaultPending = 0;
+    //   DMA_UART_Send((uint8_t*)"BREAK FAULT\r\n", 13);
+    // }
+    // if (adcFaultPending) {
+    //   adcFaultPending = 0;
+    //   DMA_UART_Send((uint8_t*)"ADC OVERCURRENT\r\n", 17);
+    // }
+    // if (s_fault_active) {
+    //   if (keep_printing) DMA_UART_Send((uint8_t*)"SFA ACTIVERRENT\r\n", 17);
+    //   keep_printing = false;
+    // }
   }
   /* USER CODE END 3 */
 }

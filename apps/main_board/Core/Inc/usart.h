@@ -43,7 +43,7 @@ extern UART_HandleTypeDef huart8;
 
 /* USER CODE END Private defines */
 
-void MX_UART4_Init(void);
+void MX_UART4_Init(uint32_t baudate);
 void MX_UART5_Init(void);
 void MX_UART7_Init(void);
 void MX_UART8_Init(void);

@@ -2,12 +2,14 @@
 
 #include "UartDMA.h"
 #include "usart.h"
+#include "SpiTask.h"
 
 TaskHandle_t TaskManager::sensor_task_handle = nullptr;
 TaskHandle_t TaskManager::position_task_handle = nullptr;
 TaskHandle_t TaskManager::comm_task_handle = nullptr;
 TaskHandle_t TaskManager::comm_interrupt_task_handle = nullptr;
 TaskHandle_t TaskManager::uart_task_handle = nullptr;
+TaskHandle_t TaskManager::motor_task_handle = nullptr;
 TaskHandle_t TaskManager::default_task_handle = nullptr;
 TaskHandle_t TaskManager::robot_task_handle = nullptr;
 TaskHandle_t TaskManager::imu_task_handle = nullptr;
@@ -20,13 +22,12 @@ TaskManager::TaskManager() {}
 void TaskManager::CreateTasks() {
   CreateDefaultTask();
   CreateUartTask();
-  osDelay(100);
-
-  CreateSpiTask();
+  CreateMotorTask();
+  // CreateSpiTask();
   // CreateSensorTask();
   // CreatePositionTask();
-  CreateCommInterruptTask();
-  CreateCommTask();
+  // CreateCommInterruptTask();
+  // CreateCommTask();
   // CreateRobotTask();
   // CreateImuTask();
 }
@@ -102,6 +103,8 @@ void TaskManager::CreateUartTask() {
 }
 
 void TaskManager::CreateSpiTask() {
+  SpiInit(&hspi4);
+
   // NOTE: Task size is taken in words
   BaseType_t spi_task_status = xTaskCreate(SpiTask, "SpiTask", TaskSize::spi_task_size_bytes / 4,
                                            NULL, tskIDLE_PRIORITY + 3, &spi_task_handle);
@@ -117,6 +120,16 @@ void TaskManager::CreateDefaultTask() {
                   tskIDLE_PRIORITY, &default_task_handle);
   if (default_task_status != pdPASS) {
     UART_PRINT("[stm::TaskManager::CreateDefaultTask]: Failed to create default task\r\n");
+  }
+}
+
+void TaskManager::CreateMotorTask() {
+  // NOTE: Task size is taken in words
+  BaseType_t motor_task_status =
+      xTaskCreate(MotorTask, "MotorTask", TaskSize::motor_task_size_bytes / 4, NULL,
+                  tskIDLE_PRIORITY, &motor_task_handle);
+  if (motor_task_status != pdPASS) {
+    UART_PRINT("[stm::TaskManager::CreateMotorTask]: Failed to create motor task\r\n");
   }
 }
 

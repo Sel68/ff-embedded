@@ -1,6 +1,5 @@
 #include "usart.h"
 
-
 // Motor 1
 UART_HandleTypeDef huart1;
 
@@ -20,6 +19,7 @@ UART_HandleTypeDef huart5;
 UART_HandleTypeDef huart6;
 DMA_HandleTypeDef hdma_usart6_rx;
 DMA_HandleTypeDef hdma_usart6_tx;
+DMA_HandleTypeDef hdma_uart4_rx;
 
 // Motor 2
 UART_HandleTypeDef huart7;
@@ -65,7 +65,7 @@ void MX_UART8_Init(void) {
 }
 
 /* UART4 init function */
-void MX_UART4_Init(void) {
+void MX_UART4_Init(uint32_t baudrate) {
   /* USER CODE BEGIN UART4_Init 0 */
 
   /* USER CODE END UART4_Init 0 */
@@ -74,7 +74,7 @@ void MX_UART4_Init(void) {
 
   /* USER CODE END UART4_Init 1 */
   huart4.Instance = UART4;
-  huart4.Init.BaudRate = 115200;
+  huart4.Init.BaudRate = baudrate;
   huart4.Init.WordLength = UART_WORDLENGTH_9B;
   huart4.Init.StopBits = UART_STOPBITS_1;
   huart4.Init.Parity = UART_PARITY_EVEN;
@@ -93,11 +93,12 @@ void MX_UART4_Init(void) {
   if (HAL_UARTEx_SetRxFifoThreshold(&huart4, UART_RXFIFO_THRESHOLD_1_8) != HAL_OK) {
     Error_Handler();
   }
-  if (HAL_UARTEx_DisableFifoMode(&huart4) != HAL_OK) {
-    Error_Handler();
-  }
+  // // 1. Might reduce ORE (Over-run error)
+  // if (HAL_UARTEx_EnableFifoMode(&huart4) != HAL_OK) {
+  //   Error_Handler();
+  // }
   /* USER CODE BEGIN UART4_Init 2 */
-
+  HAL_NVIC_DisableIRQ(UART4_IRQn);
   /* USER CODE END UART4_Init 2 */
 }
 /* UART5 init function */
@@ -239,9 +240,6 @@ void MX_USART2_UART_Init(void) {
   if (HAL_UARTEx_SetRxFifoThreshold(&huart2, UART_RXFIFO_THRESHOLD_1_8) != HAL_OK) {
     Error_Handler();
   }
-  if (HAL_UARTEx_DisableFifoMode(&huart2) != HAL_OK) {
-    Error_Handler();
-  }
   /* USER CODE BEGIN USART2_Init 2 */
   /* Enable the USART2 global interrupt so HAL_UART_Receive_IT works
      (CubeMX did not enable this NVIC line for USART2). */
@@ -296,7 +294,7 @@ void MX_USART6_UART_Init(void) {
 
   /* USER CODE END USART6_Init 1 */
   huart6.Instance = USART6;
-  huart6.Init.BaudRate = 2000000; // TODO: 2 Mbps
+  huart6.Init.BaudRate = 2000000;
   huart6.Init.WordLength = UART_WORDLENGTH_8B;
   huart6.Init.StopBits = UART_STOPBITS_1;
   huart6.Init.Parity = UART_PARITY_NONE;
@@ -383,12 +381,29 @@ void HAL_UART_MspInit(UART_HandleTypeDef* uartHandle) {
     GPIO_InitStruct.Pin = GPIO_PIN_0 | GPIO_PIN_1;
     GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
     GPIO_InitStruct.Pull = GPIO_NOPULL;
-    GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+    GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_HIGH;
     GPIO_InitStruct.Alternate = GPIO_AF8_UART4;
     HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
 
     /* USER CODE BEGIN UART4_MspInit 1 */
+    /* UART4 RX DMA */
+    __HAL_RCC_DMA2_CLK_ENABLE();
+    hdma_uart4_rx.Instance = DMA2_Stream4;  // pick a free stream
+    hdma_uart4_rx.Init.Request = DMA_REQUEST_UART4_RX;
+    hdma_uart4_rx.Init.Direction = DMA_PERIPH_TO_MEMORY;
+    hdma_uart4_rx.Init.PeriphInc = DMA_PINC_DISABLE;
+    hdma_uart4_rx.Init.MemInc = DMA_MINC_ENABLE;
+    hdma_uart4_rx.Init.PeriphDataAlignment = DMA_PDATAALIGN_BYTE;
+    hdma_uart4_rx.Init.MemDataAlignment = DMA_MDATAALIGN_BYTE;
+    hdma_uart4_rx.Init.Mode = DMA_CIRCULAR;  // <-- circular for continuous RX
+    hdma_uart4_rx.Init.Priority = DMA_PRIORITY_LOW;
+    hdma_uart4_rx.Init.FIFOMode = DMA_FIFOMODE_DISABLE;
+    if (HAL_DMA_Init(&hdma_uart4_rx) != HAL_OK) Error_Handler();
+    __HAL_LINKDMA(uartHandle, hdmarx, hdma_uart4_rx);
 
+    /* the DMA stream's own IRQ must be enabled too */
+    HAL_NVIC_SetPriority(DMA2_Stream4_IRQn, 5, 0);
+    HAL_NVIC_EnableIRQ(DMA2_Stream4_IRQn);
     /* USER CODE END UART4_MspInit 1 */
   } else if (uartHandle->Instance == USART6) {
     /* USER CODE BEGIN UART5_MspInit 0 */
@@ -424,7 +439,7 @@ void HAL_UART_MspInit(UART_HandleTypeDef* uartHandle) {
     /* USART2_RX -> DMA1 Stream5 Ch4 */
     hdma_usart6_rx.Instance = DMA2_Stream1;
     // hdma_usart6_rx.Init.Channel = DMA_CHANNEL_4;
-    hdma_usart6_rx.Init.Request = DMA_REQUEST_USART6_RX;
+    hdma_usart6_rx.Init.Request = DMA_REQUEST_USART6_RX; // VERY IMPORTANT (OTHERWISE DMA DOESNT KNOW WHICH PERIPHERAL TRIGGERS IT)
     hdma_usart6_rx.Init.Direction = DMA_PERIPH_TO_MEMORY;
     hdma_usart6_rx.Init.PeriphInc = DMA_PINC_DISABLE;
     hdma_usart6_rx.Init.MemInc = DMA_MINC_ENABLE;
