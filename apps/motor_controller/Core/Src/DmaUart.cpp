@@ -8,10 +8,10 @@ static volatile uint8_t txBusy = 0;
 
 void DMA_UART_Init(UART_HandleTypeDef* huart) { _huart = huart; }
 
-bool DMA_UART_Send(const uint8_t* data, uint16_t len) {
+void DMA_UART_Send(const uint8_t* data, uint16_t len) {
   uint8_t nextTail = (qTail + 1) % TX_QUEUE_SIZE;
 
-  if (nextTail == qHead) return false;  // queue is full, droped
+  if (nextTail == qHead) return;  // queue is full, droped
 
   memcpy(txQueue[qTail].data, data, len);
   txQueue[qTail].len = len;
@@ -24,9 +24,6 @@ bool DMA_UART_Send(const uint8_t* data, uint16_t len) {
     qHead = (qHead + 1) % TX_QUEUE_SIZE;
     HAL_UART_Transmit_DMA(_huart, job->data, job->len);
   }
-
-
-  return true;
 }
 
 void DMA_UART_TxCpltCallback(UART_HandleTypeDef* huart) {

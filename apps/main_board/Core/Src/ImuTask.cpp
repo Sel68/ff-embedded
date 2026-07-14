@@ -4,8 +4,13 @@
 #include "Timing.h"
 
 int i = 0;
+extern bool power_board_flash_status;
 
 void TaskManager::ImuTask(void* argument) {
+  while (!TaskManager::spi_task_handle) {
+    UART_PRINTF(COLOR_RED "[TaskManager::ImuTask]: RUN SPI TASK\r\n" COLOR_RESET);
+    osDelay(pdMS_TO_TICKS(10));
+  }
   UART_PRINTF(COLOR_GREEN "[TaskManager::ImuTask]: Start" COLOR_RESET "\r\n");
   robot.sensors.imu.Init();
 
@@ -18,7 +23,7 @@ void TaskManager::ImuTask(void* argument) {
     }
 
     ++i;
-    if (i == 10) {
+    if (i == 1) {
       i = 0;
       UART_PRINTF("[TaskManager::ImuTask]: Theta %0.2f\r\n", robot.sensors.GetTheta());
     }

@@ -64,9 +64,10 @@ RAM_D2_UART_DMA  (xrw) : ORIGIN = 0x30000000, LENGTH = 128
 RAM_D2_SPI1_DMA  (xrw) : ORIGIN = 0x30000080, LENGTH = 512 
 /* IMU */
 RAM_D2_SPI4_DMA  (xrw) : ORIGIN = 0x30000280, LENGTH = 64
-
+/* MOTOR */
+RAM_D2_MOTOR_DMA  (xrw) : ORIGIN = 0x300002C0, LENGTH = 64
 /* Remaining D2 RAM */
-RAM_D2      (xrw) : ORIGIN = 0x300002C0, LENGTH = 288K - 128 - 512 - 64
+RAM_D2      (xrw) : ORIGIN = 0x30000310, LENGTH = 288K - 128 - 512 - 64 - 64
 
 RAM_D3 (xrw)      : ORIGIN = 0x38000000, LENGTH = 64K
 ITCMRAM (xrw)      : ORIGIN = 0x00000000, LENGTH = 64K
@@ -249,6 +250,11 @@ SECTIONS
   {
       *(.spi4_dma)
   } >RAM_D2_SPI4_DMA
+
+  .motor_dma (NOLOAD) : ALIGN(64)
+  {
+      *(.motor_dma)
+  } >RAM_D2_MOTOR_DMA
 
   .spi1_dma (NOLOAD) :
   {

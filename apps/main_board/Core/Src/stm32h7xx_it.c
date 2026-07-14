@@ -1,6 +1,8 @@
-#include "main.h"
 #include "stm32h7xx_it.h"
+
+#include "main.h"
 #include "tim.h"
+#include "usart.h"
 
 /* External variables --------------------------------------------------------*/
 extern TIM_HandleTypeDef htim6;
@@ -8,6 +10,8 @@ extern TIM_HandleTypeDef htim2;
 extern UART_HandleTypeDef huart6;
 extern DMA_HandleTypeDef hdma_usart6_rx;
 extern DMA_HandleTypeDef hdma_usart6_tx;
+extern DMA_HandleTypeDef hdma_uart4_rx;
+extern DMA_HandleTypeDef hdma_usart1_rx;
 extern DMA_HandleTypeDef hdma_spi4_rx;
 extern DMA_HandleTypeDef hdma_spi4_tx;
 extern SPI_HandleTypeDef hspi4;
@@ -19,7 +23,11 @@ void DMA2_Stream1_IRQHandler(void) { HAL_DMA_IRQHandler(&hdma_usart6_rx); }
 void DMA2_Stream7_IRQHandler(void) { HAL_DMA_IRQHandler(&hdma_usart6_tx); }
 void DMA2_Stream2_IRQHandler(void) { HAL_DMA_IRQHandler(&hdma_spi4_rx); }
 void DMA2_Stream3_IRQHandler(void) { HAL_DMA_IRQHandler(&hdma_spi4_tx); }
+void DMA2_Stream4_IRQHandler(void) { HAL_DMA_IRQHandler(&hdma_uart4_rx); }
+void DMA2_Stream5_IRQHandler(void) { HAL_DMA_IRQHandler(&hdma_usart1_rx); }
 void USART6_IRQHandler(void) { HAL_UART_IRQHandler(&huart6); }
+void UART4_IRQHandler(void) { HAL_UART_IRQHandler(&huart4); }
+void USART1_IRQHandler(void) { HAL_UART_IRQHandler(&huart1); }
 void SPI4_IRQHandler(void) { HAL_SPI_IRQHandler(&hspi4); }
 void TIM2_IRQHandler(void) { HAL_TIM_IRQHandler(&htim2); }
 /******************************************************************************/

@@ -8,22 +8,22 @@ static const flash_driver_def f_drivers[] = {
     {"IRBoard", &huart8, TCA9539_P0(0), TCA9539_P0(1), ir_controller_bin, &ir_controller_bin_len,
      false},
     {"M1", &huart1, TCA9539_P1(4), TCA9539_P1(5), motor_controller_bin, &motor_controller_bin_len,
-     false},
+     true},
     {"M2", &huart7, TCA9539_P0(4), TCA9539_P0(5), motor_controller_bin, &motor_controller_bin_len,
      false},
     {"M3", &huart4, TCA9539_P1(0), TCA9539_P1(1), motor_controller_bin, &motor_controller_bin_len,
-     true},
+     false},
     {"M4", &huart3, TCA9539_P1(2), TCA9539_P1(3), motor_controller_bin, &motor_controller_bin_len,
      false},
     {"Dribbler", &huart5, TCA9539_P0(2), TCA9539_P0(3), motor_controller_bin,
      &motor_controller_bin_len, false},
 };
 
-void flash_power_board() {
+bool FlashPowerBoard() {
   uint32_t num_drivers = (sizeof(f_drivers) / sizeof(f_drivers[0]));
 
   if (tca9539_init() != HAL_OK) {
-    return;
+    return false;
   }
 
   for (uint32_t i = 0; i < num_drivers; i++) {
@@ -34,8 +34,10 @@ void flash_power_board() {
                            (uint8_t*)f_drivers[i].image, (uint32_t*)(f_drivers[i].image_len));
       if (rv != BL_OKAY) {
         uart_printf("Couldn't flash: %s\r\n", f_drivers[i].name);
+        return false;
       } else {
         uart_printf("Successfully flashed: %s\r\n", f_drivers[i].name);
+        return true;
       }
     }
   }

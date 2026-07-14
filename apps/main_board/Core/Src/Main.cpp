@@ -1,6 +1,15 @@
 /*
   Main Board STM32H743ZIT6
 
+
+
+  DMA:
+    DMA2 Stream 1: UART 6 TX
+    DMA2 Stream 7: UART 6 RX
+    DMA2 Stream 2: SPI 4 A
+    DMA2 Stream 3: SPI 4 B
+    DMA2 Stream 4: UART 4 RX (MOTOR 3)
+    DMA2 Stream 5: UART 1 RX (MOTOR 1)
 */
 
 #include "main.h"
@@ -8,6 +17,7 @@
 #include <stdio.h>
 #include <string.h>
 
+#include "FlashBoards.h"
 #include "FreeRTOS.h"
 #include "Sx1280.h"
 #include "TaskManager.h"
@@ -17,7 +27,6 @@
 #include "UartDMA.h"
 #include "cmsis_os2.h"
 #include "dma.h"
-#include "flashBoards.h"
 #include "gpio.h"
 #include "i2c.h"
 #include "motor_controller_bin.h"
@@ -26,15 +35,16 @@
 #include "tim.h"
 #include "usart.h"
 
-uint8_t device_id = DEVICE_ID;
-// #define FLASH_POWER_BOARD 0  // 0: Main board normal operation, 1: Main board flashes others
+uint8_t device_id = 2;  // DEVICE_ID;
+
+bool power_board_flash_status = false;
 
 #if (FLASH_POWER_BOARD == 0)
 unsigned char motor_controller_bin[] = {};
 unsigned int motor_controller_bin_len = 0;
+#endif
 unsigned char ir_controller_bin[] = {};
 unsigned int ir_controller_bin_len = 0;
-#endif
 
 void SystemClock_Config(void);
 static void MPU_Config(void);
@@ -53,8 +63,8 @@ int main(void) {
   MX_GPIO_Init();
   MX_USART2_UART_Init();
   MX_I2C2_Init();
-  MX_USART1_UART_Init();
-  MX_UART4_Init();
+  MX_USART1_UART_Init(115200);
+  MX_UART4_Init(115200);
   MX_UART5_Init();
   MX_UART7_Init();
   MX_UART8_Init();
@@ -65,9 +75,12 @@ int main(void) {
   MX_TIM2_Init();
 
 #ifdef FLASH_POWER_BOARD
-  flash_power_board();  // This only flashes those boards which have the last bit true in their
-                        // structs.
+  power_board_flash_status = FlashPowerBoard();  // This only flashes those boards which have the
+                                                 // last bit true in their structs.
 #endif
+
+  MX_UART4_Init(2000000);
+  MX_USART1_UART_Init(2000000);
 
   //   UART_PRINTF(COLOR_GREEN
   //               "############################## MAIN BOARD STARTED "
@@ -78,7 +91,6 @@ int main(void) {
 
   RegisterUartTransmitFunction(UART_TX_Send);
 
-  uart_printf("UART Has been registed!!\r\n");
   osKernelStart();
 
   // --- Scheduler has taken control, we'll never reach here
@@ -171,6 +183,10 @@ void MPU_Config(void) {
   MPU_InitStruct.Size = MPU_REGION_SIZE_128B;
   MPU_InitStruct.SubRegionDisable = 0x0;
   MPU_InitStruct.AccessPermission = MPU_REGION_FULL_ACCESS;
+  MPU_InitStruct.DisableExec = MPU_INSTRUCTION_ACCESS_DISABLE;
+  MPU_InitStruct.IsShareable = MPU_ACCESS_SHAREABLE;
+  MPU_InitStruct.IsCacheable = MPU_ACCESS_NOT_CACHEABLE;
+  MPU_InitStruct.IsBufferable = MPU_ACCESS_NOT_BUFFERABLE;
   HAL_MPU_ConfigRegion(&MPU_InitStruct);
 
   // Region 2 (SPI1 DMA)
@@ -179,6 +195,10 @@ void MPU_Config(void) {
   MPU_InitStruct.Size = MPU_REGION_SIZE_512B;
   MPU_InitStruct.SubRegionDisable = 0x0;
   MPU_InitStruct.AccessPermission = MPU_REGION_FULL_ACCESS;
+  MPU_InitStruct.DisableExec = MPU_INSTRUCTION_ACCESS_DISABLE;
+  MPU_InitStruct.IsShareable = MPU_ACCESS_SHAREABLE;
+  MPU_InitStruct.IsCacheable = MPU_ACCESS_NOT_CACHEABLE;
+  MPU_InitStruct.IsBufferable = MPU_ACCESS_NOT_BUFFERABLE;
   HAL_MPU_ConfigRegion(&MPU_InitStruct);
 
   // Region 3 (SPI4 DMA)
@@ -187,6 +207,22 @@ void MPU_Config(void) {
   MPU_InitStruct.Size = MPU_REGION_SIZE_64B;
   MPU_InitStruct.SubRegionDisable = 0x0;
   MPU_InitStruct.AccessPermission = MPU_REGION_FULL_ACCESS;
+  MPU_InitStruct.DisableExec = MPU_INSTRUCTION_ACCESS_DISABLE;
+  MPU_InitStruct.IsShareable = MPU_ACCESS_SHAREABLE;
+  MPU_InitStruct.IsCacheable = MPU_ACCESS_NOT_CACHEABLE;
+  MPU_InitStruct.IsBufferable = MPU_ACCESS_NOT_BUFFERABLE;
+  HAL_MPU_ConfigRegion(&MPU_InitStruct);
+
+  // Region 4 (MOTOR3 UART4 DMA)
+  MPU_InitStruct.Number = MPU_REGION_NUMBER4;
+  MPU_InitStruct.BaseAddress = 0x300002C0;
+  MPU_InitStruct.Size = MPU_REGION_SIZE_64B;
+  MPU_InitStruct.SubRegionDisable = 0x0;
+  MPU_InitStruct.AccessPermission = MPU_REGION_FULL_ACCESS;
+  MPU_InitStruct.DisableExec = MPU_INSTRUCTION_ACCESS_DISABLE;
+  MPU_InitStruct.IsShareable = MPU_ACCESS_SHAREABLE;
+  MPU_InitStruct.IsCacheable = MPU_ACCESS_NOT_CACHEABLE;
+  MPU_InitStruct.IsBufferable = MPU_ACCESS_NOT_BUFFERABLE;
   HAL_MPU_ConfigRegion(&MPU_InitStruct);
 
   /* Enables the MPU */

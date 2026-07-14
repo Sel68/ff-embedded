@@ -19,18 +19,15 @@ void SpiInit(SPI_HandleTypeDef* hspi) {
   _hspi = hspi;
   txStream = xStreamBufferCreate(STREAM_BUF_SIZE_SPI, 1);
   txDoneSem = xSemaphoreCreateBinary();
+  spiQueue = xQueueCreate(8, sizeof(SpiRequest));
 }
 
 void TaskManager::SpiTask(void* argument) {
-  UART_PRINTF("aaaaafdsfdsf\r\n");
-  SpiInit(&hspi4);
-  spiQueue = xQueueCreate(8, sizeof(SpiRequest));
-
   for (;;) {
     SpiRequest req;
     xQueueReceive(spiQueue, &req, portMAX_DELAY);
 
-    robot.sensors.imu.ResetGPIO();  // CS low
+    // robot.sensors.imu.ResetGPIO();  // CS low
     if (req.rx) {
       HAL_SPI_TransmitReceive_DMA(_hspi, req.tx, req.rx, req.len);
     } else {
@@ -47,7 +44,11 @@ void TaskManager::SpiTask(void* argument) {
 // Transmit + receive; blocks caller until rx is filled
 void SpiTransfer(uint8_t* tx, uint8_t* rx, uint16_t len) {
   SpiRequest req = {tx, rx, len, xTaskGetCurrentTaskHandle()};
-  xQueueSend(spiQueue, &req, portMAX_DELAY);
+  if (spiQueue) {
+    xQueueSend(spiQueue, &req, portMAX_DELAY);
+  } else {
+    UART_PRINTF("no queue\r\n");
+  }
   ulTaskNotifyTake(pdTRUE, portMAX_DELAY);  // wait until SpiTask finishes it
   // rx is now valid
 }
