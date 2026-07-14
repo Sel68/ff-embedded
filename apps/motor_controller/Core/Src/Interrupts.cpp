@@ -29,7 +29,7 @@ void HAL_TIM_IC_CaptureCallback(TIM_HandleTypeDef* htim) {
       return;
   }
 
-  hall_dt = (capture - last_capture) / 48;  // Handles timer wraparound
+  hall_dt = capture - last_capture;  // Handles timer wraparound
   last_capture = capture;
 
   update_commutation = true;

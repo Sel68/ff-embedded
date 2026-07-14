@@ -170,6 +170,12 @@ void BLDC_Init(void) {
   // TODO: Look into OC_SEL
   HAL_GPIO_WritePin(OC_SEL_GPIO_Port, OC_SEL_Pin, GPIO_PIN_SET);
   BLDC_SetDutyPercent(5.0f); /* fixed open-loop test speed - adjust as needed */
+  /*
+    5%      250
+    10%     500
+    15%     
+    20%     1000
+  */
 
   // start the three hall sensors
   HAL_TIM_IC_Start_IT(&htim2, TIM_CHANNEL_1);
@@ -196,7 +202,7 @@ void BLDC_Init(void) {
   s_adc_seq_rank = 0;
   // HAL_ADC_Start_IT(&hadc);
 
-  // Automatic output disabled we enable the timer output expicitly
+  // Automatic o  utput disabled we enable the timer output expicitly
   TIM1->BDTR |= TIM_BDTR_MOE;
   // __HAL_TIM_ENABLE_IT(&htim1, TIM_IT_BREAK);  // add this line
 

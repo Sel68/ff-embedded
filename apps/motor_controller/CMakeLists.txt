@@ -22,12 +22,6 @@ add_subdirectory(cmake/stm32cubemx)
 
 target_link_directories(${CMAKE_PROJECT_NAME} PRIVATE)
 
-target_sources(${CMAKE_PROJECT_NAME} PRIVATE
-    Core/Src/bldc.c
-    Core/Src/DmaUart.c
-    Core/Src/pid_controller.c
-)
-
 target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE)
 
 target_compile_definitions(${CMAKE_PROJECT_NAME} PRIVATE)

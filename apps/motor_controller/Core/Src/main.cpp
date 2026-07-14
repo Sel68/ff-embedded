@@ -19,6 +19,7 @@
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
 
+#include "Uart.h"
 #include "adc.h"
 #include "bldc.h"
 #include "dma.h"
@@ -27,7 +28,6 @@
 #include "tim.h"
 #include "usart.h"
 #include "wwdg.h"
-#include "Uart.h"
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
@@ -55,6 +55,8 @@
 /* Private variables ---------------------------------------------------------*/
 
 /* USER CODE BEGIN PV */
+#define BUFFER_SIZE 60  // uart buffer in bytes
+
 static TIM_HandleTypeDef htim_us;
 void DelayUsInit(void) {
   // Timer clock = 48 MHz → prescaler 47 → 1 MHz → 1 tick = 1 µs
@@ -96,14 +98,14 @@ bool keep_printing = true;
 int main(void) {
   /* USER CODE BEGIN 1 */
   /* USER CODE END 1 */
-  
+
   /* MCU Configuration--------------------------------------------------------*/
 
   /* Reset of all peripherals, Initializes the Flash interface and the Systick. */
   HAL_Init();
-  
+
   /* USER CODE BEGIN Init */
-  
+
   /* USER CODE END Init */
 
   /* Configure the system clock */
@@ -126,19 +128,19 @@ int main(void) {
   // MX_TIM14_Init(); //
   DelayUsInit();  // Microsecond time
   /* USER CODE BEGIN 2 */
-  
+
   /* USER CODE END 2 */
-  
+
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
-  
+
   DMA_UART_Init(&huart1);
   RegisterUartTransmitFunction(DMA_UART_Send);
 
   // Wait until main board reinitializes its uart. If you send too fast, it will cause
   // overrun/noise error on main board
   HAL_Delay(2000);
-
+  UART_PRINTF("[Motor3::Main]: STARTED\r\n");
   BLDC_Init();
 
   // char msg[] = "HELLO FROM MOTORS\r\n";
@@ -149,25 +151,20 @@ int main(void) {
     if (update_commutation) {
       update_commutation = false;
       BLDC_UpdateCommutation();
-      UART_PRINTF("[Motor3::Main]: Hall dt %d\r\n", hall_dt);
+      float rpm = 60.0f * 48e6f / (30.0f * hall_dt);
+      int rpm_int = (int)rpm;
+      int rpm_frac = (int)((rpm - rpm_int) * 1000.0f);
+
+      // rpm / 
+
+      UART_PRINTF("[Motor3::Main]: RPM %d.%03d, Hall dt %lu us\r\n", rpm_int, rpm_frac, hall_dt / 48);
     }
 
-    while (hallLogHead != hallLogTail) {
-      HAL_GPIO_TogglePin(LED2_GPIO_Port, LED2_Pin);
-      uint8_t sector = hallLogBuf[hallLogHead];
-      hallLogHead = (hallLogHead + 1) % HALL_LOG_SIZE;
-      char msg1[16];
-      int n = snprintf(msg1, sizeof(msg1), "hall %u\r\n", sector);
-      DMA_UART_Send((uint8_t*)msg1, (uint16_t)n);
-
-      char msg[96];
-      int32_t speed_whole = g_speed_mrad_s / 1000;
-      int32_t speed_frac = g_speed_mrad_s % 1000;
-      if (speed_frac < 0) speed_frac = -speed_frac;
-      n = snprintf(msg, sizeof(msg), "VOLT=%u CURR=%u CURR_SPEED=%ld.%03ld\r\n", g_adc_voltage_raw,
-                   g_adc_current_raw, (long)speed_whole, (long)speed_frac);
-      DMA_UART_Send((uint8_t*)msg, (uint16_t)n);
-    }
+    // while (hallLogHead != hallLogTail) {
+      // HAL_GPIO_TogglePin(LED2_GPIO_Port, LED2_Pin);
+      // uint8_t sector = hallLogBuf[hallLogHead] ;
+      // hallLogHead = (hallLogHead + 1) % HALL_LOG_SIZE;
+    // }
 
     if (breakFaultPending) {
       breakFaultPending = 0;
