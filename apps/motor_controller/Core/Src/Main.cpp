@@ -19,9 +19,9 @@
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
 
+#include "Motor.h"
 #include "Uart.h"
 #include "adc.h"
-#include "bldc.h"
 #include "dma.h"
 #include "gpio.h"
 #include "iwdg.h"
@@ -32,7 +32,6 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include "DmaUart.h"
-#include "bldc.h"
 #include "stdio.h"
 #include "string.h"
 /* USER CODE END Includes */
@@ -75,8 +74,6 @@ static inline void DelayUs(uint16_t us) {
   while ((uint16_t)(__HAL_TIM_GET_COUNTER(&htim_us) - start) < us) {
   }
 }
-
-extern bool update_commutation;
 
 /* USER CODE END PV */
 
@@ -140,41 +137,34 @@ int main(void) {
   // Wait until main board reinitializes its uart. If you send too fast, it will cause
   // overrun/noise error on main board
   HAL_Delay(2000);
-  UART_PRINTF("[Motor3::Main]: STARTED\r\n");
-  BLDC_Init();
+  // UART_PRINTF("[Motor3::Main]: STARTED\r\n");
+  motor.Init();
 
   // char msg[] = "HELLO FROM MOTORS\r\n";
   while (1) {
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
-    if (update_commutation) {
-      update_commutation = false;
-      BLDC_UpdateCommutation();
-      float rpm = 60.0f * 48e6f / (30.0f * hall_dt);
+    if (motor.update_commutation) {
+      motor.update_commutation = false;
+      motor.UpdateCommutation();
+      float rpm = 60.0f * 48e6f / (30.0f * motor.hall_dt);
       int rpm_int = (int)rpm;
       int rpm_frac = (int)((rpm - rpm_int) * 1000.0f);
 
-      // rpm / 
-
-      UART_PRINTF("[Motor3::Main]: RPM %d.%03d, Hall dt %lu us\r\n", rpm_int, rpm_frac, hall_dt / 48);
+      UART_PRINTF("[Motor3::Main]: RPM %d.%03d, Hall dt %lu us\r\n", rpm_int, rpm_frac,
+                  motor.hall_dt / 48);
     }
 
-    // while (hallLogHead != hallLogTail) {
-      // HAL_GPIO_TogglePin(LED2_GPIO_Port, LED2_Pin);
-      // uint8_t sector = hallLogBuf[hallLogHead] ;
-      // hallLogHead = (hallLogHead + 1) % HALL_LOG_SIZE;
-    // }
-
-    if (breakFaultPending) {
-      breakFaultPending = 0;
+    if (motor.breakFaultPending) {
+      motor.breakFaultPending = 0;
       DMA_UART_Send((uint8_t*)"BREAK FAULT\r\n", 13);
     }
-    if (adcFaultPending) {
-      adcFaultPending = 0;
+    if (motor.adcFaultPending) {
+      motor.adcFaultPending = 0;
       DMA_UART_Send((uint8_t*)"ADC OVERCURRENT\r\n", 17);
     }
-    if (s_fault_active) {
+    if (motor.s_fault_active) {
       if (keep_printing) DMA_UART_Send((uint8_t*)"SFA ACTIVERRENT\r\n", 17);
       keep_printing = false;
     }

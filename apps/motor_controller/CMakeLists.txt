@@ -5,7 +5,7 @@ set(CMAKE_C_STANDARD_REQUIRED ON)
 set(CMAKE_C_EXTENSIONS ON)
 
 if(NOT CMAKE_BUILD_TYPE)
-    set(CMAKE_BUILD_TYPE "Debug")
+    set(CMAKE_BUILD_TYPE "Release") # VERY VERY IMPORTANT!!! Saves around 15KB Flash
 endif()
 
 set(CMAKE_PROJECT_NAME motor_controller)

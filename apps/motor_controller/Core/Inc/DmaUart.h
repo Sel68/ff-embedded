@@ -5,8 +5,8 @@
 #include "stdbool.h"
 #include "string.h"
 
-#define TX_QUEUE_SIZE 8 // max pending transfers
-#define TX_BUF_SIZE 128 // max bytes per transfer
+#define TX_QUEUE_SIZE 3 // max pending transfers
+#define TX_BUF_SIZE 62 // max bytes per transfer
 
 typedef struct {
     uint8_t data[TX_BUF_SIZE];
