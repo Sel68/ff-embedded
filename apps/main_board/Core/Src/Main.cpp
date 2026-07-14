@@ -8,7 +8,8 @@
     DMA2 Stream 7: UART 6 RX
     DMA2 Stream 2: SPI 4 A
     DMA2 Stream 3: SPI 4 B
-    DMA2 Stream 4: UART 4 RX
+    DMA2 Stream 4: UART 4 RX (MOTOR 3)
+    DMA2 Stream 5: UART 1 RX (MOTOR 1)
 */
 
 #include "main.h"
@@ -62,7 +63,7 @@ int main(void) {
   MX_GPIO_Init();
   MX_USART2_UART_Init();
   MX_I2C2_Init();
-  MX_USART1_UART_Init();
+  MX_USART1_UART_Init(115200);
   MX_UART4_Init(115200);
   MX_UART5_Init();
   MX_UART7_Init();
@@ -79,6 +80,7 @@ int main(void) {
 #endif
 
   MX_UART4_Init(2000000);
+  MX_USART1_UART_Init(2000000);
 
   //   UART_PRINTF(COLOR_GREEN
   //               "############################## MAIN BOARD STARTED "

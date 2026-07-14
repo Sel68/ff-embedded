@@ -44,20 +44,20 @@ void TaskManager::MotorTask(void* argument) {
   UART_PRINTF("[TaskManager::MotorTask]: START\r\n");
 
   // 1. Empty the uart fifo
-  while (__HAL_UART_GET_FLAG(&huart4, UART_FLAG_RXNE)) {
-    volatile uint32_t dummy = huart4.Instance->RDR;
+  while (__HAL_UART_GET_FLAG(&huart1, UART_FLAG_RXNE)) {
+    volatile uint32_t dummy = huart1.Instance->RDR;
     (void)dummy;
   }
-  __HAL_UART_CLEAR_FLAG(&huart4,
+  __HAL_UART_CLEAR_FLAG(&huart1,
                         UART_CLEAR_OREF | UART_CLEAR_NEF | UART_CLEAR_FEF | UART_CLEAR_PEF);
-  __HAL_UART_SEND_REQ(&huart4, UART_RXDATA_FLUSH_REQUEST);
+  __HAL_UART_SEND_REQ(&huart1, UART_RXDATA_FLUSH_REQUEST);
 
   // 2. Enable interrupts
-  HAL_NVIC_SetPriority(UART4_IRQn, 5, 0);
-  HAL_NVIC_EnableIRQ(UART4_IRQn);
+  HAL_NVIC_SetPriority(USART1_IRQn, 5, 0);
+  HAL_NVIC_EnableIRQ(USART1_IRQn);
 
   // DMA IDLE LINE
-  HAL_UARTEx_ReceiveToIdle_DMA(&huart4, rxBuf, RX_SZ);
+  HAL_UARTEx_ReceiveToIdle_DMA(&huart1, rxBuf, RX_SZ);
 
   uint32_t t_curr = GetCurrentTimeUs();
   uint32_t t_last = GetCurrentTimeUs();
@@ -74,7 +74,7 @@ void TaskManager::MotorTask(void* argument) {
     // UART_PRINTF("awake %d. gap %d\r\n", t_curr, t_curr - t_last);
     // t_last = t_curr;
 
-    uint16_t head = RX_SZ - __HAL_DMA_GET_COUNTER(huart4.hdmarx);
+    uint16_t head = RX_SZ - __HAL_DMA_GET_COUNTER(huart1.hdmarx);
     while (rxTail != head) {
       char c = (char)rxBuf[rxTail];
       rxTail = (rxTail + 1u) & RX_MASK;  // rxTail = (rxTail + 1) % RX_SZ;
@@ -91,7 +91,7 @@ void TaskManager::MotorTask(void* argument) {
 }
 
 void HAL_UART_ErrorCallback(UART_HandleTypeDef* huart) {
-  if (huart->Instance != UART4) return;
+  if (huart->Instance != USART1) return;
   // circular DMA usually survives ORE; clear and notify the task to resync if needed
   __HAL_UART_CLEAR_FLAG(huart, UART_CLEAR_OREF | UART_CLEAR_NEF | UART_CLEAR_FEF | UART_CLEAR_PEF);
   BaseType_t hpw = pdFALSE;
@@ -100,7 +100,7 @@ void HAL_UART_ErrorCallback(UART_HandleTypeDef* huart) {
 }
 
 void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef* huart, uint16_t Size) {
-  if (huart->Instance != UART4) return;
+  if (huart->Instance != USART1) return;
   BaseType_t hpw = pdFALSE;
   if (TaskManager::motor_task_handle) vTaskNotifyGiveFromISR(TaskManager::motor_task_handle, &hpw);
   portYIELD_FROM_ISR(hpw);

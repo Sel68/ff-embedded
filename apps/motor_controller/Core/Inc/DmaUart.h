@@ -14,5 +14,5 @@ typedef struct {
 } TxJob;
 
 void DMA_UART_Init(UART_HandleTypeDef* huart);
-bool DMA_UART_Send(const uint8_t* data, uint16_t len);
+void DMA_UART_Send(const uint8_t* data, uint16_t len);
 void DMA_UART_TxCpltCallback(UART_HandleTypeDef* huart);

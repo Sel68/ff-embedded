@@ -20,12 +20,14 @@
 #include "main.h"
 
 #include "adc.h"
+#include "bldc.h"
 #include "dma.h"
 #include "gpio.h"
 #include "iwdg.h"
 #include "tim.h"
 #include "usart.h"
 #include "wwdg.h"
+#include "Uart.h"
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
@@ -53,10 +55,9 @@
 /* Private variables ---------------------------------------------------------*/
 
 /* USER CODE BEGIN PV */
-// pick a free timer — TIM14, TIM3, whatever you're not using.
-// Timer clock = 48 MHz → prescaler 47 → 1 MHz → 1 tick = 1 µs
 static TIM_HandleTypeDef htim_us;
 void DelayUsInit(void) {
+  // Timer clock = 48 MHz → prescaler 47 → 1 MHz → 1 tick = 1 µs
   __HAL_RCC_TIM16_CLK_ENABLE();
   htim_us.Instance = TIM16;
   htim_us.Init.Prescaler = 48 - 1;  // 48 MHz / 48 = 1 MHz
@@ -72,6 +73,9 @@ static inline void DelayUs(uint16_t us) {
   while ((uint16_t)(__HAL_TIM_GET_COUNTER(&htim_us) - start) < us) {
   }
 }
+
+extern bool update_commutation;
+
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -91,16 +95,15 @@ bool keep_printing = true;
  */
 int main(void) {
   /* USER CODE BEGIN 1 */
-
   /* USER CODE END 1 */
-
+  
   /* MCU Configuration--------------------------------------------------------*/
 
   /* Reset of all peripherals, Initializes the Flash interface and the Systick. */
   HAL_Init();
-
+  
   /* USER CODE BEGIN Init */
-
+  
   /* USER CODE END Init */
 
   /* Configure the system clock */
@@ -113,43 +116,40 @@ int main(void) {
   /* Initialize all configured peripherals */
   MX_GPIO_Init();
   MX_DMA_Init();
-  MX_TIM2_Init();
-  // MX_TIM3_Init();
-  // MX_TIM1_Init();
-  // MX_ADC_Init();
+  MX_TIM2_Init();  // Hall
+  // MX_TIM3_Init(); // Encoder
+  MX_TIM1_Init();  // PWM
+  // MX_ADC_Init(); // Voltage, Current, Temperature
   MX_IWDG_Init();
   MX_WWDG_Init();
-  MX_USART1_UART_Init();
-  // MX_TIM14_Init();
-  DelayUsInit();
+  MX_USART1_UART_Init();  // Logging
+  // MX_TIM14_Init(); //
+  DelayUsInit();  // Microsecond time
   /* USER CODE BEGIN 2 */
-
+  
   /* USER CODE END 2 */
-
+  
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
-
+  
   DMA_UART_Init(&huart1);
-  int counter = 0;
+  RegisterUartTransmitFunction(DMA_UART_Send);
 
   // Wait until main board reinitializes its uart. If you send too fast, it will cause
   // overrun/noise error on main board
   HAL_Delay(2000);
 
-  bool sanity_test = false;
+  BLDC_Init();
 
-  if (!sanity_test) BLDC_Init();
   // char msg[] = "HELLO FROM MOTORS\r\n";
   while (1) {
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
-    if (sanity_test) {
-      char msg[60];
-      int n = snprintf(msg, sizeof(msg), "[Motor3::Main]: Hello %d\r\n", counter++);
-      DMA_UART_Send((uint8_t*)msg, (uint16_t)n);
-      DelayUs(300);
-      continue;
+    if (update_commutation) {
+      update_commutation = false;
+      BLDC_UpdateCommutation();
+      UART_PRINTF("[Motor3::Main]: Hall dt %d\r\n", hall_dt);
     }
 
     while (hallLogHead != hallLogTail) {
@@ -164,24 +164,23 @@ int main(void) {
       int32_t speed_whole = g_speed_mrad_s / 1000;
       int32_t speed_frac = g_speed_mrad_s % 1000;
       if (speed_frac < 0) speed_frac = -speed_frac;
-      n = snprintf(msg, sizeof(msg), "VOLT=%u CURR=%u CURR_SPEED=%ld.%03ld CURR_ENC=%ld\r\n",
-                   g_adc_voltage_raw, g_adc_current_raw, (long)speed_whole, (long)speed_frac,
-                   (long)TIM3->CNT);
+      n = snprintf(msg, sizeof(msg), "VOLT=%u CURR=%u CURR_SPEED=%ld.%03ld\r\n", g_adc_voltage_raw,
+                   g_adc_current_raw, (long)speed_whole, (long)speed_frac);
       DMA_UART_Send((uint8_t*)msg, (uint16_t)n);
     }
 
-    // if (breakFaultPending) {
-    //   breakFaultPending = 0;
-    //   DMA_UART_Send((uint8_t*)"BREAK FAULT\r\n", 13);
-    // }
-    // if (adcFaultPending) {
-    //   adcFaultPending = 0;
-    //   DMA_UART_Send((uint8_t*)"ADC OVERCURRENT\r\n", 17);
-    // }
-    // if (s_fault_active) {
-    //   if (keep_printing) DMA_UART_Send((uint8_t*)"SFA ACTIVERRENT\r\n", 17);
-    //   keep_printing = false;
-    // }
+    if (breakFaultPending) {
+      breakFaultPending = 0;
+      DMA_UART_Send((uint8_t*)"BREAK FAULT\r\n", 13);
+    }
+    if (adcFaultPending) {
+      adcFaultPending = 0;
+      DMA_UART_Send((uint8_t*)"ADC OVERCURRENT\r\n", 17);
+    }
+    if (s_fault_active) {
+      if (keep_printing) DMA_UART_Send((uint8_t*)"SFA ACTIVERRENT\r\n", 17);
+      keep_printing = false;
+    }
   }
   /* USER CODE END 3 */
 }
