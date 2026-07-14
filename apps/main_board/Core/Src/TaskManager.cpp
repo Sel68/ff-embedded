@@ -35,9 +35,10 @@ void TaskManager::CreateTasks() {
   // CreateImuTask();
 }
 
-void TaskManager::CreateKickerTask() {
+void TaskManager::CreateKickerTask() {  
+   UART_PRINTF("[TaskManager::CreateKickerTask]: Creating Kicker Task\r\n");
   BaseType_t status = xTaskCreate(KickerTask, "KickerTask", TaskSize::kicker_task_size_bytes / 4,
-                                  NULL, tskIDLE_PRIORITY + 2, &kicker_task_handle);
+                                  NULL, tskIDLE_PRIORITY + 3, &kicker_task_handle);
   if (status != pdPASS) {
     UART_PRINT("[stm::TaskManager::CreateKickerTask]: Failed to create kicker task\r\n");
   }

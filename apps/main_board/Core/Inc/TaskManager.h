@@ -33,7 +33,7 @@ struct TaskSize {
   static constexpr int imu_task_size_bytes = 2048;
   static constexpr int mag_task_size_bytes = 2048;
   static constexpr int fusion_task_size_bytes = 2048;
-  static constexpr int comm_task_size_bytes = 3072;
+  static constexpr int comm_task_size_bytes = 4096;
   static constexpr int comm_interrupt_task_size_bytes = 3072;
   static constexpr int uart_task_size_bytes = 512;
   static constexpr int default_task_bytes = 256;

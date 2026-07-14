@@ -9,7 +9,7 @@ class KickerBoard {
   KickerBoard();  // initialize with MAX_POWER and logging
   ~KickerBoard();
 
-  // void Init();
+  void Init();
 
   void Charge();
   void Kick(float power);

@@ -273,7 +273,6 @@ bool Radio::ProcessRobotCommand(uint8_t* command_msg) {
 
   // Update the global robot state with the new command
   robot.ReceiveCommand(rob_cmd);
-
   // offset *= -1;
   // SetTimeOffset(offset);
   // TODO: see the payload...
