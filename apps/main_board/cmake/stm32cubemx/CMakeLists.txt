@@ -36,10 +36,10 @@ set(MX_Application_Src
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/Robot.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/RobotTask.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/Radio.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/DefaultTask.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/MotorTask.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/ColorSensor.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/ImuTask.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/UartDMA.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/LoggingTask.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/SpiTask.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/tim.c
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/Sensors.cpp

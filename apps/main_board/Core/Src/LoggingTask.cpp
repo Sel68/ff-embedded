@@ -18,7 +18,7 @@ void UART_TX_Init(UART_HandleTypeDef* huart) {
   txDoneSem = xSemaphoreCreateBinary();
 }
 
-void TaskManager::UART_TX_Task(void* argument) {
+void TaskManager::LoggingTask(void* argument) {
   __attribute__((section(".dma_buffers"), aligned(128))) static uint8_t txBuf[TX_CHUNK_SIZE];
 
   for (;;) {

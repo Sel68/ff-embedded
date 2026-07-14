@@ -29,8 +29,8 @@ void Radio::RunRobotScheduler() {
     bool robot_registered = AttemptRegistration();
 
     if (robot_registered) {
-      UART_PRINTF(COLOR_GREEN "[RunRobotScheduler]: Robot %d registered! (%d)\r\n", device_id,
-                  DEVICE_ID);
+      UART_PRINTF(COLOR_GREEN "[RunRobotScheduler]: Robot %d registered! (%d)" COLOR_RESET "\r\n",
+                  device_id, DEVICE_ID);
       robot_current_cycle_time = robot_next_cycle_time;
       robot_next_cycle_time += NetworkTime::network_cycle_time;
     } else
@@ -71,10 +71,10 @@ void Radio::RunRobotScheduler() {
   WaitUntilUs(t);
 
   // {
-    // UART_PRINTF(COLOR_BLUE
-                // "[RunRobotScheduler]: ROBOT COMMANDS [t: %d, t_host: %d, t_curr: %d]" COLOR_RESET
-                // "\r\n",
-                // t, ToHostTime(t, offset), GetCurrentTimeUs());
+  // UART_PRINTF(COLOR_BLUE
+  // "[RunRobotScheduler]: ROBOT COMMANDS [t: %d, t_host: %d, t_curr: %d]" COLOR_RESET
+  // "\r\n",
+  // t, ToHostTime(t, offset), GetCurrentTimeUs());
   // }
 
   // 3. Robot commands
@@ -87,7 +87,8 @@ void Radio::RunRobotScheduler() {
 
   // {
   //   UART_PRINTF(COLOR_BLUE
-  //               "[RunRobotScheduler]: ROBOT RESPONSES [t: %d, t_host: %d, t_curr: %d]" COLOR_RESET
+  //               "[RunRobotScheduler]: ROBOT RESPONSES [t: %d, t_host: %d, t_curr: %d]"
+  //               COLOR_RESET
   //               "\r\n",
   //               t, ToHostTime(t, offset), GetCurrentTimeUs());
   // }
@@ -103,7 +104,7 @@ void Radio::RunRobotScheduler() {
   robot_next_cycle_time = ToDeviceTime(robot_next_cycle_time, offset);
   robot_current_cycle_time = robot_next_cycle_time;
   // UART_PRINTF("for next cycle. t_host now is %d. my cycle will be %d\r\n", t,
-              // robot_next_cycle_time);
+  // robot_next_cycle_time);
 }
 
 bool Radio::ReceiveRobotCommand(uint32_t timeout) {
@@ -113,7 +114,7 @@ bool Radio::ReceiveRobotCommand(uint32_t timeout) {
     t_now = GetCurrentTimeUs();
     uint32_t t_should = NetworkTime::GetRobotCommandStartTime(robot_current_cycle_time, device_id);
     // UART_PRINTF("[ReceiveRobotCommand]: t = %d (should be t = %d). gap t = %d\r\n", t_now,
-                // t_should, t_now - t_should);
+    // t_should, t_now - t_should);
 
     if (ReceiveRadioMsg(command_msg, end_time)) {
       if (command_msg[8] != (uint8_t)RadioMsgType::COMMAND) {
@@ -131,7 +132,7 @@ bool Radio::ReceiveRobotCommand(uint32_t timeout) {
     }
   }
   // UART_PRINTF(COLOR_RED "[ReceiveRobotCommand]: FAILED. t: %d" COLOR_RESET "\r\n",
-              // GetCurrentTimeUs());
+  // GetCurrentTimeUs());
   sx1280_get_status();
   robot_time_synchronized = false;
   return false;
@@ -165,7 +166,7 @@ bool Radio::ReceiveBeacon(uint32_t timeout) {
     uint32_t t_should = NetworkTime::GetBeaconStartTime(robot_current_cycle_time);
     uint32_t t = GetCurrentTimeUs();
     // UART_PRINTF("[ReceiveBeacon]: t = %d (should be t = %d). gap t = %d\r\n", t, t_should,
-                // t - t_should);
+    // t - t_should);
     if (ReceiveRadioMsg(msg, end_time)) {
       if (msg[8] != 0) {
         UART_PRINTF("[ReceiveBeacon]: Other msg. Ignore\r\n");
@@ -266,7 +267,8 @@ bool Radio::ProcessRobotCommand(uint8_t* command_msg) {
   UART_PRINTF(
       "[RobotComm:UdpComm]: Deserialized. Robot %d: vx=%0.3f, "
       "vy=%0.3f, omega=%0.3f, camX=%0.3f, camY=%0.3f, camTheta=%0.3f, chargeVal=%0.3f\r\n",
-      rob_cmd.id, rob_cmd.vx, rob_cmd.vy, rob_cmd.w, rob_cmd.camX, rob_cmd.camY, rob_cmd.camTheta, rob_cmd.chargeVal);
+      rob_cmd.id, rob_cmd.vx, rob_cmd.vy, rob_cmd.w, rob_cmd.camX, rob_cmd.camY, rob_cmd.camTheta,
+      rob_cmd.chargeVal);
 
   // offset *= -1;
   // SetTimeOffset(offset);
@@ -282,8 +284,8 @@ bool Radio::ProcessRobotCommand(uint8_t* command_msg) {
   UpdateTimeOffset(offset, !robot_time_synchronized);
 
   // UART_PRINTF(COLOR_GREEN "[ReceiveRobotCommand]: T1 = %d. Offset: %d. offset: %d" COLOR_RESET
-                          // "\r\n",
-              // t1, offset, GetTimeOffset());
+  // "\r\n",
+  // t1, offset, GetTimeOffset());
   // Now sync the time
   if (!robot_time_synchronized) {
     int t = GetCurrentCalibratedTimeUs();

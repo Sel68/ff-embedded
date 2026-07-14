@@ -1,14 +1,14 @@
 #include "TaskManager.h"
 
+#include "SpiTask.h"
 #include "UartDMA.h"
 #include "usart.h"
-#include "SpiTask.h"
 
 TaskHandle_t TaskManager::sensor_task_handle = nullptr;
 TaskHandle_t TaskManager::position_task_handle = nullptr;
 TaskHandle_t TaskManager::comm_task_handle = nullptr;
 TaskHandle_t TaskManager::comm_interrupt_task_handle = nullptr;
-TaskHandle_t TaskManager::uart_task_handle = nullptr;
+TaskHandle_t TaskManager::logging_task_handle = nullptr;
 TaskHandle_t TaskManager::motor_task_handle = nullptr;
 TaskHandle_t TaskManager::default_task_handle = nullptr;
 TaskHandle_t TaskManager::robot_task_handle = nullptr;
@@ -21,15 +21,15 @@ TaskManager::TaskManager() {}
 
 void TaskManager::CreateTasks() {
   CreateDefaultTask();
-  CreateUartTask();
+  CreateLoggingTask();
   CreateMotorTask();
-  // CreateSpiTask();
   // CreateSensorTask();
   // CreatePositionTask();
-  // CreateCommInterruptTask();
-  // CreateCommTask();
+  CreateCommInterruptTask();
+  CreateCommTask();
   // CreateRobotTask();
-  // CreateImuTask();
+  CreateSpiTask();
+  CreateImuTask();
 }
 
 void TaskManager::CreateRobotTask() {
@@ -91,14 +91,14 @@ void TaskManager::CreateCommTask() {
   }
 }
 
-void TaskManager::CreateUartTask() {
+void TaskManager::CreateLoggingTask() {
   // NOTE: Task size is taken in words
   UART_TX_Init(&huart6);  // TODO: Might have to move
-  BaseType_t uart_task_status =
-      xTaskCreate(UART_TX_Task, "UartTXTask", TaskSize::uart_task_size_bytes / 4, NULL,
-                  tskIDLE_PRIORITY + 2, &uart_task_handle);
-  if (uart_task_status != pdPASS) {
-    UART_PRINT("[stm::TaskManager::CreateUartTask]: Failed to create uart task\r\n");
+  BaseType_t logging_task_status =
+      xTaskCreate(LoggingTask, "LoggingTask", TaskSize::uart_task_size_bytes / 4, NULL,
+                  tskIDLE_PRIORITY + 2, &logging_task_handle);
+  if (logging_task_status != pdPASS) {
+    UART_PRINT("[stm::TaskManager::CreateLoggingTask]: Failed to create logging task\r\n");
   }
 }
 
@@ -137,5 +137,11 @@ TaskManager::~TaskManager() {
   TaskManager::sensor_task_handle = nullptr;
   TaskManager::position_task_handle = nullptr;
   TaskManager::comm_task_handle = nullptr;
-  TaskManager::uart_task_handle = nullptr;
+  TaskManager::logging_task_handle = nullptr;
+}
+
+void TaskManager::DefaultTask(void* argument) {
+  for (;;) {
+    osDelay(pdMS_TO_TICKS(1));
+  }
 }

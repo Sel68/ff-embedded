@@ -55,7 +55,7 @@ class TaskManager {
   static TaskHandle_t position_task_handle;
   static TaskHandle_t comm_task_handle;
   static TaskHandle_t comm_interrupt_task_handle;
-  static TaskHandle_t uart_task_handle;
+  static TaskHandle_t logging_task_handle;
   static TaskHandle_t default_task_handle;
   static TaskHandle_t imu_task_handle;
   static TaskHandle_t robot_task_handle;
@@ -67,7 +67,7 @@ class TaskManager {
   static void CreatePositionTask();
   static void CreateCommTask();
   static void CreateCommInterruptTask();
-  static void CreateUartTask();
+  static void CreateLoggingTask();
   static void CreateDefaultTask();
   static void CreateRobotTask();
   static void CreateImuTask();
@@ -78,7 +78,7 @@ class TaskManager {
   static void PositionTask(void* argument);
   static void CommTask(void* argument);
   static void CommInterruptTask(void* argument);
-  static void UART_TX_Task(void* argument);
+  static void LoggingTask(void* argument);
   static void DefaultTask(void* argument);
   static void RobotTask(void* argument);
   static void ImuTask(void* argument);

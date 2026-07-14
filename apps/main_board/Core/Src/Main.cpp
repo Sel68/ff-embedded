@@ -6,7 +6,7 @@
   DMA:
     DMA2 Stream 1: UART 6 TX
     DMA2 Stream 7: UART 6 RX
-    DMA2 Stream 2: SPI 4 A 
+    DMA2 Stream 2: SPI 4 A
     DMA2 Stream 3: SPI 4 B
     DMA2 Stream 4: UART 4 RX
 */
@@ -78,7 +78,7 @@ int main(void) {
                                                  // last bit true in their structs.
 #endif
 
-  // MX_UART4_Init(115200);
+  MX_UART4_Init(2000000);
 
   //   UART_PRINTF(COLOR_GREEN
   //               "############################## MAIN BOARD STARTED "
@@ -214,7 +214,7 @@ void MPU_Config(void) {
   // Region 4 (MOTOR3 UART4 DMA)
   MPU_InitStruct.Number = MPU_REGION_NUMBER4;
   MPU_InitStruct.BaseAddress = 0x300002C0;
-  MPU_InitStruct.Size = MPU_REGION_SIZE_256B;
+  MPU_InitStruct.Size = MPU_REGION_SIZE_64B;
   MPU_InitStruct.SubRegionDisable = 0x0;
   MPU_InitStruct.AccessPermission = MPU_REGION_FULL_ACCESS;
   MPU_InitStruct.DisableExec = MPU_INSTRUCTION_ACCESS_DISABLE;

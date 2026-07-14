@@ -147,10 +147,10 @@ int main(void) {
 
     HAL_GPIO_TogglePin(LED2_GPIO_Port, LED2_Pin);
 
-    char msg[96];
+    char msg[60];
     int n = snprintf(msg, sizeof(msg), "I am motor %d\r\n", counter++);
     DMA_UART_Send((uint8_t*)msg, (uint16_t)n);
-    HAL_Delay(1000);
+    HAL_Delay(1);
 
     // if (breakFaultPending) {
     //   breakFaultPending = 0;
