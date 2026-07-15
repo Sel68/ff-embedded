@@ -3,12 +3,7 @@
 #include <math.h>
 
 #include "Motor.h"
-
-void HAL_TIM_IC_CaptureCallback(TIM_HandleTypeDef* htim) {
-  if (htim->Instance != TIM2) return;
-  motor.hall_dt = HAL_TIM_ReadCapturedValue(htim, TIM_CHANNEL_1);
-  motor.update_commutation = true;
-}
+#include "tim.h"
 
 // TIM1 Break event - hardware has already forced MOE=0 by the time this
 // ISR runs (that's the whole point of a hardware break input). This is

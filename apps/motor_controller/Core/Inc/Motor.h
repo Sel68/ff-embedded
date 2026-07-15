@@ -5,6 +5,7 @@
 #include <stdint.h>
 
 #include "PidController.h"
+#include "SystemTime.h"
 
 // PID
 #define SPEED_SCALE_MRAD_PER_COUNT 272708L
@@ -29,17 +30,30 @@ static constexpr CommutationState commutation_table[8] = {
     /* 7 (111) */ {PwmPhaseState::OFF, PwmPhaseState::OFF, PwmPhaseState::OFF} /* invalid */
 };
 
+enum class MotorState { FAULT, NORMAL };
+
 class Motor {
  public:
-  static constexpr float inv_100 = 0.01f;
+  static constexpr uint8_t hall_states_per_electrical_revolution = 6;
+  static constexpr uint8_t pole_pairs = 5;
 
-  volatile bool update_commutation;
+  bool system_fault = false;
+
+  static constexpr uint32_t control_step_timeout_us = 400;
+
+
+  static constexpr float inv_100 = 0.01f;
+  bool keep_printing = true;
+  bool update_commutation;
 
   // Duty
   volatile uint16_t s_duty_counts = 0;
 
   // Hall
-  volatile uint32_t hall_dt;
+  uint32_t hall_dt;
+  uint8_t last_hall_state = 0xFF;
+  uint32_t last_hall_time = 0;
+  CommutationState next_hall_step;
 
   // Faults
   volatile uint8_t breakFaultPending = 0;
@@ -62,15 +76,25 @@ class Motor {
   PidController speed_controller;
 
   void Init(void);
-  void UpdateCommutation(void);
   void SetDutyPercent(float percent);
   void EnterFault(void);
   void ForceOutputsOff(void);
 
+  void ControlStep();
+
  private:
-  uint8_t HasFault(void);  // UNUSED
-  void ClearFault(void);   // UNUSED
   void SetPhase(uint32_t channel, PwmPhaseState state);
+  void LoggingStep();
+  void HallStep();
+  void UpdateCommutation(uint8_t hall_state);
+  void StartTimingStep();
+  void FinishTimingStep();
+  void RecoverFault();
+
+  MotorState motor_state = MotorState::NORMAL;
+
+  uint32_t t_start;
+  uint32_t last_dt;
 };
 
 extern Motor motor;
