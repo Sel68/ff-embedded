@@ -1,10 +1,7 @@
-
 #ifndef PID_CONTROLLER_H
 #define PID_CONTROLLER_H
 
-struct ControllerConstants {
-
-};
+struct ControllerConstants {};
 
 class PidController {
  public:

@@ -20,6 +20,14 @@ add_executable(${CMAKE_PROJECT_NAME})
 
 add_subdirectory(cmake/stm32cubemx)
 
+target_sources(${CMAKE_PROJECT_NAME} PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}/Core/Src/Main.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/Core/Src/Interrupts.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/Core/Src/Motor.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/Core/Src/DmaUart.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/Core/Src/PidController.cpp
+)
+
 target_link_directories(${CMAKE_PROJECT_NAME} PRIVATE)
 
 target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE)

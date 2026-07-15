@@ -4,33 +4,9 @@
 
 #include "Motor.h"
 
-volatile uint32_t last_capture = 0;
-
 void HAL_TIM_IC_CaptureCallback(TIM_HandleTypeDef* htim) {
   if (htim->Instance != TIM2) return;
-
-  uint32_t capture = 0;
-
-  switch (htim->Channel) {
-    case HAL_TIM_ACTIVE_CHANNEL_1:
-      capture = HAL_TIM_ReadCapturedValue(htim, TIM_CHANNEL_1);
-      break;
-
-    case HAL_TIM_ACTIVE_CHANNEL_2:
-      capture = HAL_TIM_ReadCapturedValue(htim, TIM_CHANNEL_2);
-      break;
-
-    case HAL_TIM_ACTIVE_CHANNEL_3:
-      capture = HAL_TIM_ReadCapturedValue(htim, TIM_CHANNEL_3);
-      break;
-
-    default:
-      return;
-  }
-
-  motor.hall_dt = capture - last_capture;  // Handles timer wraparound
-  last_capture = capture;
-
+  motor.hall_dt = HAL_TIM_ReadCapturedValue(htim, TIM_CHANNEL_1);
   motor.update_commutation = true;
 }
 

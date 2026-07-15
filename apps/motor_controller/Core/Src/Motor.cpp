@@ -107,10 +107,11 @@ void Motor::Init(void) {
     20%     1000
   */
 
-  // start the three hall sensors
-  HAL_TIM_IC_Start_IT(&htim2, TIM_CHANNEL_1);
-  HAL_TIM_IC_Start_IT(&htim2, TIM_CHANNEL_2);
-  HAL_TIM_IC_Start_IT(&htim2, TIM_CHANNEL_3);
+ // start the three hall sensors. With XOR Activation enabled, we start only channel 1
+ // HAL_TIM_IC_Start_IT(&htim2, TIM_CHANNEL_1);
+ // HAL_TIM_IC_Start_IT(&htim2, TIM_CHANNEL_2);
+ // HAL_TIM_IC_Start_IT(&htim2, TIM_CHANNEL_3);
+ HAL_TIMEx_HallSensor_Start_IT(&htim2);
 
   // start the encoder
   // HAL_TIM_Encoder_Start(&htim3, TIM_CHANNEL_ALL);

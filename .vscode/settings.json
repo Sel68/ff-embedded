@@ -1,6 +1,7 @@
 {
     "C_Cpp.intelliSenseEngine": "enabled",
     "search.exclude": {
+        "**/main_board/**": true,
         "**/base_station/**": true,
         "**/ir_controller/**": true,
         "**/nucleo_f103rb_demo/**": true,
@@ -8,11 +9,13 @@
         "**/build2/**": true,
     },
     "files.exclude": {
+        "**/main_board/**": true,
         "**/base_station/**": true,
         "**/ir_controller/**": true,
         "**/nucleo_f103rb_demo/**": true,
     },
     "search.quickOpen.exclude": {
+        "**/main_board/**": true,
         "**/base_station/**": true,
         "**/ir_controller/**": true,
         "**/nucleo_f103rb_demo/**": true,

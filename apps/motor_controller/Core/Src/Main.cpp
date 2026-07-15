@@ -34,6 +34,17 @@
 #include "DmaUart.h"
 #include "stdio.h"
 #include "string.h"
+
+/*
+  TIM1  = PWM
+  TIM2  = Hall
+  TIM3  = Encoder
+  TIM14 = Speed Loop
+  TIM16 = Free 1 MHz counter 
+  TIM17 = Predictive commutation
+*/
+
+
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -122,7 +133,7 @@ int main(void) {
   MX_IWDG_Init();
   MX_WWDG_Init();
   MX_USART1_UART_Init();  // Logging
-  // MX_TIM14_Init(); //
+  // MX_TIM14_Init(); // Speed Loop
   DelayUsInit();  // Microsecond time
   /* USER CODE BEGIN 2 */
 
