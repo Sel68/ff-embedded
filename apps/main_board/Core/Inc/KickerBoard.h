@@ -3,7 +3,7 @@
 
 class KickerBoard {
  private:
-  const float TARGET_VOLTAGE = 12.0f;
+  const float TARGET_VOLTAGE = 12.0f;  // TODO: confirm real target voltage with electrical team
 
  public:
   KickerBoard();  // initialize with MAX_POWER and logging
@@ -12,11 +12,10 @@ class KickerBoard {
   void Init();
 
   void Charge();
+  void StopCharge();
   void Kick(float power);
   void Chip(float power);  // overhead kick like in vids
   bool IsCharged();        // checks against TARGET_VOLTAGE
 };
-
-// No curr voltage var: changing fast, get it from hardware when needed for comparision
 
 #endif  // KICKER_BOARD_H

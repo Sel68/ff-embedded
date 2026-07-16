@@ -53,14 +53,17 @@ void Error_Handler(void);
 #define MAG_GPIO_Port GPIOC
 
 // Kicker Board
+// NOTE: These reflect the ACTUAL robot PCB pin routing, confirmed against
+// schematic/silkscreen -- NOT the electrical team's Nucleo test rig, which
+// used PA9/PA1 because that's what was available on that dev board.
 #define KICK_CHG_Pin GPIO_PIN_11
 #define KICK_CHG_GPIO_Port GPIOG
 #define KICK_DONE_Pin GPIO_PIN_10
 #define KICK_DONE_GPIO_Port GPIOG
-#define KICK_DIS1_Pin GPIO_PIN_0   // TODO: Update with correct Pin
-#define KICK_DIS1_GPIO_Port GPIOA  // TODO: Update with correct Port
-#define KICK_DIS2_Pin GPIO_PIN_1   // TODO: Update with correct Pin
-#define KICK_DIS2_GPIO_Port GPIOA  // TODO: Update with correct Port
+#define KICK_DIS1_Pin GPIO_PIN_9  // TIM14_CH1
+#define KICK_DIS1_GPIO_Port GPIOF
+#define KICK_DIS2_Pin GPIO_PIN_8  // TIM13_CH1
+#define KICK_DIS2_GPIO_Port GPIOF
 
 /* USER CODE END EFP */
 

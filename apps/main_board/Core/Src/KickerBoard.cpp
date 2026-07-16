@@ -1,114 +1,161 @@
-#pragma once
 #include "KickerBoard.h"
 #include "main.h"  // For GPIO definitions and HAL functions
 #include "TaskManager.h"
 
-// Kicker configuration constants
-static const uint32_t MIN_KICK_TIME_MS = 2;
-static const uint32_t MAX_KICK_TIME_MS = 8;
+static const uint32_t TIMER_TICK_US = 10;  // 1 tick = 10us (max representable: ~655ms)
+static const uint32_t MIN_KICK_TIME_MS = 200;
+static const uint32_t MAX_KICK_TIME_MS = 200;
 static const uint32_t MIN_CHIP_TIME_MS = 2;
 static const uint32_t MAX_CHIP_TIME_MS = 8;
 
-KickerBoard::KickerBoard() {
+static TIM_HandleTypeDef htim13;
+static TIM_HandleTypeDef htim14;
+
+static uint32_t GetAPB2TimerClockHz() {
+  uint32_t pclk2 = HAL_RCC_GetPCLK2Freq();
+  uint32_t apb2_presc = (RCC->D2CFGR & RCC_D2CFGR_D2PPRE2) >> RCC_D2CFGR_D2PPRE2_Pos;
+  if (apb2_presc < 4) {
+    return pclk2;
+  }
+  return pclk2 * 2;
 }
+
+// Configures a TIMx channel 1 for One-Pulse Mode PWM with a TIMER_TICK_US tick.
+static void InitDischargeTimer(TIM_HandleTypeDef* htim, TIM_TypeDef* instance) {
+  uint32_t timer_clk_hz = GetAPB2TimerClockHz();
+  uint32_t prescaler = (timer_clk_hz / (1000000U / TIMER_TICK_US)) - 1U;
+
+  htim->Instance = instance;
+  htim->Init.Prescaler = prescaler;
+  htim->Init.CounterMode = TIM_COUNTERMODE_UP;
+  htim->Init.Period = (MAX_KICK_TIME_MS * 1000U) / TIMER_TICK_US;
+  htim->Init.ClockDivision = TIM_CLOCKDIVISION_DIV1;
+  htim->Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_DISABLE;
+  HAL_TIM_PWM_Init(htim);
+
+  TIM_ClockConfigTypeDef clk_source = {0};
+  clk_source.ClockSource = TIM_CLOCKSOURCE_INTERNAL;
+  HAL_TIM_ConfigClockSource(htim, &clk_source);
+
+  HAL_TIM_OnePulse_Init(htim, TIM_OPMODE_SINGLE);
+
+  TIM_OC_InitTypeDef oc_config = {0};
+  oc_config.OCMode = TIM_OCMODE_PWM1;
+  oc_config.Pulse = (MAX_KICK_TIME_MS * 1000U) / TIMER_TICK_US;
+  oc_config.OCPolarity = TIM_OCPOLARITY_HIGH;
+  oc_config.OCFastMode = TIM_OCFAST_DISABLE;
+  HAL_TIM_PWM_ConfigChannel(htim, &oc_config, TIM_CHANNEL_1);
+}
+
+KickerBoard::KickerBoard() {}
 
 void KickerBoard::Init() {
   GPIO_InitTypeDef GPIO_InitStruct = {0};
 
-  // Configure CHG, DIS1, DIS2 pins as outputs
   GPIO_InitStruct.Pin = KICK_CHG_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
   HAL_GPIO_Init(KICK_CHG_GPIO_Port, &GPIO_InitStruct);
 
-  GPIO_InitStruct.Pin = KICK_DIS1_Pin;
-  HAL_GPIO_Init(KICK_DIS1_GPIO_Port, &GPIO_InitStruct);
+  // NOTE: Verify GPIO_AF9_TIM13 / GPIO_AF9_TIM14 against the STM32H7
+  // datasheet AF table for your exact part.
+  __HAL_RCC_GPIOF_CLK_ENABLE();
+  __HAL_RCC_TIM13_CLK_ENABLE();
+  __HAL_RCC_TIM14_CLK_ENABLE();
 
-  GPIO_InitStruct.Pin = KICK_DIS2_Pin;
-  HAL_GPIO_Init(KICK_DIS2_GPIO_Port, &GPIO_InitStruct);
+  GPIO_InitTypeDef af_config = {0};
+  af_config.Mode = GPIO_MODE_AF_PP;
+  af_config.Pull = GPIO_NOPULL;
+  af_config.Speed = GPIO_SPEED_FREQ_HIGH;
 
-  // Configure DONE pin as input
+  af_config.Pin = KICK_DIS1_Pin;
+  af_config.Alternate = GPIO_AF9_TIM14;
+  HAL_GPIO_Init(KICK_DIS1_GPIO_Port, &af_config);
+
+  af_config.Pin = KICK_DIS2_Pin;
+  af_config.Alternate = GPIO_AF9_TIM13;
+  HAL_GPIO_Init(KICK_DIS2_GPIO_Port, &af_config);
+
+  InitDischargeTimer(&htim14, TIM14);
+  InitDischargeTimer(&htim13, TIM13);
+
   GPIO_InitStruct.Pin = KICK_DONE_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   HAL_GPIO_Init(KICK_DONE_GPIO_Port, &GPIO_InitStruct);
 
-  // Ensure all control pins are in a safe (LOW) state on initialization
   HAL_GPIO_WritePin(KICK_CHG_GPIO_Port, KICK_CHG_Pin, GPIO_PIN_RESET);
-  HAL_GPIO_WritePin(KICK_DIS1_GPIO_Port, KICK_DIS1_Pin, GPIO_PIN_RESET);
-  HAL_GPIO_WritePin(KICK_DIS2_GPIO_Port, KICK_DIS2_Pin, GPIO_PIN_RESET);
+  HAL_TIM_PWM_Stop(&htim13, TIM_CHANNEL_1);
+  HAL_TIM_PWM_Stop(&htim14, TIM_CHANNEL_1);
+
+#if KICKER_TEST_MODE
+  UART_PRINTF(
+      "[KickerBoard::Init]: *** TEST MODE ACTIVE: %lums pulses on PF9 (kick) / PF8 (chip) ***\r\n",
+      MAX_KICK_TIME_MS);
+#endif
 }
 
 KickerBoard::~KickerBoard() {
-  // Ensure all control pins are in a safe (LOW) state on destruction
   HAL_GPIO_WritePin(KICK_CHG_GPIO_Port, KICK_CHG_Pin, GPIO_PIN_RESET);
-  HAL_GPIO_WritePin(KICK_DIS1_GPIO_Port, KICK_DIS1_Pin, GPIO_PIN_RESET);
-  HAL_GPIO_WritePin(KICK_DIS2_GPIO_Port, KICK_DIS2_Pin, GPIO_PIN_RESET);
+  HAL_TIM_PWM_Stop(&htim13, TIM_CHANNEL_1);
+  HAL_TIM_PWM_Stop(&htim14, TIM_CHANNEL_1);
 }
 
-void KickerBoard::Charge() {
-  // Enable the boost converter to start charging
-  HAL_GPIO_WritePin(KICK_CHG_GPIO_Port, KICK_CHG_Pin, GPIO_PIN_SET);
+void KickerBoard::Charge() { HAL_GPIO_WritePin(KICK_CHG_GPIO_Port, KICK_CHG_Pin, GPIO_PIN_SET); }
+
+void KickerBoard::StopCharge() {
+  HAL_GPIO_WritePin(KICK_CHG_GPIO_Port, KICK_CHG_Pin, GPIO_PIN_RESET);
 }
 
 bool KickerBoard::IsCharged() {
-  // The KICK_DONE pin goes HIGH when the target voltage is reached
   return HAL_GPIO_ReadPin(KICK_DONE_GPIO_Port, KICK_DONE_Pin) == GPIO_PIN_SET;
 }
 
+static void FireDischargePulse(TIM_HandleTypeDef* htim, uint32_t duration_ms) {
+  uint32_t duration_ticks = (duration_ms * 1000U) / TIMER_TICK_US;
+
+  __HAL_TIM_SET_AUTORELOAD(htim, duration_ticks);
+  __HAL_TIM_SET_COMPARE(htim, TIM_CHANNEL_1, duration_ticks);
+  __HAL_TIM_SET_COUNTER(htim, 0);
+
+  HAL_StatusTypeDef status = HAL_TIM_PWM_Start(htim, TIM_CHANNEL_1);
+  UART_PRINTF("[FireDischargePulse]: start status=%d, duration_ms=%lu\r\n", status, duration_ms);
+
+  osDelay(duration_ms + 2);
+
+  HAL_TIM_PWM_Stop(htim, TIM_CHANNEL_1);
+  UART_PRINTF("[FireDischargePulse]: pulse done\r\n");
+}
+
 void KickerBoard::Kick(float power) {
-  // Clamp power between 0.0 and 1.0
   if (power < 0.0f) power = 0.0f;
   if (power > 1.0f) power = 1.0f;
 
-  // Calculate duration in milliseconds
   uint32_t duration_ms =
       MIN_KICK_TIME_MS + (uint32_t)(power * (MAX_KICK_TIME_MS - MIN_KICK_TIME_MS));
 
-  // Stop charging before discharging to protect the boost converter
+  GPIO_PinState prev_charge = HAL_GPIO_ReadPin(KICK_CHG_GPIO_Port, KICK_CHG_Pin);
   HAL_GPIO_WritePin(KICK_CHG_GPIO_Port, KICK_CHG_Pin, GPIO_PIN_RESET);
+  osDelay(1);
 
-  // A small delay to ensure the charging circuit has fully disabled
-  // before we dump the capacitors (might not be strictly necessary, but safe)
-  osDelay((1));
+  FireDischargePulse(&htim14, duration_ms);
 
-  // Trigger the kick solenoid
-  HAL_GPIO_WritePin(KICK_DIS1_GPIO_Port, KICK_DIS1_Pin, GPIO_PIN_SET);
-
-  // Wait for the calculated duration to allow current to flow
-  osDelay(duration_ms);
-
-  // Stop the kick
-  HAL_GPIO_WritePin(KICK_DIS1_GPIO_Port, KICK_DIS1_Pin, GPIO_PIN_RESET);
-
-  // Resume charging automatically
-  HAL_GPIO_WritePin(KICK_CHG_GPIO_Port, KICK_CHG_Pin, GPIO_PIN_SET);
+  HAL_GPIO_WritePin(KICK_CHG_GPIO_Port, KICK_CHG_Pin, prev_charge);
 }
 
 void KickerBoard::Chip(float power) {
-  // Clamp power between 0.0 and 1.0
   if (power < 0.0f) power = 0.0f;
   if (power > 1.0f) power = 1.0f;
 
-  // Calculate duration in milliseconds
   uint32_t duration_ms =
       MIN_CHIP_TIME_MS + (uint32_t)(power * (MAX_CHIP_TIME_MS - MIN_CHIP_TIME_MS));
 
-  // Stop charging before discharging to protect the boost converter
+  GPIO_PinState prev_charge = HAL_GPIO_ReadPin(KICK_CHG_GPIO_Port, KICK_CHG_Pin);
   HAL_GPIO_WritePin(KICK_CHG_GPIO_Port, KICK_CHG_Pin, GPIO_PIN_RESET);
-
   osDelay(1);
 
-  // Trigger the chip solenoid
-  HAL_GPIO_WritePin(KICK_DIS2_GPIO_Port, KICK_DIS2_Pin, GPIO_PIN_SET);
+  FireDischargePulse(&htim13, duration_ms);
 
-  // Wait for the calculated duration to allow current to flow
-  osDelay(duration_ms);
-
-  // Stop the chip
-  HAL_GPIO_WritePin(KICK_DIS2_GPIO_Port, KICK_DIS2_Pin, GPIO_PIN_RESET);
-
-  // Resume charging automatically
-  HAL_GPIO_WritePin(KICK_CHG_GPIO_Port, KICK_CHG_Pin, GPIO_PIN_SET);
+  HAL_GPIO_WritePin(KICK_CHG_GPIO_Port, KICK_CHG_Pin, prev_charge);
 }
