@@ -123,7 +123,7 @@ int main(void)
   DMA_UART_Init(&huart1);
   RegisterUartTransmitFunction(DMA_UART_Send);
 
-  // motor.Init();
+  motor.Init();
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -131,9 +131,8 @@ int main(void)
   while (1) {
     /* USER CODE END WHILE */
 
-    HAL_GPIO_WritePin(LED2_GPIO_Port, LED2_Pin, GPIO_PIN_RESET);
     /* USER CODE BEGIN 3 */
-    // motor.ControlStep();
+    motor.ControlStep();
   }
   /* USER CODE END 3 */
 }

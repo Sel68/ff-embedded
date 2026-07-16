@@ -25,6 +25,7 @@ target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/Core/Src/Motor.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/Core/Src/DmaUart.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/Core/Src/PidController.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/Core/Src/Logging.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/Core/Src/SystemTime.cpp
 )
 
@@ -43,6 +44,7 @@ target_link_options(${CMAKE_PROJECT_NAME} PRIVATE
 target_link_libraries(${CMAKE_PROJECT_NAME}
     stm32cubemx
     uart_lib
+    cfg_lib
 )
 
 add_custom_command(TARGET ${CMAKE_PROJECT_NAME} POST_BUILD

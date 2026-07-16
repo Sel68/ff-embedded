@@ -80,7 +80,7 @@ void TaskManager::MotorTask(void* argument) {
       rxTail = (rxTail + 1u) & RX_MASK;  // rxTail = (rxTail + 1) % RX_SZ;
       if (c == '\n') {
         asm_buf[asm_len] = '\0';
-        UART_PRINTF(COLOR_GREEN "[TaskManager::MotorTask]: %s" COLOR_RESET "\r\n", asm_buf);
+        UART_PRINTF(COLOR_GREEN "[TaskManager::MotorTask]: t %d. %s" COLOR_RESET "\r\n", GetCurrentTimeMs(), asm_buf);
         SanityCheck();
         asm_len = 0;
       } else if (c != '\r' && asm_len < ASM_SZ - 1u) {

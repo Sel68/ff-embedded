@@ -8,12 +8,6 @@ class SystemTime {
   static TIM_HandleTypeDef htim16;
   static void DelayUsInit();
 
-  static inline void DelayUs(uint16_t us) {
-    uint16_t start = TIM16->CNT;
-    while ((uint16_t)(TIM16->CNT - start) < us) {
-    }
-  }
-
  private:
   SystemTime() {}
 };

@@ -5,15 +5,14 @@
 #include "Motor.h"
 #include "tim.h"
 
-// TIM1 Break event - hardware has already forced MOE=0 by the time this
-// ISR runs (that's the whole point of a hardware break input). This is
-//  just software becoming aware of it.
+// Runs when break pin is pulled active. TIM1 Break event - hardware has already forced MOE=0 by
+// the time this ISR runs (that's the whole point of a hardware break input). This is
+// just software becoming aware of it.
 void HAL_TIMEx_BreakCallback(TIM_HandleTypeDef* htim) {
   if (htim->Instance == TIM1) {
-    motor.breakFaultPending = 1;  // for logging
-
+    motor.motor_state = MotorState::FAULT;
+    motor.fault_type = MotorFault::BREAK_PIN_PULLED_ACTIVE;
     motor.ForceOutputsOff();
-    motor.s_fault_active = 1;
   }
 }
 
@@ -23,7 +22,8 @@ void HAL_TIMEx_BreakCallback(TIM_HandleTypeDef* htim) {
 // replacement for it.
 void HAL_ADC_LevelOutOfWindowCallback(ADC_HandleTypeDef* hadc) {
   if (hadc->Instance == ADC1) {
-    motor.adcFaultPending = 1;  // for logging
+    motor.motor_state = MotorState::FAULT;
+    motor.fault_type = MotorFault::ADC_PROBLEM;
     motor.EnterFault();
   }
 }
@@ -53,20 +53,20 @@ void HAL_ADC_ConvCpltCallback(ADC_HandleTypeDef* hadc) {
 // Speed loop
 void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef* htim) {
   if (htim->Instance == TIM14) {
-    uint16_t enc_current_cnt = TIM3->CNT;
-    int16_t delta = (int16_t)(enc_current_cnt - motor.enc_last_cnt);
-    motor.enc_last_cnt = enc_current_cnt;
-    motor.g_speed_mrad_s = ((int32_t)delta * SPEED_SCALE_MRAD_PER_COUNT) / 1000L;
-    float speed_rad_s = (float)motor.g_speed_mrad_s / 1000.0f;
+    // uint16_t enc_current_cnt = TIM3->CNT;
+    // int16_t delta = (int16_t)(enc_current_cnt - motor.enc_last_cnt);
+    // motor.enc_last_cnt = enc_current_cnt;
+    // motor.g_speed_mrad_s = ((int32_t)delta * SPEED_SCALE_MRAD_PER_COUNT) / 1000L;
+    // float speed_rad_s = (float)motor.g_speed_mrad_s / 1000.0f;
 
-    // rate-limit the PID's output ceiling/floor around its previous output,
-    // reusing PIDController's built-in anti-windup clamping
-    float max_step = BLDC_RAMP_RATE_PCT_S * motor.speed_controller.T;
-    motor.speed_controller.limMax =
-        fminf(BLDC_MAX_DUTY_PCT, motor.speed_controller.out + max_step);
-    motor.speed_controller.limMin = fmaxf(0.0f, motor.speed_controller.out - max_step);
+    // // rate-limit the PID's output ceiling/floor around its previous output,
+    // // reusing PIDController's built-in anti-windup clamping
+    // float max_step = BLDC_RAMP_RATE_PCT_S * motor.speed_controller.T;
+    // motor.speed_controller.limMax =
+    //     fminf(BLDC_MAX_DUTY_PCT, motor.speed_controller.out + max_step);
+    // motor.speed_controller.limMin = fmaxf(0.0f, motor.speed_controller.out - max_step);
 
-    float duty_cmd = motor.speed_controller.Update(motor.g_target_speed, speed_rad_s);
-    motor.SetDutyPercent(duty_cmd);
+    // float duty_cmd = motor.speed_controller.Update(motor.g_target_speed, speed_rad_s);
+    // motor.SetDutyPercent(duty_cmd);
   }
 }
