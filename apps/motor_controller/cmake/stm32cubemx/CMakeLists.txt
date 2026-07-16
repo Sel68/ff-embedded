@@ -20,10 +20,6 @@ set(MX_Include_Dirs
 # STM32CubeMX generated application sources
 set(MX_Application_Src
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/main.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/Interrupts.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/bldc.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/DmaUart.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/pid_controller.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/gpio.c
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/adc.c
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/dma.c

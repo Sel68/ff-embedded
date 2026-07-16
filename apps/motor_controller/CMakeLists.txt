@@ -5,7 +5,7 @@ set(CMAKE_C_STANDARD_REQUIRED ON)
 set(CMAKE_C_EXTENSIONS ON)
 
 if(NOT CMAKE_BUILD_TYPE)
-    set(CMAKE_BUILD_TYPE "Debug")
+    set(CMAKE_BUILD_TYPE "Release") # VERY VERY IMPORTANT!!! Saves around 15KB Flash
 endif()
 
 set(CMAKE_PROJECT_NAME motor_controller)
@@ -19,6 +19,15 @@ enable_language(C ASM)
 add_executable(${CMAKE_PROJECT_NAME})
 
 add_subdirectory(cmake/stm32cubemx)
+
+target_sources(${CMAKE_PROJECT_NAME} PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}/Core/Src/Interrupts.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/Core/Src/Motor.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/Core/Src/DmaUart.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/Core/Src/PidController.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/Core/Src/Logging.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/Core/Src/SystemTime.cpp
+)
 
 target_link_directories(${CMAKE_PROJECT_NAME} PRIVATE)
 
@@ -35,6 +44,7 @@ target_link_options(${CMAKE_PROJECT_NAME} PRIVATE
 target_link_libraries(${CMAKE_PROJECT_NAME}
     stm32cubemx
     uart_lib
+    cfg_lib
 )
 
 add_custom_command(TARGET ${CMAKE_PROJECT_NAME} POST_BUILD
