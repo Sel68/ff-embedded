@@ -51,7 +51,7 @@ class Motor {
   bool update_commutation = false;
 
   // Hall
-  uint32_t hall_dt = 0;
+  uint16_t hall_dt_us = 0;
   uint8_t hall_state = 0;
   uint8_t last_hall_state = 0xFF;
   CommutationState next_hall_step;
@@ -75,25 +75,97 @@ class Motor {
   void Init(void);
   void EnterFault(void);
   void ForceOutputsOff(void);
-  void ControlStep();
 
-  uint32_t PhaseCcerBits(uint32_t channel, PwmPhaseState state);
+  inline void ControlStep() {
+    HallStep();
+
+    // Is 1ms passed?
+    uint16_t now = static_cast<uint16_t>(TIM16->CNT);
+    if (static_cast<uint16_t>(now - t_start) < slow_control_step_rate_us) return;
+    t_start = now;
+
+    SlowControlStep();
+  }
 
   // Fault
   MotorFault fault_type = MotorFault::NONE;
-
+  
   // State
   MotorState motor_state = MotorState::NORMAL;
-
- private:
-  void SetPhase(uint32_t channel, PwmPhaseState state);
+  
+  private:
   void LoggingStep();
-  void HallStep();
-  void UpdateCommutation(uint8_t hall_state);
   void RecoverFault();
   void SlowControlStep();
   void SetDutyPercent(float percent);
   void SpeedStep();
+
+  // Runs at around > 10 KHz
+  inline void HallStep() {
+    // 1. Read hall
+    // uint16_t hall_change = TIM2->SR;
+    hall_state = (Hall_GPIO_Port->IDR & 0x07);
+
+    // Interrupt came?
+    // if (hall_change & TIM_SR_CC1IF) {
+    // No transition
+    if (hall_state == last_hall_state) return;
+
+    // Timestamp
+    hall_dt_us = TIM2->CCR1; //  TODO: / 48;
+    last_hall_state = hall_state;
+
+    // 2. Update commutation if needed
+    UpdateCommutation(hall_state);
+    // }
+  }
+
+  inline void UpdateCommutation(uint8_t hall_state_) {
+    // Log
+    update_commutation = true;
+
+    // Failure
+    if (motor_state == MotorState::FAULT) return;
+
+    // Bad sector
+    if (hall_state_ == 0 || hall_state_ == 7) {
+      current_invalid = hall_state_;
+      static int invalid_hall_state = 0;
+      ++invalid_hall_state;
+      if (invalid_hall_state > 100) {
+        invalid_hall_state = 0;
+        // EnterFault();
+        // fault_type = MotorFault::INVALID_COMMUTATION_STATE;
+      }
+      return;
+    }
+
+    // Commutation
+    next_hall_step = commutation_table[hall_state_];
+    TIM1->CCER = PhaseCcerBits(TIM_CHANNEL_1, next_hall_step.a) |
+                 PhaseCcerBits(TIM_CHANNEL_2, next_hall_step.b) |
+                 PhaseCcerBits(TIM_CHANNEL_3, next_hall_step.c);
+    TIM1->EGR = TIM_EGR_COMG;
+  }
+
+  inline uint32_t PhaseCcerBits(uint32_t channel, PwmPhaseState state) {
+    const uint32_t idx = channel >> 2;  // CH1/2/3 -> 0/1/2
+    const uint32_t shift = idx * 4;     // CCER bit offset 0/4/8
+    __IO uint32_t* ccr = (__IO uint32_t*)((uint32_t*)&TIM1->CCR1 + idx);
+
+    switch (state) {
+      case PwmPhaseState::HIGH:
+        *ccr = current_duty_frac;
+        return 0x5u << shift;
+      case PwmPhaseState::LOW:
+        *ccr = 0;
+        return 0x5u << shift;
+      case PwmPhaseState::OFF:
+      // Do nothing
+      default:
+        return 0;
+    }
+  }
 
   uint16_t t_start;
 

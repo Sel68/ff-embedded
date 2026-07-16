@@ -22,22 +22,6 @@ void Motor::RecoverFault() {
   LoggingStep();
 }
 
-void Motor::ControlStep() {
-  HallStep();
-
-  // Is 1ms passed?
-  uint16_t now = static_cast<uint16_t>(TIM16->CNT);
-  uint16_t elapsed = static_cast<uint16_t>(now - t_start);
-
-  if (elapsed >= slow_control_step_rate_us) {
-    // Reset our slow-loop timestamp window
-    t_start = now;
-
-    // 3. Run the slow tasks (1 kHz rate)
-    SlowControlStep();
-  }
-}
-
 void Motor::SpeedStep() {
   if (current_duty > MotorConstants::max_duty) {
     current_duty = MotorConstants::max_duty;
@@ -52,7 +36,7 @@ void Motor::SlowControlStep() {
     case MotorState::NORMAL:
       HAL_GPIO_WritePin(LED2_GPIO_Port, LED2_Pin, GPIO_PIN_RESET);
       SpeedStep();
-      // LoggingStep();
+      LoggingStep();
       break;
     case MotorState::FAULT:
       HAL_GPIO_WritePin(LED2_GPIO_Port, LED2_Pin, GPIO_PIN_SET);
@@ -61,21 +45,6 @@ void Motor::SlowControlStep() {
     default:
       break;
   };
-}
-
-void Motor::HallStep() {
-  // 1. Read hall
-  hall_state = (uint8_t)(Hall_GPIO_Port->IDR & 0x07);
-
-  // No transition
-  if (hall_state == last_hall_state) return;
-
-  // Timestamp
-  hall_dt = TIM2->CCR1;
-  last_hall_state = hall_state;
-
-  // 2. Update commutation if needed
-  UpdateCommutation(hall_state);
 }
 
 void Motor::ForceOutputsOff(void) {
@@ -91,56 +60,6 @@ void Motor::EnterFault(void) {
   TIM1->BDTR &= ~TIM_BDTR_MOE;
   ForceOutputsOff();
   motor_state = MotorState::FAULT;
-}
-
-uint32_t Motor::PhaseCcerBits(uint32_t channel, PwmPhaseState state) {
-  const uint32_t idx = channel >> 2;  // CH1/2/3 -> 0/1/2
-  const uint32_t shift = idx * 4;     // CCER bit offset 0/4/8
-  __IO uint32_t* ccr = (__IO uint32_t*)((uint32_t*)&TIM1->CCR1 + idx);
-
-  switch (state) {
-    case PwmPhaseState::HIGH:
-      *ccr = current_duty_frac;
-      return 0x5u << shift;
-    case PwmPhaseState::LOW:
-      *ccr = 0;
-      return 0x5u << shift;
-    case PwmPhaseState::OFF:
-    // Do nothing
-    default:
-      return 0;
-  }
-}
-
-// 1.5 ms = 1 revolution
-//
-
-void Motor::UpdateCommutation(uint8_t hall_state_) {
-  // Log
-  update_commutation = true;
-
-  // Failure
-  if (motor_state == MotorState::FAULT) return;
-
-  // Bad sector
-  if (hall_state_ == 0 || hall_state_ == 7) {
-    current_invalid = hall_state_;
-    static int invalid_hall_state = 0;
-    ++invalid_hall_state;
-    if (invalid_hall_state > 100) {
-      invalid_hall_state = 0;
-      // EnterFault();
-      // fault_type = MotorFault::INVALID_COMMUTATION_STATE;
-    }
-    return;
-  }
-
-  // Commutation
-  next_hall_step = commutation_table[hall_state_];
-  TIM1->CCER = PhaseCcerBits(TIM_CHANNEL_1, next_hall_step.a) |
-               PhaseCcerBits(TIM_CHANNEL_2, next_hall_step.b) |
-               PhaseCcerBits(TIM_CHANNEL_3, next_hall_step.c);
-  TIM1->EGR = TIM_EGR_COMG;
 }
 
 void Motor::SetDutyPercent(float percent) {
