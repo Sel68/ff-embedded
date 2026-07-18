@@ -16,6 +16,13 @@ class Robot {
 
   void ReceiveCommand(const RobotCommandMsg& cmd);
   RobotResponseMsg GetResponse() const;
+  RobotCommandMsg GetCommand() const { return robot_command; }
+
+  void chargeKicker();
+  void stopChargeKicker();
+  bool IsKickerReady();
+  void TriggerKick(float power);
+  void TriggerChip(float power);
 
   Radio radio;
   Sensors sensors;

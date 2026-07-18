@@ -95,6 +95,12 @@ int main(void) {
 
   // --- Scheduler has taken control, we'll never reach here
   while (1) {
+    HAL_GPIO_TogglePin(LED1_GPIO_Port, LED1_Pin);
+    osDelay(pdMS_TO_TICKS(1000));
+    UART_PRINTF(COLOR_GREEN
+                "############################## MAIN BOARD STARTED "
+                "##############################" COLOR_RESET "\r\n");
+    HAL_GPIO_TogglePin(LED1_GPIO_Port, LED1_Pin);
   }
 }
 

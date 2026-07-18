@@ -21,9 +21,20 @@ bool WaitUs(uint32_t us) {
   waiting_task = xTaskGetCurrentTaskHandle();
   ulTaskNotifyValueClear(NULL, 0xFFFFFFFF);
 
+  taskENTER_CRITICAL();
   uint32_t target = TIM2->CNT + us;
   __HAL_TIM_SET_COMPARE(&htim2, TIM_CHANNEL_1, target);
   __HAL_TIM_CLEAR_FLAG(&htim2, TIM_FLAG_CC1);
+  __HAL_TIM_ENABLE_IT(&htim2, TIM_IT_CC1);  // ensure CC1 IRQ is on
+  
+  // If we were preempted and already missed the target, return immediately
+  if ((int32_t)(TIM2->CNT - target) >= 0) {
+    __HAL_TIM_DISABLE_IT(&htim2, TIM_IT_CC1);
+    taskEXIT_CRITICAL();
+    return true;
+  }
+  taskEXIT_CRITICAL();
+  
   ulTaskNotifyTake(pdTRUE, portMAX_DELAY);
   return true;
 }

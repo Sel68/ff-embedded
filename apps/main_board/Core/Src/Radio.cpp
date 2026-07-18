@@ -7,6 +7,7 @@
 #include "Timing.h"
 #include "Uart.h"
 #include "main.h"
+#include "TaskManager.h"
 
 extern uint8_t device_id;
 
@@ -266,10 +267,13 @@ bool Radio::ProcessRobotCommand(uint8_t* command_msg) {
   }
   UART_PRINTF(
       "[RobotComm:UdpComm]: Deserialized. Robot %d: vx=%0.3f, "
-      "vy=%0.3f, omega=%0.3f, camX=%0.3f, camY=%0.3f, camTheta=%0.3f, chargeVal=%0.3f\r\n",
+      "vy=%0.3f, omega=%0.3f, camX=%0.3f, camY=%0.3f, camTheta=%0.3f, chargeVal=%0.3f, "
+      "kickVal=%0.3f\r\n",
       rob_cmd.id, rob_cmd.vx, rob_cmd.vy, rob_cmd.w, rob_cmd.camX, rob_cmd.camY, rob_cmd.camTheta,
-      rob_cmd.chargeVal);
+      rob_cmd.chargeVal, rob_cmd.kickVal);
 
+  // Update the global robot state with the new command
+  robot.ReceiveCommand(rob_cmd);
   // offset *= -1;
   // SetTimeOffset(offset);
   // TODO: see the payload...
