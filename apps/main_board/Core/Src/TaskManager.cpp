@@ -22,7 +22,7 @@ TaskManager::TaskManager() {}
 
 void TaskManager::CreateTasks() {
   CreateDefaultTask();
-  CreateUartTask();
+  // CreateUartTask();
   osDelay(100);
 
   // CreateSpiTask();
@@ -35,8 +35,8 @@ void TaskManager::CreateTasks() {
   // CreateImuTask();
 }
 
-void TaskManager::CreateKickerTask() {  
-   UART_PRINTF("[TaskManager::CreateKickerTask]: Creating Kicker Task\r\n");
+void TaskManager::CreateKickerTask() {
+  UART_PRINTF("[TaskManager::CreateKickerTask]: Creating Kicker Task\r\n");
   BaseType_t status = xTaskCreate(KickerTask, "KickerTask", TaskSize::kicker_task_size_bytes / 4,
                                   NULL, tskIDLE_PRIORITY + 3, &kicker_task_handle);
   if (status != pdPASS) {
@@ -149,7 +149,7 @@ TaskManager::~TaskManager() {
   TaskManager::sensor_task_handle = nullptr;
   TaskManager::position_task_handle = nullptr;
   TaskManager::comm_task_handle = nullptr;
-  TaskManager::uart_task_handle = nullptr;
+  // TaskManager::uart_task_handle = nullptr;
   TaskManager::kicker_task_handle = nullptr;
 }
 
