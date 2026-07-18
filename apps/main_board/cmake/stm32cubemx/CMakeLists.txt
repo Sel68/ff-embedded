@@ -38,6 +38,7 @@ set(MX_Application_Src
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/Radio.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/MotorTask.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/ColorSensor.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/SensorTask.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/ImuTask.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/LoggingTask.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/SpiTask.cpp

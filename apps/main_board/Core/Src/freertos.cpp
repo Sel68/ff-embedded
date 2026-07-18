@@ -5,7 +5,6 @@
 #include "main.h"
 #include "task.h"
 
-
 void MX_FREERTOS_Init(void); /* (MISRA C 2004 rule 8.1) */
 
 /**
@@ -16,5 +15,4 @@ void MX_FREERTOS_Init(void); /* (MISRA C 2004 rule 8.1) */
 void MX_FREERTOS_Init(void) {
   static TaskManager task_manager;
   task_manager.CreateTasks();
-
 }
