@@ -1,32 +1,45 @@
 #include "usart.h"
 
+/******************** MOTORS *******************/
+
+// Motor 0 (Dribbler Motor)
+UART_HandleTypeDef huart5;
+DMA_HandleTypeDef hdma_usart5_rx;
+DMA_HandleTypeDef hdma_usart5_tx;
+
 // Motor 1
 UART_HandleTypeDef huart1;
 DMA_HandleTypeDef hdma_usart1_rx;
+DMA_HandleTypeDef hdma_usart1_tx;
 
-// FTDI - Flash the main board
-UART_HandleTypeDef huart2;
-
-// Motor 4
-UART_HandleTypeDef huart3;
+// Motor 2
+UART_HandleTypeDef huart7;
+DMA_HandleTypeDef hdma_usart7_rx;
+DMA_HandleTypeDef hdma_usart7_tx;
 
 // Motor 3
 UART_HandleTypeDef huart4;
-DMA_HandleTypeDef hdma_uart4_rx;
+DMA_HandleTypeDef hdma_usart4_rx;
+DMA_HandleTypeDef hdma_usart4_tx;
 
-// Dribbler Motor
-UART_HandleTypeDef huart5;
+// Motor 4
+UART_HandleTypeDef huart3;
+DMA_HandleTypeDef hdma_usart3_rx;
+DMA_HandleTypeDef hdma_usart3_tx;
+
+/****************** OTHER UARTS ***************/
+// FTDI - Flash the main board
+UART_HandleTypeDef huart2;
 
 // Logging
 UART_HandleTypeDef huart6;
 DMA_HandleTypeDef hdma_usart6_rx;
 DMA_HandleTypeDef hdma_usart6_tx;
 
-// Motor 2
-UART_HandleTypeDef huart7;
-
 // IR Board
 UART_HandleTypeDef huart8;
+DMA_HandleTypeDef hdma_usart8_rx;
+DMA_HandleTypeDef hdma_usart8_tx;
 
 /* UART8 init function */
 void MX_UART8_Init(void) {
@@ -76,9 +89,14 @@ void MX_UART4_Init(uint32_t baudrate) {
   /* USER CODE END UART4_Init 1 */
   huart4.Instance = UART4;
   huart4.Init.BaudRate = baudrate;
-  huart4.Init.WordLength = UART_WORDLENGTH_9B;
+  if (baudrate == 115200) {
+    huart4.Init.WordLength = UART_WORDLENGTH_9B;
+    huart4.Init.Parity = UART_PARITY_EVEN;
+  } else {
+    huart4.Init.WordLength = UART_WORDLENGTH_8B;
+    huart4.Init.Parity = UART_PARITY_NONE;
+  }
   huart4.Init.StopBits = UART_STOPBITS_1;
-  huart4.Init.Parity = UART_PARITY_EVEN;
   huart4.Init.Mode = UART_MODE_TX_RX;
   huart4.Init.HwFlowCtl = UART_HWCONTROL_NONE;
   huart4.Init.OverSampling = UART_OVERSAMPLING_16;
@@ -94,7 +112,6 @@ void MX_UART4_Init(uint32_t baudrate) {
   if (HAL_UARTEx_SetRxFifoThreshold(&huart4, UART_RXFIFO_THRESHOLD_1_8) != HAL_OK) {
     Error_Handler();
   }
-  // // 1. Might reduce ORE (Over-run error)
   // if (HAL_UARTEx_EnableFifoMode(&huart4) != HAL_OK) {
   //   Error_Handler();
   // }
@@ -103,7 +120,7 @@ void MX_UART4_Init(uint32_t baudrate) {
   /* USER CODE END UART4_Init 2 */
 }
 /* UART5 init function */
-void MX_UART5_Init(void) {
+void MX_UART5_Init(uint32_t baudrate) {
   /* USER CODE BEGIN UART5_Init 0 */
 
   /* USER CODE END UART5_Init 0 */
@@ -112,10 +129,15 @@ void MX_UART5_Init(void) {
 
   /* USER CODE END UART5_Init 1 */
   huart5.Instance = UART5;
-  huart5.Init.BaudRate = 115200;
-  huart5.Init.WordLength = UART_WORDLENGTH_9B;
+  huart5.Init.BaudRate = baudrate;
+  if (baudrate == 115200) {
+    huart5.Init.WordLength = UART_WORDLENGTH_9B;
+    huart5.Init.Parity = UART_PARITY_EVEN;
+  } else {
+    huart5.Init.WordLength = UART_WORDLENGTH_8B;
+    huart5.Init.Parity = UART_PARITY_NONE;
+  }
   huart5.Init.StopBits = UART_STOPBITS_1;
-  huart5.Init.Parity = UART_PARITY_EVEN;
   huart5.Init.Mode = UART_MODE_TX_RX;
   huart5.Init.HwFlowCtl = UART_HWCONTROL_NONE;
   huart5.Init.OverSampling = UART_OVERSAMPLING_16;
@@ -135,11 +157,11 @@ void MX_UART5_Init(void) {
     Error_Handler();
   }
   /* USER CODE BEGIN UART5_Init 2 */
-
+  HAL_NVIC_DisableIRQ(UART5_IRQn);
   /* USER CODE END UART5_Init 2 */
 }
 /* UART7 init function */
-void MX_UART7_Init(void) {
+void MX_UART7_Init(uint32_t baudrate) {
   /* USER CODE BEGIN UART7_Init 0 */
 
   /* USER CODE END UART7_Init 0 */
@@ -148,10 +170,15 @@ void MX_UART7_Init(void) {
 
   /* USER CODE END UART7_Init 1 */
   huart7.Instance = UART7;
-  huart7.Init.BaudRate = 115200;
-  huart7.Init.WordLength = UART_WORDLENGTH_9B;
+  huart7.Init.BaudRate = baudrate;
+  if (baudrate == 115200) {
+    huart7.Init.WordLength = UART_WORDLENGTH_9B;
+    huart7.Init.Parity = UART_PARITY_EVEN;
+  } else {
+    huart7.Init.WordLength = UART_WORDLENGTH_8B;
+    huart7.Init.Parity = UART_PARITY_NONE;
+  }
   huart7.Init.StopBits = UART_STOPBITS_1;
-  huart7.Init.Parity = UART_PARITY_EVEN;
   huart7.Init.Mode = UART_MODE_TX_RX;
   huart7.Init.HwFlowCtl = UART_HWCONTROL_NONE;
   huart7.Init.OverSampling = UART_OVERSAMPLING_16;
@@ -171,7 +198,7 @@ void MX_UART7_Init(void) {
     Error_Handler();
   }
   /* USER CODE BEGIN UART7_Init 2 */
-
+  HAL_NVIC_DisableIRQ(UART7_IRQn);
   /* USER CODE END UART7_Init 2 */
 }
 /* USART1 init function */
@@ -186,9 +213,14 @@ void MX_USART1_UART_Init(uint32_t baudrate) {
   /* USER CODE END USART1_Init 1 */
   huart1.Instance = USART1;
   huart1.Init.BaudRate = baudrate;
-  huart1.Init.WordLength = UART_WORDLENGTH_9B;
+  if (baudrate == 115200) {
+    huart1.Init.WordLength = UART_WORDLENGTH_9B;
+    huart1.Init.Parity = UART_PARITY_EVEN;
+  } else {
+    huart1.Init.WordLength = UART_WORDLENGTH_8B;
+    huart1.Init.Parity = UART_PARITY_NONE;
+  }
   huart1.Init.StopBits = UART_STOPBITS_1;
-  huart1.Init.Parity = UART_PARITY_EVEN;
   huart1.Init.Mode = UART_MODE_TX_RX;
   huart1.Init.HwFlowCtl = UART_HWCONTROL_NONE;
   huart1.Init.OverSampling = UART_OVERSAMPLING_16;
@@ -250,7 +282,7 @@ void MX_USART2_UART_Init(void) {
 }
 /* USART3 init function */
 
-void MX_USART3_UART_Init(void) {
+void MX_USART3_UART_Init(uint32_t baudrate) {
   /* USER CODE BEGIN USART3_Init 0 */
 
   /* USER CODE END USART3_Init 0 */
@@ -259,10 +291,15 @@ void MX_USART3_UART_Init(void) {
 
   /* USER CODE END USART3_Init 1 */
   huart3.Instance = USART3;
-  huart3.Init.BaudRate = 115200;
-  huart3.Init.WordLength = UART_WORDLENGTH_9B;
+  huart3.Init.BaudRate = baudrate;
+  if (baudrate == 115200) {
+    huart3.Init.WordLength = UART_WORDLENGTH_9B;
+    huart3.Init.Parity = UART_PARITY_EVEN;
+  } else {
+    huart3.Init.WordLength = UART_WORDLENGTH_8B;
+    huart3.Init.Parity = UART_PARITY_NONE;
+  }
   huart3.Init.StopBits = UART_STOPBITS_1;
-  huart3.Init.Parity = UART_PARITY_EVEN;
   huart3.Init.Mode = UART_MODE_TX_RX;
   huart3.Init.HwFlowCtl = UART_HWCONTROL_NONE;
   huart3.Init.OverSampling = UART_OVERSAMPLING_16;
@@ -282,7 +319,7 @@ void MX_USART3_UART_Init(void) {
     Error_Handler();
   }
   /* USER CODE BEGIN USART3_Init 2 */
-
+  HAL_NVIC_DisableIRQ(USART3_IRQn);
   /* USER CODE END USART3_Init 2 */
 }
 
@@ -351,7 +388,7 @@ void HAL_UART_MspInit(UART_HandleTypeDef* uartHandle) {
     GPIO_InitStruct.Pin = GPIO_PIN_0 | GPIO_PIN_1;
     GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
     GPIO_InitStruct.Pull = GPIO_NOPULL;
-    GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+    GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_HIGH;
     GPIO_InitStruct.Alternate = GPIO_AF8_UART8;
     HAL_GPIO_Init(GPIOE, &GPIO_InitStruct);
 
@@ -389,22 +426,41 @@ void HAL_UART_MspInit(UART_HandleTypeDef* uartHandle) {
     /* USER CODE BEGIN UART4_MspInit 1 */
     /* UART4 RX DMA */
     __HAL_RCC_DMA2_CLK_ENABLE();
-    hdma_uart4_rx.Instance = DMA2_Stream4;  // pick a free stream
-    hdma_uart4_rx.Init.Request = DMA_REQUEST_UART4_RX;
-    hdma_uart4_rx.Init.Direction = DMA_PERIPH_TO_MEMORY;
-    hdma_uart4_rx.Init.PeriphInc = DMA_PINC_DISABLE;
-    hdma_uart4_rx.Init.MemInc = DMA_MINC_ENABLE;
-    hdma_uart4_rx.Init.PeriphDataAlignment = DMA_PDATAALIGN_BYTE;
-    hdma_uart4_rx.Init.MemDataAlignment = DMA_MDATAALIGN_BYTE;
-    hdma_uart4_rx.Init.Mode = DMA_CIRCULAR;  // <-- circular for continuous RX
-    hdma_uart4_rx.Init.Priority = DMA_PRIORITY_LOW;
-    hdma_uart4_rx.Init.FIFOMode = DMA_FIFOMODE_DISABLE;
-    if (HAL_DMA_Init(&hdma_uart4_rx) != HAL_OK) Error_Handler();
-    __HAL_LINKDMA(uartHandle, hdmarx, hdma_uart4_rx);
+    hdma_usart4_rx.Instance = DMA2_Stream4;
+    hdma_usart4_rx.Init.Request = DMA_REQUEST_UART4_RX;
+    hdma_usart4_rx.Init.Direction = DMA_PERIPH_TO_MEMORY;
+    hdma_usart4_rx.Init.PeriphInc = DMA_PINC_DISABLE;
+    hdma_usart4_rx.Init.MemInc = DMA_MINC_ENABLE;
+    hdma_usart4_rx.Init.PeriphDataAlignment = DMA_PDATAALIGN_BYTE;
+    hdma_usart4_rx.Init.MemDataAlignment = DMA_MDATAALIGN_BYTE;
+    hdma_usart4_rx.Init.Mode = DMA_CIRCULAR;  // <-- circular for continuous RX
+    hdma_usart4_rx.Init.Priority = DMA_PRIORITY_LOW;
+    hdma_usart4_rx.Init.FIFOMode = DMA_FIFOMODE_DISABLE;
+    if (HAL_DMA_Init(&hdma_usart4_rx) != HAL_OK) Error_Handler();
+    __HAL_LINKDMA(uartHandle, hdmarx, hdma_usart4_rx);
+
+    /* USARTx_TX Init */
+    __HAL_RCC_DMA1_CLK_ENABLE();
+    hdma_usart4_tx.Instance = DMA2_Stream7;
+    hdma_usart4_tx.Init.Request = DMA_REQUEST_UART4_TX;
+    hdma_usart4_tx.Init.Direction = DMA_MEMORY_TO_PERIPH;
+    hdma_usart4_tx.Init.PeriphInc = DMA_PINC_DISABLE;
+    hdma_usart4_tx.Init.MemInc = DMA_MINC_ENABLE;
+    hdma_usart4_tx.Init.PeriphDataAlignment = DMA_PDATAALIGN_BYTE;
+    hdma_usart4_tx.Init.MemDataAlignment = DMA_MDATAALIGN_BYTE;
+    hdma_usart4_tx.Init.Mode = DMA_NORMAL;
+    hdma_usart4_tx.Init.Priority = DMA_PRIORITY_LOW;
+    hdma_usart4_tx.Init.FIFOMode = DMA_FIFOMODE_DISABLE;
+    if (HAL_DMA_Init(&hdma_usart4_tx) != HAL_OK) {
+      Error_Handler();
+    }
+    __HAL_LINKDMA(uartHandle, hdmatx, hdma_usart4_tx);
 
     /* the DMA stream's own IRQ must be enabled too */
     HAL_NVIC_SetPriority(DMA2_Stream4_IRQn, 5, 0);
     HAL_NVIC_EnableIRQ(DMA2_Stream4_IRQn);
+    HAL_NVIC_SetPriority(DMA2_Stream7_IRQn, 5, 0);
+    HAL_NVIC_EnableIRQ(DMA2_Stream7_IRQn);
     /* USER CODE END UART4_MspInit 1 */
   } else if (uartHandle->Instance == USART6) {
     /* USER CODE BEGIN UART5_MspInit 0 */
@@ -440,7 +496,8 @@ void HAL_UART_MspInit(UART_HandleTypeDef* uartHandle) {
     /* USART2_RX -> DMA1 Stream5 Ch4 */
     hdma_usart6_rx.Instance = DMA2_Stream1;
     // hdma_usart6_rx.Init.Channel = DMA_CHANNEL_4;
-    hdma_usart6_rx.Init.Request = DMA_REQUEST_USART6_RX; // VERY IMPORTANT (OTHERWISE DMA DOESNT KNOW WHICH PERIPHERAL TRIGGERS IT)
+    hdma_usart6_rx.Init.Request = DMA_REQUEST_USART6_RX;  // VERY IMPORTANT (OTHERWISE DMA DOESNT
+                                                          // KNOW WHICH PERIPHERAL TRIGGERS IT)
     hdma_usart6_rx.Init.Direction = DMA_PERIPH_TO_MEMORY;
     hdma_usart6_rx.Init.PeriphInc = DMA_PINC_DISABLE;
     hdma_usart6_rx.Init.MemInc = DMA_MINC_ENABLE;
@@ -509,12 +566,45 @@ void HAL_UART_MspInit(UART_HandleTypeDef* uartHandle) {
     GPIO_InitStruct.Pin = GPIO_PIN_5 | GPIO_PIN_6;
     GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
     GPIO_InitStruct.Pull = GPIO_NOPULL;
-    GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+    GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_HIGH;
     GPIO_InitStruct.Alternate = GPIO_AF14_UART5;
     HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
 
     /* USER CODE BEGIN UART5_MspInit 1 */
+    __HAL_RCC_DMA1_CLK_ENABLE();
+    hdma_usart5_rx.Instance = DMA1_Stream3;
+    hdma_usart5_rx.Init.Request = DMA_REQUEST_UART5_RX;
+    hdma_usart5_rx.Init.Direction = DMA_PERIPH_TO_MEMORY;
+    hdma_usart5_rx.Init.PeriphInc = DMA_PINC_DISABLE;
+    hdma_usart5_rx.Init.MemInc = DMA_MINC_ENABLE;
+    hdma_usart5_rx.Init.PeriphDataAlignment = DMA_PDATAALIGN_BYTE;
+    hdma_usart5_rx.Init.MemDataAlignment = DMA_MDATAALIGN_BYTE;
+    hdma_usart5_rx.Init.Mode = DMA_CIRCULAR;  // <-- circular for continuous RX
+    hdma_usart5_rx.Init.Priority = DMA_PRIORITY_LOW;
+    hdma_usart5_rx.Init.FIFOMode = DMA_FIFOMODE_DISABLE;
+    if (HAL_DMA_Init(&hdma_usart5_rx) != HAL_OK) Error_Handler();
+    __HAL_LINKDMA(uartHandle, hdmarx, hdma_usart5_rx);
 
+    /* USARTx_TX Init */
+    hdma_usart5_tx.Instance = DMA1_Stream4;
+    hdma_usart5_tx.Init.Request = DMA_REQUEST_UART5_TX;
+    hdma_usart5_tx.Init.Direction = DMA_MEMORY_TO_PERIPH;
+    hdma_usart5_tx.Init.PeriphInc = DMA_PINC_DISABLE;
+    hdma_usart5_tx.Init.MemInc = DMA_MINC_ENABLE;
+    hdma_usart5_tx.Init.PeriphDataAlignment = DMA_PDATAALIGN_BYTE;
+    hdma_usart5_tx.Init.MemDataAlignment = DMA_MDATAALIGN_BYTE;
+    hdma_usart5_tx.Init.Mode = DMA_NORMAL;
+    hdma_usart5_tx.Init.Priority = DMA_PRIORITY_LOW;
+    hdma_usart5_tx.Init.FIFOMode = DMA_FIFOMODE_DISABLE;
+    if (HAL_DMA_Init(&hdma_usart5_tx) != HAL_OK) {
+      Error_Handler();
+    }
+    __HAL_LINKDMA(uartHandle, hdmatx, hdma_usart5_tx);
+
+    HAL_NVIC_SetPriority(DMA1_Stream3_IRQn, 5, 0);
+    HAL_NVIC_EnableIRQ(DMA1_Stream3_IRQn);
+    HAL_NVIC_SetPriority(DMA1_Stream4_IRQn, 5, 0);
+    HAL_NVIC_EnableIRQ(DMA1_Stream4_IRQn);
     /* USER CODE END UART5_MspInit 1 */
   } else if (uartHandle->Instance == UART7) {
     /* USER CODE BEGIN UART7_MspInit 0 */
@@ -540,12 +630,45 @@ void HAL_UART_MspInit(UART_HandleTypeDef* uartHandle) {
     GPIO_InitStruct.Pin = GPIO_PIN_6 | GPIO_PIN_7;
     GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
     GPIO_InitStruct.Pull = GPIO_NOPULL;
-    GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+    GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_HIGH;
     GPIO_InitStruct.Alternate = GPIO_AF7_UART7;
     HAL_GPIO_Init(GPIOF, &GPIO_InitStruct);
 
     /* USER CODE BEGIN UART7_MspInit 1 */
+    __HAL_RCC_DMA1_CLK_ENABLE();
+    hdma_usart7_rx.Instance = DMA1_Stream5;
+    hdma_usart7_rx.Init.Request = DMA_REQUEST_UART7_RX;
+    hdma_usart7_rx.Init.Direction = DMA_PERIPH_TO_MEMORY;
+    hdma_usart7_rx.Init.PeriphInc = DMA_PINC_DISABLE;
+    hdma_usart7_rx.Init.MemInc = DMA_MINC_ENABLE;
+    hdma_usart7_rx.Init.PeriphDataAlignment = DMA_PDATAALIGN_BYTE;
+    hdma_usart7_rx.Init.MemDataAlignment = DMA_MDATAALIGN_BYTE;
+    hdma_usart7_rx.Init.Mode = DMA_CIRCULAR;
+    hdma_usart7_rx.Init.Priority = DMA_PRIORITY_LOW;
+    hdma_usart7_rx.Init.FIFOMode = DMA_FIFOMODE_DISABLE;
+    if (HAL_DMA_Init(&hdma_usart7_rx) != HAL_OK) Error_Handler();
+    __HAL_LINKDMA(uartHandle, hdmarx, hdma_usart7_rx);
 
+    /* USARTx_TX Init */
+    hdma_usart7_tx.Instance = DMA1_Stream6;
+    hdma_usart7_tx.Init.Request = DMA_REQUEST_UART7_TX;
+    hdma_usart7_tx.Init.Direction = DMA_MEMORY_TO_PERIPH;
+    hdma_usart7_tx.Init.PeriphInc = DMA_PINC_DISABLE;
+    hdma_usart7_tx.Init.MemInc = DMA_MINC_ENABLE;
+    hdma_usart7_tx.Init.PeriphDataAlignment = DMA_PDATAALIGN_BYTE;
+    hdma_usart7_tx.Init.MemDataAlignment = DMA_MDATAALIGN_BYTE;
+    hdma_usart7_tx.Init.Mode = DMA_NORMAL;
+    hdma_usart7_tx.Init.Priority = DMA_PRIORITY_LOW;
+    hdma_usart7_tx.Init.FIFOMode = DMA_FIFOMODE_DISABLE;
+    if (HAL_DMA_Init(&hdma_usart7_tx) != HAL_OK) {
+      Error_Handler();
+    }
+    __HAL_LINKDMA(uartHandle, hdmatx, hdma_usart7_tx);
+
+    HAL_NVIC_SetPriority(DMA1_Stream5_IRQn, 5, 0);
+    HAL_NVIC_EnableIRQ(DMA1_Stream5_IRQn);
+    HAL_NVIC_SetPriority(DMA1_Stream6_IRQn, 5, 0);
+    HAL_NVIC_EnableIRQ(DMA1_Stream6_IRQn);
     /* USER CODE END UART7_MspInit 1 */
   } else if (uartHandle->Instance == USART1) {
     /* USER CODE BEGIN USART1_MspInit 0 */
@@ -577,7 +700,7 @@ void HAL_UART_MspInit(UART_HandleTypeDef* uartHandle) {
 
     /* USER CODE BEGIN USART1_MspInit 1 */
     __HAL_RCC_DMA2_CLK_ENABLE();
-    hdma_usart1_rx.Instance = DMA2_Stream5;  // pick a free stream
+    hdma_usart1_rx.Instance = DMA2_Stream5;
     hdma_usart1_rx.Init.Request = DMA_REQUEST_USART1_RX;
     hdma_usart1_rx.Init.Direction = DMA_PERIPH_TO_MEMORY;
     hdma_usart1_rx.Init.PeriphInc = DMA_PINC_DISABLE;
@@ -589,8 +712,27 @@ void HAL_UART_MspInit(UART_HandleTypeDef* uartHandle) {
     hdma_usart1_rx.Init.FIFOMode = DMA_FIFOMODE_DISABLE;
     if (HAL_DMA_Init(&hdma_usart1_rx) != HAL_OK) Error_Handler();
     __HAL_LINKDMA(uartHandle, hdmarx, hdma_usart1_rx);
+
+    /* USARTx_TX Init */
+    hdma_usart1_tx.Instance = DMA2_Stream6;
+    hdma_usart1_tx.Init.Request = DMA_REQUEST_USART1_TX;
+    hdma_usart1_tx.Init.Direction = DMA_MEMORY_TO_PERIPH;
+    hdma_usart1_tx.Init.PeriphInc = DMA_PINC_DISABLE;
+    hdma_usart1_tx.Init.MemInc = DMA_MINC_ENABLE;
+    hdma_usart1_tx.Init.PeriphDataAlignment = DMA_PDATAALIGN_BYTE;
+    hdma_usart1_tx.Init.MemDataAlignment = DMA_MDATAALIGN_BYTE;
+    hdma_usart1_tx.Init.Mode = DMA_NORMAL;
+    hdma_usart1_tx.Init.Priority = DMA_PRIORITY_LOW;
+    hdma_usart1_tx.Init.FIFOMode = DMA_FIFOMODE_DISABLE;
+    if (HAL_DMA_Init(&hdma_usart1_tx) != HAL_OK) {
+      Error_Handler();
+    }
+    __HAL_LINKDMA(uartHandle, hdmatx, hdma_usart1_tx);
+
     HAL_NVIC_SetPriority(DMA2_Stream5_IRQn, 5, 0);
     HAL_NVIC_EnableIRQ(DMA2_Stream5_IRQn);
+    HAL_NVIC_SetPriority(DMA2_Stream6_IRQn, 5, 0);
+    HAL_NVIC_EnableIRQ(DMA2_Stream6_IRQn);
     /* USER CODE END USART1_MspInit 1 */
   } else if (uartHandle->Instance == USART2) {
     /* USER CODE BEGIN USART2_MspInit 0 */
@@ -616,7 +758,7 @@ void HAL_UART_MspInit(UART_HandleTypeDef* uartHandle) {
     GPIO_InitStruct.Pin = GPIO_PIN_2 | GPIO_PIN_3;
     GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
     GPIO_InitStruct.Pull = GPIO_NOPULL;
-    GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+    GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_HIGH;
     GPIO_InitStruct.Alternate = GPIO_AF7_USART2;
     HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
 
@@ -647,12 +789,45 @@ void HAL_UART_MspInit(UART_HandleTypeDef* uartHandle) {
     GPIO_InitStruct.Pin = GPIO_PIN_10 | GPIO_PIN_11;
     GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
     GPIO_InitStruct.Pull = GPIO_NOPULL;
-    GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+    GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_HIGH;
     GPIO_InitStruct.Alternate = GPIO_AF7_USART3;
     HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
 
     /* USER CODE BEGIN USART3_MspInit 1 */
+    __HAL_RCC_DMA1_CLK_ENABLE();
+    hdma_usart3_rx.Instance = DMA1_Stream1;
+    hdma_usart3_rx.Init.Request = DMA_REQUEST_USART3_RX;
+    hdma_usart3_rx.Init.Direction = DMA_PERIPH_TO_MEMORY;
+    hdma_usart3_rx.Init.PeriphInc = DMA_PINC_DISABLE;
+    hdma_usart3_rx.Init.MemInc = DMA_MINC_ENABLE;
+    hdma_usart3_rx.Init.PeriphDataAlignment = DMA_PDATAALIGN_BYTE;
+    hdma_usart3_rx.Init.MemDataAlignment = DMA_MDATAALIGN_BYTE;
+    hdma_usart3_rx.Init.Mode = DMA_CIRCULAR;  // <-- circular for continuous RX
+    hdma_usart3_rx.Init.Priority = DMA_PRIORITY_LOW;
+    hdma_usart3_rx.Init.FIFOMode = DMA_FIFOMODE_DISABLE;
+    if (HAL_DMA_Init(&hdma_usart3_rx) != HAL_OK) Error_Handler();
+    __HAL_LINKDMA(uartHandle, hdmarx, hdma_usart3_rx);
 
+    /* USARTx_TX Init */
+    hdma_usart3_tx.Instance = DMA1_Stream2;
+    hdma_usart3_tx.Init.Request = DMA_REQUEST_USART3_TX;
+    hdma_usart3_tx.Init.Direction = DMA_MEMORY_TO_PERIPH;
+    hdma_usart3_tx.Init.PeriphInc = DMA_PINC_DISABLE;
+    hdma_usart3_tx.Init.MemInc = DMA_MINC_ENABLE;
+    hdma_usart3_tx.Init.PeriphDataAlignment = DMA_PDATAALIGN_BYTE;
+    hdma_usart3_tx.Init.MemDataAlignment = DMA_MDATAALIGN_BYTE;
+    hdma_usart3_tx.Init.Mode = DMA_NORMAL;
+    hdma_usart3_tx.Init.Priority = DMA_PRIORITY_LOW;
+    hdma_usart3_tx.Init.FIFOMode = DMA_FIFOMODE_DISABLE;
+    if (HAL_DMA_Init(&hdma_usart3_tx) != HAL_OK) {
+      Error_Handler();
+    }
+    __HAL_LINKDMA(uartHandle, hdmatx, hdma_usart3_tx);
+
+    HAL_NVIC_SetPriority(DMA1_Stream1_IRQn, 5, 0);
+    HAL_NVIC_EnableIRQ(DMA1_Stream1_IRQn);
+    HAL_NVIC_SetPriority(DMA1_Stream2_IRQn, 5, 0);
+    HAL_NVIC_EnableIRQ(DMA1_Stream2_IRQn);
     /* USER CODE END USART3_MspInit 1 */
   }
 }

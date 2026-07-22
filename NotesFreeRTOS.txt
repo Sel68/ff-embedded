@@ -1,0 +1,93 @@
+Scheduler:
+  * States: Not started, Running, Suspended
+
+Starting the scheduler:
+
+
+osKernelInitialize:
+  KernetState = osKernelReady
+
+Schedular is not started
+
+We start the scheduler
+
+SVC Setup: NVIC SVCall IRQ 0
+
+KernelState = RUNNING
+
+Now start the scheduler:
+  Idle Task
+  No timer
+
+  Disable Interrupts
+
+  ?
+  ?
+
+  Determine max priority from which ISR-safe
+  FreeRTOS API functions can be called
+
+  Lowest priority interrupts:
+    PendSV
+    SysTick
+
+  Setup Timer Interrupt
+
+Start the first task:
+  FYI, Nested Vector Interrupt Table looks like this:
+  0x08000000     Initial MSP
+  0x08000004     Reset_Handler
+  0x08000008     NMI_Handler
+  0x0800000C     HardFault_Handler
+
+
+  __asm volatile (
+    ldr r0, =0xE000ED08 # Use the NVIC offset register to locate the stack. It's the vector table address (VTOR=...offset reg = SCB->VTOR)
+    ldr r0, [r0] # Read VTOR
+    ldr r0, [r0] # Read the first entry of VTOR. It is msp
+    msr msp, r0 # Put this in the main stack pointer (msp) (tasks won't use it???? they use psp????). So msp points back to the start of the stack
+    mv r0, #0 # Clear the bit that says that FPU is in use
+    msr control, r0 # Clear control register (bit0 = stack selection, bit1 = privilege, bit2 = FPU active)
+    cpsie i # Globally enable interrupts (PRIMASK is 0. WHAT???)
+    cpsie f # Enable configurable faults (clears FAULT MASK)
+    dsb   # Data synchronization barrier (wait until previous memory writes are completed)
+    isb   # Flush the instruction pipeline (without it, CPU will execute stale pre-fetched ins)
+    svc 0 # System call to start first highest-priority ready task
+          # Generates a Supervisor Call Exception
+    nop.  # WE WILL NEVER EVER EVER EVER REACH HERE
+  );
+
+Now what is svc 0:
+  Supervisor Call Exception (Core's hardware does this)
+  1. Puts all the registers in main stack pointer
+      R0, R1, R2, R3, LR, PC, R12, xPSR (called exception stack frame)
+
+  2. Writes special address to LR (return address)
+      something like LR = 0xFFFFFFD (EXC_RETURN)
+      means: .... return from thread to handler mode
+
+  3. Fetch SVC vector from the VTOR or NVIC:
+        0x08000000 Initial MSP
+        0x08000004 Reset_Handler
+        ...
+        0x0800002C SVC_Handler
+      * Loads SVC_Handler:
+          PC = SVC_Handler
+
+  4. Now we are running portSVCHandler()
+  
+  5. FreeRTOS knows that pxCurrentTCB points to highest-priorit task
+      TCB = Task Control Block
+      Top of task stack
+      Handler loads registers
+
+  6. Handler returns:
+      bx lr
+      Exception returns
+      Pops stack registers
+      Switches back to thread mode
+      selects stack PSP
+      resume execution at restored PC
+
+  7. The PC restored from task's stack is the task entry function
+  

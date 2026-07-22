@@ -56,10 +56,10 @@ void Radio::RunRobotScheduler() {
     uint32_t t_start = robot_current_cycle_time - NetworkTime::receive_offset;
     WaitUntilUs(t_start);
 
-    UART_PRINTF(COLOR_BLUE
-                "\r\n\r\n\r\n\r\n######### [RunRobotScheduler]: [t: %d, "
-                "t_host: %d, t_curr: %d] #########\r\n",
-                t_start, ToHostTime(t_start, offset), GetCurrentTimeUs());
+    // UART_PRINTF(COLOR_BLUE
+    //             "\r\n\r\n\r\n\r\n######### [RunRobotScheduler]: [t: %d, "
+    //             "t_host: %d, t_curr: %d] #########\r\n",
+    //             t_start, ToHostTime(t_start, offset), GetCurrentTimeUs());
   }
 
   // 1. Receive beacon
@@ -113,9 +113,9 @@ bool Radio::ReceiveRobotCommand(uint32_t timeout) {
   uint32_t end_time = t_now + timeout + NetworkTime::receive_offset;
   while (t_now < end_time) {
     t_now = GetCurrentTimeUs();
-    uint32_t t_should = NetworkTime::GetRobotCommandStartTime(robot_current_cycle_time, device_id);
-    // UART_PRINTF("[ReceiveRobotCommand]: t = %d (should be t = %d). gap t = %d\r\n", t_now,
-    // t_should, t_now - t_should);
+    // uint32_t t_should = NetworkTime::GetRobotCommandStartTime(robot_current_cycle_time,
+    // device_id); UART_PRINTF("[ReceiveRobotCommand]: t = %d (should be t = %d). gap t = %d\r\n",
+    // t_now, t_should, t_now - t_should);
 
     if (ReceiveRadioMsg(command_msg, end_time)) {
       if (command_msg[8] != (uint8_t)RadioMsgType::COMMAND) {
@@ -143,8 +143,9 @@ bool Radio::SendRobotResponse() {
   uint8_t msg[NetworkConfig::radio_msg_payload_size];
   PrepareRobotRadioMsg(msg, (uint8_t)RadioMsgType::RESPONSE);
   if (SendRadioMsg(msg)) {
-    UART_PRINTF(COLOR_GREEN "[SendRobotResponse]: Sent robot response at t %d" COLOR_RESET "\r\n",
-                GetCurrentTimeUs());
+    // UART_PRINTF(COLOR_GREEN "[SendRobotResponse]: Sent robot response at t %d" COLOR_RESET
+    // "\r\n",
+    //             GetCurrentTimeUs());
     return true;
   }
 
@@ -164,8 +165,8 @@ bool Radio::ReceiveBeacon(uint32_t timeout) {
   uint32_t end_time = current_time + timeout;
 
   while (GetCurrentTimeUs() < end_time) {
-    uint32_t t_should = NetworkTime::GetBeaconStartTime(robot_current_cycle_time);
-    uint32_t t = GetCurrentTimeUs();
+    // uint32_t t_should = NetworkTime::GetBeaconStartTime(robot_current_cycle_time);
+    // uint32_t t = GetCurrentTimeUs();
     // UART_PRINTF("[ReceiveBeacon]: t = %d (should be t = %d). gap t = %d\r\n", t, t_should,
     // t - t_should);
     if (ReceiveRadioMsg(msg, end_time)) {
@@ -178,10 +179,11 @@ bool Radio::ReceiveBeacon(uint32_t timeout) {
                     ((uint32_t)msg[3]);
       uint32_t t2 = GetCurrentTimeUs();
       delta_t = t2 - t1;
-      UART_PRINTF(COLOR_GREEN
-                  "[ReceiveBeacon]: Beacon received! (T1 = %d, T2 = %d) Time taken: %d" COLOR_RESET
-                  "\r\n",
-                  t1, t2, t2 - robot_current_cycle_time);
+      // UART_PRINTF(COLOR_GREEN
+      //             "[ReceiveBeacon]: Beacon received! (T1 = %d, T2 = %d) Time taken: %d"
+      //             COLOR_RESET
+      //             "\r\n",
+      //             t1, t2, t2 - robot_current_cycle_time);
       return true;
     }
   }
@@ -250,8 +252,8 @@ bool Radio::AttemptRegistration() {
 }
 
 bool Radio::ProcessRobotCommand(uint8_t* command_msg) {
-  uint32_t t1 = ((uint32_t)command_msg[0] << 24) | ((uint32_t)command_msg[1] << 16) |
-                ((uint32_t)command_msg[2] << 8) | ((uint32_t)command_msg[3]);
+  // uint32_t t1 = ((uint32_t)command_msg[0] << 24) | ((uint32_t)command_msg[1] << 16) |
+  // ((uint32_t)command_msg[2] << 8) | ((uint32_t)command_msg[3]);
   offset = (static_cast<int32_t>(command_msg[4]) << 24) |
            (static_cast<int32_t>(command_msg[5]) << 16) |
            (static_cast<int32_t>(command_msg[6]) << 8) | (static_cast<int32_t>(command_msg[7]));
@@ -271,6 +273,7 @@ bool Radio::ProcessRobotCommand(uint8_t* command_msg) {
       "kickVal=%0.3f\r\n",
       rob_cmd.id, rob_cmd.vx, rob_cmd.vy, rob_cmd.w, rob_cmd.camX, rob_cmd.camY, rob_cmd.camTheta,
       rob_cmd.chargeVal, rob_cmd.kickVal);
+  robot.ReceiveCommand(rob_cmd);
 
   // Update the global robot state with the new command
   robot.ReceiveCommand(rob_cmd);
@@ -348,7 +351,7 @@ bool Radio::SendRadioMsg(uint8_t* msg) {
   uint8_t tx[NetworkConfig::radio_msg_size];
   frame_build(tx, radio_msg_seq_id++, msg);
 
-  uint32_t t_start = GetCurrentTimeUs();
+  // uint32_t t_start = GetCurrentTimeUs();
   // UART_PRINTF("[SendRadioMsg]: t = %d\r\n", t_start);
 
   bool sent = (sx1280_tx_packet(tx, NetworkConfig::radio_msg_size) == 0);

@@ -8,14 +8,12 @@
 #define STREAM_BUF_SIZE 512  // total byte capacity of stream buffer
 #define TX_CHUNK_SIZE 128    // max bytes per DMA transfer
 
-static UART_HandleTypeDef* _huart;
 static StreamBufferHandle_t txStream;
-static SemaphoreHandle_t txDoneSem;  // singals DMA done
+SemaphoreHandle_t log_tx_done_sem;  // singals DMA done
 
 void UART_TX_Init(UART_HandleTypeDef* huart) {
-  _huart = huart;
   txStream = xStreamBufferCreate(STREAM_BUF_SIZE, 1);
-  txDoneSem = xSemaphoreCreateBinary();
+  log_tx_done_sem = xSemaphoreCreateBinary();
 }
 
 void TaskManager::LoggingTask(void* argument) {
@@ -27,17 +25,17 @@ void TaskManager::LoggingTask(void* argument) {
     // because scheduler only wakes this up when bytes are available
     if (!txStream) {
       txBuf[0] = 'N';
-      HAL_UART_Transmit_DMA(_huart, txBuf, 5);
+      HAL_UART_Transmit_DMA(&huart6, txBuf, 5);
     }
     size_t len = xStreamBufferReceive(txStream, txBuf, TX_CHUNK_SIZE,
                                       portMAX_DELAY  // wait forever
     );
 
     if (len > 0) {
-      HAL_UART_Transmit_DMA(_huart, txBuf, (uint16_t)len);
+      HAL_UART_Transmit_DMA(&huart6, txBuf, (uint16_t)len);
 
       // block until DMA completes the transfer and tell us using semaphore in its callback
-      if (txDoneSem) xSemaphoreTake(txDoneSem, portMAX_DELAY);
+      if (log_tx_done_sem) xSemaphoreTake(log_tx_done_sem, portMAX_DELAY);
     }
   }
 }
@@ -49,18 +47,3 @@ void UART_TX_Send(const uint8_t* data, uint16_t len) {
   if (txStream) xStreamBufferSend(txStream, data, len, portMAX_DELAY);
 }
 
-void UART_TX_DMA_CpltCallback(UART_HandleTypeDef* huart) {
-  if (_huart->Instance != huart->Instance) return;
-
-  BaseType_t xHigherPriorityTaskWoken = pdFALSE;
-  if (txDoneSem) xSemaphoreGiveFromISR(txDoneSem, &xHigherPriorityTaskWoken);
-
-  /*
-  Giving the semaphore might have woken up a higher priority task so switch to
-  that instead after serviving IRQ instead of the one that was interrupted.
-  */
-
-  portYIELD_FROM_ISR(xHigherPriorityTaskWoken);  // yield if needed
-}
-
-void HAL_UART_TxCpltCallback(UART_HandleTypeDef* huart) { UART_TX_DMA_CpltCallback(huart); }

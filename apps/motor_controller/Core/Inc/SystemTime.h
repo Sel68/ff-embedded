@@ -7,6 +7,7 @@ class SystemTime {
  public:
   static TIM_HandleTypeDef htim16;
   static void DelayUsInit();
+  static void DelayUs(uint16_t us);
 
  private:
   SystemTime() {}

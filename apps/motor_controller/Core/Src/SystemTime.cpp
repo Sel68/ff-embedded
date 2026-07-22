@@ -13,3 +13,10 @@ void SystemTime::DelayUsInit() {
   HAL_TIM_Base_Init(&htim16);
   HAL_TIM_Base_Start(&htim16);
 }
+
+void SystemTime::DelayUs(uint16_t us) {
+  uint16_t start = __HAL_TIM_GET_COUNTER(&htim16);
+
+  while ((uint16_t)(__HAL_TIM_GET_COUNTER(&htim16) - start) < us) {
+  }
+}

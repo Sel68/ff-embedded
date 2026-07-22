@@ -7,27 +7,50 @@
 /* External variables --------------------------------------------------------*/
 extern TIM_HandleTypeDef htim6;
 extern TIM_HandleTypeDef htim2;
-extern UART_HandleTypeDef huart6;
-extern DMA_HandleTypeDef hdma_usart6_rx;
-extern DMA_HandleTypeDef hdma_usart6_tx;
-extern DMA_HandleTypeDef hdma_uart4_rx;
-extern DMA_HandleTypeDef hdma_usart1_rx;
+
+// SPI
 extern DMA_HandleTypeDef hdma_spi4_rx;
 extern DMA_HandleTypeDef hdma_spi4_tx;
 extern SPI_HandleTypeDef hspi4;
+
+// UARTs
+extern UART_HandleTypeDef huart6;
+extern DMA_HandleTypeDef hdma_usart6_rx;
+extern DMA_HandleTypeDef hdma_usart6_tx;
+extern DMA_HandleTypeDef hdma_usart4_rx;
+extern DMA_HandleTypeDef hdma_usart4_tx;
+extern DMA_HandleTypeDef hdma_usart5_rx;
+extern DMA_HandleTypeDef hdma_usart5_tx;
+extern DMA_HandleTypeDef hdma_usart7_rx;
+extern DMA_HandleTypeDef hdma_usart7_tx;
+extern DMA_HandleTypeDef hdma_usart3_rx;
+extern DMA_HandleTypeDef hdma_usart3_tx;
+extern DMA_HandleTypeDef hdma_usart1_rx;
+extern DMA_HandleTypeDef hdma_usart1_tx;
 
 /* USER CODE BEGIN EV */
 void EXTI9_5_IRQHandler(void) { HAL_GPIO_EXTI_IRQHandler(RADIO_IRQ_Pin); }
 void EXTI4_IRQHandler(void) { HAL_GPIO_EXTI_IRQHandler(RADIO_BUSY_Pin); }
 void DMA2_Stream1_IRQHandler(void) { HAL_DMA_IRQHandler(&hdma_usart6_rx); }
-void DMA2_Stream7_IRQHandler(void) { HAL_DMA_IRQHandler(&hdma_usart6_tx); }
 void DMA2_Stream2_IRQHandler(void) { HAL_DMA_IRQHandler(&hdma_spi4_rx); }
 void DMA2_Stream3_IRQHandler(void) { HAL_DMA_IRQHandler(&hdma_spi4_tx); }
-void DMA2_Stream4_IRQHandler(void) { HAL_DMA_IRQHandler(&hdma_uart4_rx); }
+void DMA2_Stream4_IRQHandler(void) { HAL_DMA_IRQHandler(&hdma_usart4_rx); }
 void DMA2_Stream5_IRQHandler(void) { HAL_DMA_IRQHandler(&hdma_usart1_rx); }
+void DMA2_Stream6_IRQHandler(void) { HAL_DMA_IRQHandler(&hdma_usart1_tx); }
+void DMA2_Stream7_IRQHandler(void) { HAL_DMA_IRQHandler(&hdma_usart6_tx); }
+void DMA1_Stream1_IRQHandler(void) { HAL_DMA_IRQHandler(&hdma_usart3_rx); }
+void DMA1_Stream2_IRQHandler(void) { HAL_DMA_IRQHandler(&hdma_usart3_tx); }
+void DMA1_Stream3_IRQHandler(void) { HAL_DMA_IRQHandler(&hdma_usart5_rx); }
+void DMA1_Stream4_IRQHandler(void) { HAL_DMA_IRQHandler(&hdma_usart5_tx); }
+void DMA1_Stream5_IRQHandler(void) { HAL_DMA_IRQHandler(&hdma_usart7_rx); }
+void DMA1_Stream6_IRQHandler(void) { HAL_DMA_IRQHandler(&hdma_usart7_tx); }
+void DMA1_Stream7_IRQHandler(void) { HAL_DMA_IRQHandler(&hdma_usart4_tx); }
 void USART6_IRQHandler(void) { HAL_UART_IRQHandler(&huart6); }
-void UART4_IRQHandler(void) { HAL_UART_IRQHandler(&huart4); }
+void USART3_IRQHandler(void) { HAL_UART_IRQHandler(&huart3); }
 void USART1_IRQHandler(void) { HAL_UART_IRQHandler(&huart1); }
+void UART4_IRQHandler(void) { HAL_UART_IRQHandler(&huart4); }
+void UART5_IRQHandler(void) { HAL_UART_IRQHandler(&huart5); }
+void UART7_IRQHandler(void) { HAL_UART_IRQHandler(&huart7); }
 void SPI4_IRQHandler(void) { HAL_SPI_IRQHandler(&hspi4); }
 void TIM2_IRQHandler(void) { HAL_TIM_IRQHandler(&htim2); }
 /******************************************************************************/
