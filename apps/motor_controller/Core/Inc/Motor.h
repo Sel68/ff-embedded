@@ -255,8 +255,10 @@ class Motor {
     // clamp
     if (current_duty > MotorConstants::max_duty)
       current_duty = MotorConstants::max_duty;
-    else if (current_duty <= 1.f)
-      current_duty = 1;
+    else if (current_duty < 1.f) {
+      current_duty = 1.f;
+      // last_hall_state = 0xff;
+    }
 
     SetDutyPercent(current_duty);
   }
@@ -264,13 +266,13 @@ class Motor {
   inline void SlowControlStep() {
     switch (motor_state) {
       case MotorState::NORMAL:
-        HAL_GPIO_WritePin(LED2_GPIO_Port, LED2_Pin, GPIO_PIN_RESET);  // LED ON
+        //   HAL_GPIO_WritePin(LED2_GPIO_Port, LED2_Pin, GPIO_PIN_RESET);  // LED ON
         SpeedStep();
         ReceiveCommandStep();
         LoggingStep();
         break;
       case MotorState::FAULT:
-        HAL_GPIO_WritePin(LED2_GPIO_Port, LED2_Pin, GPIO_PIN_SET);  // LED OFF
+        // HAL_GPIO_WritePin(LED2_GPIO_Port, LED2_Pin, GPIO_PIN_SET);  // LED OFF
         RecoverFault();
         break;
       default:
@@ -279,6 +281,7 @@ class Motor {
   }
 
   inline void ReceiveCommandStep() {
+    // UART_PRINTF("recv\r\n");
     static uint16_t rxTail = 0;
     static uint16_t i = 0;
     int prev = duty_setpoint;
@@ -295,11 +298,14 @@ class Motor {
         rxTail = (rxTail + sizeof(value)) & 63;
 
         if (value > 0) {
-          duty_setpoint = 0.08;  // MotorConstants::max_duty;
+          // UART_PRINTF("fast\r\n");
+          duty_setpoint = 0.08;
           forward_direction = true;
         } else if (value == 0) {
+          // UART_PRINTF("slow\r\n");
           duty_setpoint = -0.15f;
         } else {
+          // UART_PRINTF("reverse\r\n");
           duty_setpoint = 0.08;
           forward_direction = false;
         }

@@ -122,6 +122,7 @@ void Motor::Init(void) {
 
 void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef* huart, uint16_t Size) {
   if (huart->Instance == USART1) {
+    HAL_GPIO_TogglePin(LED2_GPIO_Port, LED2_Pin);
     motor.current_size = Size;
     motor.received_command = true;
   }

@@ -1,7 +1,6 @@
-#include "UartDMA.h"
-
 #include "FreeRTOS.h"
 #include "TaskManager.h"
+#include "UartDMA.h"
 #include "semphr.h"
 #include "stream_buffer.h"
 
@@ -11,22 +10,16 @@
 static StreamBufferHandle_t txStream;
 SemaphoreHandle_t log_tx_done_sem;  // singals DMA done
 
-void UART_TX_Init(UART_HandleTypeDef* huart) {
-  txStream = xStreamBufferCreate(STREAM_BUF_SIZE, 1);
-  log_tx_done_sem = xSemaphoreCreateBinary();
-}
+void UART_TX_Init(UART_HandleTypeDef* huart) { log_tx_done_sem = xSemaphoreCreateBinary(); }
 
 void TaskManager::LoggingTask(void* argument) {
   __attribute__((section(".dma_buffers"), aligned(128))) static uint8_t txBuf[TX_CHUNK_SIZE];
+  txStream = xStreamBufferCreate(STREAM_BUF_SIZE, 1);
 
   for (;;) {
     // we block here, waiting until the data arrives.
     // xStreamBufferRecive by design doesn't use CPU while waiting
     // because scheduler only wakes this up when bytes are available
-    if (!txStream) {
-      txBuf[0] = 'N';
-      HAL_UART_Transmit_DMA(&huart6, txBuf, 5);
-    }
     size_t len = xStreamBufferReceive(txStream, txBuf, TX_CHUNK_SIZE,
                                       portMAX_DELAY  // wait forever
     );
@@ -46,4 +39,3 @@ void UART_TX_Send(const uint8_t* data, uint16_t len) {
   // so that we don't drop silently
   if (txStream) xStreamBufferSend(txStream, data, len, portMAX_DELAY);
 }
-

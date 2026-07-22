@@ -43,8 +43,10 @@ void TaskManager::MotorTask(void* argument) {
 }
 
 void TaskManager::MotorSendTask(void* argument) {
+  UART_PRINTF("############################# MOTOR SEND TASK ############# \r\n");
   uint8_t i = 0;
   for (;;) {
+    UART_PRINTF("############################# MOTOR SEND TASK ############# \r\n");
     // Wait until you receive new speeds
 
     // Send the speeds
@@ -56,6 +58,7 @@ void TaskManager::MotorSendTask(void* argument) {
         UART_PRINT(COLOR_RED "[TaskManager::MotorSendTask]: Failed to send to motor" COLOR_RESET
                              "\r\n");
       }
+      UART_PRINTF(COLOR_GREEN "sent to motor %d" COLOR_RESET "\r\n", i);
     }
 
     osDelay(pdMS_TO_TICKS(500));
