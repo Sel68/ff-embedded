@@ -14,6 +14,7 @@ TaskHandle_t TaskManager::default_task_handle = nullptr;
 TaskHandle_t TaskManager::robot_task_handle = nullptr;
 TaskHandle_t TaskManager::imu_task_handle = nullptr;
 TaskHandle_t TaskManager::spi_task_handle = nullptr;
+TaskHandle_t TaskManager::motor_send_task_handle = nullptr;
 TaskHandle_t TaskManager::kicker_task_handle = nullptr;
 
 Robot robot;
@@ -30,9 +31,10 @@ void TaskManager::CreateTasks() {
   // CreatePositionTask();
   CreateCommInterruptTask();
   CreateCommTask();
-  CreateRobotTask();
-  CreateKickerTask();
-  // CreateImuTask();
+  // CreateRobotTask();
+  CreateSpiTask();
+  CreateImuTask();
+  CreateMotorSendTask();
 }
 
 void TaskManager::CreateKickerTask() {
@@ -139,9 +141,19 @@ void TaskManager::CreateMotorTask() {
   // NOTE: Task size is taken in words
   BaseType_t motor_task_status =
       xTaskCreate(MotorTask, "MotorTask", TaskSize::motor_task_size_bytes / 4, NULL,
-                  tskIDLE_PRIORITY, &motor_task_handle);
+                  tskIDLE_PRIORITY + 3, &motor_task_handle);
   if (motor_task_status != pdPASS) {
     UART_PRINT("[stm::TaskManager::CreateMotorTask]: Failed to create motor task\r\n");
+  }
+}
+
+void TaskManager::CreateMotorSendTask() {
+  // NOTE: Task size is taken in words
+  BaseType_t motor_send_task_status =
+      xTaskCreate(MotorSendTask, "MotorSendTask", TaskSize::motor_send_task_size_bytes / 4, NULL,
+                  tskIDLE_PRIORITY + 3, &motor_send_task_handle);
+  if (motor_send_task_status != pdPASS) {
+    UART_PRINT("[stm::TaskManager::CreateSendMotorTask]: Failed to create motor send task\r\n");
   }
 }
 

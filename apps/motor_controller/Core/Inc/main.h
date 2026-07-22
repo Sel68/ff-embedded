@@ -1,21 +1,21 @@
 /* USER CODE BEGIN Header */
 /**
-  ******************************************************************************
-  * @file           : main.h
-  * @brief          : Header for main.c file.
-  *                   This file contains the common defines of the application.
-  ******************************************************************************
-  * @attention
-  *
-  * Copyright (c) 2026 STMicroelectronics.
-  * All rights reserved.
-  *
-  * This software is licensed under terms that can be found in the LICENSE file
-  * in the root directory of this software component.
-  * If no LICENSE file comes with this software, it is provided AS-IS.
-  *
-  ******************************************************************************
-  */
+ ******************************************************************************
+ * @file           : main.h
+ * @brief          : Header for main.c file.
+ *                   This file contains the common defines of the application.
+ ******************************************************************************
+ * @attention
+ *
+ * Copyright (c) 2026 STMicroelectronics.
+ * All rights reserved.
+ *
+ * This software is licensed under terms that can be found in the LICENSE file
+ * in the root directory of this software component.
+ * If no LICENSE file comes with this software, it is provided AS-IS.
+ *
+ ******************************************************************************
+ */
 /* USER CODE END Header */
 
 /* Define to prevent recursive inclusion -------------------------------------*/
@@ -57,11 +57,12 @@ void Error_Handler(void);
 /* USER CODE END EFP */
 
 /* Private defines -----------------------------------------------------------*/
-#define Hall_GPIO_Port GPIOA
 #define HallA_Pin GPIO_PIN_0
+#define HallA_GPIO_Port GPIOA
 #define HallB_Pin GPIO_PIN_1
+#define HallB_GPIO_Port GPIOA
 #define HallC_Pin GPIO_PIN_2
-
+#define HallC_GPIO_Port GPIOA
 #define M1_VOL_Pin GPIO_PIN_3
 #define M1_VOL_GPIO_Port GPIOA
 #define M1_CURR_Pin GPIO_PIN_4
@@ -72,7 +73,6 @@ void Error_Handler(void);
 #define STBY_2_GPIO_Port GPIOF
 #define STBY_1_Pin GPIO_PIN_7
 #define STBY_1_GPIO_Port GPIOF
-
 #define LED2_Pin GPIO_PIN_7
 #define LED2_GPIO_Port GPIOB
 

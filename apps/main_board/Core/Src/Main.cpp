@@ -1,15 +1,41 @@
 /*
   Main Board STM32H743ZIT6
 
+  SPI:
+    SPI 4: IMU
+    SPI 1: Radio
 
+  UART:
+    UART 1: Motor 1 (Drive)
+    UART 2: FTDI (Openocd)
+    UART 3: Motor 4 (Drive)
+    UART 4: Motor 3 (Drive)
+    UART 5: Motor 0 (Dribbler)
+    UART 6: Logging
+    UART 7: Motor 2 (Drive)
 
   DMA:
-    DMA2 Stream 1: UART 6 TX
-    DMA2 Stream 7: UART 6 RX
-    DMA2 Stream 2: SPI 4 A
-    DMA2 Stream 3: SPI 4 B
-    DMA2 Stream 4: UART 4 RX (MOTOR 3)
+    DMA2 Stream 1: UART 6 RX (Logging)
+    DMA2 Stream 7: UART 6 TX (Logging)
+
+    DMA2 Stream 2: SPI 4 RX (IMU)
+    DMA2 Stream 3: SPI 4 TX (IMU)
+
+    DMA1 Stream 3: UART 5 RX (MOTOR 0) = Dribbler
+    DMA1 Stream 4: UART 5 TX (MOTOR 0) = Dribbler
+
     DMA2 Stream 5: UART 1 RX (MOTOR 1)
+    DMA2 Stream 6: UART 1 TX (MOTOR 1)
+
+    DMA1 Stream 5: UART 7 RX (MOTOR 2)
+    DMA1 Stream 6: UART 7 TX (MOTOR 2)
+
+    DMA2 Stream 4: UART 4 RX (MOTOR 3)
+    DMA2 Stream 0: UART 4 TX (MOTOR 3)
+
+    DMA1 Stream 1: UART 3 RX (MOTOR 4)
+    DMA1 Stream 2: UART 3 TX (MOTOR 4)
+
 */
 
 #include "main.h"
@@ -35,7 +61,7 @@
 #include "tim.h"
 #include "usart.h"
 
-uint8_t device_id = 2;  // DEVICE_ID;
+uint8_t device_id = 1;  // DEVICE_ID;
 
 bool power_board_flash_status = false;
 
@@ -65,10 +91,10 @@ int main(void) {
   MX_I2C2_Init();
   MX_USART1_UART_Init(115200);
   MX_UART4_Init(115200);
-  MX_UART5_Init();
-  MX_UART7_Init();
+  MX_UART5_Init(115200);
+  MX_UART7_Init(115200);
   MX_UART8_Init();
-  MX_USART3_UART_Init();
+  MX_USART3_UART_Init(115200);
   MX_SPI1_Init();
   MX_SPI4_Init();
   MX_USART6_UART_Init();
@@ -81,6 +107,9 @@ int main(void) {
 
   MX_UART4_Init(2000000);
   MX_USART1_UART_Init(2000000);
+  MX_USART3_UART_Init(2000000);
+  MX_UART5_Init(2000000);
+  MX_UART7_Init(2000000);
 
   //   UART_PRINTF(COLOR_GREEN
   //               "############################## MAIN BOARD STARTED "
@@ -183,10 +212,10 @@ void MPU_Config(void) {
   MPU_InitStruct.IsBufferable = MPU_ACCESS_NOT_BUFFERABLE;
   HAL_MPU_ConfigRegion(&MPU_InitStruct);
 
-  // Region 1 (UART6 DMA FOR LOGGING)
+  // Region 1
   MPU_InitStruct.Number = MPU_REGION_NUMBER1;
   MPU_InitStruct.BaseAddress = 0x30000000;
-  MPU_InitStruct.Size = MPU_REGION_SIZE_128B;
+  MPU_InitStruct.Size = MPU_REGION_SIZE_1KB;
   MPU_InitStruct.SubRegionDisable = 0x0;
   MPU_InitStruct.AccessPermission = MPU_REGION_FULL_ACCESS;
   MPU_InitStruct.DisableExec = MPU_INSTRUCTION_ACCESS_DISABLE;
@@ -197,7 +226,7 @@ void MPU_Config(void) {
 
   // Region 2 (SPI1 DMA)
   MPU_InitStruct.Number = MPU_REGION_NUMBER2;
-  MPU_InitStruct.BaseAddress = 0x30000080;  // AXI SRAM base
+  MPU_InitStruct.BaseAddress = 0x30000400;
   MPU_InitStruct.Size = MPU_REGION_SIZE_512B;
   MPU_InitStruct.SubRegionDisable = 0x0;
   MPU_InitStruct.AccessPermission = MPU_REGION_FULL_ACCESS;
@@ -209,8 +238,8 @@ void MPU_Config(void) {
 
   // Region 3 (SPI4 DMA)
   MPU_InitStruct.Number = MPU_REGION_NUMBER3;
-  MPU_InitStruct.BaseAddress = 0x30000280;
-  MPU_InitStruct.Size = MPU_REGION_SIZE_64B;
+  MPU_InitStruct.BaseAddress = 0x30000600;
+  MPU_InitStruct.Size = MPU_REGION_SIZE_128B;
   MPU_InitStruct.SubRegionDisable = 0x0;
   MPU_InitStruct.AccessPermission = MPU_REGION_FULL_ACCESS;
   MPU_InitStruct.DisableExec = MPU_INSTRUCTION_ACCESS_DISABLE;
@@ -221,7 +250,7 @@ void MPU_Config(void) {
 
   // Region 4 (MOTOR3 UART4 DMA)
   MPU_InitStruct.Number = MPU_REGION_NUMBER4;
-  MPU_InitStruct.BaseAddress = 0x300002C0;
+  MPU_InitStruct.BaseAddress = 0x30000680;
   MPU_InitStruct.Size = MPU_REGION_SIZE_64B;
   MPU_InitStruct.SubRegionDisable = 0x0;
   MPU_InitStruct.AccessPermission = MPU_REGION_FULL_ACCESS;

@@ -7,6 +7,7 @@
 #include "FreeRTOS.h"
 #include "FreeRTOSConfig.h"
 #include "IMU.h"
+#include "MotorConfig.h"
 #include "NetworkConfig.h"
 #include "Radio.h"
 #include "RadioMsg.h"
@@ -41,6 +42,7 @@ struct TaskSize {
   static constexpr int spi_task_size_bytes = 512;
   static constexpr int kicker_task_size_bytes = 2048;
   static constexpr int motor_task_size_bytes = 2048;
+  static constexpr int motor_send_task_size_bytes = 1024;
 };
 
 // We can call it kernel or OS
@@ -63,6 +65,7 @@ class TaskManager {
   static TaskHandle_t spi_task_handle;
   static TaskHandle_t kicker_task_handle;
   static TaskHandle_t motor_task_handle;
+  static TaskHandle_t motor_send_task_handle;
 
  private:
   static void CreateSensorTask();
@@ -76,6 +79,7 @@ class TaskManager {
   static void CreateSpiTask();
   static void CreateKickerTask();
   static void CreateMotorTask();
+  static void CreateMotorSendTask();
 
   static void SensorTask(void* argument);
   static void PositionTask(void* argument);
@@ -88,6 +92,7 @@ class TaskManager {
   static void SpiTask(void* argument);
   static void KickerTask(void* argument);
   static void MotorTask(void* argument);
+  static void MotorSendTask(void* argument);
 };
 
 #endif  // TASK_MANAGER_Hbbbb

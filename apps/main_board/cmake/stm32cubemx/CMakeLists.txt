@@ -34,9 +34,11 @@ set(MX_Include_Dirs
 set(MX_Application_Src
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/Main.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/Robot.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/UartComm.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/RobotTask.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/Radio.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/MotorTask.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/Motor.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/ColorSensor.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/SensorTask.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/ImuTask.cpp

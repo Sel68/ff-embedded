@@ -10,41 +10,28 @@
 #include "adc.h"
 #include "main.h"
 #include "tim.h"
+#include "usart.h"
 
 #define PI 3.141592
 
 Motor motor;
 
-void Motor::RecoverFault() {
-  // 1. Do some error recovery. Think how
-  // Then motor_state = MotorState::NORMAL
+extern DMA_HandleTypeDef hdma_usart1_rx;
 
-  LoggingStep();
-}
-
-void Motor::SpeedStep() {
-  if (current_duty > MotorConstants::max_duty) {
-    current_duty = MotorConstants::max_duty;
-  } else {
-    current_duty += MotorConstants::duty_per_ms;
+void Motor::ResetState() {
+  // 0. Wait for 1 second
+  for (int i = 0; i < 100; ++i) {
+    SystemTime::DelayUs(20000);
   }
-  SetDutyPercent(current_duty);
-}
+  // 1. Do some error recovery. Think how
+  // 1. Clear the TIM1 Break Interrupt Flag (SR_BIF)
+  __HAL_TIM_CLEAR_IT(&htim1, TIM_IT_BREAK);
 
-void Motor::SlowControlStep() {
-  switch (motor_state) {
-    case MotorState::NORMAL:
-      HAL_GPIO_WritePin(LED2_GPIO_Port, LED2_Pin, GPIO_PIN_RESET);
-      SpeedStep();
-      LoggingStep();
-      break;
-    case MotorState::FAULT:
-      HAL_GPIO_WritePin(LED2_GPIO_Port, LED2_Pin, GPIO_PIN_SET);
-      RecoverFault();
-      break;
-    default:
-      break;
-  };
+  // 2. Re-enable the main output register (MOE)
+  TIM1->BDTR |= TIM_BDTR_MOE;
+  current_duty = 2.f;
+  motor_state = MotorState::NORMAL;
+  Init();
 }
 
 void Motor::ForceOutputsOff(void) {
@@ -62,26 +49,32 @@ void Motor::EnterFault(void) {
   motor_state = MotorState::FAULT;
 }
 
-void Motor::SetDutyPercent(float percent) {
-  if (percent < 0.0f) percent = 0.0f;
-  if (percent > MotorConstants::max_duty) percent = MotorConstants::max_duty;  // For safety
-
-  uint32_t arr = __HAL_TIM_GET_AUTORELOAD(&htim1);
-  current_duty_frac = (uint16_t)((percent * inv_100) * (float)arr);
-}
+uint8_t Motor::rx_dma_buffer[MotorComm::msg_size];
 
 void Motor::Init(void) {
-  // Wait until main board reinitializes its uart. If you send too fast, it will cause
-  // overrun/noise error on main board
-  HAL_Delay(2000);
-
   fault_type = MotorFault::NONE;
   motor_state = MotorState::NORMAL;
 
-  // Set the OC Threshold values by setting the value of STBY1 and STBY2.
+  // Set the OC Threshold values by setting the value of STBY1 and STBY2. Threshod is 500mV now
   HAL_GPIO_WritePin(STBY_1_GPIO_Port, STBY_1_Pin, GPIO_PIN_SET);
   HAL_GPIO_WritePin(STBY_2_GPIO_Port, STBY_2_Pin, GPIO_PIN_SET);
-  HAL_GPIO_WritePin(OC_SEL_GPIO_Port, OC_SEL_Pin, GPIO_PIN_SET);
+  HAL_GPIO_WritePin(OC_SEL_GPIO_Port, OC_SEL_Pin, GPIO_PIN_RESET);  // TODO: SET WORKS
+
+  // Receive from UART
+  // Empty the uart fifo
+  while (__HAL_UART_GET_FLAG(&huart1, UART_FLAG_RXNE)) {
+    volatile uint32_t dummy = huart1.Instance->RDR;
+    (void)dummy;
+  }
+  __HAL_UART_CLEAR_FLAG(&huart1,
+                        UART_CLEAR_OREF | UART_CLEAR_NEF | UART_CLEAR_FEF | UART_CLEAR_PEF);
+  __HAL_UART_SEND_REQ(&huart1, UART_RXDATA_FLUSH_REQUEST);
+
+  HAL_NVIC_EnableIRQ(USART1_IRQn);
+
+  HAL_StatusTypeDef status =
+      HAL_UARTEx_ReceiveToIdle_DMA(&huart1, rx_dma_buffer, MotorComm::msg_size);
+  __HAL_DMA_DISABLE_IT(huart1.hdmarx, DMA_IT_HT);
 
   // DIRECTLY GIVING IT HIGH DUTY CAUSES OVERCURRENT, RAISING THE INTERRUPT
   SetDutyPercent(current_duty); /* fixed open-loop test speed - adjust as needed */
@@ -119,11 +112,22 @@ void Motor::Init(void) {
   TIM1->BDTR |= TIM_BDTR_MOE;
   __HAL_TIM_ENABLE_IT(&htim1, TIM_IT_BREAK);  // add this line
 
-  uint8_t initial_hall = (uint8_t)(Hall_GPIO_Port->IDR & 0x07);
-
-  last_hall_state = initial_hall;
+  uint8_t initial_hall = (uint8_t)(HallA_GPIO_Port->IDR & 0x07);
 
   UpdateCommutation(initial_hall);  // align outputs to current rotor position before spinning
+  last_hall_state = initial_hall;
 
   t_start = TIM16->CNT;
+}
+
+void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef* huart, uint16_t Size) {
+  if (huart->Instance == USART1) {
+    motor.current_size = Size;
+    motor.received_command = true;
+  }
+}
+
+void HAL_UART_ErrorCallback(UART_HandleTypeDef* huart) {
+  if (huart->Instance == USART1) {
+  }
 }

@@ -17,7 +17,7 @@
 **  Target      : STMicroelectronics STM32
 **
 **  Distribution: The file is distributed “as is,” without any warranty
-**                of any kind.
+**                of any kind.  
 **
 *****************************************************************************
 ** @attention
@@ -59,15 +59,20 @@ MEMORY
 DTCMRAM (xrw)      : ORIGIN = 0x20000000, LENGTH = 128K
 RAM (xrw)      : ORIGIN = 0x24000000, LENGTH = 512K
 
-RAM_D2_UART_DMA  (xrw) : ORIGIN = 0x30000000, LENGTH = 128
-/* RADIO */
-RAM_D2_SPI1_DMA  (xrw) : ORIGIN = 0x30000080, LENGTH = 512 
-/* IMU */
-RAM_D2_SPI4_DMA  (xrw) : ORIGIN = 0x30000280, LENGTH = 64
-/* MOTOR */
-RAM_D2_MOTOR_DMA  (xrw) : ORIGIN = 0x300002C0, LENGTH = 64
+/* MOTORS - UART 5,1,3,4,7*/
+RAM_D2_MOTOR_DMA  (xrw) : ORIGIN = 0x30000000, LENGTH = 1024
+
+/* SPI1 - RADIO */
+RAM_D2_SPI1_DMA  (xrw) : ORIGIN = 0x30000400, LENGTH = 512
+
+/* UART6 - LOGGING */
+RAM_D2_UART_DMA  (xrw) : ORIGIN = 0x30000600, LENGTH = 128
+
+/* SPI4 - IMU */
+RAM_D2_SPI4_DMA  (xrw) : ORIGIN = 0x30000680, LENGTH = 64
+
 /* Remaining D2 RAM */
-RAM_D2      (xrw) : ORIGIN = 0x30000310, LENGTH = 288K - 128 - 512 - 64 - 64
+RAM_D2      (xrw) : ORIGIN = 0x300006C0, LENGTH = 288K - 1024 - 512 - 128 - 64
 
 RAM_D3 (xrw)      : ORIGIN = 0x38000000, LENGTH = 64K
 ITCMRAM (xrw)      : ORIGIN = 0x00000000, LENGTH = 64K

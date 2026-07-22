@@ -26,9 +26,9 @@ class Robot {
 
   Radio radio;
   Sensors sensors;
+  Motor motor;
 
  private:
-  Motor motor;
   KickerBoard kicker;
 
   RobotState current_state;

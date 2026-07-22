@@ -12,6 +12,7 @@ echo "===== Building Motor Controller ====="
 # 1. Build motor
 mkdir -p "$MOTORS_BUILD_DIR"
 cd "$MOTORS_BUILD_DIR"
+rm -rf *
 cmake .. -DTARGET_BOARD=motor_controller
 make -j12
 
@@ -24,5 +25,10 @@ cmake .. \
     -DDEVICE_ID='1' \
     -DFLASH_POWER_BOARD='1'
 make -j12
+
+# 3. Flash main board
+openocd -f ../apps/main_board/ft2232-swd.cfg \
+        -f target/stm32h7x.cfg \
+        -c 'program apps/main_board/main_board.elf verify reset exit'
 
 echo "===== Done ====="

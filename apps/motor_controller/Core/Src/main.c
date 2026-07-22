@@ -101,7 +101,6 @@ int main(void)
   MX_WWDG_Init();
   MX_USART1_UART_Init();
   MX_TIM14_Init();
-  MX_TIM17_Init();
   /* USER CODE BEGIN 2 */
 
   /* USER CODE END 2 */
