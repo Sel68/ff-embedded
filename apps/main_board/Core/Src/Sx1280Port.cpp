@@ -29,7 +29,7 @@ static bool sx1280_read_busy(void) {
 static SemaphoreHandle_t radio_spi_done_sem = nullptr;
 
 // Called from HAL_SPI_TxRxCpltCallback (SpiTask.cpp) inside the ISR.
-void sx1280_spi_dma_done_callback(void) {
+extern "C" void sx1280_spi_dma_done_callback(void) {
   if (radio_spi_done_sem == nullptr) return;
   BaseType_t woken = pdFALSE;
   xSemaphoreGiveFromISR(radio_spi_done_sem, &woken);
@@ -49,12 +49,12 @@ static void sx1280_transmit_receive(const uint8_t* tx, uint8_t* rx, uint16_t len
   }
 
   // FOR TESTING
-  // uint32_t t_before = HAL_GetTick();
-  // BaseType_t got = xSemaphoreTake(radio_spi_done_sem, pdMS_TO_TICKS(100));
-  // UART_PRINTF("[Sx1280]: DMA done=%d in %lu ms\r\n", got, HAL_GetTick() - t_before);
+  uint32_t t_before = HAL_GetTick();
+  BaseType_t got = xSemaphoreTake(radio_spi_done_sem, pdMS_TO_TICKS(100));
+  UART_PRINTF("[Sx1280]: DMA done=%d in %lu ms\r\n", got, HAL_GetTick() - t_before);
 
   // Block this FreeRTOS task until the DMA ISR signals completion.
-  xSemaphoreTake(radio_spi_done_sem, portMAX_DELAY);
+  // xSemaphoreTake(radio_spi_done_sem, portMAX_DELAY);
 }
 
 static uint32_t hal_get_tick() { return HAL_GetTick(); }
