@@ -1,10 +1,10 @@
 #include "Motor.h"
 
 #include <math.h>
+#include <cstring>
 #include <stdbool.h>
 #include <stdio.h>
 
-#include "DmaUart.h"
 #include "PidController.h"
 #include "Uart.h"
 #include "adc.h"
@@ -318,7 +318,7 @@ void Motor::RecoverFault() {
 
 void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef* huart, uint16_t Size) {
   if (huart->Instance == USART1) {
-    HAL_GPIO_TogglePin(LED2_GPIO_Port, LED2_Pin);
+    HAL_GPIO_TogglePin(LED_GPIO_Port, LED_Pin);
     motor.current_size = Size;
     motor.received_command = true;
   }

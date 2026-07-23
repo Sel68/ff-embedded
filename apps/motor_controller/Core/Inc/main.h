@@ -78,8 +78,8 @@ void Error_Handler(void);
 #define STBY_1_Pin GPIO_PIN_7
 #define STBY_1_GPIO_Port GPIOF
 
-#define LED2_Pin GPIO_PIN_7
-#define LED2_GPIO_Port GPIOB
+#define LED_Pin GPIO_PIN_7
+#define LED_GPIO_Port GPIOB
 
 #define TIM1_CH1_Pin GPIO_PIN_8
 #define TIM1_CH2_Pin GPIO_PIN_9

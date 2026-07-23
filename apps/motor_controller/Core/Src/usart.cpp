@@ -1,7 +1,8 @@
 #include "usart.h"
 
-#include "DmaUart.h"
 #include "Motor.h"
+
+volatile uint8_t txBusy = 0;
 
 void UARTInit(void) {
   // 0. Clocks
@@ -31,10 +32,10 @@ void UARTInit(void) {
   DMA1->IFCR = DMA_IFCR_CGIF2;
 
   // 6. DMA1_CH3: USART1_RX, periph->mem, 8-bit, circular, low prio
-  DMA1_Channel3->CCR = DMA_CCR_MINC | DMA_CCR_CIRC | DMA_CCR_TCIE | DMA_CCR_TEIE;
+  DMA1_Channel3->CCR = DMA_CCR_MINC | DMA_CCR_CIRC;
   DMA1_Channel3->CPAR = (uint32_t)&USART1->RDR;
   DMA1_Channel3->CMAR = (uint32_t)Motor::rx_dma_buffer;
-  DMA1_Channel3->CNDTR = MotorComm::msg_size;
+  DMA1_Channel3->CNDTR = MotorComm::msg_size; // TODO: wrap correct? 64 or 16*4?
   DMA1->IFCR = DMA_IFCR_CGIF3;
   DMA1_Channel3->CCR |= DMA_CCR_EN;
 
@@ -45,9 +46,31 @@ void UARTInit(void) {
   NVIC_EnableIRQ(DMA1_Channel2_3_IRQn);
 
   // 8. Enable DMA requests
+  USART1->ICR = USART_ICR_IDLECF;                  // clear stale IDLE first
   USART1->CR3 |= USART_CR3_DMAT | USART_CR3_DMAR;  // TX, RX
-  USART1->CR1 |= USART_CR1_TE | USART_CR1_RE | USART_CR1_UE;
+  USART1->CR1 |= USART_CR1_TE | USART_CR1_RE | USART_CR1_UE | USART_CR1_IDLEIE;
 
   // 9. Use the UART library
-  RegisterUartTransmitFunction(DMA_UART_Send);
+  RegisterUartTransmitFunction(UARTSend);
+}
+
+void UARTSend(const uint8_t* data, uint16_t len) {
+  if (len == 0 || len > MotorComm::msg_size) return;
+
+  uint32_t primask = __get_PRIMASK();
+  __disable_irq();
+
+  if (txBusy) {
+    __set_PRIMASK(primask);
+    return;
+  }
+
+  txBusy = 1;
+  // HAL_UART_Transmit_DMA(&huart1, job->data, job->len);
+  DMA1_Channel2->CCR &= ~DMA_CCR_EN;
+  DMA1->IFCR = DMA_IFCR_CGIF2;
+  DMA1_Channel2->CMAR = (uint32_t)data;
+  DMA1_Channel2->CNDTR = len;
+  DMA1_Channel2->CCR |= DMA_CCR_TCIE | DMA_CCR_TEIE | DMA_CCR_EN;
+  __set_PRIMASK(primask);
 }

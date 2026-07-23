@@ -1,15 +1,12 @@
 #include "stm32f0xx_it.h"
 
 #include "Motor.h"
+#include "MotorConfig.h"
 #include "adc.h"
 #include "dma.h"
-#include "MotorConfig.h"
 #include "gpio.h"
 #include "main.h"
-#include "DmaUart.h"
 
-extern volatile uint8_t qHead;
-extern volatile uint8_t qTail;
 extern volatile uint8_t txBusy;
 
 extern ADC_HandleTypeDef hadc1;
@@ -40,14 +37,44 @@ void DMA1_Channel2_3_IRQHandler(void) {
   if (isr & (DMA_ISR_TCIF2 | DMA_ISR_TEIF2)) {
     DMA1->IFCR = DMA_IFCR_CGIF2;        // clear global interrupt flag
     DMA1_Channel2->CCR &= ~DMA_CCR_EN;  // disable
-
-    // USART1 TX
-    if (!(isr & DMA_ISR_TEIF2) && qHead != qTail) {
-      TxStartNext();
-    } else
-      txBusy = 0;
+    txBusy = 0;
   }
 }
+
+static volatile uint16_t rx_read_pos = 0;
+
+static inline uint16_t RxWritePos() {
+  return MotorComm::msg_size - (uint16_t)DMA1_Channel3->CNDTR;
+}
+
+void USART1_IRQHandler(void) {
+  uint32_t isr = USART1->ISR;
+
+  if (isr & USART_ISR_IDLE) {  // set when rx line stays high for one full frame (5us at 2mbps)
+    USART1->ICR = USART_ICR_IDLECF;  // clear
+
+    uint16_t write_pos = RxWritePos();
+
+    if (write_pos != rx_read_pos) {
+      motor.current_size = (write_pos >= rx_read_pos)
+                               ? (write_pos - rx_read_pos)
+                               : (MotorComm::msg_size - rx_read_pos + write_pos);
+      motor.received_command = true;
+      rx_read_pos = write_pos;
+    }
+  }
+
+  // clear error flags if any
+  if (isr & (USART_ISR_ORE | USART_ISR_FE | USART_ISR_NE | USART_ISR_PE)) {
+    USART1->ICR = USART_ICR_ORECF | USART_ICR_FECF | USART_ICR_NCF | USART_ICR_PECF;
+  }
+}
+
+void TIM1_CC_IRQHandler(void) { HAL_TIM_IRQHandler(&htim1); }
+
+void TIM3_IRQHandler(void) { HAL_TIM_IRQHandler(&htim3); }
+
+void TIM14_IRQHandler(void) { HAL_TIM_IRQHandler(&htim14); }
 
 void (*pNextAdcFunc)();
 
@@ -127,40 +154,5 @@ void TIM1_BRK_UP_TRG_COM_IRQHandler(void) {
   if (sr & TIM_SR_UIF) {
     TIM1->SR = ~TIM_SR_UIF;
     // TODO: Control
-  }
-}
-
-void TIM1_CC_IRQHandler(void) { HAL_TIM_IRQHandler(&htim1); }
-
-void TIM3_IRQHandler(void) { HAL_TIM_IRQHandler(&htim3); }
-
-void TIM14_IRQHandler(void) { HAL_TIM_IRQHandler(&htim14); }
-
-static volatile uint16_t rx_read_pos = 0;
-
-static inline uint16_t RxWritePos() {
-  return MotorComm::msg_size - (uint16_t)DMA1_Channel3->CNDTR;
-}
-
-void USART1_IRQHandler(void) {
-  uint32_t isr = USART1->ISR;
-
-  if (isr & USART_ISR_IDLE) {
-    USART1->ICR = USART_ICR_IDLECF;  // clear
-
-    uint16_t write_pos = RxWritePos();
-
-    if (write_pos != rx_read_pos) {
-      motor.current_size = (write_pos >= rx_read_pos)
-                               ? (write_pos - rx_read_pos)
-                               : (MotorComm::msg_size - rx_read_pos + write_pos);
-      motor.received_command = true;
-      rx_read_pos = write_pos;
-    }
-  }
-
-  // clear error flags if any
-  if (isr & (USART_ISR_ORE | USART_ISR_FE | USART_ISR_NE | USART_ISR_PE)) {
-    USART1->ISR = USART_ICR_ORECF | USART_ICR_FECF | USART_ICR_NCF | USART_ICR_PECF;
   }
 }

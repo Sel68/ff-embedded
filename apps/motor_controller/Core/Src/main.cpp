@@ -25,22 +25,22 @@
 #include <stdio.h>
 #include <string.h>
 
-#include "DmaUart.h"
 #include "Motor.h"
 #include "Uart.h"
 #include "adc.h"
 #include "dma.h"
 #include "gpio.h"
 #include "iwdg.h"
+#include "stm32f031x6.h"
 #include "tim.h"
 #include "usart.h"
 #include "wwdg.h"
 
-void SystemClock_Config(void);
+void ClockInit(void);
 
 int main(void) {
-  HAL_Init();
-  SystemClock_Config();
+  ClockInit();
+  HAL_Init(); // TODO: Swap?
 
   LedInit();
   UARTInit();
@@ -65,74 +65,94 @@ int main(void) {
 
   while (1) {
     // motor.ControlStep();
-    UART_PRINTF("Hello from motor\r\n");
+    // UART_PRINTF("Hello from motor\r\n");
+    LED_GPIO_Port->ODR ^= LED_Pin;
+    HAL_Delay(1000);
   }
 }
 
-void SystemClock_Config(void) {
-  RCC_OscInitTypeDef RCC_OscInitStruct{};
-  RCC_ClkInitTypeDef RCC_ClkInitStruct{};
-  RCC_PeriphCLKInitTypeDef PeriphClkInit{};
+void ClockInit(void) {
+  // 1. Flash latency (must be set before raising SYSCLK past 24 MHz)
+  // LATENCY_1 = 1 wait state, required for 24 to 48 MHz
+  FLASH->ACR = (FLASH->ACR & ~FLASH_ACR_LATENCY) | FLASH_ACR_LATENCY;
+  while ((FLASH->ACR & FLASH_ACR_LATENCY) != FLASH_ACR_LATENCY);
 
-  /** Initializes the RCC Oscillators according to the specified parameters
-   * in the RCC_OscInitTypeDef structure.
-   */
-  RCC_OscInitStruct.OscillatorType = RCC_OSCILLATORTYPE_LSI | RCC_OSCILLATORTYPE_HSE;
-  RCC_OscInitStruct.HSEState = RCC_HSE_BYPASS;
-  RCC_OscInitStruct.LSIState = RCC_LSI_ON;
-  RCC_OscInitStruct.PLL.PLLState = RCC_PLL_ON;
-  RCC_OscInitStruct.PLL.PLLSource = RCC_PLLSOURCE_HSE;
-  RCC_OscInitStruct.PLL.PLLMUL = RCC_PLL_MUL12;
-  RCC_OscInitStruct.PLL.PREDIV = RCC_PREDIV_DIV1;
-  if (HAL_RCC_OscConfig(&RCC_OscInitStruct) != HAL_OK) {
-    Error_Handler();
-  }
+  // 2. HSE in bypass mode (external clock)
+  // HYEBYP can only be written while HSEON is clear
+  RCC->CR &= ~RCC_CR_HSEON;
+  while (RCC->CR & RCC_CR_HSERDY);
+  RCC->CR |= RCC_CR_HSEBYP;
+  RCC->CR |= RCC_CR_HSEON;
+  while (!(RCC->CR & RCC_CR_HSERDY));
 
-  /** Initializes the CPU, AHB and APB buses clocks
-   */
-  RCC_ClkInitStruct.ClockType = RCC_CLOCKTYPE_HCLK | RCC_CLOCKTYPE_SYSCLK | RCC_CLOCKTYPE_PCLK1;
-  RCC_ClkInitStruct.SYSCLKSource = RCC_SYSCLKSOURCE_PLLCLK;
-  RCC_ClkInitStruct.AHBCLKDivider = RCC_SYSCLK_DIV1;
-  RCC_ClkInitStruct.APB1CLKDivider = RCC_HCLK_DIV1;
+  // 3. LSI ON (for watchdog / RTC source)
+  RCC->CSR |= RCC_CSR_LSION;
+  while (!(RCC->CSR & RCC_CSR_LSIRDY));
 
-  if (HAL_RCC_ClockConfig(&RCC_ClkInitStruct, FLASH_LATENCY_1) != HAL_OK) {
-    Error_Handler();
-  }
-  PeriphClkInit.PeriphClockSelection = RCC_PERIPHCLK_USART1;
-  PeriphClkInit.Usart1ClockSelection = RCC_USART1CLKSOURCE_PCLK1;
-  if (HAL_RCCEx_PeriphCLKConfig(&PeriphClkInit) != HAL_OK) {
-    Error_Handler();
-  }
+  // 4. PLL: source = HSE, PREDIV = /1, MUL = x12
+  // 4 MHz / 1 * 12 = 48 MHz
+  // PLL must be off to change its config
+  RCC->CR &= ~RCC_CR_PLLON;
+  while (RCC->CR & RCC_CR_PLLRDY);
+  RCC->CFGR2 = (RCC->CFGR2 & ~RCC_CFGR2_PREDIV) | RCC_CFGR2_PREDIV_DIV1;
+  RCC->CFGR = (RCC->CFGR & ~(RCC_CFGR_PLLSRC | RCC_CFGR_PLLXTPRE | RCC_CFGR_PLLMUL)) |
+              RCC_CFGR_PLLSRC_HSE_PREDIV | RCC_CFGR_PLLMUL12;
+  RCC->CR |= RCC_CR_PLLON;
+  while (!(RCC->CR & RCC_CR_PLLRDY));
+
+  // 5. Bus prescalars: AHB /1, APB1 /1 -> HCLK = PCLK = 48MHz
+  // Set BEFORE the switch so no bus is momentarily overlocked
+  RCC->CFGR =
+      (RCC->CFGR & ~(RCC_CFGR_HPRE | RCC_CFGR_PPRE)) | RCC_CFGR_HPRE_DIV1 | RCC_CFGR_PPRE_DIV1;
+
+  // 6. Switch SYSCLK to PLL
+  RCC->CFGR = (RCC->CFGR & ~RCC_CFGR_SW) | RCC_CFGR_SW_PLL;
+  while ((RCC->CFGR & RCC_CFGR_SWS) != RCC_CFGR_SWS_PLL);
+
+  // 7. USART1 clock source = PCLK (48 MHz)
+  RCC->CFGR3 = (RCC->CFGR3 & ~RCC_CFGR3_USART1SW) | RCC_CFGR3_USART1SW_PCLK;
+
+  // 8. Keep CMSIS's cached value in sync -- HAL_Delay, HAL_RCC_GetHCLKFreq,
+  //    and SysTick config all read this.
+  SystemCoreClock = 48000000UL;
+
+  // RCC_OscInitTypeDef RCC_OscInitStruct{};
+  // RCC_ClkInitTypeDef RCC_ClkInitStruct{};
+  // RCC_PeriphCLKInitTypeDef PeriphClkInit{};
+
+  // /** Initializes the RCC Oscillators according to the specified parameters
+  //  * in the RCC_OscInitTypeDef structure.
+  //  */
+  // RCC_OscInitStruct.OscillatorType = RCC_OSCILLATORTYPE_LSI | RCC_OSCILLATORTYPE_HSE;
+  // RCC_OscInitStruct.HSEState = RCC_HSE_BYPASS;
+  // RCC_OscInitStruct.LSIState = RCC_LSI_ON;
+  // RCC_OscInitStruct.PLL.PLLState = RCC_PLL_ON;
+  // RCC_OscInitStruct.PLL.PLLSource = RCC_PLLSOURCE_HSE;
+  // RCC_OscInitStruct.PLL.PLLMUL = RCC_PLL_MUL12;
+  // RCC_OscInitStruct.PLL.PREDIV = RCC_PREDIV_DIV1;
+  // if (HAL_RCC_OscConfig(&RCC_OscInitStruct) != HAL_OK) {
+  //   Error_Handler();
+  // }
+
+  // /** Initializes the CPU, AHB and APB buses clocks
+  //  */
+  // RCC_ClkInitStruct.ClockType = RCC_CLOCKTYPE_HCLK | RCC_CLOCKTYPE_SYSCLK | RCC_CLOCKTYPE_PCLK1;
+  // RCC_ClkInitStruct.SYSCLKSource = RCC_SYSCLKSOURCE_PLLCLK;
+  // RCC_ClkInitStruct.AHBCLKDivider = RCC_SYSCLK_DIV1;
+  // RCC_ClkInitStruct.APB1CLKDivider = RCC_HCLK_DIV1;
+
+  // if (HAL_RCC_ClockConfig(&RCC_ClkInitStruct, FLASH_LATENCY_1) != HAL_OK) {
+  //   Error_Handler();
+  // }
+  // PeriphClkInit.PeriphClockSelection = RCC_PERIPHCLK_USART1;
+  // PeriphClkInit.Usart1ClockSelection = RCC_USART1CLKSOURCE_PCLK1;
+  // if (HAL_RCCEx_PeriphCLKConfig(&PeriphClkInit) != HAL_OK) {
+  //   Error_Handler();
+  // }
 }
 
-/* USER CODE BEGIN 4 */
-
-/* USER CODE END 4 */
-
-/**
- * @brief  This function is executed in case of error occurrence.
- * @retval None
- */
 void Error_Handler(void) {
-  /* USER CODE BEGIN Error_Handler_Debug */
-  /* User can add his own implementation to report the HAL error return state */
   __disable_irq();
   while (1) {
   }
-  /* USER CODE END Error_Handler_Debug */
 }
-#ifdef USE_FULL_ASSERT
-/**
- * @brief  Reports the name of the source file and the source line number
- *         where the assert_param error has occurred.
- * @param  file: pointer to the source file name
- * @param  line: assert_param error line source number
- * @retval None
- */
-void assert_failed(uint8_t* file, uint32_t line) {
-  /* USER CODE BEGIN 6 */
-  /* User can add his own implementation to report the file name and line number,
-     ex: printf("Wrong parameters value: file %s on line %d\r\n", file, line) */
-  /* USER CODE END 6 */
-}
-#endif /* USE_FULL_ASSERT */
