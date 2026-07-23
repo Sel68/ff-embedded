@@ -14,3 +14,4 @@ typedef struct {
 } TxJob;
 
 void DMA_UART_Send(const uint8_t* data, uint16_t len);
+void TxStartNext();

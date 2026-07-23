@@ -38,7 +38,7 @@ void Motor::SetBodyVelocity(float vx, float vy, float w) {
   static OmniKinematics kin(wheel_configs, 100.0);
 
   std::array<double, SystemConstants::num_drive_motors> wheel_vels =
-      kin.ChassisToWheels(target, true);
+      kin.ChassisToWheels(target);
 
   // send wheel speedss
   for (int i = 0; i < SystemConstants::num_drive_motors; ++i) {

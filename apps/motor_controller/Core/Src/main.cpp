@@ -1,24 +1,33 @@
-/* USER CODE BEGIN Header */
-/**
- ******************************************************************************
- * @file           : main.c
- * @brief          : Main program body
- ******************************************************************************
- * @attention
- *
- * Copyright (c) 2026 STMicroelectronics.
- * All rights reserved.
- *
- * This software is licensed under terms that can be found in the LICENSE file
- * in the root directory of this software component.
- * If no LICENSE file comes with this software, it is provided AS-IS.
- *
- ******************************************************************************
- */
-/* USER CODE END Header */
-/* Includes ------------------------------------------------------------------*/
+/*
+  ADC:
+    ADC1 Channel 4:  Motor current
+    ADC1 Channel 3:  Bus voltage
+    ADC1 Channel 16: Temperature
+
+  DMA:
+    DMA1 Channel 1: ADC             (High Priority)
+    DMA1 Channel 2: USART 1 TX      (Medium Priority)
+    DMA1 Channel 3: USART 1 RX      (Low Priority)
+    DMA1 Channel 4: TIM1_CH4        (Very High Priority)    (ADC Trigger & Encoder Capturer)
+
+  Timers:
+  TIM6  = SysTick
+  TIM1  = PWM           Motor Control and ADC
+  TIM2  = Hall
+  TIM3  = Encoder
+  TIM14 = Speed Loop
+  TIM16 = Free 1 MHz counter
+  TIM17 = Nothing
+*/
+
 #include "main.h"
 
+#include <stdio.h>
+#include <string.h>
+
+#include "DmaUart.h"
+#include "Motor.h"
+#include "Uart.h"
 #include "adc.h"
 #include "dma.h"
 #include "gpio.h"
@@ -27,141 +36,43 @@
 #include "usart.h"
 #include "wwdg.h"
 
-/* Private includes ----------------------------------------------------------*/
-/* USER CODE BEGIN Includes */
-#include <stdio.h>
-#include <string.h>
-
-#include "DmaUart.h"
-#include "Motor.h"
-#include "Uart.h"
-
-/*
-  TIM6  = SysTick
-  TIM1  = PWM
-                  Advanced
-  TIM2  = Hall
-                  General purpose
-                  32-bit
-  TIM3  = Encoder
-                  General purpose
-                  16-bit
-  TIM14 = Speed Loop
-                  One-channel
-  TIM16 = Free 1 MHz counter
-                  One-channel with complementary output
-  TIM17 = Nothing
-                  One-channel with complementary output
-  ADC   = Current sampling
-
-
-  TIM1 = Advanced
-  TIM
-*/
-
-/* USER CODE END Includes */
-
-/* Private typedef -----------------------------------------------------------*/
-/* USER CODE BEGIN PTD */
-
-/* USER CODE END PTD */
-
-/* Private define ------------------------------------------------------------*/
-/* USER CODE BEGIN PD */
-
-/* USER CODE END PD */
-
-/* Private macro -------------------------------------------------------------*/
-/* USER CODE BEGIN PM */
-/* USER CODE END PM */
-
-/* Private variables ---------------------------------------------------------*/
-
-/* USER CODE BEGIN PV */
-
-/* USER CODE END PV */
-
-/* Private function prototypes -----------------------------------------------*/
 void SystemClock_Config(void);
-/* USER CODE BEGIN PFP */
 
-/* USER CODE END PFP */
-
-/* Private user code ---------------------------------------------------------*/
-/* USER CODE BEGIN 0 */
-
-/* USER CODE END 0 */
-
-/**
- * @brief  The application entry point.
- * @retval int
- */
 int main(void) {
-  /* USER CODE BEGIN 1 */
-
-  /* USER CODE END 1 */
-
-  /* MCU Configuration--------------------------------------------------------*/
-
-  /* Reset of all peripherals, Initializes the Flash interface and the Systick. */
   HAL_Init();
-
-  /* USER CODE BEGIN Init */
-
-  /* USER CODE END Init */
-
-  /* Configure the system clock */
   SystemClock_Config();
 
-  /* USER CODE BEGIN SysInit */
-
-  /* USER CODE END SysInit */
-
-  /* Initialize all configured peripherals */
-  MX_GPIO_Init();
-  MX_DMA_Init();
-  MX_TIM2_Init();
+  LedInit();
+  UARTInit();
+  // MX_TIM2_Init();
+  // MX_TIM1_Init();
   // MX_TIM3_Init();
-  MX_TIM1_Init();
   // MX_ADC_Init();
   // MX_IWDG_Init(); REFRESH?
   // MX_WWDG_Init();
-  MX_USART1_UART_Init();
   // MX_TIM14_Init();
   // MX_TIM17_Init();
-  /* USER CODE BEGIN 2 */
-  SystemTime::DelayUsInit();
-
-  RegisterUartTransmitFunction(DMA_UART_Send);
+  // SystemTime::DelayUsInit();
 
   // Wait until main board reinitializes its uart. If you send too fast, it will cause
   // overrun/noise error on main board
   HAL_Delay(2000);
-  
-  motor.Init();
+
+  // motor.Init();
   // SysTick interrupts every 1ms to increment the time. We never use HAL time, so disable this
   // interrupt
-  HAL_SuspendTick();
-  /* USER CODE END 2 */
+  // HAL_SuspendTick();
 
-  /* Infinite loop */
-  /* USER CODE BEGIN WHILE */
   while (1) {
-    /* USER CODE END WHILE */
-    /* USER CODE BEGIN 3 */
-    motor.ControlStep();
+    // motor.ControlStep();
+    UART_PRINTF("Hello from motor\r\n");
   }
-  /* USER CODE END 3 */
 }
 
-/**
- * @brief System Clock Configuration
- * @retval None
- */
 void SystemClock_Config(void) {
-  RCC_OscInitTypeDef RCC_OscInitStruct = {0};
-  RCC_ClkInitTypeDef RCC_ClkInitStruct = {0};
-  RCC_PeriphCLKInitTypeDef PeriphClkInit = {0};
+  RCC_OscInitTypeDef RCC_OscInitStruct{};
+  RCC_ClkInitTypeDef RCC_ClkInitStruct{};
+  RCC_PeriphCLKInitTypeDef PeriphClkInit{};
 
   /** Initializes the RCC Oscillators according to the specified parameters
    * in the RCC_OscInitTypeDef structure.

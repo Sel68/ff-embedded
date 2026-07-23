@@ -286,7 +286,7 @@ bool Radio::ProcessRobotCommand(uint8_t* command_msg) {
   }
 
   // UART_PRINTF("change in offset: %d\r\n", (offset - GetTimeOffset()));
-  UpdateTimeOffset(offset, !robot_time_synchronized);
+  UpdateTimeOffset(offset);
 
   // UART_PRINTF(COLOR_GREEN "[ReceiveRobotCommand]: T1 = %d. Offset: %d. offset: %d" COLOR_RESET
   // "\r\n",

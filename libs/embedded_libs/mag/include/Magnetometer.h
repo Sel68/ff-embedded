@@ -41,7 +41,7 @@ class MAG {
   uint8_t WhoAmI();
 
   void Init(void);
-  void Calibrate(uint32_t duration_ms);
+  void Calibrate();
   void ReadMag();
   float GetHeading();
 

@@ -120,8 +120,9 @@ void MAG::ReadMag() {
   data.z = ((float)z_ * 100 / LIS3_LSB_PER_GAUSS - mag_offset[2]) * mag_scale[2];
 }
 
-void MAG::Calibrate(uint32_t duration_ms) {
+void MAG::Calibrate() {
 #if MAG_CALIBRATE_MODE
+  uint32_t duration_ms = 30000; // 30 sec
 
   // ── CALIBRATION MODE: runs once, prints values to UART ───────────────
   static float bx[CAL_MAX], by[CAL_MAX], bz[CAL_MAX];
@@ -236,8 +237,9 @@ void MAG::Calibrate(uint32_t duration_ms) {
   mag_scale[2] = MAG_SCALE_Z;
 
   UART_PRINTF("[MAG] Using saved calibration:\r\n");
-  UART_PRINTF("[MAG] offset: %.4f  %.4f  %.4f\r\n", mag_offset[0], mag_offset[1], mag_offset[2]);
-  UART_PRINTF("[MAG] scale : %.4f  %.4f  %.4f\r\n", mag_scale[0], mag_scale[1], mag_scale[2]);
+  // UART_PRINTF("[MAG] offset: %.4f  %.4f  %.4f\r\n", mag_offset[0], mag_offset[1],
+  // mag_offset[2]); UART_PRINTF("[MAG] scale : %.4f  %.4f  %.4f\r\n", mag_scale[0], mag_scale[1],
+  // mag_scale[2]);
 
 #endif
 }
