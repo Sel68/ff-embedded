@@ -441,7 +441,7 @@ void HAL_UART_MspInit(UART_HandleTypeDef* uartHandle) {
 
     /* USARTx_TX Init */
     __HAL_RCC_DMA1_CLK_ENABLE();
-    hdma_usart4_tx.Instance = DMA2_Stream7;
+    hdma_usart4_tx.Instance = DMA1_Stream7;
     hdma_usart4_tx.Init.Request = DMA_REQUEST_UART4_TX;
     hdma_usart4_tx.Init.Direction = DMA_MEMORY_TO_PERIPH;
     hdma_usart4_tx.Init.PeriphInc = DMA_PINC_DISABLE;
@@ -459,8 +459,8 @@ void HAL_UART_MspInit(UART_HandleTypeDef* uartHandle) {
     /* the DMA stream's own IRQ must be enabled too */
     HAL_NVIC_SetPriority(DMA2_Stream4_IRQn, 5, 0);
     HAL_NVIC_EnableIRQ(DMA2_Stream4_IRQn);
-    HAL_NVIC_SetPriority(DMA2_Stream7_IRQn, 5, 0);
-    HAL_NVIC_EnableIRQ(DMA2_Stream7_IRQn);
+    HAL_NVIC_SetPriority(DMA1_Stream7_IRQn, 5, 0);
+    HAL_NVIC_EnableIRQ(DMA1_Stream7_IRQn);
     /* USER CODE END UART4_MspInit 1 */
   } else if (uartHandle->Instance == USART6) {
     /* USER CODE BEGIN UART5_MspInit 0 */
