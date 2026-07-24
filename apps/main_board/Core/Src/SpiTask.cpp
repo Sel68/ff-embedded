@@ -56,19 +56,19 @@ void SpiTransfer(uint8_t* tx, uint8_t* rx, uint16_t len) {
   // rx is now valid
 }
 
-void HAL_SPI_TxRxCpltCallback(SPI_HandleTypeDef* hspi) {
+extern "C" void HAL_SPI_TxRxCpltCallback(SPI_HandleTypeDef* hspi) {
   if (hspi == &hspi4) {
     // IMU/Gyro DMA done → wake SpiTask
     BaseType_t hpw = pdFALSE;
     xSemaphoreGiveFromISR(txDoneSem, &hpw);
     portYIELD_FROM_ISR(hpw);
   } else if (hspi == &hspi1) {
-    // Radio DMA done → wake CommTask via Sx1280Port semaphore
+    // when Radio DMA done, wake CommTask via Sx1280Port semaphore
     sx1280_spi_dma_done_callback();
   }
 }
 
-void HAL_SPI_TxCpltCallback(SPI_HandleTypeDef* hspi) {
+extern "C" void HAL_SPI_TxCpltCallback(SPI_HandleTypeDef* hspi) {
   if (hspi == &hspi4) {
     BaseType_t hpw = pdFALSE;
     xSemaphoreGiveFromISR(txDoneSem, &hpw);

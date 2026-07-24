@@ -23,6 +23,7 @@ TaskManager::TaskManager() {}
 
 void TaskManager::CreateTasks() {
   CreateDefaultTask();
+  CreateLoggingTask();
   // CreateUartTask();
   osDelay(100);
 

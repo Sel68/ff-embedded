@@ -42,19 +42,28 @@ static void sx1280_transmit_receive(const uint8_t* tx, uint8_t* rx, uint16_t len
     radio_spi_done_sem = xSemaphoreCreateBinary();
   }
 
-  HAL_StatusTypeDef status = HAL_SPI_TransmitReceive_DMA(&hspi1, (uint8_t*)tx, rx, len);
+  if (len > 256) return;
+
+  uint8_t* const dma_tx_buf = (uint8_t*)0x30000400;
+  uint8_t* const dma_rx_buf = (uint8_t*)0x30000500;
+
+  if (tx != nullptr) {
+    memcpy(dma_tx_buf, tx, len);
+  } else {
+    memset(dma_tx_buf, 0, len);
+  }
+
+  HAL_StatusTypeDef status = HAL_SPI_TransmitReceive_DMA(&hspi1, dma_tx_buf, dma_rx_buf, len);
   if (status != HAL_OK) {
-    UART_PRINTF("[Sx1280TransmitReceive]: DMA start failed (%d)\r\n", status);
     return;
   }
 
-  // FOR TESTING
-  uint32_t t_before = HAL_GetTick();
-  BaseType_t got = xSemaphoreTake(radio_spi_done_sem, pdMS_TO_TICKS(100));
-  UART_PRINTF("[Sx1280]: DMA done=%d in %lu ms\r\n", got, HAL_GetTick() - t_before);
-
   // Block this FreeRTOS task until the DMA ISR signals completion.
-  // xSemaphoreTake(radio_spi_done_sem, portMAX_DELAY);
+  xSemaphoreTake(radio_spi_done_sem, portMAX_DELAY);
+
+  if (rx != nullptr) {
+    memcpy(rx, dma_rx_buf, len);
+  }
 }
 
 static uint32_t hal_get_tick() { return HAL_GetTick(); }
@@ -118,8 +127,8 @@ Sx1280Def sx1280_port_def = {.sx1280_write_pwr = sx1280_write_pwr,
 static int sx1280_wait_busy(uint32_t timeout_ms) {
   if (sx1280_read_busy() == 0) return 0;  // already ready (the common case)
 
-  xSemaphoreTake(robot.radio.chip_busy_sem, 0);     // drop any stale edge
-  if (sx1280_read_busy() == 0) return 0;  // fell during the clear
+  xSemaphoreTake(robot.radio.chip_busy_sem, 0);  // drop any stale edge
+  if (sx1280_read_busy() == 0) return 0;         // fell during the clear
 
   if (xSemaphoreTake(robot.radio.chip_busy_sem, pdMS_TO_TICKS(timeout_ms)) == pdTRUE) return 0;
 
