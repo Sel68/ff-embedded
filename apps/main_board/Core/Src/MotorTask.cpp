@@ -1,9 +1,15 @@
+#include "FlashBoards.h"
 #include "TaskManager.h"
 #include "Uart.h"
 #include "usart.h"
 
+extern bool power_board_flash_status;
+
 void TaskManager::MotorTask(void* argument) {
-  UART_PRINTF("[TaskManager::MotorTask]: START\r\n");
+  UART_PRINTF("############################# MOTOR RECEIVE TASK ############# \r\n");
+
+  // Wait until MotorSendTask finishes flashing and UART initialization.
+  ulTaskNotifyTake(pdTRUE, portMAX_DELAY);
 
   for (uint8_t i = 0; i < SystemConstants::num_motors; ++i) {
     // 1. Empty the uart fifo
@@ -44,19 +50,40 @@ void TaskManager::MotorTask(void* argument) {
 
 void TaskManager::MotorSendTask(void* argument) {
   UART_PRINTF("############################# MOTOR SEND TASK ############# \r\n");
+
+#if (FLASH_POWER_BOARD == 1)
+  power_board_flash_status = FlashPowerBoard();  // This only flashes those boards which have the
+                                                 // last bit true in their structs.
+  while (!power_board_flash_status) {
+    UART_PRINT("[TaskManager::MotorSendTask]: POWER BOARD NOT FLASHED\r\n");
+    osDelay(pdMS_TO_TICKS(5000));
+  }
+#endif
+  MX_UART4_Init(2000000);
+  MX_USART1_UART_Init(2000000);
+  MX_USART3_UART_Init(2000000);
+  MX_UART5_Init(2000000);
+  MX_UART7_Init(2000000);
+
+  // Allow MotorTask to continue.
+  xTaskNotifyGive(TaskManager::motor_task_handle);
+
   uint8_t i = 0;
+  int ctr = 0;
   for (;;) {
-    UART_PRINTF("############################# MOTOR SEND TASK ############# \r\n");
+    UART_PRINTF("############################# MOTOR SEND TASK ############# %d\r\n", ++ctr);
     // Wait until you receive new speeds
 
     // Send the speeds
     for (i = 0; i < SystemConstants::num_motors; ++i) {
+      robot.motor.current_speed[i] = 100;
       memcpy(robot.motor.tx_dma_buffer[i], (uint8_t*)&robot.motor.current_speed[i], sizeof(int));
       HAL_StatusTypeDef status = HAL_UART_Transmit_DMA(robot.motor.wheel_to_uart[i],
                                                        robot.motor.tx_dma_buffer[i], sizeof(int));
       if (status != HAL_OK) {
-        UART_PRINT(COLOR_RED "[TaskManager::MotorSendTask]: Failed to send to motor" COLOR_RESET
-                             "\r\n");
+        UART_PRINTF(COLOR_RED
+                    "[TaskManager::MotorSendTask]: Failed to send to motor %d" COLOR_RESET "\r\n",
+                    i);
       }
       UART_PRINTF(COLOR_GREEN "sent to motor %d" COLOR_RESET "\r\n", i);
     }

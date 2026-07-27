@@ -7,11 +7,9 @@
 #include "gpio.h"
 #include "main.h"
 
-extern volatile uint8_t txBusy;
+extern volatile uint8_t uart_dma_tx_busy;
 
 extern ADC_HandleTypeDef hadc1;
-extern TIM_HandleTypeDef htim1;
-extern TIM_HandleTypeDef htim3;
 extern TIM_HandleTypeDef htim14;
 
 extern WWDG_HandleTypeDef hwwdg;
@@ -31,13 +29,26 @@ void PendSV_Handler(void) {}
 void SysTick_Handler(void) { uwTick += uwTickFreq; }
 void WWDG_IRQHandler(void) { HAL_WWDG_IRQHandler(&hwwdg); }
 
-void DMA1_Channel2_3_IRQHandler(void) {
-  uint32_t isr = DMA1->ISR;
+extern volatile uint8_t uart_dma_tx_count;
+extern volatile uint8_t uart_dma_tx_busy;
+extern volatile uint8_t uart_dma_tx_queue_tail;
+extern TxJob uart_dma_tx_queue[uart_dma_tx_queue_size];
 
-  if (isr & (DMA_ISR_TCIF2 | DMA_ISR_TEIF2)) {
+void DMA1_Channel2_3_IRQHandler(void) {
+  if (DMA1->ISR & (DMA_ISR_TCIF2 | DMA_ISR_TEIF2)) {
     DMA1->IFCR = DMA_IFCR_CGIF2;        // clear global interrupt flag
     DMA1_Channel2->CCR &= ~DMA_CCR_EN;  // disable
-    txBusy = 0;
+
+    if (uart_dma_tx_count == 0) {
+      uart_dma_tx_busy = 0;
+      return;
+    }
+
+    TxJob& job = uart_dma_tx_queue[uart_dma_tx_queue_tail];
+    uart_dma_tx_queue_tail += 1;
+    if (uart_dma_tx_queue_tail == uart_dma_tx_queue_size) uart_dma_tx_queue_tail = 0;
+    uart_dma_tx_count -= 1;
+    UARTStartDMA(job.data, job.len);
   }
 }
 
@@ -56,9 +67,10 @@ void USART1_IRQHandler(void) {
     uint16_t write_pos = RxWritePos();
 
     if (write_pos != rx_read_pos) {
-      motor.current_size = (write_pos >= rx_read_pos)
-                               ? (write_pos - rx_read_pos)
-                               : (MotorComm::msg_size - rx_read_pos + write_pos);
+      motor.current_size = write_pos;
+      // (write_pos >= rx_read_pos)
+      //                          ? (write_pos - rx_read_pos)
+      //                          : (MotorComm::msg_size - rx_read_pos + write_pos);
       motor.received_command = true;
       rx_read_pos = write_pos;
     }
@@ -70,9 +82,9 @@ void USART1_IRQHandler(void) {
   }
 }
 
-void TIM1_CC_IRQHandler(void) { HAL_TIM_IRQHandler(&htim1); }
+void TIM1_CC_IRQHandler(void) {}
 
-void TIM3_IRQHandler(void) { HAL_TIM_IRQHandler(&htim3); }
+void TIM3_IRQHandler(void) {}
 
 void TIM14_IRQHandler(void) { HAL_TIM_IRQHandler(&htim14); }
 

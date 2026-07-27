@@ -7,6 +7,7 @@
 // #include <cstring>
 
 #include "MotorConfig.h"
+#include "MotorFlags.h"
 #include "PidController.h"
 #include "SystemTime.h"
 #include "Uart.h"
@@ -50,16 +51,24 @@ static constexpr CommutationState reverse_commutation_table[8] = {
 
 enum class MotorState { FAULT, NORMAL };
 
+struct MotorInfo {
+  uint8_t id;
+  uint8_t dt;
+};
+
 class Motor {
  public:
-   // Timing
+  // Timing
   static constexpr uint32_t slow_control_step_rate_us = 1000;
+  uint16_t dt = 0;
+  uint16_t prev = 0;
 
   // Fault
   MotorFault fault_type = MotorFault::NONE;
   MotorState motor_state = MotorState::NORMAL;
 
   // Receive from UART
+  uint8_t motor_info[MotorComm::msg_size - 4];
   volatile bool received_command = false;
   volatile uint16_t current_size = -1;
   static uint8_t rx_dma_buffer[MotorComm::msg_size];
@@ -69,8 +78,8 @@ class Motor {
   uint16_t dma_current_data[7];
 
   // Hall
-  uint16_t hall_dt_us = 0;
-  uint8_t hall_state = 0;
+  uint32_t hall_dt_us = 0;
+  volatile uint8_t hall_state = 0;
   uint8_t last_hall_state = 0xFF;
   CommutationState next_hall_step;
   bool update_commutation = false;
@@ -83,6 +92,7 @@ class Motor {
   volatile int32_t g_speed_mrad_s = 0;   // speed in milli-rad/s (i.e. rad/s * 1000)
   volatile float g_target_speed = 50.f;  // rad/s -- 0 at start
   PidController speed_controller;
+  volatile uint16_t ccr_shadow[3];  // CCR1, CCR2, CCR3
 
   // Current, Voltage
   volatile uint16_t g_adc_current_raw = 0;
@@ -105,12 +115,13 @@ class Motor {
   void ResetState();
   void HallStep();
   void UpdateCommutation(uint8_t hall_state_);
-  uint32_t PhaseCcerBits(uint32_t idx, PwmPhaseState state);
+  void ApplyPhase(uint8_t idx, PwmPhaseState state, uint32_t& ccmr, uint32_t& ccer);
   void RestartFromStop();
   void SlowControlStep();
   void ReceiveCommandStep();
   void RecoverFault();
   void SpeedStep();
+  void SendMotorMessage();
 
   uint16_t t_start;
   uint16_t current_duty_frac = 0;

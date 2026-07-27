@@ -1,7 +1,7 @@
 #ifndef __STM32F0xx_IT_H
 #define __STM32F0xx_IT_H
 
-#ifndef __cplusplus
+#ifdef __cplusplus
 extern "C" {
 #endif
 
@@ -20,7 +20,7 @@ void TIM3_IRQHandler(void);
 void TIM14_IRQHandler(void);
 void USART1_IRQHandler(void);
 
-#ifndef __cplusplus
+#ifdef __cplusplus
 }
 #endif
 

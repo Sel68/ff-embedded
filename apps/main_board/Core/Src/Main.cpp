@@ -31,7 +31,7 @@
     DMA1 Stream 6: UART 7 TX (MOTOR 2)
 
     DMA2 Stream 4: UART 4 RX (MOTOR 3)
-    DMA2 Stream 0: UART 4 TX (MOTOR 3)
+    DMA1 Stream 7: UART 4 TX (MOTOR 3)
 
     DMA1 Stream 1: UART 3 RX (MOTOR 4)
     DMA1 Stream 2: UART 3 TX (MOTOR 4)
@@ -100,21 +100,6 @@ int main(void) {
   MX_USART6_UART_Init();
   MX_TIM2_Init();
 
-#ifdef FLASH_POWER_BOARD
-  power_board_flash_status = FlashPowerBoard();  // This only flashes those boards which have the
-                                                 // last bit true in their structs.
-#endif
-
-  MX_UART4_Init(2000000);
-  MX_USART1_UART_Init(2000000);
-  MX_USART3_UART_Init(2000000);
-  MX_UART5_Init(2000000);
-  MX_UART7_Init(2000000);
-
-  //   UART_PRINTF(COLOR_GREEN
-  //               "############################## MAIN BOARD STARTED "
-  //               "##############################" COLOR_RESET "\r\n");
-
   osKernelInitialize();
   MX_FREERTOS_Init();
 
@@ -125,11 +110,10 @@ int main(void) {
   // --- Scheduler has taken control, we'll never reach here
   while (1) {
     HAL_GPIO_TogglePin(LED1_GPIO_Port, LED1_Pin);
-    osDelay(pdMS_TO_TICKS(1000));
+    HAL_Delay(1000);
     UART_PRINTF(COLOR_GREEN
                 "############################## MAIN BOARD STARTED "
                 "##############################" COLOR_RESET "\r\n");
-    HAL_GPIO_TogglePin(LED1_GPIO_Port, LED1_Pin);
   }
 }
 

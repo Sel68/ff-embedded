@@ -22,6 +22,9 @@ set(MX_Application_Src
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/main.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/gpio.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/adc.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/Hall.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/Pwm.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/Encoder.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/iwdg.c
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/tim.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/usart.cpp

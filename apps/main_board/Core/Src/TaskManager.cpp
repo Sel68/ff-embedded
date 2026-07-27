@@ -24,17 +24,15 @@ TaskManager::TaskManager() {}
 void TaskManager::CreateTasks() {
   CreateDefaultTask();
   CreateLoggingTask();
-  osDelay(100);
-
   // CreateSensorTask();
   // CreatePositionTask();
-  CreateCommInterruptTask();
+  // CreateCommInterruptTask();
   // CreateCommTask();
   // CreateRobotTask();
-  CreateSpiTask();
-  CreateImuTask();
-  // CreateMotorTask();
-  // CreateMotorSendTask();
+  // CreateSpiTask();
+  // CreateImuTask();
+  CreateMotorTask();
+  CreateMotorSendTask();
 }
 
 void TaskManager::CreateKickerTask() {
@@ -107,7 +105,6 @@ void TaskManager::CreateCommTask() {
 
 void TaskManager::CreateLoggingTask() {
   // NOTE: Task size is taken in words
-  UART_TX_Init(&huart6);  // TODO: Might have to move
   BaseType_t logging_task_status =
       xTaskCreate(LoggingTask, "LoggingTask", TaskSize::uart_task_size_bytes / 4, NULL,
                   tskIDLE_PRIORITY + 2, &logging_task_handle);

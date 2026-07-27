@@ -1,5 +1,6 @@
 #include "tca9539.h"
 
+#include "TaskManager.h"
 #include "Uart.h"
 
 /* CubeMX-owned I2C2 handle (Src/i2c.c). Same extern pattern as the other
@@ -60,9 +61,9 @@ HAL_StatusTypeDef tca9539_init(void) {
   /* Hardware-reset the expander: SMB-RST (PG13) is active low. Pulse low,
    * release high, let it come up. */
   HAL_GPIO_WritePin(SMB_RST_GPIO_Port, SMB_RST_Pin, GPIO_PIN_RESET);
-  HAL_Delay(TCA9539_RST_PULSE_MS);
+  osDelay(pdMS_TO_TICKS(TCA9539_RST_PULSE_MS));
   HAL_GPIO_WritePin(SMB_RST_GPIO_Port, SMB_RST_Pin, GPIO_PIN_SET);
-  HAL_Delay(TCA9539_RST_SETTLE_MS + 100);
+  osDelay(pdMS_TO_TICKS(TCA9539_RST_SETTLE_MS + 100));
 
   /* Fail clearly if the expander does not ACK after reset. */
   if (!tca9539_present()) {
@@ -118,7 +119,7 @@ HAL_StatusTypeDef tca9539_enter_bootloader(uint8_t reset_pin, uint8_t boot_pin) 
   if (st != HAL_OK) {
     return st;
   }
-  HAL_Delay(TCA9539_RESET_HOLD_MS);
+  osDelay(pdMS_TO_TICKS(TCA9539_RESET_HOLD_MS));
 
   /* NRST high: release reset with BOOT0 still high -> driver enters bootloader. */
   st = tca9539_set_pin(reset_pin, 1);
@@ -127,7 +128,7 @@ HAL_StatusTypeDef tca9539_enter_bootloader(uint8_t reset_pin, uint8_t boot_pin) 
   }
 
   /* Let the ROM bootloader start and be ready to auto-baud on 0x7F. */
-  HAL_Delay(TCA9539_BOOT_WAIT_MS);
+  osDelay(pdMS_TO_TICKS(TCA9539_BOOT_WAIT_MS));
 
   return HAL_OK;
 }
@@ -146,7 +147,7 @@ HAL_StatusTypeDef tca9539_run(uint8_t reset_pin, uint8_t boot_pin) {
   if (st != HAL_OK) {
     return st;
   }
-  HAL_Delay(TCA9539_RESET_HOLD_MS);
+  osDelay(pdMS_TO_TICKS(TCA9539_RESET_HOLD_MS));
 
   return tca9539_set_pin(reset_pin, 1);
 }

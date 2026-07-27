@@ -2,8 +2,6 @@
 
 #include "Motor.h"
 
-volatile uint8_t txBusy = 0;
-
 void UARTInit(void) {
   // 0. Clocks
   RCC->APB2ENR |= RCC_APB2ENR_USART1EN;
@@ -35,7 +33,7 @@ void UARTInit(void) {
   DMA1_Channel3->CCR = DMA_CCR_MINC | DMA_CCR_CIRC;
   DMA1_Channel3->CPAR = (uint32_t)&USART1->RDR;
   DMA1_Channel3->CMAR = (uint32_t)Motor::rx_dma_buffer;
-  DMA1_Channel3->CNDTR = MotorComm::msg_size; // TODO: wrap correct? 64 or 16*4?
+  DMA1_Channel3->CNDTR = MotorComm::msg_size;  // TODO: wrap correct? 64 or 16*4?
   DMA1->IFCR = DMA_IFCR_CGIF3;
   DMA1_Channel3->CCR |= DMA_CCR_EN;
 
@@ -54,23 +52,46 @@ void UARTInit(void) {
   RegisterUartTransmitFunction(UARTSend);
 }
 
-void UARTSend(const uint8_t* data, uint16_t len) {
-  if (len == 0 || len > MotorComm::msg_size) return;
-
-  uint32_t primask = __get_PRIMASK();
-  __disable_irq();
-
-  if (txBusy) {
-    __set_PRIMASK(primask);
-    return;
-  }
-
-  txBusy = 1;
+void UARTStartDMA(const uint8_t* data, uint16_t len) {
   // HAL_UART_Transmit_DMA(&huart1, job->data, job->len);
   DMA1_Channel2->CCR &= ~DMA_CCR_EN;
   DMA1->IFCR = DMA_IFCR_CGIF2;
   DMA1_Channel2->CMAR = (uint32_t)data;
   DMA1_Channel2->CNDTR = len;
   DMA1_Channel2->CCR |= DMA_CCR_TCIE | DMA_CCR_TEIE | DMA_CCR_EN;
+}
+
+TxJob uart_dma_tx_queue[uart_dma_tx_queue_size];
+volatile uint8_t uart_dma_tx_queue_head = 0;
+volatile uint8_t uart_dma_tx_busy = 0;
+volatile uint8_t uart_dma_tx_queue_tail = 0;
+volatile uint8_t uart_dma_tx_count = 0;
+
+void UARTSend(const uint8_t* data, uint16_t len) {
+  if (len == 0 || len > MotorComm::msg_size) return;
+
+  uint32_t primask = __get_PRIMASK();
+  __disable_irq();
+
+  if (!uart_dma_tx_busy) {
+    uart_dma_tx_busy = 1;
+    UARTStartDMA(data, len);
+    __set_PRIMASK(primask);
+    return;
+  }
+
+  if (uart_dma_tx_count >= uart_dma_tx_queue_size) {
+    // Queue full: drop packet
+    __set_PRIMASK(primask);
+    return;
+  }
+
+  uart_dma_tx_queue[uart_dma_tx_queue_head].data = data;
+  uart_dma_tx_queue[uart_dma_tx_queue_head].len = len;
+  uart_dma_tx_queue_head += 1;
+  if (uart_dma_tx_queue_head == uart_dma_tx_queue_size) {
+    uart_dma_tx_queue_head = 0;
+  }
+  uart_dma_tx_count += 1;
   __set_PRIMASK(primask);
 }

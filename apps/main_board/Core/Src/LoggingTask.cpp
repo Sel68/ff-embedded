@@ -10,11 +10,10 @@
 static StreamBufferHandle_t txStream;
 SemaphoreHandle_t log_tx_done_sem;  // singals DMA done
 
-void UART_TX_Init(UART_HandleTypeDef* huart) { log_tx_done_sem = xSemaphoreCreateBinary(); }
-
 void TaskManager::LoggingTask(void* argument) {
   __attribute__((section(".dma_buffers"), aligned(128))) static uint8_t txBuf[TX_CHUNK_SIZE];
   txStream = xStreamBufferCreate(STREAM_BUF_SIZE, 1);
+  log_tx_done_sem = xSemaphoreCreateBinary();
 
   for (;;) {
     // we block here, waiting until the data arrives.

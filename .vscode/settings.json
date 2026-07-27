@@ -2,7 +2,7 @@
     "C_Cpp.intelliSenseEngine": "enabled",
     "search.exclude": {
         "**/base_station/**": true,
-        "**/main_board/**": true,
+        // "**/main_board/**": true,
         "**/ir_controller/**": true,
         "**/nucleo_f103rb_demo/**": true,
         "**/build/**": true,
@@ -10,13 +10,13 @@
     },
     "files.exclude": {
         // "**/base_station/**": true,
-        "**/main_board/**": true,
+        // "**/main_board/**": true,
         "**/ir_controller/**": true,
         "**/nucleo_f103rb_demo/**": true,
     },
     "search.quickOpen.exclude": {
         "**/base_station/**": true,
-        "**/main_board/**": true,
+        // "**/main_board/**": true,
         "**/ir_controller/**": true,
         "**/nucleo_f103rb_demo/**": true,
         "**/build/**": true,

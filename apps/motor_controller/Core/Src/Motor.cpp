@@ -1,10 +1,12 @@
 #include "Motor.h"
 
 #include <math.h>
-#include <cstring>
 #include <stdbool.h>
 #include <stdio.h>
 
+#include <cstring>
+
+#include "MotorFlags.h"
 #include "PidController.h"
 #include "Uart.h"
 #include "adc.h"
@@ -16,21 +18,20 @@
 
 Motor motor;
 
-extern DMA_HandleTypeDef hdma_usart1_rx;
-
 void Motor::ResetState() {
-  // 0. Wait for 1 second
-  for (int i = 0; i < 100; ++i) {
-    SystemTime::DelayUs(20000);
-  }
   // 1. Do some error recovery. Think how
   // 1. Clear the TIM1 Break Interrupt Flag (SR_BIF)
-  __HAL_TIM_CLEAR_IT(&htim1, TIM_IT_BREAK);
+  TIM1->SR = ~TIM_SR_BIF;
 
   // 2. Re-enable the main output register (MOE)
   TIM1->BDTR |= TIM_BDTR_MOE;
   current_duty = 2.f;
   motor_state = MotorState::NORMAL;
+
+  for (int i = 0; i < 100; ++i) {
+    SystemTime::DelayUs(20000);
+  }
+
   Init();
 }
 
@@ -55,18 +56,12 @@ void Motor::Init(void) {
   fault_type = MotorFault::NONE;
   motor_state = MotorState::NORMAL;
 
-
   // HAL_StatusTypeDef status =
-      // HAL_UARTEx_ReceiveToIdle_DMA(&huart1, rx_dma_buffer, MotorComm::msg_size);
+  // HAL_UARTEx_ReceiveToIdle_DMA(&huart1, rx_dma_buffer, MotorComm::msg_size);
   // __HAL_DMA_DISABLE_IT(huart1.hdmarx, DMA_IT_HT);
 
   // DIRECTLY GIVING IT HIGH DUTY CAUSES OVERCURRENT, RAISING THE INTERRUPT
-  SetDutyPercent(current_duty); /* fixed open-loop test speed - adjust as needed */
-
-  // start the encoder
-  // HAL_TIM_Encoder_Start(&htim3, TIM_CHANNEL_ALL);
-  HAL_TIMEx_HallSensor_Start(&htim2);
-  // motor.enc_last_cnt = __HAL_TIM_GET_COUNTER(&htim3);
+  SetDutyPercent(1.f); /* fixed open-loop test speed - adjust as needed */
 
   // PID speed control
   // // TODO: FIX THESE GAINS BY TESTING
@@ -85,18 +80,6 @@ void Motor::Init(void) {
   // HAL_ADC_Start_IT(&hadc);
   // HAL_ADC_Start_DMA(&adc.hadc, (uint32_t*)adc.dmaData, numCurSamples);
 
-  // Automatic output disabled we enable the timer output expicitly
-  HAL_TIM_PWM_Start(&htim1, TIM_CHANNEL_1);
-  HAL_TIMEx_PWMN_Start(&htim1, TIM_CHANNEL_1);
-  HAL_TIM_PWM_Start(&htim1, TIM_CHANNEL_2);
-  HAL_TIMEx_PWMN_Start(&htim1, TIM_CHANNEL_2);
-  HAL_TIM_PWM_Start(&htim1, TIM_CHANNEL_3);
-  HAL_TIMEx_PWMN_Start(&htim1, TIM_CHANNEL_3);
-
-  // Enable Main Output (MOE) to let PWM drive the physical pins
-  TIM1->BDTR |= TIM_BDTR_MOE;
-  __HAL_TIM_ENABLE_IT(&htim1, TIM_IT_BREAK);  // add this line
-
   uint8_t initial_hall = (uint8_t)(HallA_GPIO_Port->IDR & 0x07);
 
   UpdateCommutation(initial_hall);  // align outputs to current rotor position before spinning
@@ -108,17 +91,15 @@ void Motor::Init(void) {
 void Motor::SetDutyPercent(float percent) {
   if (percent < 0.0f) percent = 0.0f;
   if (percent > MotorConstants::max_duty) percent = MotorConstants::max_duty;  // For safety
-  current_duty_frac = (uint16_t)((percent * inv_100) * (float)TIM1->ARR);
+  current_duty_frac = (uint16_t)((1 - percent * inv_100) * (float)TIM1->ARR);
 }
 
 void Motor::ControlStep() {
-  uint16_t now = static_cast<uint16_t>(TIM16->CNT);
-  static uint16_t prev = now;
-  uint16_t diff = static_cast<uint16_t>(now - prev);
+  // 0. Make sure we are running this every 100us (10 KHz)
+  uint16_t now = TIM16->CNT;
+  dt = static_cast<uint16_t>(now - prev);
   prev = now;
-  if (diff > 100) {
-    UART_PRINTF("diff %d\r\n", diff);
-  }
+  // if (dt > 100) UART_PRINTF("[Motor::ControlStep]: dt = %d\r\n", dt);
 
   HallStep();
 
@@ -129,35 +110,75 @@ void Motor::ControlStep() {
   SlowControlStep();
 }
 
+void Motor::SendMotorMessage() {
+  // id
+  motor_info[0] = 1;  // motor_id;
+
+  // dt
+  motor_info[1] = (uint8_t)dt;
+  motor_info[2] = (uint8_t)(dt >> 8);
+
+  // state
+  motor_info[3] = 5;  // (uint8_t)motor_state;
+
+  // fault
+  motor_info[4] = (uint8_t)fault_type;
+
+  // encoder
+  motor_info[5] = 0x00;  // encoder_ticks & 0xf;
+  motor_info[6] = 0x00;  // (encoder_ticks >> 8) & 0xf;
+  motor_info[7] = 0x00;  // (encoder_ticks >> 16) & 0xf;
+  motor_info[8] = 0x00;  // (encoder_ticks >> 24) & 0xf;
+
+  motor_info[9] = 0xfe;
+  motor_info[10] = 0xff;
+
+  // Send
+  uart_print(motor_info, MotorComm::msg_size - 4);
+}
+
 void Motor::HallStep() {
   // 1. Read hall: TIM2->SR
   uint32_t sr = TIM2->SR;
+
+  // if (sr != 0) UART_PRINTF("sr = %d\r\n", sr);
 
   // 2. Interrupt occured? i.e, Hall position changed: TIM_SR_CC1IF. See notes
   if (!(sr & TIM_SR_CC1IF)) return;
 
   // 3. Are we processing data too slowly? TIM2->CCR1 has not read yet and the new one came
   if (sr & TIM_SR_CC1OF) {
-    UART_PRINTF("overcapture\r\n");
+    motor_state = MotorState::FAULT;
+    fault_type = MotorFault::HALL_OVERCAPTURE;
     TIM2->SR = ~TIM_SR_CC1OF;  // clear
   }
 
   // Reading CCR1 clears the latched interrupt flag (CC1F only)
-  hall_dt_us = TIM2->CCR1;  //  TODO: / 48;
+  hall_dt_us = TIM2->CCR1;
 
   // Read hall
-  hall_state = (GPIOA->IDR & 0x07);
-  // // while (hall_state == 7) hall_state = (HallA_GPIO_Port->IDR & 0x07);
-  // uint8_t hall_state_b = (GPIOA->IDR & 0x07);
-  // // while (hall_state_b == 7) hall_state_b = (HallA_GPIO_Port->IDR & 0x07);
-  // uint8_t hall_state_c = (GPIOA->IDR & 0x07);
-  // // while (hall_state_c == 7) hall_state_c = (HallA_GPIO_Port->IDR & 0x07);
+  volatile uint8_t hall_state_b = 0;
+  volatile uint8_t hall_state_c = 0;
 
-  // if (hall_state != hall_state_b || hall_state_b != hall_state_c) {
-  //   UART_PRINTF("what %d %d %d\r\n", hall_state, hall_state_b, hall_state_c);
-  //   // hall_state = (hall_state + hall_state_b + hall_state_c + hall_state_d + hall_state_e) /
-  //   // 5;
-  // }
+  for (int i = 0; i < 5; ++i) {
+    hall_state = (GPIOA->IDR & 0x07);
+    SystemTime::DelayUs(1);
+  }
+  for (int i = 0; i < 5; ++i) {
+    hall_state_b = (GPIOA->IDR & 0x07);
+    SystemTime::DelayUs(1);
+  }
+  for (int i = 0; i < 5; ++i) {
+    hall_state_c = (GPIOA->IDR & 0x07);
+    SystemTime::DelayUs(1);
+  }
+
+  if (hall_state != hall_state_b || hall_state_b != hall_state_c) {
+    UART_PRINTF("what? %d %d %d\r\n", hall_state, hall_state_b, hall_state_c);
+    motor_state = MotorState::FAULT;
+    fault_type = MotorFault::NOISY_HALL_READING;
+    return;
+  }
 
   // Bad sector
   if (hall_state == 0 || hall_state == 7) return;
@@ -165,7 +186,7 @@ void Motor::HallStep() {
   // No change
   if (hall_state == last_hall_state) return;
 
-  // 2. Update commutation if needed
+  // Update comm
   UpdateCommutation(hall_state);
 
   last_hall_state = hall_state;
@@ -175,69 +196,67 @@ void Motor::UpdateCommutation(uint8_t hall_state_) {
   // Log
   update_commutation = true;
 
-  // VALID?
-  // if (hall_state_ != kAdjacent[last_hall_state]) {
-  // if (last_hall_state != 0xFF) {
-  // if (hall_state_ == kBack[last_hall_state]) {
-  // UART_PRINTF("back %d -> %d\r\n", last_hall_state, hall_state_);
-  // } else {
-  // UART_PRINTF("skip %d -> %d\r\n", last_hall_state, hall_state_);
-  // }
-  // }
-  // }
+  // Next comm
+  next_hall_step =
+      forward_direction ? commutation_table[hall_state_] : reverse_commutation_table[hall_state_];
 
-  // Failure
-  if (motor_state == MotorState::FAULT) return;
+  uint32_t ccmr1 = 0, ccmr2 = 0, ccer = 0;
 
-  // Commutation
-  if (forward_direction) {
-    next_hall_step = commutation_table[hall_state_];
-  } else {
-    next_hall_step = reverse_commutation_table[hall_state_];
-  }
+  ApplyPhase(0, next_hall_step.a, ccmr1, ccer);
+  ApplyPhase(1, next_hall_step.b, ccmr1, ccer);
+  ApplyPhase(2, next_hall_step.c, ccmr2, ccer);
 
-  uint32_t ccer = 0;
-  ccer |= PhaseCcerBits(0, next_hall_step.a);
-  ccer |= PhaseCcerBits(1, next_hall_step.b);
-  ccer |= PhaseCcerBits(2, next_hall_step.c);
+  // CH4 always PWM2: ADC trigger + encoder capture. Must be re-ORed every
+  // time, or the CCER/CCMR2 assignment below would clear it.
+  ccmr2 |= CCMR2_PHASE4_PWM2;
+  ccer |= CCER_PHASE4_PWM2;
+
+  TIM1->CCMR1 = ccmr1;
+  TIM1->CCMR2 = ccmr2;
   TIM1->CCER = ccer;
 
-  // Update
+  // CCPC is set, so OCxM/CCxE/CCxNE are preloaded -- COM latches them all
+  // atomically. Without this the writes above have no effect.
   TIM1->EGR = TIM_EGR_COMG;
 }
 
-uint32_t Motor::PhaseCcerBits(uint32_t idx, PwmPhaseState state) {
-  const uint32_t shift = idx * 4;  // CCER bit offset 0/4/8
+void Motor::ApplyPhase(uint8_t idx, PwmPhaseState state, uint32_t& ccmr, uint32_t& ccer) {
+  // CCRx 1 means high-side is ON and low-side is OFF
+  // CCRx 0 means high-side is OFF and low-side is ON
 
-  // Pick up the CCR_Channel
-  volatile uint32_t* ccr = (&TIM1->CCR1 + idx);
+  // CCMRx sets the Mode. We use either OFF, which forces output (OCxREF) to low, or pwm2
+  // CCERx enables our writes
+
+  volatile uint32_t* ccr = &TIM1->CCR1 + idx;
 
   switch (state) {
-    case PwmPhaseState::HIGH:
+    case PwmPhaseState::HIGH:  // OCxREF uses PWM2 mode
+      // PWM2: OCxREF inactive while CNT < CCR, active above
       // When we store a set value in CCR, then on the output, whenever CNT < CCR, then PWM will
       // be high and low otherwise Here, duty = percentage of ARR. eg, 95% duty means 0.95 * ARR
       // If ARR = 1199, then PWM will be high for CNT = [0, 1139] and low for CNT = [1140, 1199]
       *ccr = current_duty_frac;
-
-      // Channel 1 => 5 << 0 => 5   = 0000 0000 0101 = ? C1E and C1NE
-      // Channel 2 => 5 << 4 => 5   = 0000 0101 0000 = ? C1E and C1NE
-      // Channel 3 => 5 << 8 => 5   = 0101 0000 0000 = ? C1E and C1NE
-      return 0x5u << shift;
-    case PwmPhaseState::LOW:
-      *ccr = 0;
-      // Channel 2 => 5 << 1 => 50  = 0000 0101 0000 = ? C1E and C1NE
-      return 0x5u << shift;
+      ccmr |= ccmr_pwm2_channel[idx];
+      ccer |= ccer_pwm2_channel[idx];
+      break;
+    case PwmPhaseState::LOW:  // OCxREF inactive the whole cycle
+      *ccr = UINT16_MAX;
+      ccmr |= ccmr_pwm2_channel[idx];
+      ccer |= ccer_pwm2_channel[idx];
+      break;
     case PwmPhaseState::OFF:
-    // Do nothing
     default:
-      return 0;
+      // ?????
+      ccmr |= ccmr_off_channel[idx];
+      ccer |= ccer_off_channel[idx];
+      break;
   }
 }
 
 void Motor::RestartFromStop() {
   uint8_t h = (uint8_t)(GPIOA->IDR & 0x07);
   if (h != 0 && h != 7) {
-    last_hall_state = 0xFF;  // force UpdateCommutation to treat as fresh
+    last_hall_state = 0xFF;
     UpdateCommutation(h);
     last_hall_state = h;
   }
@@ -260,13 +279,13 @@ void Motor::SpeedStep() {
 void Motor::SlowControlStep() {
   switch (motor_state) {
     case MotorState::NORMAL:
-      //   HAL_GPIO_WritePin(LED2_GPIO_Port, LED2_Pin, GPIO_PIN_RESET);  // LED ON
+      HAL_GPIO_WritePin(LED_GPIO_Port, LED_Pin, GPIO_PIN_RESET);  // LED ON
       SpeedStep();
       ReceiveCommandStep();
-      LoggingStep();
+      // LoggingStep();
       break;
     case MotorState::FAULT:
-      // HAL_GPIO_WritePin(LED2_GPIO_Port, LED2_Pin, GPIO_PIN_SET);  // LED OFF
+      HAL_GPIO_WritePin(LED_GPIO_Port, LED_Pin, GPIO_PIN_SET);  // LED OFF
       RecoverFault();
       break;
     default:
@@ -275,21 +294,17 @@ void Motor::SlowControlStep() {
 }
 
 void Motor::ReceiveCommandStep() {
-  // UART_PRINTF("recv\r\n");
   static uint16_t rxTail = 0;
-  // static uint16_t i = 0;
-  // int prev = duty_setpoint;
-
   if (!received_command) return;
   received_command = false;
 
   // Read the command
   uint16_t head = current_size;
   while (rxTail != head) {
-    if (((head - rxTail + 64) % 64) >= (int)sizeof(int32_t)) {
+    if (((head - rxTail + MotorComm::msg_size) % MotorComm::msg_size) >= (int)sizeof(int32_t)) {
       int32_t value;
       memcpy(&value, &rx_dma_buffer[rxTail], sizeof(value));
-      rxTail = (rxTail + sizeof(value)) & 63;
+      rxTail = (rxTail + sizeof(value)) & (MotorComm::msg_size - 1);
 
       if (value > 0) {
         // UART_PRINTF("fast\r\n");
@@ -315,16 +330,3 @@ void Motor::RecoverFault() {
   ResetState();
   LoggingStep();
 };
-
-void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef* huart, uint16_t Size) {
-  if (huart->Instance == USART1) {
-    HAL_GPIO_TogglePin(LED_GPIO_Port, LED_Pin);
-    motor.current_size = Size;
-    motor.received_command = true;
-  }
-}
-
-void HAL_UART_ErrorCallback(UART_HandleTypeDef* huart) {
-  if (huart->Instance == USART1) {
-  }
-}

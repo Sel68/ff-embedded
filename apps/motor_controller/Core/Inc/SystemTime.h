@@ -5,9 +5,9 @@
 
 class SystemTime {
  public:
-  static TIM_HandleTypeDef htim16;
-  static void DelayUsInit();
+  static void Init();
   static void DelayUs(uint16_t us);
+  static inline uint16_t CurrentTimeUs() { return TIM16->CNT; }
 
  private:
   SystemTime() {}

@@ -96,6 +96,10 @@ void Error_Handler(void);
 #define USART1_TX_Pin GPIO_PIN_14
 #define USART1_RX_Pin GPIO_PIN_15
 #define USART1_Port GPIOA
+
+#define Encoder_A_Pin GPIO_PIN_6
+#define Encoder_B_Pin GPIO_PIN_7
+#define Encoder_Port GPIOA
 /* USER CODE BEGIN Private defines */
 
 /* USER CODE END Private defines */
