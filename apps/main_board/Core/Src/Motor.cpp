@@ -113,8 +113,8 @@ void Motor::ReceiveMotorResponse(uint8_t motor_id) {
         registered_motor[motor_id] = true;
         return;
       }
-      UART_PRINTF(COLOR_GREEN "[MotorTask]: %d, %d, %d, %s" COLOR_RESET "\r\n", motor_id, head, rx_tail,
-                  rx_buffer[motor_id]);
+      UART_PRINTF(COLOR_GREEN "[MotorTask]: %d, %d, %d, %s" COLOR_RESET "\r\n", motor_id, head,
+                  rx_tail, rx_buffer[motor_id]);
       SanityCheck();
       i = 0;
     } else if (c != '\r' && i < MotorComm::temp_buffer_size - 1u) {

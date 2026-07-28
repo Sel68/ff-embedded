@@ -116,6 +116,7 @@ class Motor {
   void HallStep();
   void UpdateCommutation(uint8_t hall_state_);
   void ApplyPhase(uint8_t idx, PwmPhaseState state, uint32_t& ccmr, uint32_t& ccer);
+  void UpdatePwmDuty();
   void RestartFromStop();
   void SlowControlStep();
   void ReceiveCommandStep();

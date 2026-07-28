@@ -25,7 +25,7 @@ void Motor::ResetState() {
 
   // 2. Re-enable the main output register (MOE)
   TIM1->BDTR |= TIM_BDTR_MOE;
-  current_duty = 2.f;
+  current_duty = 0.f;
   motor_state = MotorState::NORMAL;
 
   for (int i = 0; i < 100; ++i) {
@@ -137,16 +137,74 @@ void Motor::SendMotorMessage() {
   uart_print(motor_info, MotorComm::msg_size - 4);
 }
 
+// void Motor::HallStep() {
+//   // 1. Read hall: TIM2->SR
+//   uint32_t sr = TIM2->SR;
+
+//   // if (sr != 0) UART_PRINTF("sr = %d\r\n", sr);
+
+//   // 2. Interrupt occured? i.e, Hall position changed: TIM_SR_CC1IF. See notes
+//   if (!(sr & TIM_SR_CC1IF)) return;
+
+//   // 3. Are we processing data too slowly? TIM2->CCR1 has not read yet and the new one came
+//   if (sr & TIM_SR_CC1OF) {
+//     motor_state = MotorState::FAULT;
+//     fault_type = MotorFault::HALL_OVERCAPTURE;
+//     TIM2->SR = ~TIM_SR_CC1OF;  // clear
+//   }
+
+//   // Reading CCR1 clears the latched interrupt flag (CC1F only)
+//   hall_dt_us = TIM2->CCR1;
+
+//   // Read hall
+//   volatile uint8_t hall_state_b = 0;
+//   volatile uint8_t hall_state_c = 0;
+//
+//   SystemTime::DelayUs(10);
+//
+//   for (int i = 0; i < 5; ++i) {
+//     hall_state = (GPIOA->IDR & 0x07);
+//     SystemTime::DelayUs(1);
+//   }
+//
+//   for (int i = 0; i < 5; ++i) {
+//     hall_state_b = (GPIOA->IDR & 0x07);
+//     SystemTime::DelayUs(1);
+//   }
+//   for (int i = 0; i < 5; ++i) {
+//     hall_state_c = (GPIOA->IDR & 0x07);
+//     SystemTime::DelayUs(1);
+//   }
+
+//   if (hall_state != hall_state_b || hall_state_b != hall_state_c) {
+//     // UART_PRINTF("what? %d %d %d\r\n", hall_state,
+//     //             hall_state_b, hall_state_c);
+//     // UART_PRINTF("Hall_dt_us: %d\r\n", hall_dt_us);
+//     motor_state = MotorState::FAULT;
+//     fault_type = MotorFault::NOISY_HALL_READING;
+//     return;
+//   }
+
+//   // Bad sector
+//   if (hall_state == 0 || hall_state == 7) return;
+
+//   // No change
+//   if (hall_state == last_hall_state) return;
+
+//   // Update comm
+//   UpdateCommutation(hall_state);
+
+//   last_hall_state = hall_state;
+// }
+
 void Motor::HallStep() {
   // 1. Read hall: TIM2->SR
   uint32_t sr = TIM2->SR;
 
-  // if (sr != 0) UART_PRINTF("sr = %d\r\n", sr);
-
-  // 2. Interrupt occured? i.e, Hall position changed: TIM_SR_CC1IF. See notes
+  // 2. Interrupt occurred? i.e, Hall position changed: TIM_SR_CC1IF. See notes
   if (!(sr & TIM_SR_CC1IF)) return;
 
-  // 3. Are we processing data too slowly? TIM2->CCR1 has not read yet and the new one came
+  // 3. Are we processing data too slowly? TIM2->CCR1 has not been read yet and a new one came
   if (sr & TIM_SR_CC1OF) {
     motor_state = MotorState::FAULT;
     fault_type = MotorFault::HALL_OVERCAPTURE;
@@ -156,29 +214,42 @@ void Motor::HallStep() {
   // Reading CCR1 clears the latched interrupt flag (CC1F only)
   hall_dt_us = TIM2->CCR1;
 
-  // Read hall
-  volatile uint8_t hall_state_b = 0;
-  volatile uint8_t hall_state_c = 0;
+  // The three hall lines don't switch at the exact same instant (mechanical/electrical
+  // skew between sensors), so give them a moment to all settle before sampling.
+  SystemTime::DelayUs(10);
 
-  for (int i = 0; i < 5; ++i) {
-    hall_state = (GPIOA->IDR & 0x07);
-    SystemTime::DelayUs(1);
-  }
-  for (int i = 0; i < 5; ++i) {
-    hall_state_b = (GPIOA->IDR & 0x07);
-    SystemTime::DelayUs(1);
-  }
-  for (int i = 0; i < 5; ++i) {
-    hall_state_c = (GPIOA->IDR & 0x07);
-    SystemTime::DelayUs(1);
+  constexpr int kSettleReads = 5;
+  constexpr int kMaxAttempts = 3;
+
+  bool stable = false;
+  uint8_t sample = 0;
+
+  for (int attempt = 0; attempt < kMaxAttempts && !stable; ++attempt) {
+    sample = (uint8_t)(GPIOA->IDR & 0x07);
+    stable = true;
+
+    for (int i = 0; i < kSettleReads; ++i) {
+      SystemTime::DelayUs(2);
+      if ((uint8_t)(GPIOA->IDR & 0x07) != sample) {
+        stable = false;
+        break;
+      }
+    }
+
+    if (!stable) {
+      // Give it a bit longer to settle before the next attempt -- most of the time
+      // this is just skew between hall channels finishing a transition, not real noise.
+      SystemTime::DelayUs(10);
+    }
   }
 
-  if (hall_state != hall_state_b || hall_state_b != hall_state_c) {
-    UART_PRINTF("what? %d %d %d\r\n", hall_state, hall_state_b, hall_state_c);
+  if (!stable) {
     motor_state = MotorState::FAULT;
     fault_type = MotorFault::NOISY_HALL_READING;
     return;
   }
+
+  hall_state = sample;
 
   // Bad sector
   if (hall_state == 0 || hall_state == 7) return;
@@ -262,18 +333,27 @@ void Motor::RestartFromStop() {
   }
 }
 
+void Motor::UpdatePwmDuty() {
+  // Rewrite CCR for whichever phase(s) are currently PWM-HIGH, without touching
+  // CCMR/CCER/COM (that's UpdateCommutation's job).
+  if (next_hall_step.a == PwmPhaseState::HIGH) TIM1->CCR1 = current_duty_frac;
+  if (next_hall_step.b == PwmPhaseState::HIGH) TIM1->CCR2 = current_duty_frac;
+  if (next_hall_step.c == PwmPhaseState::HIGH) TIM1->CCR3 = current_duty_frac;
+}
+
 void Motor::SpeedStep() {
   current_duty += duty_setpoint;
-
-  // clamp
   if (current_duty > MotorConstants::max_duty)
     current_duty = MotorConstants::max_duty;
-  else if (current_duty < 1.f) {
-    current_duty = 1.f;
+  else if (current_duty <= 0) {
+    current_duty = 0;
     // last_hall_state = 0xff;
+    // hall_state = (GPIOA->IDR & 0x07);
+    // UpdateCommutation(hall_state);
+    // last_hall_state = hall_state;
   }
-
   SetDutyPercent(current_duty);
+  UpdatePwmDuty();  // <-- always push the new duty to hardware, even if hall hasn't moved
 }
 
 void Motor::SlowControlStep() {
@@ -305,6 +385,8 @@ void Motor::ReceiveCommandStep() {
       int32_t value;
       memcpy(&value, &rx_dma_buffer[rxTail], sizeof(value));
       rxTail = (rxTail + sizeof(value)) & (MotorComm::msg_size - 1);
+
+      // UART_PRINTF("value: %d\r\n", value);
 
       if (value > 0) {
         // UART_PRINTF("fast\r\n");

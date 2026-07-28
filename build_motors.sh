@@ -4,8 +4,8 @@
 
 set -euo pipefail # To stop on build error
 
-MOTORS_BUILD_DIR="$HOME/Desktop/robocup-pakistan/embedded/build"
-MAIN_BOARD_BUILD_DIR="$HOME/Desktop/robocup-pakistan/embedded/build2"
+MOTORS_BUILD_DIR="$HOME/Desktop/embedded/build"
+MAIN_BOARD_BUILD_DIR="$HOME/Desktop/embedded/build2"
 
 echo "===== Building Motor Controller ====="
 
@@ -14,7 +14,7 @@ mkdir -p "$MOTORS_BUILD_DIR"
 cd "$MOTORS_BUILD_DIR"
 rm -rf *
 cmake .. -DTARGET_BOARD=motor_controller
-make -j12
+make -j4
 
 # 2. Build main board
 echo "===== Building Main Board ====="
@@ -24,7 +24,7 @@ cmake .. \
     -DTARGET_BOARD=main_board \
     -DDEVICE_ID='1' \
     -DFLASH_POWER_BOARD='1'
-make -j12
+make -j4
 
 # 3. Flash main board
 openocd -f ../apps/main_board/ft2232-swd.cfg \

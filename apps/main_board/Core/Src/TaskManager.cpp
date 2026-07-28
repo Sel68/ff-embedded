@@ -26,8 +26,8 @@ void TaskManager::CreateTasks() {
   CreateLoggingTask();
   // CreateSensorTask();
   // CreatePositionTask();
-  // CreateCommInterruptTask();
-  // CreateCommTask();
+  CreateCommInterruptTask();
+  CreateCommTask();
   // CreateRobotTask();
   // CreateSpiTask();
   // CreateImuTask();
