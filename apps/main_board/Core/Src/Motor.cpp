@@ -30,10 +30,10 @@ void Motor::SetBodyVelocity(float vx, float vy, float w) {
 
   // X-Drive omni configuration for WSAD mapping
   static std::array<WheelConfig, SystemConstants::num_drive_motors> wheel_configs = {
-      {{0.2, 3.0 * M_PI / 4.0, 5.0 * M_PI / 4.0, 0.05},    // Motor 1
-       {0.2, M_PI / 4.0, 3.0 * M_PI / 4.0, 0.05},          // Motor 2
-       {0.2, 7.0 * M_PI / 4.0, M_PI / 4.0, 0.05},          // Motor 3
-       {0.2, 5.0 * M_PI / 4.0, 7.0 * M_PI / 4.0, 0.05}}};  // Motor 4
+      {{0.2, 7.0 * M_PI / 4.0, 5.0 * M_PI / 4.0, 0.05},    // Motor 1
+       {0.2, 5.0 * M_PI / 4.0, 3.0 * M_PI / 4.0, 0.05},    // Motor 2
+       {0.2, 3.0 * M_PI / 4.0, M_PI / 4.0, 0.05},          // Motor 3
+       {0.2, M_PI / 4.0, 7.0 * M_PI / 4.0, 0.05}}};        // Motor 4
 
   static OmniKinematics kin(wheel_configs, 100.0);
 
