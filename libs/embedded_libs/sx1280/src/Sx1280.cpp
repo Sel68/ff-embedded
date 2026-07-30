@@ -129,25 +129,22 @@ bool sx1280_start_rx(uint32_t timeout_us) {
   // we will timeout after 20us. Similarly, if the current time is 40, we will timeout in just
   // 10us.
   uint32_t t_curr = GetCurrentTimeUs();
-  uint32_t target_timeout = timeout_us - t_curr;
+  int32_t remaining_us = (int32_t)(timeout_us - t_curr);
 
-  if (target_timeout <= 0) {
+  if (remaining_us <= 0) {
     UART_PRINTF("[Sx1280StartRx]: Can't do rx. too late. t_curr = %d. timeout_us = %d\r\n", t_curr,
                 timeout_us);
+    sx1280_port_def.sx1280_fem_off();
     return false;
   }
 
   // SX1280 RX timeout: periodBase * count.
   // Using the 15.625 µs base so the API argument stays in microseconds.
-  uint16_t count;
-  if (timeout_us == 0) {
-    count = 0x0000;  // 0 = single RX, no timeout (see note below)
-  } else {
-    uint32_t ticks = target_timeout / 16;  // 15.625 µs base ≈ /16
-    if (ticks == 0) ticks = 1;
-    if (ticks >= 0xFFFF) ticks = 0xFFFE;
-    count = (uint16_t)ticks;
-  }
+  // count = remaining_us / 15.625 ≈ remaining_us / 16
+  uint32_t ticks = (uint32_t)remaining_us / 16;
+  if (ticks == 0) ticks = 1;
+  if (ticks >= 0xFFFF) ticks = 0xFFFE;
+  uint16_t count = (uint16_t)ticks;
   p[0] = SX1280_PERIOD_15_625_US;  // <-- was SX1280_PERIOD_1MS
   p[1] = (uint8_t)((count >> 8) & 0xFF);
   p[2] = (uint8_t)(count & 0xFF);

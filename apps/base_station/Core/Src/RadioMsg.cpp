@@ -94,6 +94,10 @@ bool SendRadioMsg(uint8_t* msg) {
 uint32_t notification_rx;
 
 bool ReceiveRadioMsg(uint8_t* msg, uint32_t timeout) {
+  // Clear any stale notification that may have been left
+  xTaskNotifyStateClear(NULL);
+  ulTaskNotifyValueClear(NULL, UINT32_MAX);
+
   if (!sx1280_start_rx(timeout - NetworkTime::sx1280_timeout_delay)) {
     UART_PRINTF(COLOR_RED
                 "\r\n\r\n\r\n[ReceiveRadioMsg]: Couldn't Start RX\r\n\r\n\r\n" COLOR_RESET "\r\n");
@@ -102,9 +106,20 @@ bool ReceiveRadioMsg(uint8_t* msg, uint32_t timeout) {
     return false;
   }
 
-  xTaskNotifyWait(0,           // Don't clear bits on entry
-                  UINT32_MAX,  // Clear all bits on exit
-                  &notification_rx, portMAX_DELAY);
+  // use deadline_ticks instead of portMAX_DELAY.
+  // portMAX_DELAY would block the task forever if the IRQ is never delivered
+  
+  uint32_t remaining_us = (uint32_t)((int32_t)(timeout - GetCurrentTimeUs()));
+  TickType_t deadline_ticks = pdMS_TO_TICKS(remaining_us / 1000 + 2);
+
+  if (xTaskNotifyWait(UINT32_MAX,   // Clear all stale bits on entry (belt-and-suspenders)
+                      UINT32_MAX,   // Clear all bits on exit
+                      &notification_rx,
+                      deadline_ticks) == pdFALSE) {
+    // The FreeRTOS wait itself timed out — no IRQ arrived in time.
+    UART_PRINTF("[ReceiveRadioMsg]: Notification wait timed out\r\n");
+    return false;
+  }
 
   if (notification_rx & NetworkConfig::radio_rx_irq) {
     uint8_t rx[NetworkConfig::radio_msg_size];
