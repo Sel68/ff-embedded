@@ -68,9 +68,9 @@ bool power_board_flash_status = false;
 #if (FLASH_POWER_BOARD == 0)
 unsigned char motor_controller_bin[] = {};
 unsigned int motor_controller_bin_len = 0;
-#endif
 unsigned char ir_controller_bin[] = {};
 unsigned int ir_controller_bin_len = 0;
+#endif
 
 void SystemClock_Config(void);
 static void MPU_Config(void);

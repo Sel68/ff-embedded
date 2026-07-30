@@ -20,6 +20,16 @@ void HAL_UART_ErrorCallback(UART_HandleTypeDef* huart) {
 
 void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef* huart, uint16_t Size) {
   BaseType_t hpw = pdFALSE;
+
+  if (huart->Instance == UART8) {
+    // Pass the received byte count straight through as the notification
+    // value - IrSensor::HandleRxEvent needs it to know where the line ends.
+    if (TaskManager::ir_task_handle)
+      xTaskNotifyFromISR(TaskManager::ir_task_handle, Size, eSetValueWithOverwrite, &hpw);
+    portYIELD_FROM_ISR(hpw);
+    return;
+  }
+
   uint8_t motor_id = robot.motor.UartToWheel(huart);
   if (motor_id >= SystemConstants::num_motors) return;
 

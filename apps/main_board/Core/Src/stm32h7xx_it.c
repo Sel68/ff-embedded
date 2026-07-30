@@ -27,6 +27,8 @@ extern DMA_HandleTypeDef hdma_usart3_rx;
 extern DMA_HandleTypeDef hdma_usart3_tx;
 extern DMA_HandleTypeDef hdma_usart1_rx;
 extern DMA_HandleTypeDef hdma_usart1_tx;
+extern DMA_HandleTypeDef hdma_usart8_rx;
+extern DMA_HandleTypeDef hdma_usart8_tx;
 
 /* USER CODE BEGIN EV */
 void EXTI9_5_IRQHandler(void) { HAL_GPIO_EXTI_IRQHandler(RADIO_IRQ_Pin); }
@@ -51,6 +53,9 @@ void USART1_IRQHandler(void) { HAL_UART_IRQHandler(&huart1); }
 void UART4_IRQHandler(void) { HAL_UART_IRQHandler(&huart4); }
 void UART5_IRQHandler(void) { HAL_UART_IRQHandler(&huart5); }
 void UART7_IRQHandler(void) { HAL_UART_IRQHandler(&huart7); }
+void UART8_IRQHandler(void) { HAL_UART_IRQHandler(&huart8); }
+void DMA1_Stream0_IRQHandler(void) { HAL_DMA_IRQHandler(&hdma_usart8_rx); }
+void DMA2_Stream0_IRQHandler(void) { HAL_DMA_IRQHandler(&hdma_usart8_tx); }
 void SPI4_IRQHandler(void) { HAL_SPI_IRQHandler(&hspi4); }
 void TIM2_IRQHandler(void) { HAL_TIM_IRQHandler(&htim2); }
 /******************************************************************************/
