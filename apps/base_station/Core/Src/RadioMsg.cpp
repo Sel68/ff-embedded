@@ -99,10 +99,7 @@ bool ReceiveRadioMsg(uint8_t* msg, uint32_t timeout) {
   ulTaskNotifyValueClear(NULL, UINT32_MAX);
 
   if (!sx1280_start_rx(timeout - NetworkTime::sx1280_timeout_delay)) {
-    UART_PRINTF(COLOR_RED
-                "\r\n\r\n\r\n[ReceiveRadioMsg]: Couldn't Start RX\r\n\r\n\r\n" COLOR_RESET "\r\n");
-    osDelay(pdMS_TO_TICKS(1000));
-    sx1280_clear_irq(0xFFFF);
+    sx1280_port_def.sx1280_fem_off();
     return false;
   }
 
@@ -118,6 +115,7 @@ bool ReceiveRadioMsg(uint8_t* msg, uint32_t timeout) {
                       deadline_ticks) == pdFALSE) {
     // The FreeRTOS wait itself timed out — no IRQ arrived in time.
     UART_PRINTF("[ReceiveRadioMsg]: Notification wait timed out\r\n");
+    sx1280_set_standby();
     return false;
   }
 

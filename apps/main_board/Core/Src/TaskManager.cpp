@@ -23,6 +23,7 @@ TaskManager::TaskManager() {}
 
 void TaskManager::CreateTasks() {
   CreateDefaultTask();
+  CreateLoggingTask();
   // CreateUartTask();
   osDelay(100);
 
@@ -34,7 +35,7 @@ void TaskManager::CreateTasks() {
   // CreateRobotTask();
   CreateSpiTask();
   CreateImuTask();
-  CreateMotorSendTask();
+  // CreateMotorSendTask();
 }
 
 void TaskManager::CreateKickerTask() {

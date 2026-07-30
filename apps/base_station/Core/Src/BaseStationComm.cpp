@@ -181,7 +181,6 @@ void GetRobotResponses() {
     if (ReceiveRadioMsg(response_msg, timeout)) {
       if (response_msg[8] != 2) {
         UART_PRINTF("not a response msg: type %d\r\n", response_msg[8]);
-        --i;
         continue;
       }
       uint32_t t3 = ((uint32_t)response_msg[0] << 24) | ((uint32_t)response_msg[1] << 16) |

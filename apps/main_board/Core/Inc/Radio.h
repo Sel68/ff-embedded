@@ -36,6 +36,7 @@ class Radio {
   int32_t delta_t = 0;
   int32_t offset = 0;
   uint8_t radio_msg_seq_id = 0;
+  int missed_sync_cycles = 0;
 
   // The actual chip
   // TODO: Sx1280 class

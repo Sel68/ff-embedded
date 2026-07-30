@@ -83,9 +83,11 @@ int sx1280_tx_packet(const uint8_t* payload, uint8_t len) {
   uint8_t p[3];
 
   if (sx1280_port_def.sx1280_wait_busy(2) != 0) {
-    UART_PRINTF(COLOR_RED "[sx1280_tx_packet]: wait busy" COLOR_RESET "\r\n");
-    sx1280_port_def.sx1280_fem_off();
-    return -1;
+    if (!sx1280_set_standby()) {
+      UART_PRINTF(COLOR_RED "[sx1280_tx_packet]: wait busy" COLOR_RESET "\r\n");
+      sx1280_port_def.sx1280_fem_off();
+      return -1;
+    }
   }
 
   sx1280_clear_irq(0xFFFF);
@@ -115,9 +117,11 @@ int sx1280_tx_packet(const uint8_t* payload, uint8_t len) {
 bool sx1280_start_rx(uint32_t timeout_us) {
   uint8_t p[3];
   if (sx1280_port_def.sx1280_wait_busy(2) == -1) {
-    UART_PRINTF(COLOR_RED "[sx1280_start_rx]: wait busy" COLOR_RESET "\r\n");
-    sx1280_port_def.sx1280_fem_off();
-    return false;
+    if (!sx1280_set_standby()) {
+      UART_PRINTF(COLOR_RED "[sx1280_start_rx]: wait busy" COLOR_RESET "\r\n");
+      sx1280_port_def.sx1280_fem_off();
+      return false;
+    }
   }
 
   sx1280_clear_irq(0xFFFF);
@@ -150,6 +154,11 @@ bool sx1280_start_rx(uint32_t timeout_us) {
   p[2] = (uint8_t)(count & 0xFF);
 
   return sx1280_cmd(SX1280_CMD_SET_RX, p, 3);
+}
+
+bool sx1280_set_standby(void) {
+  uint8_t p = SX1280_STDBY_RC;
+  return sx1280_cmd(SX1280_CMD_SET_STANDBY, &p, 1);
 }
 
 uint8_t sx1280_get_mode(void) {
