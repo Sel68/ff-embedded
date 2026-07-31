@@ -3,7 +3,7 @@
 #include <cstdio>
 #include <cstring>
 
-__attribute__((section(".motor_dma"),
+__attribute__((section(".ir_dma"),
                aligned(32))) uint8_t IrSensor::rx_dma_buffer[IrSensor::rx_buffer_size];
 
 void IrSensor::Init() {

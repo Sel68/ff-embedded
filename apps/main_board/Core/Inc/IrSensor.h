@@ -30,9 +30,9 @@ class IrSensor {
   bool IsFresh() const { return fresh; }
 
   // DMA-accessible buffer. Reuses the same RAM region Motor.h's
-  // rx_dma_buffer lives in (.motor_dma) since that's already proven
+  // rx_dma_buffer lives in (.ir_dma) since that's already proven
   // to be DMA/cache safe on this board.
-  __attribute__((section(".motor_dma"), aligned(32))) static uint8_t rx_dma_buffer[rx_buffer_size];
+  __attribute__((section(".ir_dma"), aligned(32))) static uint8_t rx_dma_buffer[rx_buffer_size];
 
  private:
   bool ParseLine(const uint8_t* data, uint16_t len);
