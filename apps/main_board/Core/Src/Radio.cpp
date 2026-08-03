@@ -83,8 +83,9 @@ void Radio::RunRobotScheduler() {
     missed_sync_cycles = 0;
   } else {
     missed_sync_cycles++;
-    if (missed_sync_cycles >= 10) {
-      UART_PRINTF(COLOR_RED "[RunRobotScheduler]: Lost sync after %d missed cycles" COLOR_RESET "\r\n",
+    if (missed_sync_cycles >= missed_sync_cycles_limit) {
+      UART_PRINTF(COLOR_RED "[RunRobotScheduler]: Lost sync after %d missed cycles" COLOR_RESET
+                            "\r\n",
                   missed_sync_cycles);
       robot_time_synchronized = false;
       missed_sync_cycles = 0;
@@ -397,16 +398,15 @@ bool Radio::ReceiveRadioMsg(uint8_t* msg, uint32_t timeout) {
 
   // use deadline_ticks instead of portMAX_DELAY.
   // portMAX_DELAY would block the task forever if the IRQ is never delivered
-  
+
   // times out (no notification arrived), return false so the slot is released.
   uint32_t remaining_us = (uint32_t)((int32_t)(timeout - GetCurrentTimeUs()));
   TickType_t deadline_ticks = pdMS_TO_TICKS(remaining_us / 1000 + 2);
 
   uint32_t notification;
-  if (xTaskNotifyWait(UINT32_MAX,   // Clear all stale bits on entry (belt-and-suspenders)
-                      UINT32_MAX,   // Clear all bits on exit
-                      &notification,
-                      deadline_ticks) == pdFALSE) {
+  if (xTaskNotifyWait(UINT32_MAX,  // Clear all stale bits on entry (belt-and-suspenders)
+                      UINT32_MAX,  // Clear all bits on exit
+                      &notification, deadline_ticks) == pdFALSE) {
     // The FreeRTOS wait itself timed out — no IRQ arrived in time.
     UART_PRINTF("[ReceiveRadioMsg]: Notification wait timed out\r\n");
     sx1280_set_standby();
