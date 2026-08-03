@@ -29,7 +29,10 @@ void TaskManager::CommInterruptTask(void* argument) {
     irq = sx1280_get_irq();
     // UART_PRINTF("[TaskManager::CommInterruptTask]: irq value: %02x\r\n", irq);
     sx1280_clear_irq(0xFFFF);
-    sx1280_port_def.sx1280_fem_off();
+    // do NOT call sx1280_fem_off() here.
+    // CommInterruptTask does not know whether a TX or RX was in flight.
+    // Turning the FEM off unconditionally here races with SendRadioMsg/ ReceiveRadioMsg
+    
     // Already in RX?
     sx1280_get_mode();
     // UART_PRINTF("[TaskManager::CommInterruptTask]: current status: %2x\r\n", sx1280_get_mode());
