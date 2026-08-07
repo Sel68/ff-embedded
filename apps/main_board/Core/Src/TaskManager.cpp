@@ -16,7 +16,7 @@ TaskHandle_t TaskManager::imu_task_handle = nullptr;
 TaskHandle_t TaskManager::spi_task_handle = nullptr;
 TaskHandle_t TaskManager::motor_send_task_handle = nullptr;
 TaskHandle_t TaskManager::kicker_task_handle = nullptr;
-
+TaskHandle_t TaskManager::ir_task_handle = nullptr;
 Robot robot;
 
 TaskManager::TaskManager() {}
@@ -25,6 +25,7 @@ void TaskManager::CreateTasks() {
   CreateDefaultTask();
   CreateLoggingTask();
   // CreateUartTask();
+  CreateLoggingTask();
   osDelay(100);
 
   // CreateSpiTask();
@@ -35,7 +36,8 @@ void TaskManager::CreateTasks() {
   // CreateRobotTask();
   CreateSpiTask();
   CreateImuTask();
-  // CreateMotorSendTask();
+  CreateMotorSendTask();
+  CreateIrTask();
 }
 
 void TaskManager::CreateKickerTask() {
@@ -157,7 +159,14 @@ void TaskManager::CreateMotorSendTask() {
     UART_PRINT("[stm::TaskManager::CreateSendMotorTask]: Failed to create motor send task\r\n");
   }
 }
-
+void TaskManager::CreateIrTask() {
+  // NOTE: Task size is taken in words
+  BaseType_t ir_task_status = xTaskCreate(IrTask, "IrTask", TaskSize::ir_task_size_bytes / 4, NULL,
+                                          tskIDLE_PRIORITY + 3, &ir_task_handle);
+  if (ir_task_status != pdPASS) {
+    UART_PRINT("[stm::TaskManager::CreateIrTask]: Failed to create ir task\r\n");
+  }
+}
 TaskManager::~TaskManager() {
   TaskManager::sensor_task_handle = nullptr;
   TaskManager::position_task_handle = nullptr;

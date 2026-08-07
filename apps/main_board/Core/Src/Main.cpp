@@ -68,9 +68,9 @@ bool power_board_flash_status = false;
 #if (FLASH_POWER_BOARD == 0)
 unsigned char motor_controller_bin[] = {};
 unsigned int motor_controller_bin_len = 0;
-#endif
 unsigned char ir_controller_bin[] = {};
 unsigned int ir_controller_bin_len = 0;
+#endif
 
 void SystemClock_Config(void);
 static void MPU_Config(void);
@@ -257,6 +257,18 @@ void MPU_Config(void) {
   MPU_InitStruct.Size = MPU_REGION_SIZE_64B;
   MPU_InitStruct.SubRegionDisable = 0x0;
   MPU_InitStruct.TypeExtField = MPU_TEX_LEVEL1;
+  MPU_InitStruct.AccessPermission = MPU_REGION_FULL_ACCESS;
+  MPU_InitStruct.DisableExec = MPU_INSTRUCTION_ACCESS_DISABLE;
+  MPU_InitStruct.IsShareable = MPU_ACCESS_SHAREABLE;
+  MPU_InitStruct.IsCacheable = MPU_ACCESS_NOT_CACHEABLE;
+  MPU_InitStruct.IsBufferable = MPU_ACCESS_NOT_BUFFERABLE;
+  HAL_MPU_ConfigRegion(&MPU_InitStruct);
+
+  // Region 5 (IR SENSOR UART8 DMA)
+  MPU_InitStruct.Number = MPU_REGION_NUMBER5;
+  MPU_InitStruct.BaseAddress = 0x300006C0;
+  MPU_InitStruct.Size = MPU_REGION_SIZE_64B;
+  MPU_InitStruct.SubRegionDisable = 0x0;
   MPU_InitStruct.AccessPermission = MPU_REGION_FULL_ACCESS;
   MPU_InitStruct.DisableExec = MPU_INSTRUCTION_ACCESS_DISABLE;
   MPU_InitStruct.IsShareable = MPU_ACCESS_SHAREABLE;
