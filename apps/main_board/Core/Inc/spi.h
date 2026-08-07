@@ -35,6 +35,8 @@ extern "C" {
 extern SPI_HandleTypeDef hspi1;
 extern SPI_HandleTypeDef hspi4;
 
+extern DMA_HandleTypeDef hdma_spi1_rx;
+extern DMA_HandleTypeDef hdma_spi1_tx;
 extern DMA_HandleTypeDef hdma_spi4_rx;
 extern DMA_HandleTypeDef hdma_spi4_tx;
 

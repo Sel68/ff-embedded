@@ -4,6 +4,8 @@
 #include "spi.h"
 #include "stm32h7xx_hal_conf.h"
 #include "TaskManager.h"
+#include "FreeRTOS.h"
+#include "semphr.h"
 
 static void sx1280_write_pwr(bool set) {
   HAL_GPIO_WritePin(RADIO_PWR_GPIO_Port, RADIO_PWR_Pin, set ? GPIO_PIN_SET : GPIO_PIN_RESET);
@@ -23,10 +25,44 @@ static bool sx1280_read_busy(void) {
   return (HAL_GPIO_ReadPin(RADIO_BUSY_GPIO_Port, RADIO_BUSY_Pin) == GPIO_PIN_SET);
 }
 
+// Binary semaphore: given by HAL_SPI_TxRxCpltCallback when DMA finishes.
+static SemaphoreHandle_t radio_spi_done_sem = nullptr;
+
+// Called from HAL_SPI_TxRxCpltCallback (SpiTask.cpp) inside the ISR.
+extern "C" void sx1280_spi_dma_done_callback(void) {
+  if (radio_spi_done_sem == nullptr) return;
+  BaseType_t woken = pdFALSE;
+  xSemaphoreGiveFromISR(radio_spi_done_sem, &woken);
+  portYIELD_FROM_ISR(woken);
+}
+
 static void sx1280_transmit_receive(const uint8_t* tx, uint8_t* rx, uint16_t len) {
-  HAL_StatusTypeDef status = HAL_SPI_TransmitReceive(&hspi1, (uint8_t*)tx, rx, len, 100);
+  // Lazy-create the semaphore once (safe: only CommTask calls this).
+  if (radio_spi_done_sem == nullptr) {
+    radio_spi_done_sem = xSemaphoreCreateBinary();
+  }
+
+  if (len > 256) return;
+
+  uint8_t* const dma_tx_buf = (uint8_t*)0x30000400;
+  uint8_t* const dma_rx_buf = (uint8_t*)0x30000500;
+
+  if (tx != nullptr) {
+    memcpy(dma_tx_buf, tx, len);
+  } else {
+    memset(dma_tx_buf, 0, len);
+  }
+
+  HAL_StatusTypeDef status = HAL_SPI_TransmitReceive_DMA(&hspi1, dma_tx_buf, dma_rx_buf, len);
   if (status != HAL_OK) {
-    UART_PRINTF("[Sx1280TransmitReceive]: Failed\r\n");
+    return;
+  }
+
+  // Block this FreeRTOS task until the DMA ISR signals completion.
+  xSemaphoreTake(radio_spi_done_sem, portMAX_DELAY);
+
+  if (rx != nullptr) {
+    memcpy(rx, dma_rx_buf, len);
   }
 }
 
@@ -91,8 +127,8 @@ Sx1280Def sx1280_port_def = {.sx1280_write_pwr = sx1280_write_pwr,
 static int sx1280_wait_busy(uint32_t timeout_ms) {
   if (sx1280_read_busy() == 0) return 0;  // already ready (the common case)
 
-  xSemaphoreTake(robot.radio.chip_busy_sem, 0);     // drop any stale edge
-  if (sx1280_read_busy() == 0) return 0;  // fell during the clear
+  xSemaphoreTake(robot.radio.chip_busy_sem, 0);  // drop any stale edge
+  if (sx1280_read_busy() == 0) return 0;         // fell during the clear
 
   if (xSemaphoreTake(robot.radio.chip_busy_sem, pdMS_TO_TICKS(timeout_ms)) == pdTRUE) return 0;
 
