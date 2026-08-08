@@ -54,6 +54,7 @@ void TaskManager::MotorSendTask(void* argument) {
 #if (FLASH_POWER_BOARD == 1)
   power_board_flash_status = FlashPowerBoard();  // This only flashes those boards which have the
                                                  // last bit true in their structs.
+  // UART_PRINT("POWER BOARD NOT FLASHED\r\n");
   while (!power_board_flash_status) {
     UART_PRINT("[TaskManager::MotorSendTask]: POWER BOARD NOT FLASHED\r\n");
     osDelay(pdMS_TO_TICKS(5000));
@@ -76,7 +77,7 @@ void TaskManager::MotorSendTask(void* argument) {
 
     // Send the speeds
     for (i = 0; i < SystemConstants::num_motors; ++i) {
-      robot.motor.current_speed[i] = 100;
+      // robot.motor.current_speed[i] = 100;
       memcpy(robot.motor.tx_dma_buffer[i], (uint8_t*)&robot.motor.current_speed[i], sizeof(int));
       HAL_StatusTypeDef status = HAL_UART_Transmit_DMA(robot.motor.wheel_to_uart[i],
                                                        robot.motor.tx_dma_buffer[i], sizeof(int));

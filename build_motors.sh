@@ -4,8 +4,8 @@
 
 set -euo pipefail # To stop on build error
 
-MOTORS_BUILD_DIR="$HOME/Desktop/embedded/build"
-MAIN_BOARD_BUILD_DIR="$HOME/Desktop/embedded/build2"
+MOTORS_BUILD_DIR="$HOME/Desktop/robocup/embedded/build"
+MAIN_BOARD_BUILD_DIR="$HOME/Desktop/robocup/embedded/build2"
 
 echo "===== Building Motor Controller ====="
 
