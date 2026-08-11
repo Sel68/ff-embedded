@@ -29,22 +29,20 @@ void Motor::SetBodyVelocity(float vx, float vy, float w) {
   ChassisVelocity target = {vx, vy, w};
 
   // X-Drive omni configuration for WSAD mapping
-  static std::array<WheelConfig, SystemConstants::num_drive_motors + 1> wheel_configs = {
+  static std::array<WheelConfig, SystemConstants::num_drive_motors> wheel_configs = {
       {{0.2, 7.0 * M_PI / 4.0, 5.0 * M_PI / 4.0, 0.05},  // Motor 1
        {0.2, 5.0 * M_PI / 4.0, 3.0 * M_PI / 4.0, 0.05},  // Motor 2
        {0.2, 3.0 * M_PI / 4.0, M_PI / 4.0, 0.05},        // Motor 3
-       {0.2, M_PI / 4.0, 7.0 * M_PI / 4.0, 0.05},
-       {0.2, M_PI / 4.0, 7.0 * M_PI / 4.0, 0.05}}};  // Motor 4
+       {0.2, M_PI / 4.0, 7.0 * M_PI / 4.0, 0.05}}};      // Motor 4
 
   static OmniKinematics kin(wheel_configs, 100.0);
 
-  std::array<double, SystemConstants::num_drive_motors + 1> wheel_vels =
-      kin.ChassisToWheels(target);
+  std::array<double, SystemConstants::num_drive_motors> wheel_vels = kin.ChassisToWheels(target);
 
   // send wheel speedss
-  for (int i = 0; i < SystemConstants::num_drive_motors + 1; ++i) {
-    SendWheelSpeed(i, wheel_vels[i]);
-    UART_PRINTF("whleel %d speed %0.2f\r\n", i, wheel_vels[i]);
+  for (int i = 0; i < SystemConstants::num_drive_motors; ++i) {
+    SendWheelSpeed(i + 1, wheel_vels[i]);
+    UART_PRINTF("whleel %d speed %0.2f\r\n", i + 1, wheel_vels[i]);
   }
 }
 
@@ -53,7 +51,7 @@ void Motor::GetEncoderData(float* encoder_outputs) {
 }
 
 void Motor::StopAll() {
-  for (int i = 0; i < SystemConstants::num_drive_motors + 1; ++i) {
+  for (int i = 0; i < SystemConstants::num_drive_motors; ++i) {
     SendWheelSpeed(i + 1, 0.0f);
   }
 }

@@ -33,6 +33,7 @@ void TaskManager::CreateTasks() {
   // CreateImuTask();
   CreateMotorTask();
   CreateMotorSendTask();
+  // CreateKickerTask();
 }
 
 void TaskManager::CreateKickerTask() {

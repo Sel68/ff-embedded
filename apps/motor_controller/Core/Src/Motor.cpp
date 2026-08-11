@@ -308,14 +308,14 @@ void Motor::HallStep() {
   }
 
   // 6. Print the updated state and delta time over UART
-  if (current_hall != last_hall_state) {
-    char msg[64];
-    int len = snprintf(msg, sizeof(msg), "Hall: %u | dt: %lu us\r\n", current_hall,
-                       (unsigned long)hall_dt_us);
+  // if (current_hall != last_hall_state) {
+  //   char msg[64];
+  //   int len = snprintf(msg, sizeof(msg), "Hall: %u | dt: %lu us\r\n", current_hall,
+  //                      (unsigned long)hall_dt_us);
 
-    // Cast to const uint8_t* to match your uart_print signature
-    uart_print(reinterpret_cast<const uint8_t*>(msg), len);
-  }
+  //   // Cast to const uint8_t* to match your uart_print signature
+  //   // uart_print(reinterpret_cast<const uint8_t*>(msg), len);
+  // }
 
   // Update comm
   UpdateCommutation(hall_state);
@@ -435,7 +435,20 @@ void Motor::SlowControlStep() {
 
 void Motor::ReceiveCommandStep() {
   static uint16_t rxTail = 0;
-  if (!received_command) return;
+  static uint32_t ms_since_last_command = 0;
+
+  if (!received_command) {
+    ms_since_last_command++;
+    // Timeout of 100ms (since SlowControlStep runs every 1ms)
+    if (ms_since_last_command > 100) {
+      duty_setpoint = 0.0f;
+      current_duty = 0.0f;
+      g_target_speed = 0.0f;
+    }
+    return;
+  }
+
+  ms_since_last_command = 0;
   received_command = false;
 
   // Read the command
@@ -450,16 +463,17 @@ void Motor::ReceiveCommandStep() {
 
       if (value > 0) {
         // UART_PRINTF("fast\r\n");
-        duty_setpoint = 0.08;
+        duty_setpoint = 0.01;
         forward_direction = true;
       } else if (value == 0) {
         // UART_PRINTF("slow\r\n");
         duty_setpoint = -0.15f;
       } else {
         // UART_PRINTF("reverse\r\n");
-        duty_setpoint = 0.08;
+        duty_setpoint = 0.01;
         forward_direction = false;
       }
+      value = 0;
     } else {
       break;
     }
