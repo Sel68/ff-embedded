@@ -1,9 +1,13 @@
 #include "FlashBoards.h"
 #include "TaskManager.h"
 #include "Uart.h"
-#include "usart.h"
+#include "UartDMA.h"
+#include "semphr.h"
 
 extern bool power_board_flash_status;
+
+// Signalled by HAL_UART_TxCpltCallback when a motor DMA TX completes
+SemaphoreHandle_t motor_tx_done_sem = nullptr;
 
 void TaskManager::MotorTask(void* argument) {
   UART_PRINTF("############################# MOTOR RECEIVE TASK ############# \r\n");
@@ -66,32 +70,26 @@ void TaskManager::MotorSendTask(void* argument) {
   MX_UART5_Init(2000000);
   MX_UART7_Init(2000000);
 
+  // Initialize the TX-done semaphore now that the scheduler is running
+  motor_tx_done_sem = xSemaphoreCreateBinary();
+
   // Allow MotorTask to continue.
   xTaskNotifyGive(TaskManager::motor_task_handle);
 
   uint8_t i = 0;
-  int ctr = 0;
   for (;;) {
-    UART_PRINTF("############################# MOTOR SEND TASK ############# %d\r\n", ++ctr);
-    // Wait until you receive new speeds
-
-    // Send the speeds
+    // Send the speeds to each motor over DMA (non-blocking)
     for (i = 0; i < SystemConstants::num_motors; ++i) {
-      // robot.motor.current_speed[i] = 100;
       memcpy(robot.motor.tx_dma_buffer[i], (uint8_t*)&robot.motor.current_speed[i], sizeof(int));
       HAL_StatusTypeDef status = HAL_UART_Transmit_DMA(robot.motor.wheel_to_uart[i],
                                                        robot.motor.tx_dma_buffer[i], sizeof(int));
       if (status != HAL_OK) {
-        UART_PRINTF(COLOR_RED
-                    "[TaskManager::MotorSendTask]: Failed to send to motor %d" COLOR_RESET "\r\n",
-                    i);
+        // Non-blocking: use 0-tick timeout to avoid starving CommTask
+        UART_TX_Send((const uint8_t*)"[MotorSend] DMA busy\r\n", 22);
       }
-      UART_PRINTF(COLOR_GREEN "sent to motor, speed:  %d: %d" COLOR_RESET "\r\n", i,
-                  robot.motor.current_speed[i]);
-
-      robot.motor.current_speed[i] = 0;
     }
-
-    osDelay(pdMS_TO_TICKS(500));
+    robot.motor.current_speed[i] = 0;
+    // Yield to same-priority tasks (CommTask, etc.) before waiting
+    osDelay(pdMS_TO_TICKS(10));
   }
 }

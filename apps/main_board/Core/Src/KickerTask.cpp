@@ -4,7 +4,7 @@
 void TaskManager::KickerTask(void* argument) {
   UART_PRINTF("[TaskManager::KickerTask]: Started\r\n");
 
-  robot.Init();  // Sets up GPIO + TIM13/TIM14 once at startup
+  // robot.Init() is now called in Main.cpp before osKernelStart()
 
   bool charging_initiated = false;
   bool was_ready = false;

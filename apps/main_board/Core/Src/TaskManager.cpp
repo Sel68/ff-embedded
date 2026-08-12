@@ -28,12 +28,12 @@ void TaskManager::CreateTasks() {
   // CreatePositionTask();
   CreateCommInterruptTask();
   CreateCommTask();
+  CreateKickerTask();
   // CreateRobotTask();
   // CreateSpiTask();
   // CreateImuTask();
   CreateMotorTask();
   CreateMotorSendTask();
-  // CreateKickerTask();
 }
 
 void TaskManager::CreateKickerTask() {
