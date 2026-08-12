@@ -435,20 +435,7 @@ void Motor::SlowControlStep() {
 
 void Motor::ReceiveCommandStep() {
   static uint16_t rxTail = 0;
-  static uint32_t ms_since_last_command = 0;
-
-  if (!received_command) {
-    ms_since_last_command++;
-    // Timeout of 100ms (since SlowControlStep runs every 1ms)
-    if (ms_since_last_command > 100) {
-      duty_setpoint = 0.0f;
-      current_duty = 0.0f;
-      g_target_speed = 0.0f;
-    }
-    return;
-  }
-
-  ms_since_last_command = 0;
+  if (!received_command) return;
   received_command = false;
 
   // Read the command
