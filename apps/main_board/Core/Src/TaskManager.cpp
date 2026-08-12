@@ -16,6 +16,7 @@ TaskHandle_t TaskManager::imu_task_handle = nullptr;
 TaskHandle_t TaskManager::spi_task_handle = nullptr;
 TaskHandle_t TaskManager::motor_send_task_handle = nullptr;
 TaskHandle_t TaskManager::kicker_task_handle = nullptr;
+TaskHandle_t TaskManager::dribbler_send_task_handle = nullptr;
 
 Robot robot;
 
@@ -28,12 +29,13 @@ void TaskManager::CreateTasks() {
   // CreatePositionTask();
   CreateCommInterruptTask();
   CreateCommTask();
-  CreateKickerTask();
+  // CreateKickerTask();
   // CreateRobotTask();
   // CreateSpiTask();
   // CreateImuTask();
   CreateMotorTask();
   CreateMotorSendTask();
+  // CreateDribblerSendTask();
 }
 
 void TaskManager::CreateKickerTask() {
@@ -149,6 +151,16 @@ void TaskManager::CreateMotorSendTask() {
       xTaskCreate(MotorSendTask, "MotorSendTask", TaskSize::motor_send_task_size_bytes / 4, NULL,
                   tskIDLE_PRIORITY + 3, &motor_send_task_handle);
   if (motor_send_task_status != pdPASS) {
+    UART_PRINT("[stm::TaskManager::CreateSendMotorTask]: Failed to create motor send task\r\n");
+  }
+}
+
+void TaskManager::CreateDribblerSendTask() {
+  // NOTE: Task size is taken in words
+  BaseType_t dribbler_send_task_status =
+      xTaskCreate(DribblerSendTask, "MotorSendTask", TaskSize::dribbler_send_task_size_bytes / 4,
+                  NULL, tskIDLE_PRIORITY + 3, &dribbler_send_task_handle);
+  if (dribbler_send_task_status != pdPASS) {
     UART_PRINT("[stm::TaskManager::CreateSendMotorTask]: Failed to create motor send task\r\n");
   }
 }

@@ -20,6 +20,7 @@ typedef struct _RobotCommandMsg {
     float camTheta;
     float chargeVal;
     float kickVal;
+    float dribbler;
 } RobotCommandMsg;
 
 typedef struct _RobotResponseMsg {
@@ -37,9 +38,9 @@ extern "C" {
 #endif
 
 /* Initializer values for message structs */
-#define RobotCommandMsg_init_default             {0, 0, 0, 0, 0, 0, 0, 0, 0}
+#define RobotCommandMsg_init_default             {0, 0, 0, 0, 0, 0, 0, 0, 0, 0}
 #define RobotResponseMsg_init_default            {0, 0, 0, 0, 0, 0}
-#define RobotCommandMsg_init_zero                {0, 0, 0, 0, 0, 0, 0, 0, 0}
+#define RobotCommandMsg_init_zero                {0, 0, 0, 0, 0, 0, 0, 0, 0, 0}
 #define RobotResponseMsg_init_zero               {0, 0, 0, 0, 0, 0}
 
 /* Field tags (for use in manual encoding/decoding) */
@@ -52,6 +53,7 @@ extern "C" {
 #define RobotCommandMsg_camTheta_tag             7
 #define RobotCommandMsg_chargeVal_tag            8
 #define RobotCommandMsg_kickVal_tag              9
+#define RobotCommandMsg_dribbler_tag             10
 #define RobotResponseMsg_id_tag                  1
 #define RobotResponseMsg_x_tag                   2
 #define RobotResponseMsg_y_tag                   3
@@ -69,7 +71,8 @@ X(a, STATIC,   SINGULAR, FLOAT,    camX,              5) \
 X(a, STATIC,   SINGULAR, FLOAT,    camY,              6) \
 X(a, STATIC,   SINGULAR, FLOAT,    camTheta,          7) \
 X(a, STATIC,   SINGULAR, FLOAT,    chargeVal,         8) \
-X(a, STATIC,   SINGULAR, FLOAT,    kickVal,           9)
+X(a, STATIC,   SINGULAR, FLOAT,    kickVal,           9) \
+X(a, STATIC,   SINGULAR, FLOAT,    dribbler,         10)
 #define RobotCommandMsg_CALLBACK NULL
 #define RobotCommandMsg_DEFAULT NULL
 
@@ -92,7 +95,7 @@ extern const pb_msgdesc_t RobotResponseMsg_msg;
 
 /* Maximum encoded size of messages (where known) */
 #define MESSAGE_PB_H_MAX_SIZE                    RobotCommandMsg_size
-#define RobotCommandMsg_size                     46
+#define RobotCommandMsg_size                     51
 #define RobotResponseMsg_size                    33
 
 #ifdef __cplusplus
