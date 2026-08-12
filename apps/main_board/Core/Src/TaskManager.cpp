@@ -28,6 +28,7 @@ void TaskManager::CreateTasks() {
   // CreatePositionTask();
   CreateCommInterruptTask();
   CreateCommTask();
+  CreateKickerTask();
   // CreateRobotTask();
   // CreateSpiTask();
   // CreateImuTask();

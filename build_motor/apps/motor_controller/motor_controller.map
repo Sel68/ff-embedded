@@ -67,11 +67,11 @@ Archive member included to satisfy reference by file (symbol)
 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v6-m/nofp/libgcc.a(_dvmd_tls.o)
                               /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v6-m/nofp/libgcc.a(_udivsi3.o) (__aeabi_idiv0)
 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v6-m/nofp/libgcc.a(_arm_cmpsf2.o)
-                              /tmp/ccrEG8ni.ltrans0.ltrans.o (__aeabi_fcmple)
+                              /tmp/ccCydNaS.ltrans0.ltrans.o (__aeabi_fcmple)
 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v6-m/nofp/libgcc.a(_fixunssfsi.o)
-                              /tmp/ccrEG8ni.ltrans0.ltrans.o (__aeabi_f2uiz)
+                              /tmp/ccCydNaS.ltrans0.ltrans.o (__aeabi_f2uiz)
 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v6-m/nofp/libgcc.a(addsf3.o)
-                              /tmp/ccrEG8ni.ltrans0.ltrans.o (__aeabi_fadd)
+                              /tmp/ccCydNaS.ltrans0.ltrans.o (__aeabi_fadd)
 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v6-m/nofp/libgcc.a(eqsf2.o)
                               /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v6-m/nofp/libgcc.a(_arm_cmpsf2.o) (__eqsf2)
 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v6-m/nofp/libgcc.a(gesf2.o)
@@ -79,17 +79,17 @@ Archive member included to satisfy reference by file (symbol)
 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v6-m/nofp/libgcc.a(lesf2.o)
                               /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v6-m/nofp/libgcc.a(_arm_cmpsf2.o) (__lesf2)
 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v6-m/nofp/libgcc.a(mulsf3.o)
-                              /tmp/ccrEG8ni.ltrans0.ltrans.o (__aeabi_fmul)
+                              /tmp/ccCydNaS.ltrans0.ltrans.o (__aeabi_fmul)
 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v6-m/nofp/libgcc.a(subsf3.o)
-                              /tmp/ccrEG8ni.ltrans0.ltrans.o (__aeabi_fsub)
+                              /tmp/ccCydNaS.ltrans0.ltrans.o (__aeabi_fsub)
 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v6-m/nofp/libgcc.a(fixsfsi.o)
                               /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v6-m/nofp/libgcc.a(_fixunssfsi.o) (__aeabi_f2iz)
 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v6-m/nofp/libgcc.a(floatunsisf.o)
-                              /tmp/ccrEG8ni.ltrans0.ltrans.o (__aeabi_ui2f)
+                              /tmp/ccCydNaS.ltrans0.ltrans.o (__aeabi_ui2f)
 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v6-m/nofp/libgcc.a(_clzsi2.o)
                               /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v6-m/nofp/libgcc.a(addsf3.o) (__clzsi2)
 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libg_nano.a(libc_a-snprintf.o)
-                              /tmp/ccrEG8ni.ltrans0.ltrans.o (snprintf)
+                              /tmp/ccCydNaS.ltrans0.ltrans.o (snprintf)
 
 Discarded input sections
 
@@ -110,14 +110,14 @@ Discarded input sections
  .ARM.exidx     0x00000000       0x10 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/crt0.o
  .ARM.attributes
                 0x00000000       0x1b /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/crt0.o
- .text          0x00000000        0x0 /tmp/ccrEG8ni.ltrans0.ltrans.o
- .data          0x00000000        0x0 /tmp/ccrEG8ni.ltrans0.ltrans.o
- .bss           0x00000000        0x0 /tmp/ccrEG8ni.ltrans0.ltrans.o
- .text._exit    0x00000000        0xc /tmp/ccrEG8ni.ltrans0.ltrans.o
- .text._read    0x00000000       0x1c /tmp/ccrEG8ni.ltrans0.ltrans.o
- .text._write   0x00000000       0x1c /tmp/ccrEG8ni.ltrans0.ltrans.o
- .text._close   0x00000000        0x8 /tmp/ccrEG8ni.ltrans0.ltrans.o
- .text._lseek   0x00000000        0x4 /tmp/ccrEG8ni.ltrans0.ltrans.o
+ .text          0x00000000        0x0 /tmp/ccCydNaS.ltrans0.ltrans.o
+ .data          0x00000000        0x0 /tmp/ccCydNaS.ltrans0.ltrans.o
+ .bss           0x00000000        0x0 /tmp/ccCydNaS.ltrans0.ltrans.o
+ .text._exit    0x00000000        0xc /tmp/ccCydNaS.ltrans0.ltrans.o
+ .text._read    0x00000000       0x1c /tmp/ccCydNaS.ltrans0.ltrans.o
+ .text._write   0x00000000       0x1c /tmp/ccCydNaS.ltrans0.ltrans.o
+ .text._close   0x00000000        0x8 /tmp/ccCydNaS.ltrans0.ltrans.o
+ .text._lseek   0x00000000        0x4 /tmp/ccCydNaS.ltrans0.ltrans.o
  .text          0x00000000       0x14 CMakeFiles/motor_controller.dir/startup_stm32f031x6.s.obj
  .data          0x00000000        0x0 CMakeFiles/motor_controller.dir/startup_stm32f031x6.s.obj
  .bss           0x00000000        0x0 CMakeFiles/motor_controller.dir/startup_stm32f031x6.s.obj
@@ -478,7 +478,7 @@ LOAD /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eab
 LOAD /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v6-m/nofp/crtbegin.o
 LOAD /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/crt0.o
 LOAD CMakeFiles/motor_controller.dir/Core/Src/main.cpp.obj
-LOAD /tmp/ccrEG8ni.ltrans0.ltrans.o
+LOAD /tmp/ccCydNaS.ltrans0.ltrans.o
 LOAD CMakeFiles/motor_controller.dir/Core/Src/gpio.cpp.obj
 LOAD CMakeFiles/motor_controller.dir/Core/Src/adc.cpp.obj
 LOAD CMakeFiles/motor_controller.dir/Core/Src/Hall.cpp.obj
@@ -553,7 +553,7 @@ LOAD /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eab
                 0x08000000                g_pfnVectors
                 0x080000c0                        . = ALIGN (0x4)
 
-.text           0x080000c0     0x2c9c
+.text           0x080000c0     0x2c98
                 0x080000c0                        . = ALIGN (0x4)
  *(.text)
  .text          0x080000c0       0x48 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v6-m/nofp/crtbegin.o
@@ -604,258 +604,258 @@ LOAD /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eab
                 0x08001068                __clzsi2
  *(.text*)
  .text._ZN5Motor17UpdateCommutationEh.constprop.0
-                0x080010a4       0xfc /tmp/ccrEG8ni.ltrans0.ltrans.o
+                0x080010a4       0xfc /tmp/ccCydNaS.ltrans0.ltrans.o
  .text._Z8UARTSendPKht
-                0x080011a0       0x90 /tmp/ccrEG8ni.ltrans0.ltrans.o
+                0x080011a0       0x90 /tmp/ccCydNaS.ltrans0.ltrans.o
  .text._ZL19tempMeasurementDonev
-                0x08001230       0x24 /tmp/ccrEG8ni.ltrans0.ltrans.o
+                0x08001230       0x24 /tmp/ccCydNaS.ltrans0.ltrans.o
  .text._ZL22voltageMeasurementDonev
-                0x08001254       0x30 /tmp/ccrEG8ni.ltrans0.ltrans.o
+                0x08001254       0x30 /tmp/ccCydNaS.ltrans0.ltrans.o
  .text.HAL_GPIO_Init.isra.0
-                0x08001284      0x394 /tmp/ccrEG8ni.ltrans0.ltrans.o
+                0x08001284      0x394 /tmp/ccCydNaS.ltrans0.ltrans.o
  .text.startup.main
-                0x08001618      0x8c0 /tmp/ccrEG8ni.ltrans0.ltrans.o
+                0x08001618      0x8bc /tmp/ccCydNaS.ltrans0.ltrans.o
                 0x08001618                main
  .text.NMI_Handler
-                0x08001ed8        0x4 /tmp/ccrEG8ni.ltrans0.ltrans.o
-                0x08001ed8                NMI_Handler
+                0x08001ed4        0x4 /tmp/ccCydNaS.ltrans0.ltrans.o
+                0x08001ed4                NMI_Handler
  .text.HardFault_Handler
-                0x08001edc        0x4 /tmp/ccrEG8ni.ltrans0.ltrans.o
-                0x08001edc                HardFault_Handler
+                0x08001ed8        0x4 /tmp/ccCydNaS.ltrans0.ltrans.o
+                0x08001ed8                HardFault_Handler
  .text.SVC_Handler
-                0x08001ee0        0x4 /tmp/ccrEG8ni.ltrans0.ltrans.o
-                0x08001ee0                SVC_Handler
+                0x08001edc        0x4 /tmp/ccCydNaS.ltrans0.ltrans.o
+                0x08001edc                SVC_Handler
  .text.PendSV_Handler
-                0x08001ee4        0x4 /tmp/ccrEG8ni.ltrans0.ltrans.o
-                0x08001ee4                PendSV_Handler
+                0x08001ee0        0x4 /tmp/ccCydNaS.ltrans0.ltrans.o
+                0x08001ee0                PendSV_Handler
  .text.SysTick_Handler
-                0x08001ee8       0x10 /tmp/ccrEG8ni.ltrans0.ltrans.o
-                0x08001ee8                SysTick_Handler
+                0x08001ee4       0x10 /tmp/ccCydNaS.ltrans0.ltrans.o
+                0x08001ee4                SysTick_Handler
  .text.WWDG_IRQHandler
-                0x08001ef8       0x20 /tmp/ccrEG8ni.ltrans0.ltrans.o
-                0x08001ef8                WWDG_IRQHandler
+                0x08001ef4       0x20 /tmp/ccCydNaS.ltrans0.ltrans.o
+                0x08001ef4                WWDG_IRQHandler
  .text.DMA1_Channel2_3_IRQHandler
-                0x08001f18       0x8c /tmp/ccrEG8ni.ltrans0.ltrans.o
-                0x08001f18                DMA1_Channel2_3_IRQHandler
+                0x08001f14       0x8c /tmp/ccCydNaS.ltrans0.ltrans.o
+                0x08001f14                DMA1_Channel2_3_IRQHandler
  .text.USART1_IRQHandler
-                0x08001fa4       0x4c /tmp/ccrEG8ni.ltrans0.ltrans.o
-                0x08001fa4                USART1_IRQHandler
+                0x08001fa0       0x4c /tmp/ccCydNaS.ltrans0.ltrans.o
+                0x08001fa0                USART1_IRQHandler
  .text.TIM1_CC_IRQHandler
-                0x08001ff0        0x4 /tmp/ccrEG8ni.ltrans0.ltrans.o
-                0x08001ff0                TIM1_CC_IRQHandler
+                0x08001fec        0x4 /tmp/ccCydNaS.ltrans0.ltrans.o
+                0x08001fec                TIM1_CC_IRQHandler
  .text.TIM3_IRQHandler
-                0x08001ff4        0x4 /tmp/ccrEG8ni.ltrans0.ltrans.o
-                0x08001ff4                TIM3_IRQHandler
+                0x08001ff0        0x4 /tmp/ccCydNaS.ltrans0.ltrans.o
+                0x08001ff0                TIM3_IRQHandler
  .text.TIM14_IRQHandler
-                0x08001ff8       0xcc /tmp/ccrEG8ni.ltrans0.ltrans.o
-                0x08001ff8                TIM14_IRQHandler
+                0x08001ff4       0xcc /tmp/ccCydNaS.ltrans0.ltrans.o
+                0x08001ff4                TIM14_IRQHandler
  .text.DMA1_Channel1_IRQHandler
-                0x080020c4       0x38 /tmp/ccrEG8ni.ltrans0.ltrans.o
-                0x080020c4                DMA1_Channel1_IRQHandler
+                0x080020c0       0x38 /tmp/ccCydNaS.ltrans0.ltrans.o
+                0x080020c0                DMA1_Channel1_IRQHandler
  .text.ADC1_IRQHandler
-                0x080020fc       0x18 /tmp/ccrEG8ni.ltrans0.ltrans.o
-                0x080020fc                ADC1_IRQHandler
+                0x080020f8       0x18 /tmp/ccCydNaS.ltrans0.ltrans.o
+                0x080020f8                ADC1_IRQHandler
  .text.TIM1_BRK_UP_TRG_COM_IRQHandler
-                0x08002114       0x30 /tmp/ccrEG8ni.ltrans0.ltrans.o
-                0x08002114                TIM1_BRK_UP_TRG_COM_IRQHandler
- .text._sbrk    0x08002144       0x44 /tmp/ccrEG8ni.ltrans0.ltrans.o
-                0x08002144                _sbrk
+                0x08002110       0x30 /tmp/ccCydNaS.ltrans0.ltrans.o
+                0x08002110                TIM1_BRK_UP_TRG_COM_IRQHandler
+ .text._sbrk    0x08002140       0x44 /tmp/ccCydNaS.ltrans0.ltrans.o
+                0x08002140                _sbrk
  .text.startup._GLOBAL__sub_I_motor
-                0x08002188       0x64 /tmp/ccrEG8ni.ltrans0.ltrans.o
+                0x08002184       0x64 /tmp/ccCydNaS.ltrans0.ltrans.o
  .text.SystemInit
-                0x080021ec        0x4 /tmp/ccrEG8ni.ltrans0.ltrans.o
-                0x080021ec                SystemInit
+                0x080021e8        0x4 /tmp/ccCydNaS.ltrans0.ltrans.o
+                0x080021e8                SystemInit
  .text.Reset_Handler
-                0x080021f0       0x50 CMakeFiles/motor_controller.dir/startup_stm32f031x6.s.obj
-                0x080021f0                Reset_Handler
+                0x080021ec       0x50 CMakeFiles/motor_controller.dir/startup_stm32f031x6.s.obj
+                0x080021ec                Reset_Handler
  .text.Default_Handler
-                0x08002240        0x2 CMakeFiles/motor_controller.dir/startup_stm32f031x6.s.obj
-                0x08002240                PVD_IRQHandler
-                0x08002240                I2C1_IRQHandler
-                0x08002240                SPI1_IRQHandler
-                0x08002240                EXTI2_3_IRQHandler
-                0x08002240                TIM17_IRQHandler
-                0x08002240                RTC_IRQHandler
-                0x08002240                TIM16_IRQHandler
-                0x08002240                EXTI4_15_IRQHandler
-                0x08002240                RCC_IRQHandler
-                0x08002240                Default_Handler
-                0x08002240                DMA1_Channel4_5_IRQHandler
-                0x08002240                EXTI0_1_IRQHandler
-                0x08002240                TIM2_IRQHandler
-                0x08002240                FLASH_IRQHandler
- *fill*         0x08002242        0x2 
+                0x0800223c        0x2 CMakeFiles/motor_controller.dir/startup_stm32f031x6.s.obj
+                0x0800223c                PVD_IRQHandler
+                0x0800223c                I2C1_IRQHandler
+                0x0800223c                SPI1_IRQHandler
+                0x0800223c                EXTI2_3_IRQHandler
+                0x0800223c                TIM17_IRQHandler
+                0x0800223c                RTC_IRQHandler
+                0x0800223c                TIM16_IRQHandler
+                0x0800223c                EXTI4_15_IRQHandler
+                0x0800223c                RCC_IRQHandler
+                0x0800223c                Default_Handler
+                0x0800223c                DMA1_Channel4_5_IRQHandler
+                0x0800223c                EXTI0_1_IRQHandler
+                0x0800223c                TIM2_IRQHandler
+                0x0800223c                FLASH_IRQHandler
+ *fill*         0x0800223e        0x2 
  .text._Z28RegisterUartTransmitFunctionPFvPKhtE
-                0x08002244       0x1c ../../libs/soccer/libs/debug/uart/libuart_lib.a(Uart.cpp.obj)
-                0x08002244                RegisterUartTransmitFunction(void (*)(unsigned char const*, unsigned short))
+                0x08002240       0x1c ../../libs/soccer/libs/debug/uart/libuart_lib.a(Uart.cpp.obj)
+                0x08002240                RegisterUartTransmitFunction(void (*)(unsigned char const*, unsigned short))
  .text._Z10uart_printPKc
-                0x08002260       0x34 ../../libs/soccer/libs/debug/uart/libuart_lib.a(Uart.cpp.obj)
-                0x08002260                uart_print(char const*)
+                0x0800225c       0x34 ../../libs/soccer/libs/debug/uart/libuart_lib.a(Uart.cpp.obj)
+                0x0800225c                uart_print(char const*)
  .text._Z10uart_printPKht
-                0x08002294       0x30 ../../libs/soccer/libs/debug/uart/libuart_lib.a(Uart.cpp.obj)
-                0x08002294                uart_print(unsigned char const*, unsigned short)
+                0x08002290       0x30 ../../libs/soccer/libs/debug/uart/libuart_lib.a(Uart.cpp.obj)
+                0x08002290                uart_print(unsigned char const*, unsigned short)
  .text._Z11uart_printfPKcz
-                0x080022c4       0xc4 ../../libs/soccer/libs/debug/uart/libuart_lib.a(Uart.cpp.obj)
-                0x080022c4                uart_printf(char const*, ...)
+                0x080022c0       0xc4 ../../libs/soccer/libs/debug/uart/libuart_lib.a(Uart.cpp.obj)
+                0x080022c0                uart_printf(char const*, ...)
  .text._vsnprintf_r
-                0x08002388       0x58 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libg_nano.a(libc_a-vsnprintf.o)
-                0x08002388                _vsnprintf_r
-                0x08002388                _vsniprintf_r
+                0x08002384       0x58 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libg_nano.a(libc_a-vsnprintf.o)
+                0x08002384                _vsnprintf_r
+                0x08002384                _vsniprintf_r
  .text.vsnprintf
-                0x080023e0       0x18 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libg_nano.a(libc_a-vsnprintf.o)
-                0x080023e0                vsnprintf
-                0x080023e0                vsniprintf
- .text.__errno  0x080023f8        0xc /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libg_nano.a(libc_a-errno.o)
-                0x080023f8                __errno
+                0x080023dc       0x18 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libg_nano.a(libc_a-vsnprintf.o)
+                0x080023dc                vsnprintf
+                0x080023dc                vsniprintf
+ .text.__errno  0x080023f4        0xc /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libg_nano.a(libc_a-errno.o)
+                0x080023f4                __errno
  .text.__libc_init_array
-                0x08002404       0x48 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libg_nano.a(libc_a-init.o)
-                0x08002404                __libc_init_array
+                0x08002400       0x48 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libg_nano.a(libc_a-init.o)
+                0x08002400                __libc_init_array
  .text.__retarget_lock_acquire_recursive
-                0x0800244c        0x2 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libg_nano.a(libc_a-lock.o)
-                0x0800244c                __retarget_lock_acquire_recursive
+                0x08002448        0x2 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libg_nano.a(libc_a-lock.o)
+                0x08002448                __retarget_lock_acquire_recursive
  .text.__retarget_lock_release_recursive
-                0x0800244e        0x2 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libg_nano.a(libc_a-lock.o)
-                0x0800244e                __retarget_lock_release_recursive
- .text._free_r  0x08002450       0x94 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libg_nano.a(libc_a-freer.o)
-                0x08002450                _free_r
+                0x0800244a        0x2 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libg_nano.a(libc_a-lock.o)
+                0x0800244a                __retarget_lock_release_recursive
+ .text._free_r  0x0800244c       0x94 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libg_nano.a(libc_a-freer.o)
+                0x0800244c                _free_r
  .text.sbrk_aligned
-                0x080024e4       0x44 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libg_nano.a(libc_a-mallocr.o)
+                0x080024e0       0x44 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libg_nano.a(libc_a-mallocr.o)
  .text._malloc_r
-                0x08002528      0x100 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libg_nano.a(libc_a-mallocr.o)
-                0x08002528                _malloc_r
+                0x08002524      0x100 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libg_nano.a(libc_a-mallocr.o)
+                0x08002524                _malloc_r
  .text.__malloc_lock
-                0x08002628       0x10 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libg_nano.a(libc_a-mlock.o)
-                0x08002628                __malloc_lock
+                0x08002624       0x10 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libg_nano.a(libc_a-mlock.o)
+                0x08002624                __malloc_lock
  .text.__malloc_unlock
-                0x08002638       0x10 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libg_nano.a(libc_a-mlock.o)
-                0x08002638                __malloc_unlock
+                0x08002634       0x10 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libg_nano.a(libc_a-mlock.o)
+                0x08002634                __malloc_unlock
  .text.__ssputs_r
-                0x08002648       0xc8 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libg_nano.a(libc_a-nano-svfprintf.o)
-                0x08002648                __ssputs_r
+                0x08002644       0xc8 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libg_nano.a(libc_a-nano-svfprintf.o)
+                0x08002644                __ssputs_r
  .text._svfprintf_r
-                0x08002710      0x1f4 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libg_nano.a(libc_a-nano-svfprintf.o)
-                0x08002710                _svfprintf_r
-                0x08002710                _svfiprintf_r
+                0x0800270c      0x1f4 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libg_nano.a(libc_a-nano-svfprintf.o)
+                0x0800270c                _svfprintf_r
+                0x0800270c                _svfiprintf_r
  .text._printf_common
-                0x08002904       0xde /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libg_nano.a(libc_a-nano-vfprintf_i.o)
-                0x08002904                _printf_common
- *fill*         0x080029e2        0x2 
+                0x08002900       0xde /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libg_nano.a(libc_a-nano-vfprintf_i.o)
+                0x08002900                _printf_common
+ *fill*         0x080029de        0x2 
  .text._printf_i
-                0x080029e4      0x218 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libg_nano.a(libc_a-nano-vfprintf_i.o)
-                0x080029e4                _printf_i
- .text.memmove  0x08002bfc       0x24 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libg_nano.a(libc_a-memmove.o)
-                0x08002bfc                memmove
- .text._sbrk_r  0x08002c20       0x24 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libg_nano.a(libc_a-sbrkr.o)
-                0x08002c20                _sbrk_r
- .text.memchr   0x08002c44       0x16 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libg_nano.a(libc_a-memchr-stub.o)
-                0x08002c44                memchr
- .text.memcpy   0x08002c5a       0x12 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libg_nano.a(libc_a-memcpy-stub.o)
-                0x08002c5a                memcpy
+                0x080029e0      0x218 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libg_nano.a(libc_a-nano-vfprintf_i.o)
+                0x080029e0                _printf_i
+ .text.memmove  0x08002bf8       0x24 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libg_nano.a(libc_a-memmove.o)
+                0x08002bf8                memmove
+ .text._sbrk_r  0x08002c1c       0x24 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libg_nano.a(libc_a-sbrkr.o)
+                0x08002c1c                _sbrk_r
+ .text.memchr   0x08002c40       0x16 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libg_nano.a(libc_a-memchr-stub.o)
+                0x08002c40                memchr
+ .text.memcpy   0x08002c56       0x12 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libg_nano.a(libc_a-memcpy-stub.o)
+                0x08002c56                memcpy
  .text._realloc_r
-                0x08002c6c       0x60 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libg_nano.a(libc_a-reallocr.o)
-                0x08002c6c                _realloc_r
+                0x08002c68       0x60 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libg_nano.a(libc_a-reallocr.o)
+                0x08002c68                _realloc_r
  .text._malloc_usable_size_r
-                0x08002ccc       0x10 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libg_nano.a(libc_a-msizer.o)
-                0x08002ccc                _malloc_usable_size_r
+                0x08002cc8       0x10 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libg_nano.a(libc_a-msizer.o)
+                0x08002cc8                _malloc_usable_size_r
  .text.snprintf
-                0x08002cdc       0x68 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libg_nano.a(libc_a-snprintf.o)
-                0x08002cdc                snprintf
-                0x08002cdc                sniprintf
+                0x08002cd8       0x68 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libg_nano.a(libc_a-snprintf.o)
+                0x08002cd8                snprintf
+                0x08002cd8                sniprintf
  *(.glue_7)
- .glue_7        0x08002d44        0x0 linker stubs
+ .glue_7        0x08002d40        0x0 linker stubs
  *(.glue_7t)
- .glue_7t       0x08002d44        0x0 linker stubs
+ .glue_7t       0x08002d40        0x0 linker stubs
  *(.eh_frame)
- .eh_frame      0x08002d44        0x0 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v6-m/nofp/crtbegin.o
+ .eh_frame      0x08002d40        0x0 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v6-m/nofp/crtbegin.o
  *(.init)
- .init          0x08002d44        0x4 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v6-m/nofp/crti.o
-                0x08002d44                _init
- .init          0x08002d48        0x8 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v6-m/nofp/crtn.o
+ .init          0x08002d40        0x4 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v6-m/nofp/crti.o
+                0x08002d40                _init
+ .init          0x08002d44        0x8 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v6-m/nofp/crtn.o
  *(.fini)
- .fini          0x08002d50        0x4 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v6-m/nofp/crti.o
-                0x08002d50                _fini
- .fini          0x08002d54        0x8 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v6-m/nofp/crtn.o
-                0x08002d5c                        . = ALIGN (0x4)
-                0x08002d5c                        _etext = .
+ .fini          0x08002d4c        0x4 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v6-m/nofp/crti.o
+                0x08002d4c                _fini
+ .fini          0x08002d50        0x8 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v6-m/nofp/crtn.o
+                0x08002d58                        . = ALIGN (0x4)
+                0x08002d58                        _etext = .
 
-.vfp11_veneer   0x08002d5c        0x0
- .vfp11_veneer  0x08002d5c        0x0 linker stubs
+.vfp11_veneer   0x08002d58        0x0
+ .vfp11_veneer  0x08002d58        0x0 linker stubs
 
-.v4_bx          0x08002d5c        0x0
- .v4_bx         0x08002d5c        0x0 linker stubs
+.v4_bx          0x08002d58        0x0
+ .v4_bx         0x08002d58        0x0 linker stubs
 
-.iplt           0x08002d5c        0x0
- .iplt          0x08002d5c        0x0 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v6-m/nofp/crtbegin.o
+.iplt           0x08002d58        0x0
+ .iplt          0x08002d58        0x0 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v6-m/nofp/crtbegin.o
 
-.rodata         0x08002d5c      0x148
-                0x08002d5c                        . = ALIGN (0x4)
+.rodata         0x08002d58      0x148
+                0x08002d58                        . = ALIGN (0x4)
  *(.rodata)
  *(.rodata*)
  .rodata.main.str1.4
-                0x08002d5c       0x44 /tmp/ccrEG8ni.ltrans0.ltrans.o
+                0x08002d58       0x44 /tmp/ccCydNaS.ltrans0.ltrans.o
  .rodata._ZL25reverse_commutation_table
-                0x08002da0       0x60 /tmp/ccrEG8ni.ltrans0.ltrans.o
+                0x08002d9c       0x60 /tmp/ccCydNaS.ltrans0.ltrans.o
  .rodata._ZL17commutation_table
-                0x08002e00       0x60 /tmp/ccrEG8ni.ltrans0.ltrans.o
+                0x08002dfc       0x60 /tmp/ccCydNaS.ltrans0.ltrans.o
  .rodata._ZN9MotorComm16registration_msgE
-                0x08002e60       0x11 ../../libs/soccer/libs/cfg/libcfg_lib.a(MotorConfig.cpp.obj)
-                0x08002e60                MotorComm::registration_msg
+                0x08002e5c       0x11 ../../libs/soccer/libs/cfg/libcfg_lib.a(MotorConfig.cpp.obj)
+                0x08002e5c                MotorComm::registration_msg
  .rodata._svfprintf_r.str1.1
-                0x08002e71       0x33 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libg_nano.a(libc_a-nano-svfprintf.o)
+                0x08002e6d       0x33 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libg_nano.a(libc_a-nano-svfprintf.o)
                                  0x11 (size before relaxing)
  .rodata._printf_i.str1.1
-                0x08002ea4       0x22 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libg_nano.a(libc_a-nano-vfprintf_i.o)
-                0x08002ec8                        . = ALIGN (0x4)
+                0x08002ea0       0x22 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libg_nano.a(libc_a-nano-vfprintf_i.o)
+                0x08002ec4                        . = ALIGN (0x4)
 
-.ARM.extab      0x08002ea4        0x0
-                0x08002ea4                        . = ALIGN (0x4)
+.ARM.extab      0x08002ea0        0x0
+                0x08002ea0                        . = ALIGN (0x4)
  *(.ARM.extab* .gnu.linkonce.armextab.*)
-                0x08002ea4                        . = ALIGN (0x4)
+                0x08002ea0                        . = ALIGN (0x4)
 
-.ARM            0x08002ea4        0x0
-                0x08002ea4                        . = ALIGN (0x4)
-                0x08002ea4                        __exidx_start = .
+.ARM            0x08002ea0        0x0
+                0x08002ea0                        . = ALIGN (0x4)
+                0x08002ea0                        __exidx_start = .
  *(.ARM.exidx*)
-                0x08002ea4                        __exidx_end = .
-                0x08002ea4                        . = ALIGN (0x4)
+                0x08002ea0                        __exidx_end = .
+                0x08002ea0                        . = ALIGN (0x4)
 
-.preinit_array  0x08002ea4        0x0
-                0x08002ea4                        . = ALIGN (0x4)
-                0x08002ea4                        PROVIDE (__preinit_array_start = .)
+.preinit_array  0x08002ea0        0x0
+                0x08002ea0                        . = ALIGN (0x4)
+                0x08002ea0                        PROVIDE (__preinit_array_start = .)
  *(.preinit_array*)
-                0x08002ea4                        PROVIDE (__preinit_array_end = .)
-                0x08002ea4                        . = ALIGN (0x4)
+                0x08002ea0                        PROVIDE (__preinit_array_end = .)
+                0x08002ea0                        . = ALIGN (0x4)
 
-.init_array     0x08002ea4        0x8
-                0x08002ea4                        . = ALIGN (0x4)
-                0x08002ea4                        PROVIDE (__init_array_start = .)
+.init_array     0x08002ea0        0x8
+                0x08002ea0                        . = ALIGN (0x4)
+                0x08002ea0                        PROVIDE (__init_array_start = .)
  *(SORT_BY_NAME(.init_array.*))
  *(.init_array*)
- .init_array    0x08002ea4        0x4 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v6-m/nofp/crtbegin.o
- .init_array    0x08002ea8        0x4 /tmp/ccrEG8ni.ltrans0.ltrans.o
-                0x08002eac                        PROVIDE (__init_array_end = .)
-                0x08002eac                        . = ALIGN (0x4)
+ .init_array    0x08002ea0        0x4 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v6-m/nofp/crtbegin.o
+ .init_array    0x08002ea4        0x4 /tmp/ccCydNaS.ltrans0.ltrans.o
+                0x08002ea8                        PROVIDE (__init_array_end = .)
+                0x08002ea8                        . = ALIGN (0x4)
 
-.fini_array     0x08002eac        0x4
-                0x08002eac                        . = ALIGN (0x4)
+.fini_array     0x08002ea8        0x4
+                0x08002ea8                        . = ALIGN (0x4)
                 [!provide]                        PROVIDE (__fini_array_start = .)
  *(SORT_BY_NAME(.fini_array.*))
  *(.fini_array*)
- .fini_array    0x08002eac        0x4 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v6-m/nofp/crtbegin.o
+ .fini_array    0x08002ea8        0x4 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v6-m/nofp/crtbegin.o
                 [!provide]                        PROVIDE (__fini_array_end = .)
-                0x08002eb0                        . = ALIGN (0x4)
-                0x08002eb0                        _sidata = LOADADDR (.data)
+                0x08002eac                        . = ALIGN (0x4)
+                0x08002eac                        _sidata = LOADADDR (.data)
 
-.rel.dyn        0x08002eb0        0x0
- .rel.iplt      0x08002eb0        0x0 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v6-m/nofp/crtbegin.o
+.rel.dyn        0x08002eac        0x0
+ .rel.iplt      0x08002eac        0x0 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v6-m/nofp/crtbegin.o
 
-.data           0x20000000       0x54 load address 0x08002eb0
+.data           0x20000000       0x54 load address 0x08002eac
                 0x20000000                        . = ALIGN (0x4)
                 0x20000000                        _sdata = .
  *(.data)
  *(.data*)
  .data.SystemCoreClock
-                0x20000000        0x4 /tmp/ccrEG8ni.ltrans0.ltrans.o
+                0x20000000        0x4 /tmp/ccCydNaS.ltrans0.ltrans.o
  .data._impure_ptr
                 0x20000004        0x4 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libg_nano.a(libc_a-impure.o)
                 0x20000004                _impure_ptr
@@ -866,10 +866,10 @@ LOAD /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eab
  *(.RamFunc*)
                 0x20000054                        . = ALIGN (0x4)
 
-.igot.plt       0x20000054        0x0 load address 0x08002f04
+.igot.plt       0x20000054        0x0 load address 0x08002f00
  .igot.plt      0x20000054        0x0 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v6-m/nofp/crtbegin.o
 
-.tdata          0x20000054        0x0 load address 0x08002f04
+.tdata          0x20000054        0x0 load address 0x08002f00
  *(.tdata .tdata.* .gnu.linkonce.td.*)
                 0x20000054                        . = ALIGN (0x4)
                 0x20000054                        _edata = .
@@ -886,7 +886,7 @@ LOAD /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eab
                 [!provide]                        PROVIDE (__data_source_end = __tdata_source_end)
                 [!provide]                        PROVIDE (__data_source_size = (__data_source_end - __data_source))
 
-.tbss           0x20000054        0x0 load address 0x08002f04
+.tbss           0x20000054        0x0 load address 0x08002f00
                 0x20000054                        _sbss = .
                 0x20000054                        __bss_start__ = _sbss
  *(.tbss .tbss.*)
@@ -903,40 +903,40 @@ LOAD /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eab
                 [!provide]                        PROVIDE (__arm32_tls_tcb_offset = MAX (0x8, __tls_align))
                 [!provide]                        PROVIDE (__arm64_tls_tcb_offset = MAX (0x10, __tls_align))
 
-.bss            0x20000058      0x550 load address 0x08002f04
+.bss            0x20000058      0x550 load address 0x08002f00
  *(.bss)
  .bss           0x20000058       0x1c /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v6-m/nofp/crtbegin.o
  *(.bss*)
  .bss.__sbrk_heap_end
-                0x20000074        0x4 /tmp/ccrEG8ni.ltrans0.ltrans.o
+                0x20000074        0x4 /tmp/ccCydNaS.ltrans0.ltrans.o
  .bss.pNextAdcFunc
-                0x20000078        0x4 /tmp/ccrEG8ni.ltrans0.ltrans.o
- .bss.htim14    0x2000007c       0x48 /tmp/ccrEG8ni.ltrans0.ltrans.o
+                0x20000078        0x4 /tmp/ccCydNaS.ltrans0.ltrans.o
+ .bss.htim14    0x2000007c       0x48 /tmp/ccCydNaS.ltrans0.ltrans.o
  .bss._ZL11rx_read_pos
-                0x200000c4        0x2 /tmp/ccrEG8ni.ltrans0.ltrans.o
+                0x200000c4        0x2 /tmp/ccCydNaS.ltrans0.ltrans.o
  .bss.uart_dma_tx_queue_tail
-                0x200000c6        0x1 /tmp/ccrEG8ni.ltrans0.ltrans.o
+                0x200000c6        0x1 /tmp/ccCydNaS.ltrans0.ltrans.o
  *fill*         0x200000c7        0x1 
- .bss.hwwdg     0x200000c8       0x14 /tmp/ccrEG8ni.ltrans0.ltrans.o
+ .bss.hwwdg     0x200000c8       0x14 /tmp/ccCydNaS.ltrans0.ltrans.o
  .bss.uart_dma_tx_queue
-                0x200000dc       0x38 /tmp/ccrEG8ni.ltrans0.ltrans.o
+                0x200000dc       0x38 /tmp/ccCydNaS.ltrans0.ltrans.o
  .bss.uart_dma_tx_queue_head
-                0x20000114        0x1 /tmp/ccrEG8ni.ltrans0.ltrans.o
+                0x20000114        0x1 /tmp/ccCydNaS.ltrans0.ltrans.o
  .bss.uart_dma_tx_count
-                0x20000115        0x1 /tmp/ccrEG8ni.ltrans0.ltrans.o
+                0x20000115        0x1 /tmp/ccCydNaS.ltrans0.ltrans.o
  .bss.uart_dma_tx_busy
-                0x20000116        0x1 /tmp/ccrEG8ni.ltrans0.ltrans.o
+                0x20000116        0x1 /tmp/ccCydNaS.ltrans0.ltrans.o
  *fill*         0x20000117        0x1 
- .bss.uwTick    0x20000118        0x4 /tmp/ccrEG8ni.ltrans0.ltrans.o
+ .bss.uwTick    0x20000118        0x4 /tmp/ccCydNaS.ltrans0.ltrans.o
  .bss._ZZN5Motor11LoggingStepEvE1c
-                0x2000011c        0x4 /tmp/ccrEG8ni.ltrans0.ltrans.o
+                0x2000011c        0x4 /tmp/ccCydNaS.ltrans0.ltrans.o
  .bss._ZZN5Motor18ReceiveCommandStepEvE6rxTail
-                0x20000120        0x2 /tmp/ccrEG8ni.ltrans0.ltrans.o
+                0x20000120        0x2 /tmp/ccCydNaS.ltrans0.ltrans.o
  *fill*         0x20000122        0x2 
  .bss._ZN5Motor13rx_dma_bufferE
-                0x20000124       0x40 /tmp/ccrEG8ni.ltrans0.ltrans.o
+                0x20000124       0x40 /tmp/ccCydNaS.ltrans0.ltrans.o
  *fill*         0x20000164        0x4 
- .bss.motor     0x20000168       0xd4 /tmp/ccrEG8ni.ltrans0.ltrans.o
+ .bss.motor     0x20000168       0xd4 /tmp/ccCydNaS.ltrans0.ltrans.o
  .bss._ZL3msg   0x2000023c      0x21c ../../libs/soccer/libs/debug/uart/libuart_lib.a(Uart.cpp.obj)
  .bss._ZL9msg_index
                 0x20000458        0x1 ../../libs/soccer/libs/debug/uart/libuart_lib.a(Uart.cpp.obj)
@@ -967,7 +967,7 @@ LOAD /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eab
                 [!provide]                        PROVIDE (__bss_size = (__bss_end - __bss_start))
 
 ._user_heap_stack
-                0x200005a8      0x600 load address 0x08002f04
+                0x200005a8      0x600 load address 0x08002f00
                 0x200005a8                        . = ALIGN (0x8)
                 [!provide]                        PROVIDE (end = .)
                 0x200005a8                        PROVIDE (_end = .)
@@ -991,7 +991,7 @@ LOAD linker stubs
  .ARM.attributes
                 0x0000001e       0x2c /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v6-m/nofp/crtbegin.o
  .ARM.attributes
-                0x0000004a       0x26 /tmp/ccrEG8ni.ltrans0.ltrans.o
+                0x0000004a       0x26 /tmp/ccCydNaS.ltrans0.ltrans.o
  .ARM.attributes
                 0x00000070       0x21 CMakeFiles/motor_controller.dir/startup_stm32f031x6.s.obj
  .ARM.attributes
@@ -1070,7 +1070,7 @@ LOAD linker stubs
                 0x0000066b       0x1e /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v6-m/nofp/crtn.o
 
 .comment        0x00000000       0x43
- .comment       0x00000000       0x44 /tmp/ccrEG8ni.ltrans0.ltrans.o
+ .comment       0x00000000       0x44 /tmp/ccCydNaS.ltrans0.ltrans.o
  .comment       0x00000000       0x43 ../../libs/soccer/libs/debug/uart/libuart_lib.a(Uart.cpp.obj)
                                  0x44 (size before relaxing)
  .comment       0x00000043       0x44 ../../libs/soccer/libs/cfg/libcfg_lib.a(MotorConfig.cpp.obj)

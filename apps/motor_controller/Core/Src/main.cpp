@@ -78,7 +78,7 @@ int main(void) {
 
   while (1) {
 #if Dribbler
-    // hallexti_sloop_task();
+    hallexti_sloop_task();
 #else
     // UART_PRINT("hey\r\n");
     motor.ControlStep();

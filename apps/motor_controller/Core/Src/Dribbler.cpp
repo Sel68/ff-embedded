@@ -74,7 +74,7 @@
 #endif
 #define SPD_SHIFT 8       /* fixed-point: cur_set = (SPD_KP*err + SPD_KI*integ) >> 8 */
 #define SPEED_TICK_MS 10U /* speed loop tick = 100 Hz                     */
-#define CUR_MAX 2600      /* current-setpoint clamp [0, CUR_MAX] mA        */
+#define CUR_MAX 3000      /* current-setpoint clamp [0, CUR_MAX] mA        */
 #define CPS_EMA_K 4U      /* cps/RPM EMA: tau ~= 2^k * tick ~= 160 ms      */
 #ifndef ACCEL_RPM_PER_S
 #define ACCEL_RPM_PER_S 3500 /* setpoint ramp rate, RPM/s (~reach 3500 in ~1 s) */
