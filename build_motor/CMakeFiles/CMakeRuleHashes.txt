@@ -1,0 +1,6 @@
+# Hashes of file build rules.
+2994b1e108da98488615e303e39909a5 libs/soccer/libs/msg/CMakeFiles/proto_gen
+708b577fae052a97e3fe926d86bfde25 libs/soccer/libs/msg/generated/nanopb/demo_message.pb.c
+35e37d30ea3574bb8f4c6082c4119924 libs/soccer/libs/msg/generated/nanopb/message.pb.c
+487f1b3f4ce4fdb98b93207cf88bef54 libs/soccer/libs/msg/generated/python/demo_message_pb2.py
+965b8b9ea007d84b5d13af7b3d75e1dc libs/soccer/libs/msg/generated/python/message_pb2.py

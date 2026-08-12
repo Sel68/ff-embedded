@@ -62,7 +62,7 @@ class Motor {
   static constexpr uint32_t slow_control_step_rate_us = 1000;
   uint16_t dt = 0;
   uint16_t prev = 0;
-
+  uint8_t motor_id = 0;
   // Fault
   MotorFault fault_type = MotorFault::NONE;
   MotorState motor_state = MotorState::NORMAL;
@@ -113,6 +113,7 @@ class Motor {
  private:
   void LoggingStep();
   void ResetState();
+  uint8_t ReadHallState();
   void HallStep();
   void UpdateCommutation(uint8_t hall_state_);
   void ApplyPhase(uint8_t idx, PwmPhaseState state, uint32_t& ccmr, uint32_t& ccer);

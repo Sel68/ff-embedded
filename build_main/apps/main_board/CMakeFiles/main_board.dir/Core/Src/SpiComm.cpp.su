@@ -1,0 +1,2 @@
+/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/SpiComm.cpp:4:6:void HAL_SPI_TxRxCpltCallback(SPI_HandleTypeDef*)	24	static,ignoring_inline_asm
+/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/SpiComm.cpp:14:6:void HAL_SPI_TxCpltCallback(SPI_HandleTypeDef*)	24	static,ignoring_inline_asm

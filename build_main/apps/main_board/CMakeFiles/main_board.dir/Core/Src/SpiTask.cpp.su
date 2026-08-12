@@ -1,0 +1,2 @@
+/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/SpiTask.cpp:11:6:static void TaskManager::SpiTask(void*)	40	static
+/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/SpiTask.cpp:27:6:void SpiTransfer(uint8_t*, uint8_t*, uint16_t)	48	static

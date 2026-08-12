@@ -1,0 +1,2 @@
+/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/MotorTask.cpp:8:6:static void TaskManager::MotorTask(void*)	40	static
+/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/MotorTask.cpp:51:6:static void TaskManager::MotorSendTask(void*)	40	static

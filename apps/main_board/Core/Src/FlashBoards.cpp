@@ -2,6 +2,7 @@
 #include "bootloader.h"
 #include "ir_controller_bin.h"
 #include "motor_controller_bin.h"
+#include "dribbler_motor_controller_bin.h"
 #include "stdint.h"
 
 static const flash_driver_def f_drivers[] = {
@@ -15,8 +16,8 @@ static const flash_driver_def f_drivers[] = {
      true},
     {"M4", &huart3, TCA9539_P1(2), TCA9539_P1(3), motor_controller_bin, &motor_controller_bin_len,
      true},
-    {"Dribbler", &huart5, TCA9539_P0(2), TCA9539_P0(3), motor_controller_bin,
-     &motor_controller_bin_len, false},
+    {"Dribbler", &huart5, TCA9539_P0(2), TCA9539_P0(3), dribbler_motor_controller_bin,
+     &dribbler_motor_controller_bin_len, true},
 };
 
 bool FlashPowerBoard() {

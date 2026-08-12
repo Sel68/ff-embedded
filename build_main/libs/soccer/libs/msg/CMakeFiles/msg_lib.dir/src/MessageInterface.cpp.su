@@ -1,0 +1,4 @@
+/home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/debug/include/Logger.h:59:15:)	24	static
+/home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/debug/include/Logger.h:92:15:debug::UartStream& debug::UartStream::operator<<(const char*)	8	static
+/home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/msg/src/MessageInterface.cpp:11:6:bool PayloadDecodeCallback(pb_istream_t*, void**)	16	static
+/home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/msg/src/MessageInterface.cpp:29:6:bool PayloadEncodeCallback(pb_ostream_t*, const pb_field_t*, void* const*)	16	static

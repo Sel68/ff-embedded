@@ -1,0 +1,4 @@
+/home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/debug/include/Logger.h:59:15:)	24	static
+/home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/debug/include/Logger.h:92:15:debug::UartStream& debug::UartStream::operator<<(const char*)	16	static
+/home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/msg/src/EncodingDecoding.cpp:12:13:std::string SerializeRobotResponseMsg(const RobotResponseMsg&)	48	static
+/home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/msg/src/EncodingDecoding.cpp:23:6:bool DeserializeRobotCommandMsg(const std::string_view&, RobotCommandMsg&)	32	static

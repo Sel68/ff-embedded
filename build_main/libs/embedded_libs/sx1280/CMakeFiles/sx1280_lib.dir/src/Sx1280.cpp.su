@@ -1,0 +1,19 @@
+/home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/timing/include/Timing.h:19:17:uint32_t GetCurrentTimeUs()	8	static
+/home/musab-farooq/Desktop/robocup/embedded/libs/embedded_libs/sx1280/src/Sx1280.cpp:15:5:int sx1280_first_contact()	24	static
+/home/musab-farooq/Desktop/robocup/embedded/libs/embedded_libs/sx1280/src/Sx1280.cpp:80:5:int sx1280_tx_packet(const uint8_t*, uint8_t)	152	static
+/home/musab-farooq/Desktop/robocup/embedded/libs/embedded_libs/sx1280/src/Sx1280.cpp:115:6:bool sx1280_start_rx(uint32_t)	40	static
+/home/musab-farooq/Desktop/robocup/embedded/libs/embedded_libs/sx1280/src/Sx1280.cpp:158:9:uint8_t sx1280_get_mode()	16	static
+/home/musab-farooq/Desktop/robocup/embedded/libs/embedded_libs/sx1280/src/Sx1280.cpp:166:5:int sx1280_poll_rx(uint8_t*, uint8_t*)	152	static
+/home/musab-farooq/Desktop/robocup/embedded/libs/embedded_libs/sx1280/src/Sx1280.cpp:202:6:void sx1280_xfer(const uint8_t*, uint8_t*, uint16_t)	24	static
+/home/musab-farooq/Desktop/robocup/embedded/libs/embedded_libs/sx1280/src/Sx1280.cpp:216:6:bool sx1280_cmd(uint8_t, const uint8_t*, uint8_t)	144	static
+/home/musab-farooq/Desktop/robocup/embedded/libs/embedded_libs/sx1280/src/Sx1280.cpp:234:6:void sx1280_write_register(uint16_t, const uint8_t*, uint8_t)	144	static
+/home/musab-farooq/Desktop/robocup/embedded/libs/embedded_libs/sx1280/src/Sx1280.cpp:251:6:void sx1280_read_register(uint16_t, uint8_t*, uint8_t)	152	static
+/home/musab-farooq/Desktop/robocup/embedded/libs/embedded_libs/sx1280/src/Sx1280.cpp:270:5:int sx1280_config_gfsk()	96	static
+/home/musab-farooq/Desktop/robocup/embedded/libs/embedded_libs/sx1280/src/Sx1280.cpp:380:6:void sx1280_print_config_check()	72	static
+/home/musab-farooq/Desktop/robocup/embedded/libs/embedded_libs/sx1280/src/Sx1280.cpp:403:6:void sx1280_clear_irq(uint16_t)	24	static
+/home/musab-farooq/Desktop/robocup/embedded/libs/embedded_libs/sx1280/src/Sx1280.cpp:408:10:uint16_t sx1280_get_irq()	16	static
+/home/musab-farooq/Desktop/robocup/embedded/libs/embedded_libs/sx1280/src/Sx1280.cpp:419:10:uint16_t crc16_ccitt(const uint8_t*, uint8_t)	24	static
+/home/musab-farooq/Desktop/robocup/embedded/libs/embedded_libs/sx1280/src/Sx1280.cpp:430:6:void frame_build(uint8_t*, uint8_t, const uint8_t*)	32	static
+/home/musab-farooq/Desktop/robocup/embedded/libs/embedded_libs/sx1280/src/Sx1280.cpp:452:5:int FrameParse(const uint8_t*, uint8_t*, uint8_t*)	32	static
+/home/musab-farooq/Desktop/robocup/embedded/libs/embedded_libs/sx1280/src/Sx1280.cpp:476:5:int sx1280_rx_wait(uint8_t*, uint8_t*, uint32_t)	32	static
+/home/musab-farooq/Desktop/robocup/embedded/libs/embedded_libs/sx1280/src/Sx1280.cpp:487:6:void sx1280_get_status()	16	static

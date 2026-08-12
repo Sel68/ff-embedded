@@ -1,0 +1,4 @@
+/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/MagnetometerPort.cpp:10:13:void magnetometer_write_cs(bool)	16	static
+/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/MagnetometerPort.cpp:14:13:void magnetometer_spi_transmit(const uint8_t*, uint16_t)	16	static
+/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/MagnetometerPort.cpp:18:13:void magnetometer_spi_tx_rx(const uint8_t*, uint8_t*, uint16_t)	32	static
+/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/MagnetometerPort.cpp:22:13:void delay_ms(uint32_t)	16	static

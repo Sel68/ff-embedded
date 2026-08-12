@@ -1,0 +1,3 @@
+/home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/debug/include/Logger.h:80:3:debug::UartStream::~UartStream()	0	static
+/home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/debug/src/Logger.cpp:18:13:debug::UartStream& debug::Log()	8	static
+/home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/debug/src/Logger.cpp:23:1:cpp)	0	static

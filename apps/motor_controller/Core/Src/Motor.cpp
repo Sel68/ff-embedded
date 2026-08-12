@@ -197,6 +197,49 @@ void Motor::SendMotorMessage() {
 //   last_hall_state = hall_state;
 // }
 
+uint8_t Motor::ReadHallState() {
+  // Reads PA0, PA1, PA2. Adjust mask/shift if your pins differ.
+  return static_cast<uint8_t>(GPIOA->IDR & 0x07);
+}
+
+// void Motor::HallStep() {
+//   uint32_t sr = TIM2->SR;
+
+//   // 1. Check if a Hall edge capture event occurred
+//   if (!(sr & TIM_SR_CC1IF)) return;
+
+//   // 2. EXPLICITLY CLEAR CC1IF immediately to prevent 10kHz loop multi-triggering
+//   TIM2->SR = ~TIM_SR_CC1IF;
+
+//   // 3. Handle overcapture fault (new edge arrived before previous was read)
+//   if (sr & TIM_SR_CC1OF) {
+//     motor_state = MotorState::FAULT;
+//     fault_type = MotorFault::HALL_OVERCAPTURE;
+//     TIM2->SR = ~TIM_SR_CC1OF;
+//   }
+
+//   // 4. Latch transition time interval
+//   hall_dt_us = TIM2->CCR1;
+
+//   // 5. Read physical pin state directly
+//   uint8_t current_hall = ReadHallState();
+
+//   // 6. Reject invalid sectors (0b000 and 0b111 indicate disconnected signals)
+//   if (current_hall == 0 || current_hall == 7) return;
+
+//   // 7. Update commutation and log only on actual state change
+//   if (current_hall != last_hall_state) {
+//     char msg[64];
+//     int len = snprintf(msg, sizeof(msg), "Hall: %u | dt: %lu us\r\n", current_hall,
+//                        static_cast<unsigned long>(hall_dt_us));
+
+//     uart_print(reinterpret_cast<const uint8_t*>(msg), len);
+
+//     UpdateCommutation(current_hall);
+//     last_hall_state = current_hall;
+//   }
+// }
+
 void Motor::HallStep() {
   // 1. Read hall: TIM2->SR
   uint32_t sr = TIM2->SR;
@@ -256,6 +299,23 @@ void Motor::HallStep() {
 
   // No change
   if (hall_state == last_hall_state) return;
+
+  uint8_t current_hall = ReadHallState();
+
+  // 5. Check for invalid states (0b000 and 0b111 are illegal)
+  if (current_hall == 0 || current_hall == 7) {
+    return;
+  }
+
+  // 6. Print the updated state and delta time over UART
+  if (current_hall != last_hall_state) {
+    char msg[64];
+    int len = snprintf(msg, sizeof(msg), "Hall: %u | dt: %lu us\r\n", current_hall,
+                       (unsigned long)hall_dt_us);
+
+    // Cast to const uint8_t* to match your uart_print signature
+    uart_print(reinterpret_cast<const uint8_t*>(msg), len);
+  }
 
   // Update comm
   UpdateCommutation(hall_state);
@@ -375,7 +435,20 @@ void Motor::SlowControlStep() {
 
 void Motor::ReceiveCommandStep() {
   static uint16_t rxTail = 0;
-  if (!received_command) return;
+  static uint32_t ms_since_last_command = 0;
+
+  if (!received_command) {
+    ms_since_last_command++;
+    // Timeout of 100ms (since SlowControlStep runs every 1ms)
+    if (ms_since_last_command > 100) {
+      duty_setpoint = 0.0f;
+      current_duty = 0.0f;
+      g_target_speed = 0.0f;
+    }
+    return;
+  }
+
+  ms_since_last_command = 0;
   received_command = false;
 
   // Read the command
@@ -390,14 +463,14 @@ void Motor::ReceiveCommandStep() {
 
       if (value > 0) {
         // UART_PRINTF("fast\r\n");
-        duty_setpoint = 0.08;
+        duty_setpoint = 0.01;
         forward_direction = true;
       } else if (value == 0) {
         // UART_PRINTF("slow\r\n");
         duty_setpoint = -0.15f;
       } else {
         // UART_PRINTF("reverse\r\n");
-        duty_setpoint = 0.08;
+        duty_setpoint = 0.01;
         forward_direction = false;
       }
     } else {

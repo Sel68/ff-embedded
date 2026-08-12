@@ -1,0 +1,2 @@
+/opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-ar qc libcfg_lib.a CMakeFiles/cfg_lib.dir/src/MotorConfig.cpp.obj CMakeFiles/cfg_lib.dir/src/SystemCoordinates.cpp.obj
+/opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-ranlib libcfg_lib.a

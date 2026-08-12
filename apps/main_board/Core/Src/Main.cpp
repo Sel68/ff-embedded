@@ -56,6 +56,7 @@
 #include "gpio.h"
 #include "i2c.h"
 #include "motor_controller_bin.h"
+#include "dribbler_motor_controller_bin.h"
 #include "spi.h"
 #include "tca9539.h"
 #include "tim.h"
@@ -68,6 +69,9 @@ bool power_board_flash_status = false;
 #if (FLASH_POWER_BOARD == 0)
 unsigned char motor_controller_bin[] = {};
 unsigned int motor_controller_bin_len = 0;
+
+unsigned char dribbler_motor_controller_bin[] = {};
+unsigned int dribbler_motor_controller_bin_len = 0;
 #endif
 unsigned char ir_controller_bin[] = {};
 unsigned int ir_controller_bin_len = 0;

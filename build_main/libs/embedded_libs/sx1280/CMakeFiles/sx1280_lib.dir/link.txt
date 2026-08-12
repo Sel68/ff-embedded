@@ -1,0 +1,2 @@
+/opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-ar qc libsx1280_lib.a CMakeFiles/sx1280_lib.dir/src/Sx1280.cpp.obj
+/opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-ranlib libsx1280_lib.a

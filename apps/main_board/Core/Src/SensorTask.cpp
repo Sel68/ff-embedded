@@ -9,5 +9,5 @@ void TaskManager::SensorTask(void* argument) {
 
   color_sensor.ReadAll();
   osDelay(pdMS_TO_TICKS(100));
-  vTaskDelete(NULL);
+  // vTaskDelete(NULL);
 }
