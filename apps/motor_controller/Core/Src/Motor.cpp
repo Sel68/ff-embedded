@@ -460,6 +460,7 @@ void Motor::ReceiveCommandStep() {
         duty_setpoint = 0.01;
         forward_direction = false;
       }
+      value = 0;
     } else {
       break;
     }

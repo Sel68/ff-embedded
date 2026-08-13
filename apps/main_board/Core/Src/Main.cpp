@@ -109,6 +109,7 @@ int main(void) {
 
   RegisterUartTransmitFunction(UART_TX_Send);
 
+  robot.Init();  // Initialize kicker GPIO + timers before any task uses them
   osKernelStart();
 
   // --- Scheduler has taken control, we'll never reach here

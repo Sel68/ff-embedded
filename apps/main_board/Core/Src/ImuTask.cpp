@@ -5,7 +5,7 @@
 #include "Timing.h"
 
 extern bool power_board_flash_status;
-SemaphoreHandle_t motor_tx_done_sem;
+// motor_tx_done_sem is defined in MotorTask.cpp
 
 void TaskManager::ImuTask(void* argument) {
   while (!TaskManager::spi_task_handle) {

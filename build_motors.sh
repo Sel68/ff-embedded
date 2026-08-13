@@ -4,7 +4,6 @@
 
 set -euo pipefail # To stop on build error
 
-
 PROJECT_ROOT="$HOME/Desktop/robocup/embedded"
 MOTOR_BUILD_DIR="$PROJECT_ROOT/build_motor"
 DRIBBLER_BUILD_DIR="$PROJECT_ROOT/build_dribbler"
