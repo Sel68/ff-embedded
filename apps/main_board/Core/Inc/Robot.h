@@ -20,6 +20,7 @@ class Robot {
 
   void chargeKicker();
   void stopChargeKicker();
+  bool UpdateKickerChargeTimer();
   bool IsKickerReady();
   void TriggerKick(float power);
   void TriggerChip(float power);

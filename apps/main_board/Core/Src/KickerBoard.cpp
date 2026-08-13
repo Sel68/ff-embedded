@@ -2,9 +2,9 @@
 #include "main.h"  // For GPIO definitions and HAL functions
 #include "TaskManager.h"
 
-static const uint32_t TIMER_TICK_US = 10;  // 1 tick = 10us (max representable: ~655ms)
-static const uint32_t MIN_KICK_TIME_MS = 200;
-static const uint32_t MAX_KICK_TIME_MS = 200;
+static const uint32_t TIMER_TICK_US = 1;      // 1 tick = 1us
+static const uint32_t MIN_KICK_TIME_MS = 0;   // Set to 0 so the math works perfectly
+static const uint32_t MAX_KICK_TIME_MS = 40;  // Full power is 40ms
 static const uint32_t MIN_CHIP_TIME_MS = 2;
 static const uint32_t MAX_CHIP_TIME_MS = 8;
 
@@ -102,10 +102,24 @@ KickerBoard::~KickerBoard() {
   HAL_TIM_PWM_Stop(&htim14, TIM_CHANNEL_1);
 }
 
-void KickerBoard::Charge() { HAL_GPIO_WritePin(KICK_CHG_GPIO_Port, KICK_CHG_Pin, GPIO_PIN_SET); }
+void KickerBoard::Charge() {
+  HAL_GPIO_WritePin(KICK_CHG_GPIO_Port, KICK_CHG_Pin, GPIO_PIN_SET);
+  charge_start_tick_ = HAL_GetTick();
+  charging_active_ = true;
+}
 
 void KickerBoard::StopCharge() {
   HAL_GPIO_WritePin(KICK_CHG_GPIO_Port, KICK_CHG_Pin, GPIO_PIN_RESET);
+  charging_active_ = false;
+}
+
+bool KickerBoard::IsChargeTimeElapsed() {
+  if (!charging_active_) return false;
+  if ((HAL_GetTick() - charge_start_tick_) >= CHARGE_DURATION_MS) {
+    StopCharge();
+    return true;
+  }
+  return false;
 }
 
 bool KickerBoard::IsCharged() {
@@ -132,8 +146,11 @@ void KickerBoard::Kick(float power) {
   if (power < 0.0f) power = 0.0f;
   if (power > 1.0f) power = 1.0f;
 
+  // MODIFIED: Using quadratic curve (power * power) to accurately map the percentages
+  // 0.5 * 0.5 = 0.25 (25% of 40ms = 10ms)
+  // 1.0 * 1.0 = 1.00 (100% of 40ms = 40ms)
   uint32_t duration_ms =
-      MIN_KICK_TIME_MS + (uint32_t)(power * (MAX_KICK_TIME_MS - MIN_KICK_TIME_MS));
+      MIN_KICK_TIME_MS + (uint32_t)(power * power * (MAX_KICK_TIME_MS - MIN_KICK_TIME_MS));
 
   GPIO_PinState prev_charge = HAL_GPIO_ReadPin(KICK_CHG_GPIO_Port, KICK_CHG_Pin);
   HAL_GPIO_WritePin(KICK_CHG_GPIO_Port, KICK_CHG_Pin, GPIO_PIN_RESET);

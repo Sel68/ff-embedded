@@ -32,15 +32,25 @@ void TaskManager::KickerTask(void* argument) {
       was_ready = false;
     }
 
+    // --- Time-based safety limit evaluation ---
+    if (robot.UpdateKickerChargeTimer()) {
+      // We intentionally leave charging_initiated = true here.
+      // This forces the system to wait until the sender actually sends
+      // chargeVal == 0.0f before it is allowed to start a new charge cycle.
+      was_ready = false;
+      UART_PRINTF("[TaskManager::KickerTask]: 1-second charge complete.\r\n");
+    }
+
     // --- kickVal handling (mirrors chargeVal pattern) ---
     if (cmd.kickVal != last_kick_val) {
       UART_PRINTF("[TaskManager::KickerTask]: Received command: kickVal=%0.3f\r\n", cmd.kickVal);
       last_kick_val = cmd.kickVal;
     }
 
-    if (cmd.kickVal == 1.0f && !kick_initiated) {
-      UART_PRINTF("[TaskManager::KickerTask]: Kicking unconditionallyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy!\r\n");
-      robot.TriggerKick(1.0f);
+    // MODIFIED: Now triggers on ANY value greater than 0, and passes that value to TriggerKick
+    if (cmd.kickVal > 0.0f && !kick_initiated) {
+      UART_PRINTF("[TaskManager::KickerTask]: Kicking with power %0.3f!\r\n", cmd.kickVal);
+      robot.TriggerKick(cmd.kickVal);
       kick_initiated = true;  // won't kick again until kickVal goes back to 0.0f
     } else if (cmd.kickVal == 0.0f && kick_initiated) {
       UART_PRINTF(
