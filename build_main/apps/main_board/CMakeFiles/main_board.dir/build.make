@@ -181,38 +181,10 @@ apps/main_board/CMakeFiles/main_board.dir/Core/Src/Motor.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/main_board.dir/Core/Src/Motor.cpp.s"
 	cd /home/musab-farooq/Desktop/robocup/embedded/build_main/apps/main_board && /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/Motor.cpp -o CMakeFiles/main_board.dir/Core/Src/Motor.cpp.s
 
-apps/main_board/CMakeFiles/main_board.dir/Core/Src/DribblerTask.cpp.obj: apps/main_board/CMakeFiles/main_board.dir/flags.make
-apps/main_board/CMakeFiles/main_board.dir/Core/Src/DribblerTask.cpp.obj: /home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/DribblerTask.cpp
-apps/main_board/CMakeFiles/main_board.dir/Core/Src/DribblerTask.cpp.obj: apps/main_board/CMakeFiles/main_board.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/musab-farooq/Desktop/robocup/embedded/build_main/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building CXX object apps/main_board/CMakeFiles/main_board.dir/Core/Src/DribblerTask.cpp.obj"
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main/apps/main_board && /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT apps/main_board/CMakeFiles/main_board.dir/Core/Src/DribblerTask.cpp.obj -MF CMakeFiles/main_board.dir/Core/Src/DribblerTask.cpp.obj.d -o CMakeFiles/main_board.dir/Core/Src/DribblerTask.cpp.obj -c /home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/DribblerTask.cpp
-
-apps/main_board/CMakeFiles/main_board.dir/Core/Src/DribblerTask.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/main_board.dir/Core/Src/DribblerTask.cpp.i"
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main/apps/main_board && /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/DribblerTask.cpp > CMakeFiles/main_board.dir/Core/Src/DribblerTask.cpp.i
-
-apps/main_board/CMakeFiles/main_board.dir/Core/Src/DribblerTask.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/main_board.dir/Core/Src/DribblerTask.cpp.s"
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main/apps/main_board && /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/DribblerTask.cpp -o CMakeFiles/main_board.dir/Core/Src/DribblerTask.cpp.s
-
-apps/main_board/CMakeFiles/main_board.dir/Core/Src/dribbler.cpp.obj: apps/main_board/CMakeFiles/main_board.dir/flags.make
-apps/main_board/CMakeFiles/main_board.dir/Core/Src/dribbler.cpp.obj: /home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/dribbler.cpp
-apps/main_board/CMakeFiles/main_board.dir/Core/Src/dribbler.cpp.obj: apps/main_board/CMakeFiles/main_board.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/musab-farooq/Desktop/robocup/embedded/build_main/CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Building CXX object apps/main_board/CMakeFiles/main_board.dir/Core/Src/dribbler.cpp.obj"
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main/apps/main_board && /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT apps/main_board/CMakeFiles/main_board.dir/Core/Src/dribbler.cpp.obj -MF CMakeFiles/main_board.dir/Core/Src/dribbler.cpp.obj.d -o CMakeFiles/main_board.dir/Core/Src/dribbler.cpp.obj -c /home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/dribbler.cpp
-
-apps/main_board/CMakeFiles/main_board.dir/Core/Src/dribbler.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/main_board.dir/Core/Src/dribbler.cpp.i"
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main/apps/main_board && /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/dribbler.cpp > CMakeFiles/main_board.dir/Core/Src/dribbler.cpp.i
-
-apps/main_board/CMakeFiles/main_board.dir/Core/Src/dribbler.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/main_board.dir/Core/Src/dribbler.cpp.s"
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main/apps/main_board && /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/dribbler.cpp -o CMakeFiles/main_board.dir/Core/Src/dribbler.cpp.s
-
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/ColorSensor.cpp.obj: apps/main_board/CMakeFiles/main_board.dir/flags.make
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/ColorSensor.cpp.obj: /home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/ColorSensor.cpp
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/ColorSensor.cpp.obj: apps/main_board/CMakeFiles/main_board.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/musab-farooq/Desktop/robocup/embedded/build_main/CMakeFiles --progress-num=$(CMAKE_PROGRESS_11) "Building CXX object apps/main_board/CMakeFiles/main_board.dir/Core/Src/ColorSensor.cpp.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/musab-farooq/Desktop/robocup/embedded/build_main/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building CXX object apps/main_board/CMakeFiles/main_board.dir/Core/Src/ColorSensor.cpp.obj"
 	cd /home/musab-farooq/Desktop/robocup/embedded/build_main/apps/main_board && /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT apps/main_board/CMakeFiles/main_board.dir/Core/Src/ColorSensor.cpp.obj -MF CMakeFiles/main_board.dir/Core/Src/ColorSensor.cpp.obj.d -o CMakeFiles/main_board.dir/Core/Src/ColorSensor.cpp.obj -c /home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/ColorSensor.cpp
 
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/ColorSensor.cpp.i: cmake_force
@@ -226,7 +198,7 @@ apps/main_board/CMakeFiles/main_board.dir/Core/Src/ColorSensor.cpp.s: cmake_forc
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/SensorTask.cpp.obj: apps/main_board/CMakeFiles/main_board.dir/flags.make
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/SensorTask.cpp.obj: /home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/SensorTask.cpp
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/SensorTask.cpp.obj: apps/main_board/CMakeFiles/main_board.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/musab-farooq/Desktop/robocup/embedded/build_main/CMakeFiles --progress-num=$(CMAKE_PROGRESS_12) "Building CXX object apps/main_board/CMakeFiles/main_board.dir/Core/Src/SensorTask.cpp.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/musab-farooq/Desktop/robocup/embedded/build_main/CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Building CXX object apps/main_board/CMakeFiles/main_board.dir/Core/Src/SensorTask.cpp.obj"
 	cd /home/musab-farooq/Desktop/robocup/embedded/build_main/apps/main_board && /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT apps/main_board/CMakeFiles/main_board.dir/Core/Src/SensorTask.cpp.obj -MF CMakeFiles/main_board.dir/Core/Src/SensorTask.cpp.obj.d -o CMakeFiles/main_board.dir/Core/Src/SensorTask.cpp.obj -c /home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/SensorTask.cpp
 
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/SensorTask.cpp.i: cmake_force
@@ -240,7 +212,7 @@ apps/main_board/CMakeFiles/main_board.dir/Core/Src/SensorTask.cpp.s: cmake_force
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/ImuTask.cpp.obj: apps/main_board/CMakeFiles/main_board.dir/flags.make
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/ImuTask.cpp.obj: /home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/ImuTask.cpp
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/ImuTask.cpp.obj: apps/main_board/CMakeFiles/main_board.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/musab-farooq/Desktop/robocup/embedded/build_main/CMakeFiles --progress-num=$(CMAKE_PROGRESS_13) "Building CXX object apps/main_board/CMakeFiles/main_board.dir/Core/Src/ImuTask.cpp.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/musab-farooq/Desktop/robocup/embedded/build_main/CMakeFiles --progress-num=$(CMAKE_PROGRESS_11) "Building CXX object apps/main_board/CMakeFiles/main_board.dir/Core/Src/ImuTask.cpp.obj"
 	cd /home/musab-farooq/Desktop/robocup/embedded/build_main/apps/main_board && /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT apps/main_board/CMakeFiles/main_board.dir/Core/Src/ImuTask.cpp.obj -MF CMakeFiles/main_board.dir/Core/Src/ImuTask.cpp.obj.d -o CMakeFiles/main_board.dir/Core/Src/ImuTask.cpp.obj -c /home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/ImuTask.cpp
 
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/ImuTask.cpp.i: cmake_force
@@ -254,7 +226,7 @@ apps/main_board/CMakeFiles/main_board.dir/Core/Src/ImuTask.cpp.s: cmake_force
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/LoggingTask.cpp.obj: apps/main_board/CMakeFiles/main_board.dir/flags.make
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/LoggingTask.cpp.obj: /home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/LoggingTask.cpp
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/LoggingTask.cpp.obj: apps/main_board/CMakeFiles/main_board.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/musab-farooq/Desktop/robocup/embedded/build_main/CMakeFiles --progress-num=$(CMAKE_PROGRESS_14) "Building CXX object apps/main_board/CMakeFiles/main_board.dir/Core/Src/LoggingTask.cpp.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/musab-farooq/Desktop/robocup/embedded/build_main/CMakeFiles --progress-num=$(CMAKE_PROGRESS_12) "Building CXX object apps/main_board/CMakeFiles/main_board.dir/Core/Src/LoggingTask.cpp.obj"
 	cd /home/musab-farooq/Desktop/robocup/embedded/build_main/apps/main_board && /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT apps/main_board/CMakeFiles/main_board.dir/Core/Src/LoggingTask.cpp.obj -MF CMakeFiles/main_board.dir/Core/Src/LoggingTask.cpp.obj.d -o CMakeFiles/main_board.dir/Core/Src/LoggingTask.cpp.obj -c /home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/LoggingTask.cpp
 
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/LoggingTask.cpp.i: cmake_force
@@ -268,7 +240,7 @@ apps/main_board/CMakeFiles/main_board.dir/Core/Src/LoggingTask.cpp.s: cmake_forc
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/SpiTask.cpp.obj: apps/main_board/CMakeFiles/main_board.dir/flags.make
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/SpiTask.cpp.obj: /home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/SpiTask.cpp
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/SpiTask.cpp.obj: apps/main_board/CMakeFiles/main_board.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/musab-farooq/Desktop/robocup/embedded/build_main/CMakeFiles --progress-num=$(CMAKE_PROGRESS_15) "Building CXX object apps/main_board/CMakeFiles/main_board.dir/Core/Src/SpiTask.cpp.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/musab-farooq/Desktop/robocup/embedded/build_main/CMakeFiles --progress-num=$(CMAKE_PROGRESS_13) "Building CXX object apps/main_board/CMakeFiles/main_board.dir/Core/Src/SpiTask.cpp.obj"
 	cd /home/musab-farooq/Desktop/robocup/embedded/build_main/apps/main_board && /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT apps/main_board/CMakeFiles/main_board.dir/Core/Src/SpiTask.cpp.obj -MF CMakeFiles/main_board.dir/Core/Src/SpiTask.cpp.obj.d -o CMakeFiles/main_board.dir/Core/Src/SpiTask.cpp.obj -c /home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/SpiTask.cpp
 
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/SpiTask.cpp.i: cmake_force
@@ -282,7 +254,7 @@ apps/main_board/CMakeFiles/main_board.dir/Core/Src/SpiTask.cpp.s: cmake_force
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/tim.c.obj: apps/main_board/CMakeFiles/main_board.dir/flags.make
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/tim.c.obj: /home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/tim.c
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/tim.c.obj: apps/main_board/CMakeFiles/main_board.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/musab-farooq/Desktop/robocup/embedded/build_main/CMakeFiles --progress-num=$(CMAKE_PROGRESS_16) "Building C object apps/main_board/CMakeFiles/main_board.dir/Core/Src/tim.c.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/musab-farooq/Desktop/robocup/embedded/build_main/CMakeFiles --progress-num=$(CMAKE_PROGRESS_14) "Building C object apps/main_board/CMakeFiles/main_board.dir/Core/Src/tim.c.obj"
 	cd /home/musab-farooq/Desktop/robocup/embedded/build_main/apps/main_board && /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT apps/main_board/CMakeFiles/main_board.dir/Core/Src/tim.c.obj -MF CMakeFiles/main_board.dir/Core/Src/tim.c.obj.d -o CMakeFiles/main_board.dir/Core/Src/tim.c.obj -c /home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/tim.c
 
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/tim.c.i: cmake_force
@@ -296,7 +268,7 @@ apps/main_board/CMakeFiles/main_board.dir/Core/Src/tim.c.s: cmake_force
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/Sensors.cpp.obj: apps/main_board/CMakeFiles/main_board.dir/flags.make
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/Sensors.cpp.obj: /home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/Sensors.cpp
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/Sensors.cpp.obj: apps/main_board/CMakeFiles/main_board.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/musab-farooq/Desktop/robocup/embedded/build_main/CMakeFiles --progress-num=$(CMAKE_PROGRESS_17) "Building CXX object apps/main_board/CMakeFiles/main_board.dir/Core/Src/Sensors.cpp.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/musab-farooq/Desktop/robocup/embedded/build_main/CMakeFiles --progress-num=$(CMAKE_PROGRESS_15) "Building CXX object apps/main_board/CMakeFiles/main_board.dir/Core/Src/Sensors.cpp.obj"
 	cd /home/musab-farooq/Desktop/robocup/embedded/build_main/apps/main_board && /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT apps/main_board/CMakeFiles/main_board.dir/Core/Src/Sensors.cpp.obj -MF CMakeFiles/main_board.dir/Core/Src/Sensors.cpp.obj.d -o CMakeFiles/main_board.dir/Core/Src/Sensors.cpp.obj -c /home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/Sensors.cpp
 
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/Sensors.cpp.i: cmake_force
@@ -310,7 +282,7 @@ apps/main_board/CMakeFiles/main_board.dir/Core/Src/Sensors.cpp.s: cmake_force
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/IMU.cpp.obj: apps/main_board/CMakeFiles/main_board.dir/flags.make
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/IMU.cpp.obj: /home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/IMU.cpp
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/IMU.cpp.obj: apps/main_board/CMakeFiles/main_board.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/musab-farooq/Desktop/robocup/embedded/build_main/CMakeFiles --progress-num=$(CMAKE_PROGRESS_18) "Building CXX object apps/main_board/CMakeFiles/main_board.dir/Core/Src/IMU.cpp.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/musab-farooq/Desktop/robocup/embedded/build_main/CMakeFiles --progress-num=$(CMAKE_PROGRESS_16) "Building CXX object apps/main_board/CMakeFiles/main_board.dir/Core/Src/IMU.cpp.obj"
 	cd /home/musab-farooq/Desktop/robocup/embedded/build_main/apps/main_board && /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT apps/main_board/CMakeFiles/main_board.dir/Core/Src/IMU.cpp.obj -MF CMakeFiles/main_board.dir/Core/Src/IMU.cpp.obj.d -o CMakeFiles/main_board.dir/Core/Src/IMU.cpp.obj -c /home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/IMU.cpp
 
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/IMU.cpp.i: cmake_force
@@ -324,7 +296,7 @@ apps/main_board/CMakeFiles/main_board.dir/Core/Src/IMU.cpp.s: cmake_force
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/MagnetometerPort.cpp.obj: apps/main_board/CMakeFiles/main_board.dir/flags.make
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/MagnetometerPort.cpp.obj: /home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/MagnetometerPort.cpp
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/MagnetometerPort.cpp.obj: apps/main_board/CMakeFiles/main_board.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/musab-farooq/Desktop/robocup/embedded/build_main/CMakeFiles --progress-num=$(CMAKE_PROGRESS_19) "Building CXX object apps/main_board/CMakeFiles/main_board.dir/Core/Src/MagnetometerPort.cpp.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/musab-farooq/Desktop/robocup/embedded/build_main/CMakeFiles --progress-num=$(CMAKE_PROGRESS_17) "Building CXX object apps/main_board/CMakeFiles/main_board.dir/Core/Src/MagnetometerPort.cpp.obj"
 	cd /home/musab-farooq/Desktop/robocup/embedded/build_main/apps/main_board && /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT apps/main_board/CMakeFiles/main_board.dir/Core/Src/MagnetometerPort.cpp.obj -MF CMakeFiles/main_board.dir/Core/Src/MagnetometerPort.cpp.obj.d -o CMakeFiles/main_board.dir/Core/Src/MagnetometerPort.cpp.obj -c /home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/MagnetometerPort.cpp
 
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/MagnetometerPort.cpp.i: cmake_force
@@ -338,7 +310,7 @@ apps/main_board/CMakeFiles/main_board.dir/Core/Src/MagnetometerPort.cpp.s: cmake
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/Position.cpp.obj: apps/main_board/CMakeFiles/main_board.dir/flags.make
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/Position.cpp.obj: /home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/Position.cpp
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/Position.cpp.obj: apps/main_board/CMakeFiles/main_board.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/musab-farooq/Desktop/robocup/embedded/build_main/CMakeFiles --progress-num=$(CMAKE_PROGRESS_20) "Building CXX object apps/main_board/CMakeFiles/main_board.dir/Core/Src/Position.cpp.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/musab-farooq/Desktop/robocup/embedded/build_main/CMakeFiles --progress-num=$(CMAKE_PROGRESS_18) "Building CXX object apps/main_board/CMakeFiles/main_board.dir/Core/Src/Position.cpp.obj"
 	cd /home/musab-farooq/Desktop/robocup/embedded/build_main/apps/main_board && /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT apps/main_board/CMakeFiles/main_board.dir/Core/Src/Position.cpp.obj -MF CMakeFiles/main_board.dir/Core/Src/Position.cpp.obj.d -o CMakeFiles/main_board.dir/Core/Src/Position.cpp.obj -c /home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/Position.cpp
 
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/Position.cpp.i: cmake_force
@@ -352,7 +324,7 @@ apps/main_board/CMakeFiles/main_board.dir/Core/Src/Position.cpp.s: cmake_force
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/Sx1280Port.cpp.obj: apps/main_board/CMakeFiles/main_board.dir/flags.make
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/Sx1280Port.cpp.obj: /home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/Sx1280Port.cpp
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/Sx1280Port.cpp.obj: apps/main_board/CMakeFiles/main_board.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/musab-farooq/Desktop/robocup/embedded/build_main/CMakeFiles --progress-num=$(CMAKE_PROGRESS_21) "Building CXX object apps/main_board/CMakeFiles/main_board.dir/Core/Src/Sx1280Port.cpp.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/musab-farooq/Desktop/robocup/embedded/build_main/CMakeFiles --progress-num=$(CMAKE_PROGRESS_19) "Building CXX object apps/main_board/CMakeFiles/main_board.dir/Core/Src/Sx1280Port.cpp.obj"
 	cd /home/musab-farooq/Desktop/robocup/embedded/build_main/apps/main_board && /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT apps/main_board/CMakeFiles/main_board.dir/Core/Src/Sx1280Port.cpp.obj -MF CMakeFiles/main_board.dir/Core/Src/Sx1280Port.cpp.obj.d -o CMakeFiles/main_board.dir/Core/Src/Sx1280Port.cpp.obj -c /home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/Sx1280Port.cpp
 
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/Sx1280Port.cpp.i: cmake_force
@@ -366,7 +338,7 @@ apps/main_board/CMakeFiles/main_board.dir/Core/Src/Sx1280Port.cpp.s: cmake_force
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/CommTask.cpp.obj: apps/main_board/CMakeFiles/main_board.dir/flags.make
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/CommTask.cpp.obj: /home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/CommTask.cpp
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/CommTask.cpp.obj: apps/main_board/CMakeFiles/main_board.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/musab-farooq/Desktop/robocup/embedded/build_main/CMakeFiles --progress-num=$(CMAKE_PROGRESS_22) "Building CXX object apps/main_board/CMakeFiles/main_board.dir/Core/Src/CommTask.cpp.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/musab-farooq/Desktop/robocup/embedded/build_main/CMakeFiles --progress-num=$(CMAKE_PROGRESS_20) "Building CXX object apps/main_board/CMakeFiles/main_board.dir/Core/Src/CommTask.cpp.obj"
 	cd /home/musab-farooq/Desktop/robocup/embedded/build_main/apps/main_board && /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT apps/main_board/CMakeFiles/main_board.dir/Core/Src/CommTask.cpp.obj -MF CMakeFiles/main_board.dir/Core/Src/CommTask.cpp.obj.d -o CMakeFiles/main_board.dir/Core/Src/CommTask.cpp.obj -c /home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/CommTask.cpp
 
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/CommTask.cpp.i: cmake_force
@@ -380,7 +352,7 @@ apps/main_board/CMakeFiles/main_board.dir/Core/Src/CommTask.cpp.s: cmake_force
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/Timer.cpp.obj: apps/main_board/CMakeFiles/main_board.dir/flags.make
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/Timer.cpp.obj: /home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/Timer.cpp
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/Timer.cpp.obj: apps/main_board/CMakeFiles/main_board.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/musab-farooq/Desktop/robocup/embedded/build_main/CMakeFiles --progress-num=$(CMAKE_PROGRESS_23) "Building CXX object apps/main_board/CMakeFiles/main_board.dir/Core/Src/Timer.cpp.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/musab-farooq/Desktop/robocup/embedded/build_main/CMakeFiles --progress-num=$(CMAKE_PROGRESS_21) "Building CXX object apps/main_board/CMakeFiles/main_board.dir/Core/Src/Timer.cpp.obj"
 	cd /home/musab-farooq/Desktop/robocup/embedded/build_main/apps/main_board && /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT apps/main_board/CMakeFiles/main_board.dir/Core/Src/Timer.cpp.obj -MF CMakeFiles/main_board.dir/Core/Src/Timer.cpp.obj.d -o CMakeFiles/main_board.dir/Core/Src/Timer.cpp.obj -c /home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/Timer.cpp
 
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/Timer.cpp.i: cmake_force
@@ -394,7 +366,7 @@ apps/main_board/CMakeFiles/main_board.dir/Core/Src/Timer.cpp.s: cmake_force
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/freertos.cpp.obj: apps/main_board/CMakeFiles/main_board.dir/flags.make
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/freertos.cpp.obj: /home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/freertos.cpp
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/freertos.cpp.obj: apps/main_board/CMakeFiles/main_board.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/musab-farooq/Desktop/robocup/embedded/build_main/CMakeFiles --progress-num=$(CMAKE_PROGRESS_24) "Building CXX object apps/main_board/CMakeFiles/main_board.dir/Core/Src/freertos.cpp.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/musab-farooq/Desktop/robocup/embedded/build_main/CMakeFiles --progress-num=$(CMAKE_PROGRESS_22) "Building CXX object apps/main_board/CMakeFiles/main_board.dir/Core/Src/freertos.cpp.obj"
 	cd /home/musab-farooq/Desktop/robocup/embedded/build_main/apps/main_board && /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT apps/main_board/CMakeFiles/main_board.dir/Core/Src/freertos.cpp.obj -MF CMakeFiles/main_board.dir/Core/Src/freertos.cpp.obj.d -o CMakeFiles/main_board.dir/Core/Src/freertos.cpp.obj -c /home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/freertos.cpp
 
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/freertos.cpp.i: cmake_force
@@ -408,7 +380,7 @@ apps/main_board/CMakeFiles/main_board.dir/Core/Src/freertos.cpp.s: cmake_force
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/TaskManager.cpp.obj: apps/main_board/CMakeFiles/main_board.dir/flags.make
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/TaskManager.cpp.obj: /home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/TaskManager.cpp
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/TaskManager.cpp.obj: apps/main_board/CMakeFiles/main_board.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/musab-farooq/Desktop/robocup/embedded/build_main/CMakeFiles --progress-num=$(CMAKE_PROGRESS_25) "Building CXX object apps/main_board/CMakeFiles/main_board.dir/Core/Src/TaskManager.cpp.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/musab-farooq/Desktop/robocup/embedded/build_main/CMakeFiles --progress-num=$(CMAKE_PROGRESS_23) "Building CXX object apps/main_board/CMakeFiles/main_board.dir/Core/Src/TaskManager.cpp.obj"
 	cd /home/musab-farooq/Desktop/robocup/embedded/build_main/apps/main_board && /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT apps/main_board/CMakeFiles/main_board.dir/Core/Src/TaskManager.cpp.obj -MF CMakeFiles/main_board.dir/Core/Src/TaskManager.cpp.obj.d -o CMakeFiles/main_board.dir/Core/Src/TaskManager.cpp.obj -c /home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/TaskManager.cpp
 
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/TaskManager.cpp.i: cmake_force
@@ -422,7 +394,7 @@ apps/main_board/CMakeFiles/main_board.dir/Core/Src/TaskManager.cpp.s: cmake_forc
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/FlashBoards.cpp.obj: apps/main_board/CMakeFiles/main_board.dir/flags.make
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/FlashBoards.cpp.obj: /home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/FlashBoards.cpp
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/FlashBoards.cpp.obj: apps/main_board/CMakeFiles/main_board.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/musab-farooq/Desktop/robocup/embedded/build_main/CMakeFiles --progress-num=$(CMAKE_PROGRESS_26) "Building CXX object apps/main_board/CMakeFiles/main_board.dir/Core/Src/FlashBoards.cpp.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/musab-farooq/Desktop/robocup/embedded/build_main/CMakeFiles --progress-num=$(CMAKE_PROGRESS_24) "Building CXX object apps/main_board/CMakeFiles/main_board.dir/Core/Src/FlashBoards.cpp.obj"
 	cd /home/musab-farooq/Desktop/robocup/embedded/build_main/apps/main_board && /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT apps/main_board/CMakeFiles/main_board.dir/Core/Src/FlashBoards.cpp.obj -MF CMakeFiles/main_board.dir/Core/Src/FlashBoards.cpp.obj.d -o CMakeFiles/main_board.dir/Core/Src/FlashBoards.cpp.obj -c /home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/FlashBoards.cpp
 
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/FlashBoards.cpp.i: cmake_force
@@ -436,7 +408,7 @@ apps/main_board/CMakeFiles/main_board.dir/Core/Src/FlashBoards.cpp.s: cmake_forc
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/bootloader.cpp.obj: apps/main_board/CMakeFiles/main_board.dir/flags.make
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/bootloader.cpp.obj: /home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/bootloader.cpp
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/bootloader.cpp.obj: apps/main_board/CMakeFiles/main_board.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/musab-farooq/Desktop/robocup/embedded/build_main/CMakeFiles --progress-num=$(CMAKE_PROGRESS_27) "Building CXX object apps/main_board/CMakeFiles/main_board.dir/Core/Src/bootloader.cpp.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/musab-farooq/Desktop/robocup/embedded/build_main/CMakeFiles --progress-num=$(CMAKE_PROGRESS_25) "Building CXX object apps/main_board/CMakeFiles/main_board.dir/Core/Src/bootloader.cpp.obj"
 	cd /home/musab-farooq/Desktop/robocup/embedded/build_main/apps/main_board && /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT apps/main_board/CMakeFiles/main_board.dir/Core/Src/bootloader.cpp.obj -MF CMakeFiles/main_board.dir/Core/Src/bootloader.cpp.obj.d -o CMakeFiles/main_board.dir/Core/Src/bootloader.cpp.obj -c /home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/bootloader.cpp
 
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/bootloader.cpp.i: cmake_force
@@ -450,7 +422,7 @@ apps/main_board/CMakeFiles/main_board.dir/Core/Src/bootloader.cpp.s: cmake_force
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/tca9539.cpp.obj: apps/main_board/CMakeFiles/main_board.dir/flags.make
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/tca9539.cpp.obj: /home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/tca9539.cpp
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/tca9539.cpp.obj: apps/main_board/CMakeFiles/main_board.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/musab-farooq/Desktop/robocup/embedded/build_main/CMakeFiles --progress-num=$(CMAKE_PROGRESS_28) "Building CXX object apps/main_board/CMakeFiles/main_board.dir/Core/Src/tca9539.cpp.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/musab-farooq/Desktop/robocup/embedded/build_main/CMakeFiles --progress-num=$(CMAKE_PROGRESS_26) "Building CXX object apps/main_board/CMakeFiles/main_board.dir/Core/Src/tca9539.cpp.obj"
 	cd /home/musab-farooq/Desktop/robocup/embedded/build_main/apps/main_board && /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT apps/main_board/CMakeFiles/main_board.dir/Core/Src/tca9539.cpp.obj -MF CMakeFiles/main_board.dir/Core/Src/tca9539.cpp.obj.d -o CMakeFiles/main_board.dir/Core/Src/tca9539.cpp.obj -c /home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/tca9539.cpp
 
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/tca9539.cpp.i: cmake_force
@@ -464,7 +436,7 @@ apps/main_board/CMakeFiles/main_board.dir/Core/Src/tca9539.cpp.s: cmake_force
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/usart.cpp.obj: apps/main_board/CMakeFiles/main_board.dir/flags.make
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/usart.cpp.obj: /home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/usart.cpp
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/usart.cpp.obj: apps/main_board/CMakeFiles/main_board.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/musab-farooq/Desktop/robocup/embedded/build_main/CMakeFiles --progress-num=$(CMAKE_PROGRESS_29) "Building CXX object apps/main_board/CMakeFiles/main_board.dir/Core/Src/usart.cpp.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/musab-farooq/Desktop/robocup/embedded/build_main/CMakeFiles --progress-num=$(CMAKE_PROGRESS_27) "Building CXX object apps/main_board/CMakeFiles/main_board.dir/Core/Src/usart.cpp.obj"
 	cd /home/musab-farooq/Desktop/robocup/embedded/build_main/apps/main_board && /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT apps/main_board/CMakeFiles/main_board.dir/Core/Src/usart.cpp.obj -MF CMakeFiles/main_board.dir/Core/Src/usart.cpp.obj.d -o CMakeFiles/main_board.dir/Core/Src/usart.cpp.obj -c /home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/usart.cpp
 
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/usart.cpp.i: cmake_force
@@ -478,7 +450,7 @@ apps/main_board/CMakeFiles/main_board.dir/Core/Src/usart.cpp.s: cmake_force
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/KickerBoard.cpp.obj: apps/main_board/CMakeFiles/main_board.dir/flags.make
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/KickerBoard.cpp.obj: /home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/KickerBoard.cpp
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/KickerBoard.cpp.obj: apps/main_board/CMakeFiles/main_board.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/musab-farooq/Desktop/robocup/embedded/build_main/CMakeFiles --progress-num=$(CMAKE_PROGRESS_30) "Building CXX object apps/main_board/CMakeFiles/main_board.dir/Core/Src/KickerBoard.cpp.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/musab-farooq/Desktop/robocup/embedded/build_main/CMakeFiles --progress-num=$(CMAKE_PROGRESS_28) "Building CXX object apps/main_board/CMakeFiles/main_board.dir/Core/Src/KickerBoard.cpp.obj"
 	cd /home/musab-farooq/Desktop/robocup/embedded/build_main/apps/main_board && /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT apps/main_board/CMakeFiles/main_board.dir/Core/Src/KickerBoard.cpp.obj -MF CMakeFiles/main_board.dir/Core/Src/KickerBoard.cpp.obj.d -o CMakeFiles/main_board.dir/Core/Src/KickerBoard.cpp.obj -c /home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/KickerBoard.cpp
 
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/KickerBoard.cpp.i: cmake_force
@@ -492,7 +464,7 @@ apps/main_board/CMakeFiles/main_board.dir/Core/Src/KickerBoard.cpp.s: cmake_forc
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/KickerTask.cpp.obj: apps/main_board/CMakeFiles/main_board.dir/flags.make
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/KickerTask.cpp.obj: /home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/KickerTask.cpp
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/KickerTask.cpp.obj: apps/main_board/CMakeFiles/main_board.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/musab-farooq/Desktop/robocup/embedded/build_main/CMakeFiles --progress-num=$(CMAKE_PROGRESS_31) "Building CXX object apps/main_board/CMakeFiles/main_board.dir/Core/Src/KickerTask.cpp.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/musab-farooq/Desktop/robocup/embedded/build_main/CMakeFiles --progress-num=$(CMAKE_PROGRESS_29) "Building CXX object apps/main_board/CMakeFiles/main_board.dir/Core/Src/KickerTask.cpp.obj"
 	cd /home/musab-farooq/Desktop/robocup/embedded/build_main/apps/main_board && /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT apps/main_board/CMakeFiles/main_board.dir/Core/Src/KickerTask.cpp.obj -MF CMakeFiles/main_board.dir/Core/Src/KickerTask.cpp.obj.d -o CMakeFiles/main_board.dir/Core/Src/KickerTask.cpp.obj -c /home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/KickerTask.cpp
 
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/KickerTask.cpp.i: cmake_force
@@ -506,7 +478,7 @@ apps/main_board/CMakeFiles/main_board.dir/Core/Src/KickerTask.cpp.s: cmake_force
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/i2c.c.obj: apps/main_board/CMakeFiles/main_board.dir/flags.make
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/i2c.c.obj: /home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/i2c.c
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/i2c.c.obj: apps/main_board/CMakeFiles/main_board.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/musab-farooq/Desktop/robocup/embedded/build_main/CMakeFiles --progress-num=$(CMAKE_PROGRESS_32) "Building C object apps/main_board/CMakeFiles/main_board.dir/Core/Src/i2c.c.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/musab-farooq/Desktop/robocup/embedded/build_main/CMakeFiles --progress-num=$(CMAKE_PROGRESS_30) "Building C object apps/main_board/CMakeFiles/main_board.dir/Core/Src/i2c.c.obj"
 	cd /home/musab-farooq/Desktop/robocup/embedded/build_main/apps/main_board && /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT apps/main_board/CMakeFiles/main_board.dir/Core/Src/i2c.c.obj -MF CMakeFiles/main_board.dir/Core/Src/i2c.c.obj.d -o CMakeFiles/main_board.dir/Core/Src/i2c.c.obj -c /home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/i2c.c
 
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/i2c.c.i: cmake_force
@@ -520,7 +492,7 @@ apps/main_board/CMakeFiles/main_board.dir/Core/Src/i2c.c.s: cmake_force
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/gpio.c.obj: apps/main_board/CMakeFiles/main_board.dir/flags.make
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/gpio.c.obj: /home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/gpio.c
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/gpio.c.obj: apps/main_board/CMakeFiles/main_board.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/musab-farooq/Desktop/robocup/embedded/build_main/CMakeFiles --progress-num=$(CMAKE_PROGRESS_33) "Building C object apps/main_board/CMakeFiles/main_board.dir/Core/Src/gpio.c.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/musab-farooq/Desktop/robocup/embedded/build_main/CMakeFiles --progress-num=$(CMAKE_PROGRESS_31) "Building C object apps/main_board/CMakeFiles/main_board.dir/Core/Src/gpio.c.obj"
 	cd /home/musab-farooq/Desktop/robocup/embedded/build_main/apps/main_board && /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT apps/main_board/CMakeFiles/main_board.dir/Core/Src/gpio.c.obj -MF CMakeFiles/main_board.dir/Core/Src/gpio.c.obj.d -o CMakeFiles/main_board.dir/Core/Src/gpio.c.obj -c /home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/gpio.c
 
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/gpio.c.i: cmake_force
@@ -534,7 +506,7 @@ apps/main_board/CMakeFiles/main_board.dir/Core/Src/gpio.c.s: cmake_force
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/spi.c.obj: apps/main_board/CMakeFiles/main_board.dir/flags.make
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/spi.c.obj: /home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/spi.c
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/spi.c.obj: apps/main_board/CMakeFiles/main_board.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/musab-farooq/Desktop/robocup/embedded/build_main/CMakeFiles --progress-num=$(CMAKE_PROGRESS_34) "Building C object apps/main_board/CMakeFiles/main_board.dir/Core/Src/spi.c.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/musab-farooq/Desktop/robocup/embedded/build_main/CMakeFiles --progress-num=$(CMAKE_PROGRESS_32) "Building C object apps/main_board/CMakeFiles/main_board.dir/Core/Src/spi.c.obj"
 	cd /home/musab-farooq/Desktop/robocup/embedded/build_main/apps/main_board && /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT apps/main_board/CMakeFiles/main_board.dir/Core/Src/spi.c.obj -MF CMakeFiles/main_board.dir/Core/Src/spi.c.obj.d -o CMakeFiles/main_board.dir/Core/Src/spi.c.obj -c /home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/spi.c
 
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/spi.c.i: cmake_force
@@ -548,7 +520,7 @@ apps/main_board/CMakeFiles/main_board.dir/Core/Src/spi.c.s: cmake_force
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/stm32h7xx_it.c.obj: apps/main_board/CMakeFiles/main_board.dir/flags.make
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/stm32h7xx_it.c.obj: /home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/stm32h7xx_it.c
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/stm32h7xx_it.c.obj: apps/main_board/CMakeFiles/main_board.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/musab-farooq/Desktop/robocup/embedded/build_main/CMakeFiles --progress-num=$(CMAKE_PROGRESS_35) "Building C object apps/main_board/CMakeFiles/main_board.dir/Core/Src/stm32h7xx_it.c.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/musab-farooq/Desktop/robocup/embedded/build_main/CMakeFiles --progress-num=$(CMAKE_PROGRESS_33) "Building C object apps/main_board/CMakeFiles/main_board.dir/Core/Src/stm32h7xx_it.c.obj"
 	cd /home/musab-farooq/Desktop/robocup/embedded/build_main/apps/main_board && /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT apps/main_board/CMakeFiles/main_board.dir/Core/Src/stm32h7xx_it.c.obj -MF CMakeFiles/main_board.dir/Core/Src/stm32h7xx_it.c.obj.d -o CMakeFiles/main_board.dir/Core/Src/stm32h7xx_it.c.obj -c /home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/stm32h7xx_it.c
 
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/stm32h7xx_it.c.i: cmake_force
@@ -562,7 +534,7 @@ apps/main_board/CMakeFiles/main_board.dir/Core/Src/stm32h7xx_it.c.s: cmake_force
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/stm32h7xx_hal_msp.c.obj: apps/main_board/CMakeFiles/main_board.dir/flags.make
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/stm32h7xx_hal_msp.c.obj: /home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/stm32h7xx_hal_msp.c
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/stm32h7xx_hal_msp.c.obj: apps/main_board/CMakeFiles/main_board.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/musab-farooq/Desktop/robocup/embedded/build_main/CMakeFiles --progress-num=$(CMAKE_PROGRESS_36) "Building C object apps/main_board/CMakeFiles/main_board.dir/Core/Src/stm32h7xx_hal_msp.c.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/musab-farooq/Desktop/robocup/embedded/build_main/CMakeFiles --progress-num=$(CMAKE_PROGRESS_34) "Building C object apps/main_board/CMakeFiles/main_board.dir/Core/Src/stm32h7xx_hal_msp.c.obj"
 	cd /home/musab-farooq/Desktop/robocup/embedded/build_main/apps/main_board && /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT apps/main_board/CMakeFiles/main_board.dir/Core/Src/stm32h7xx_hal_msp.c.obj -MF CMakeFiles/main_board.dir/Core/Src/stm32h7xx_hal_msp.c.obj.d -o CMakeFiles/main_board.dir/Core/Src/stm32h7xx_hal_msp.c.obj -c /home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/stm32h7xx_hal_msp.c
 
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/stm32h7xx_hal_msp.c.i: cmake_force
@@ -576,7 +548,7 @@ apps/main_board/CMakeFiles/main_board.dir/Core/Src/stm32h7xx_hal_msp.c.s: cmake_
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/stm32h7xx_hal_timebase_tim.c.obj: apps/main_board/CMakeFiles/main_board.dir/flags.make
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/stm32h7xx_hal_timebase_tim.c.obj: /home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/stm32h7xx_hal_timebase_tim.c
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/stm32h7xx_hal_timebase_tim.c.obj: apps/main_board/CMakeFiles/main_board.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/musab-farooq/Desktop/robocup/embedded/build_main/CMakeFiles --progress-num=$(CMAKE_PROGRESS_37) "Building C object apps/main_board/CMakeFiles/main_board.dir/Core/Src/stm32h7xx_hal_timebase_tim.c.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/musab-farooq/Desktop/robocup/embedded/build_main/CMakeFiles --progress-num=$(CMAKE_PROGRESS_35) "Building C object apps/main_board/CMakeFiles/main_board.dir/Core/Src/stm32h7xx_hal_timebase_tim.c.obj"
 	cd /home/musab-farooq/Desktop/robocup/embedded/build_main/apps/main_board && /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT apps/main_board/CMakeFiles/main_board.dir/Core/Src/stm32h7xx_hal_timebase_tim.c.obj -MF CMakeFiles/main_board.dir/Core/Src/stm32h7xx_hal_timebase_tim.c.obj.d -o CMakeFiles/main_board.dir/Core/Src/stm32h7xx_hal_timebase_tim.c.obj -c /home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/stm32h7xx_hal_timebase_tim.c
 
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/stm32h7xx_hal_timebase_tim.c.i: cmake_force
@@ -590,7 +562,7 @@ apps/main_board/CMakeFiles/main_board.dir/Core/Src/stm32h7xx_hal_timebase_tim.c.
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/sysmem.c.obj: apps/main_board/CMakeFiles/main_board.dir/flags.make
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/sysmem.c.obj: /home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/sysmem.c
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/sysmem.c.obj: apps/main_board/CMakeFiles/main_board.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/musab-farooq/Desktop/robocup/embedded/build_main/CMakeFiles --progress-num=$(CMAKE_PROGRESS_38) "Building C object apps/main_board/CMakeFiles/main_board.dir/Core/Src/sysmem.c.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/musab-farooq/Desktop/robocup/embedded/build_main/CMakeFiles --progress-num=$(CMAKE_PROGRESS_36) "Building C object apps/main_board/CMakeFiles/main_board.dir/Core/Src/sysmem.c.obj"
 	cd /home/musab-farooq/Desktop/robocup/embedded/build_main/apps/main_board && /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT apps/main_board/CMakeFiles/main_board.dir/Core/Src/sysmem.c.obj -MF CMakeFiles/main_board.dir/Core/Src/sysmem.c.obj.d -o CMakeFiles/main_board.dir/Core/Src/sysmem.c.obj -c /home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/sysmem.c
 
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/sysmem.c.i: cmake_force
@@ -604,7 +576,7 @@ apps/main_board/CMakeFiles/main_board.dir/Core/Src/sysmem.c.s: cmake_force
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/syscalls.c.obj: apps/main_board/CMakeFiles/main_board.dir/flags.make
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/syscalls.c.obj: /home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/syscalls.c
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/syscalls.c.obj: apps/main_board/CMakeFiles/main_board.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/musab-farooq/Desktop/robocup/embedded/build_main/CMakeFiles --progress-num=$(CMAKE_PROGRESS_39) "Building C object apps/main_board/CMakeFiles/main_board.dir/Core/Src/syscalls.c.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/musab-farooq/Desktop/robocup/embedded/build_main/CMakeFiles --progress-num=$(CMAKE_PROGRESS_37) "Building C object apps/main_board/CMakeFiles/main_board.dir/Core/Src/syscalls.c.obj"
 	cd /home/musab-farooq/Desktop/robocup/embedded/build_main/apps/main_board && /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT apps/main_board/CMakeFiles/main_board.dir/Core/Src/syscalls.c.obj -MF CMakeFiles/main_board.dir/Core/Src/syscalls.c.obj.d -o CMakeFiles/main_board.dir/Core/Src/syscalls.c.obj -c /home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/syscalls.c
 
 apps/main_board/CMakeFiles/main_board.dir/Core/Src/syscalls.c.i: cmake_force
@@ -617,7 +589,7 @@ apps/main_board/CMakeFiles/main_board.dir/Core/Src/syscalls.c.s: cmake_force
 
 apps/main_board/CMakeFiles/main_board.dir/startup_stm32h743xx.s.obj: apps/main_board/CMakeFiles/main_board.dir/flags.make
 apps/main_board/CMakeFiles/main_board.dir/startup_stm32h743xx.s.obj: /home/musab-farooq/Desktop/robocup/embedded/apps/main_board/startup_stm32h743xx.s
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/musab-farooq/Desktop/robocup/embedded/build_main/CMakeFiles --progress-num=$(CMAKE_PROGRESS_40) "Building ASM object apps/main_board/CMakeFiles/main_board.dir/startup_stm32h743xx.s.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/musab-farooq/Desktop/robocup/embedded/build_main/CMakeFiles --progress-num=$(CMAKE_PROGRESS_38) "Building ASM object apps/main_board/CMakeFiles/main_board.dir/startup_stm32h743xx.s.obj"
 	cd /home/musab-farooq/Desktop/robocup/embedded/build_main/apps/main_board && /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-gcc $(ASM_DEFINES) $(ASM_INCLUDES) $(ASM_FLAGS) -o CMakeFiles/main_board.dir/startup_stm32h743xx.s.obj -c /home/musab-farooq/Desktop/robocup/embedded/apps/main_board/startup_stm32h743xx.s
 
 apps/main_board/CMakeFiles/main_board.dir/startup_stm32h743xx.s.i: cmake_force
@@ -631,7 +603,7 @@ apps/main_board/CMakeFiles/main_board.dir/startup_stm32h743xx.s.s: cmake_force
 apps/main_board/CMakeFiles/main_board.dir/__/__/build_motor/apps/motor_controller/motor_controller_bin.c.obj: apps/main_board/CMakeFiles/main_board.dir/flags.make
 apps/main_board/CMakeFiles/main_board.dir/__/__/build_motor/apps/motor_controller/motor_controller_bin.c.obj: /home/musab-farooq/Desktop/robocup/embedded/build_motor/apps/motor_controller/motor_controller_bin.c
 apps/main_board/CMakeFiles/main_board.dir/__/__/build_motor/apps/motor_controller/motor_controller_bin.c.obj: apps/main_board/CMakeFiles/main_board.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/musab-farooq/Desktop/robocup/embedded/build_main/CMakeFiles --progress-num=$(CMAKE_PROGRESS_41) "Building C object apps/main_board/CMakeFiles/main_board.dir/__/__/build_motor/apps/motor_controller/motor_controller_bin.c.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/musab-farooq/Desktop/robocup/embedded/build_main/CMakeFiles --progress-num=$(CMAKE_PROGRESS_39) "Building C object apps/main_board/CMakeFiles/main_board.dir/__/__/build_motor/apps/motor_controller/motor_controller_bin.c.obj"
 	cd /home/musab-farooq/Desktop/robocup/embedded/build_main/apps/main_board && /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT apps/main_board/CMakeFiles/main_board.dir/__/__/build_motor/apps/motor_controller/motor_controller_bin.c.obj -MF CMakeFiles/main_board.dir/__/__/build_motor/apps/motor_controller/motor_controller_bin.c.obj.d -o CMakeFiles/main_board.dir/__/__/build_motor/apps/motor_controller/motor_controller_bin.c.obj -c /home/musab-farooq/Desktop/robocup/embedded/build_motor/apps/motor_controller/motor_controller_bin.c
 
 apps/main_board/CMakeFiles/main_board.dir/__/__/build_motor/apps/motor_controller/motor_controller_bin.c.i: cmake_force
@@ -645,7 +617,7 @@ apps/main_board/CMakeFiles/main_board.dir/__/__/build_motor/apps/motor_controlle
 apps/main_board/CMakeFiles/main_board.dir/__/__/build_dribbler/apps/motor_controller/dribbler_motor_controller_bin.c.obj: apps/main_board/CMakeFiles/main_board.dir/flags.make
 apps/main_board/CMakeFiles/main_board.dir/__/__/build_dribbler/apps/motor_controller/dribbler_motor_controller_bin.c.obj: /home/musab-farooq/Desktop/robocup/embedded/build_dribbler/apps/motor_controller/dribbler_motor_controller_bin.c
 apps/main_board/CMakeFiles/main_board.dir/__/__/build_dribbler/apps/motor_controller/dribbler_motor_controller_bin.c.obj: apps/main_board/CMakeFiles/main_board.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/musab-farooq/Desktop/robocup/embedded/build_main/CMakeFiles --progress-num=$(CMAKE_PROGRESS_42) "Building C object apps/main_board/CMakeFiles/main_board.dir/__/__/build_dribbler/apps/motor_controller/dribbler_motor_controller_bin.c.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/musab-farooq/Desktop/robocup/embedded/build_main/CMakeFiles --progress-num=$(CMAKE_PROGRESS_40) "Building C object apps/main_board/CMakeFiles/main_board.dir/__/__/build_dribbler/apps/motor_controller/dribbler_motor_controller_bin.c.obj"
 	cd /home/musab-farooq/Desktop/robocup/embedded/build_main/apps/main_board && /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT apps/main_board/CMakeFiles/main_board.dir/__/__/build_dribbler/apps/motor_controller/dribbler_motor_controller_bin.c.obj -MF CMakeFiles/main_board.dir/__/__/build_dribbler/apps/motor_controller/dribbler_motor_controller_bin.c.obj.d -o CMakeFiles/main_board.dir/__/__/build_dribbler/apps/motor_controller/dribbler_motor_controller_bin.c.obj -c /home/musab-farooq/Desktop/robocup/embedded/build_dribbler/apps/motor_controller/dribbler_motor_controller_bin.c
 
 apps/main_board/CMakeFiles/main_board.dir/__/__/build_dribbler/apps/motor_controller/dribbler_motor_controller_bin.c.i: cmake_force
@@ -666,8 +638,6 @@ main_board_OBJECTS = \
 "CMakeFiles/main_board.dir/Core/Src/Radio.cpp.obj" \
 "CMakeFiles/main_board.dir/Core/Src/MotorTask.cpp.obj" \
 "CMakeFiles/main_board.dir/Core/Src/Motor.cpp.obj" \
-"CMakeFiles/main_board.dir/Core/Src/DribblerTask.cpp.obj" \
-"CMakeFiles/main_board.dir/Core/Src/dribbler.cpp.obj" \
 "CMakeFiles/main_board.dir/Core/Src/ColorSensor.cpp.obj" \
 "CMakeFiles/main_board.dir/Core/Src/SensorTask.cpp.obj" \
 "CMakeFiles/main_board.dir/Core/Src/ImuTask.cpp.obj" \
@@ -746,8 +716,6 @@ apps/main_board/main_board.elf: apps/main_board/CMakeFiles/main_board.dir/Core/S
 apps/main_board/main_board.elf: apps/main_board/CMakeFiles/main_board.dir/Core/Src/Radio.cpp.obj
 apps/main_board/main_board.elf: apps/main_board/CMakeFiles/main_board.dir/Core/Src/MotorTask.cpp.obj
 apps/main_board/main_board.elf: apps/main_board/CMakeFiles/main_board.dir/Core/Src/Motor.cpp.obj
-apps/main_board/main_board.elf: apps/main_board/CMakeFiles/main_board.dir/Core/Src/DribblerTask.cpp.obj
-apps/main_board/main_board.elf: apps/main_board/CMakeFiles/main_board.dir/Core/Src/dribbler.cpp.obj
 apps/main_board/main_board.elf: apps/main_board/CMakeFiles/main_board.dir/Core/Src/ColorSensor.cpp.obj
 apps/main_board/main_board.elf: apps/main_board/CMakeFiles/main_board.dir/Core/Src/SensorTask.cpp.obj
 apps/main_board/main_board.elf: apps/main_board/CMakeFiles/main_board.dir/Core/Src/ImuTask.cpp.obj
@@ -827,7 +795,7 @@ apps/main_board/main_board.elf: libs/soccer/libs/debug/uart/libuart_lib.a
 apps/main_board/main_board.elf: libs/soccer/libs/timing/libtiming_lib.a
 apps/main_board/main_board.elf: libs/soccer/libs/cfg/libcfg_lib.a
 apps/main_board/main_board.elf: apps/main_board/CMakeFiles/main_board.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/musab-farooq/Desktop/robocup/embedded/build_main/CMakeFiles --progress-num=$(CMAKE_PROGRESS_43) "Linking CXX executable main_board.elf"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/musab-farooq/Desktop/robocup/embedded/build_main/CMakeFiles --progress-num=$(CMAKE_PROGRESS_41) "Linking CXX executable main_board.elf"
 	cd /home/musab-farooq/Desktop/robocup/embedded/build_main/apps/main_board && $(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/main_board.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.

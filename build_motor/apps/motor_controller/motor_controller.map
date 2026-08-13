@@ -67,11 +67,11 @@ Archive member included to satisfy reference by file (symbol)
 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v6-m/nofp/libgcc.a(_dvmd_tls.o)
                               /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v6-m/nofp/libgcc.a(_udivsi3.o) (__aeabi_idiv0)
 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v6-m/nofp/libgcc.a(_arm_cmpsf2.o)
-                              /tmp/ccjPnw3i.ltrans0.ltrans.o (__aeabi_fcmple)
+                              /tmp/cc90lW4o.ltrans0.ltrans.o (__aeabi_fcmple)
 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v6-m/nofp/libgcc.a(_fixunssfsi.o)
-                              /tmp/ccjPnw3i.ltrans0.ltrans.o (__aeabi_f2uiz)
+                              /tmp/cc90lW4o.ltrans0.ltrans.o (__aeabi_f2uiz)
 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v6-m/nofp/libgcc.a(addsf3.o)
-                              /tmp/ccjPnw3i.ltrans0.ltrans.o (__aeabi_fadd)
+                              /tmp/cc90lW4o.ltrans0.ltrans.o (__aeabi_fadd)
 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v6-m/nofp/libgcc.a(eqsf2.o)
                               /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v6-m/nofp/libgcc.a(_arm_cmpsf2.o) (__eqsf2)
 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v6-m/nofp/libgcc.a(gesf2.o)
@@ -79,17 +79,17 @@ Archive member included to satisfy reference by file (symbol)
 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v6-m/nofp/libgcc.a(lesf2.o)
                               /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v6-m/nofp/libgcc.a(_arm_cmpsf2.o) (__lesf2)
 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v6-m/nofp/libgcc.a(mulsf3.o)
-                              /tmp/ccjPnw3i.ltrans0.ltrans.o (__aeabi_fmul)
+                              /tmp/cc90lW4o.ltrans0.ltrans.o (__aeabi_fmul)
 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v6-m/nofp/libgcc.a(subsf3.o)
-                              /tmp/ccjPnw3i.ltrans0.ltrans.o (__aeabi_fsub)
+                              /tmp/cc90lW4o.ltrans0.ltrans.o (__aeabi_fsub)
 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v6-m/nofp/libgcc.a(fixsfsi.o)
                               /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v6-m/nofp/libgcc.a(_fixunssfsi.o) (__aeabi_f2iz)
 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v6-m/nofp/libgcc.a(floatunsisf.o)
-                              /tmp/ccjPnw3i.ltrans0.ltrans.o (__aeabi_ui2f)
+                              /tmp/cc90lW4o.ltrans0.ltrans.o (__aeabi_ui2f)
 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v6-m/nofp/libgcc.a(_clzsi2.o)
                               /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v6-m/nofp/libgcc.a(addsf3.o) (__clzsi2)
 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libg_nano.a(libc_a-snprintf.o)
-                              /tmp/ccjPnw3i.ltrans0.ltrans.o (snprintf)
+                              /tmp/cc90lW4o.ltrans0.ltrans.o (snprintf)
 
 Discarded input sections
 
@@ -110,14 +110,14 @@ Discarded input sections
  .ARM.exidx     0x00000000       0x10 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/crt0.o
  .ARM.attributes
                 0x00000000       0x1b /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/crt0.o
- .text          0x00000000        0x0 /tmp/ccjPnw3i.ltrans0.ltrans.o
- .data          0x00000000        0x0 /tmp/ccjPnw3i.ltrans0.ltrans.o
- .bss           0x00000000        0x0 /tmp/ccjPnw3i.ltrans0.ltrans.o
- .text._exit    0x00000000        0xc /tmp/ccjPnw3i.ltrans0.ltrans.o
- .text._read    0x00000000       0x1c /tmp/ccjPnw3i.ltrans0.ltrans.o
- .text._write   0x00000000       0x1c /tmp/ccjPnw3i.ltrans0.ltrans.o
- .text._close   0x00000000        0x8 /tmp/ccjPnw3i.ltrans0.ltrans.o
- .text._lseek   0x00000000        0x4 /tmp/ccjPnw3i.ltrans0.ltrans.o
+ .text          0x00000000        0x0 /tmp/cc90lW4o.ltrans0.ltrans.o
+ .data          0x00000000        0x0 /tmp/cc90lW4o.ltrans0.ltrans.o
+ .bss           0x00000000        0x0 /tmp/cc90lW4o.ltrans0.ltrans.o
+ .text._exit    0x00000000        0xc /tmp/cc90lW4o.ltrans0.ltrans.o
+ .text._read    0x00000000       0x1c /tmp/cc90lW4o.ltrans0.ltrans.o
+ .text._write   0x00000000       0x1c /tmp/cc90lW4o.ltrans0.ltrans.o
+ .text._close   0x00000000        0x8 /tmp/cc90lW4o.ltrans0.ltrans.o
+ .text._lseek   0x00000000        0x4 /tmp/cc90lW4o.ltrans0.ltrans.o
  .text          0x00000000       0x14 CMakeFiles/motor_controller.dir/startup_stm32f031x6.s.obj
  .data          0x00000000        0x0 CMakeFiles/motor_controller.dir/startup_stm32f031x6.s.obj
  .bss           0x00000000        0x0 CMakeFiles/motor_controller.dir/startup_stm32f031x6.s.obj
@@ -478,7 +478,7 @@ LOAD /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eab
 LOAD /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v6-m/nofp/crtbegin.o
 LOAD /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/crt0.o
 LOAD CMakeFiles/motor_controller.dir/Core/Src/main.cpp.obj
-LOAD /tmp/ccjPnw3i.ltrans0.ltrans.o
+LOAD /tmp/cc90lW4o.ltrans0.ltrans.o
 LOAD CMakeFiles/motor_controller.dir/Core/Src/gpio.cpp.obj
 LOAD CMakeFiles/motor_controller.dir/Core/Src/adc.cpp.obj
 LOAD CMakeFiles/motor_controller.dir/Core/Src/Hall.cpp.obj
@@ -604,66 +604,66 @@ LOAD /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eab
                 0x08001068                __clzsi2
  *(.text*)
  .text._ZN5Motor17UpdateCommutationEh.constprop.0
-                0x080010a4       0xfc /tmp/ccjPnw3i.ltrans0.ltrans.o
+                0x080010a4       0xfc /tmp/cc90lW4o.ltrans0.ltrans.o
  .text._Z8UARTSendPKht
-                0x080011a0       0x90 /tmp/ccjPnw3i.ltrans0.ltrans.o
+                0x080011a0       0x90 /tmp/cc90lW4o.ltrans0.ltrans.o
  .text._ZL19tempMeasurementDonev
-                0x08001230       0x24 /tmp/ccjPnw3i.ltrans0.ltrans.o
+                0x08001230       0x24 /tmp/cc90lW4o.ltrans0.ltrans.o
  .text._ZL22voltageMeasurementDonev
-                0x08001254       0x30 /tmp/ccjPnw3i.ltrans0.ltrans.o
+                0x08001254       0x30 /tmp/cc90lW4o.ltrans0.ltrans.o
  .text.HAL_GPIO_Init.isra.0
-                0x08001284      0x394 /tmp/ccjPnw3i.ltrans0.ltrans.o
+                0x08001284      0x394 /tmp/cc90lW4o.ltrans0.ltrans.o
  .text.startup.main
-                0x08001618      0x8bc /tmp/ccjPnw3i.ltrans0.ltrans.o
+                0x08001618      0x8bc /tmp/cc90lW4o.ltrans0.ltrans.o
                 0x08001618                main
  .text.NMI_Handler
-                0x08001ed4        0x4 /tmp/ccjPnw3i.ltrans0.ltrans.o
+                0x08001ed4        0x4 /tmp/cc90lW4o.ltrans0.ltrans.o
                 0x08001ed4                NMI_Handler
  .text.HardFault_Handler
-                0x08001ed8        0x4 /tmp/ccjPnw3i.ltrans0.ltrans.o
+                0x08001ed8        0x4 /tmp/cc90lW4o.ltrans0.ltrans.o
                 0x08001ed8                HardFault_Handler
  .text.SVC_Handler
-                0x08001edc        0x4 /tmp/ccjPnw3i.ltrans0.ltrans.o
+                0x08001edc        0x4 /tmp/cc90lW4o.ltrans0.ltrans.o
                 0x08001edc                SVC_Handler
  .text.PendSV_Handler
-                0x08001ee0        0x4 /tmp/ccjPnw3i.ltrans0.ltrans.o
+                0x08001ee0        0x4 /tmp/cc90lW4o.ltrans0.ltrans.o
                 0x08001ee0                PendSV_Handler
  .text.SysTick_Handler
-                0x08001ee4       0x10 /tmp/ccjPnw3i.ltrans0.ltrans.o
+                0x08001ee4       0x10 /tmp/cc90lW4o.ltrans0.ltrans.o
                 0x08001ee4                SysTick_Handler
  .text.WWDG_IRQHandler
-                0x08001ef4       0x20 /tmp/ccjPnw3i.ltrans0.ltrans.o
+                0x08001ef4       0x20 /tmp/cc90lW4o.ltrans0.ltrans.o
                 0x08001ef4                WWDG_IRQHandler
  .text.DMA1_Channel2_3_IRQHandler
-                0x08001f14       0x8c /tmp/ccjPnw3i.ltrans0.ltrans.o
+                0x08001f14       0x8c /tmp/cc90lW4o.ltrans0.ltrans.o
                 0x08001f14                DMA1_Channel2_3_IRQHandler
  .text.USART1_IRQHandler
-                0x08001fa0       0x4c /tmp/ccjPnw3i.ltrans0.ltrans.o
+                0x08001fa0       0x4c /tmp/cc90lW4o.ltrans0.ltrans.o
                 0x08001fa0                USART1_IRQHandler
  .text.TIM1_CC_IRQHandler
-                0x08001fec        0x4 /tmp/ccjPnw3i.ltrans0.ltrans.o
+                0x08001fec        0x4 /tmp/cc90lW4o.ltrans0.ltrans.o
                 0x08001fec                TIM1_CC_IRQHandler
  .text.TIM3_IRQHandler
-                0x08001ff0        0x4 /tmp/ccjPnw3i.ltrans0.ltrans.o
+                0x08001ff0        0x4 /tmp/cc90lW4o.ltrans0.ltrans.o
                 0x08001ff0                TIM3_IRQHandler
  .text.TIM14_IRQHandler
-                0x08001ff4       0xcc /tmp/ccjPnw3i.ltrans0.ltrans.o
+                0x08001ff4       0xcc /tmp/cc90lW4o.ltrans0.ltrans.o
                 0x08001ff4                TIM14_IRQHandler
  .text.DMA1_Channel1_IRQHandler
-                0x080020c0       0x38 /tmp/ccjPnw3i.ltrans0.ltrans.o
+                0x080020c0       0x38 /tmp/cc90lW4o.ltrans0.ltrans.o
                 0x080020c0                DMA1_Channel1_IRQHandler
  .text.ADC1_IRQHandler
-                0x080020f8       0x18 /tmp/ccjPnw3i.ltrans0.ltrans.o
+                0x080020f8       0x18 /tmp/cc90lW4o.ltrans0.ltrans.o
                 0x080020f8                ADC1_IRQHandler
  .text.TIM1_BRK_UP_TRG_COM_IRQHandler
-                0x08002110       0x30 /tmp/ccjPnw3i.ltrans0.ltrans.o
+                0x08002110       0x30 /tmp/cc90lW4o.ltrans0.ltrans.o
                 0x08002110                TIM1_BRK_UP_TRG_COM_IRQHandler
- .text._sbrk    0x08002140       0x44 /tmp/ccjPnw3i.ltrans0.ltrans.o
+ .text._sbrk    0x08002140       0x44 /tmp/cc90lW4o.ltrans0.ltrans.o
                 0x08002140                _sbrk
  .text.startup._GLOBAL__sub_I_motor
-                0x08002184       0x64 /tmp/ccjPnw3i.ltrans0.ltrans.o
+                0x08002184       0x64 /tmp/cc90lW4o.ltrans0.ltrans.o
  .text.SystemInit
-                0x080021e8        0x4 /tmp/ccjPnw3i.ltrans0.ltrans.o
+                0x080021e8        0x4 /tmp/cc90lW4o.ltrans0.ltrans.o
                 0x080021e8                SystemInit
  .text.Reset_Handler
                 0x080021ec       0x50 CMakeFiles/motor_controller.dir/startup_stm32f031x6.s.obj
@@ -792,11 +792,11 @@ LOAD /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eab
  *(.rodata)
  *(.rodata*)
  .rodata.main.str1.4
-                0x08002d58       0x44 /tmp/ccjPnw3i.ltrans0.ltrans.o
+                0x08002d58       0x44 /tmp/cc90lW4o.ltrans0.ltrans.o
  .rodata._ZL25reverse_commutation_table
-                0x08002d9c       0x60 /tmp/ccjPnw3i.ltrans0.ltrans.o
+                0x08002d9c       0x60 /tmp/cc90lW4o.ltrans0.ltrans.o
  .rodata._ZL17commutation_table
-                0x08002dfc       0x60 /tmp/ccjPnw3i.ltrans0.ltrans.o
+                0x08002dfc       0x60 /tmp/cc90lW4o.ltrans0.ltrans.o
  .rodata._ZN9MotorComm16registration_msgE
                 0x08002e5c       0x11 ../../libs/soccer/libs/cfg/libcfg_lib.a(MotorConfig.cpp.obj)
                 0x08002e5c                MotorComm::registration_msg
@@ -832,7 +832,7 @@ LOAD /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eab
  *(SORT_BY_NAME(.init_array.*))
  *(.init_array*)
  .init_array    0x08002ea0        0x4 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v6-m/nofp/crtbegin.o
- .init_array    0x08002ea4        0x4 /tmp/ccjPnw3i.ltrans0.ltrans.o
+ .init_array    0x08002ea4        0x4 /tmp/cc90lW4o.ltrans0.ltrans.o
                 0x08002ea8                        PROVIDE (__init_array_end = .)
                 0x08002ea8                        . = ALIGN (0x4)
 
@@ -855,7 +855,7 @@ LOAD /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eab
  *(.data)
  *(.data*)
  .data.SystemCoreClock
-                0x20000000        0x4 /tmp/ccjPnw3i.ltrans0.ltrans.o
+                0x20000000        0x4 /tmp/cc90lW4o.ltrans0.ltrans.o
  .data._impure_ptr
                 0x20000004        0x4 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libg_nano.a(libc_a-impure.o)
                 0x20000004                _impure_ptr
@@ -908,35 +908,35 @@ LOAD /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eab
  .bss           0x20000058       0x1c /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v6-m/nofp/crtbegin.o
  *(.bss*)
  .bss.__sbrk_heap_end
-                0x20000074        0x4 /tmp/ccjPnw3i.ltrans0.ltrans.o
+                0x20000074        0x4 /tmp/cc90lW4o.ltrans0.ltrans.o
  .bss.pNextAdcFunc
-                0x20000078        0x4 /tmp/ccjPnw3i.ltrans0.ltrans.o
- .bss.htim14    0x2000007c       0x48 /tmp/ccjPnw3i.ltrans0.ltrans.o
+                0x20000078        0x4 /tmp/cc90lW4o.ltrans0.ltrans.o
+ .bss.htim14    0x2000007c       0x48 /tmp/cc90lW4o.ltrans0.ltrans.o
  .bss._ZL11rx_read_pos
-                0x200000c4        0x2 /tmp/ccjPnw3i.ltrans0.ltrans.o
+                0x200000c4        0x2 /tmp/cc90lW4o.ltrans0.ltrans.o
  .bss.uart_dma_tx_queue_tail
-                0x200000c6        0x1 /tmp/ccjPnw3i.ltrans0.ltrans.o
+                0x200000c6        0x1 /tmp/cc90lW4o.ltrans0.ltrans.o
  *fill*         0x200000c7        0x1 
- .bss.hwwdg     0x200000c8       0x14 /tmp/ccjPnw3i.ltrans0.ltrans.o
+ .bss.hwwdg     0x200000c8       0x14 /tmp/cc90lW4o.ltrans0.ltrans.o
  .bss.uart_dma_tx_queue
-                0x200000dc       0x38 /tmp/ccjPnw3i.ltrans0.ltrans.o
+                0x200000dc       0x38 /tmp/cc90lW4o.ltrans0.ltrans.o
  .bss.uart_dma_tx_queue_head
-                0x20000114        0x1 /tmp/ccjPnw3i.ltrans0.ltrans.o
+                0x20000114        0x1 /tmp/cc90lW4o.ltrans0.ltrans.o
  .bss.uart_dma_tx_count
-                0x20000115        0x1 /tmp/ccjPnw3i.ltrans0.ltrans.o
+                0x20000115        0x1 /tmp/cc90lW4o.ltrans0.ltrans.o
  .bss.uart_dma_tx_busy
-                0x20000116        0x1 /tmp/ccjPnw3i.ltrans0.ltrans.o
+                0x20000116        0x1 /tmp/cc90lW4o.ltrans0.ltrans.o
  *fill*         0x20000117        0x1 
- .bss.uwTick    0x20000118        0x4 /tmp/ccjPnw3i.ltrans0.ltrans.o
+ .bss.uwTick    0x20000118        0x4 /tmp/cc90lW4o.ltrans0.ltrans.o
  .bss._ZZN5Motor11LoggingStepEvE1c
-                0x2000011c        0x4 /tmp/ccjPnw3i.ltrans0.ltrans.o
+                0x2000011c        0x4 /tmp/cc90lW4o.ltrans0.ltrans.o
  .bss._ZZN5Motor18ReceiveCommandStepEvE6rxTail
-                0x20000120        0x2 /tmp/ccjPnw3i.ltrans0.ltrans.o
+                0x20000120        0x2 /tmp/cc90lW4o.ltrans0.ltrans.o
  *fill*         0x20000122        0x2 
  .bss._ZN5Motor13rx_dma_bufferE
-                0x20000124       0x40 /tmp/ccjPnw3i.ltrans0.ltrans.o
+                0x20000124       0x40 /tmp/cc90lW4o.ltrans0.ltrans.o
  *fill*         0x20000164        0x4 
- .bss.motor     0x20000168       0xd4 /tmp/ccjPnw3i.ltrans0.ltrans.o
+ .bss.motor     0x20000168       0xd4 /tmp/cc90lW4o.ltrans0.ltrans.o
  .bss._ZL3msg   0x2000023c      0x21c ../../libs/soccer/libs/debug/uart/libuart_lib.a(Uart.cpp.obj)
  .bss._ZL9msg_index
                 0x20000458        0x1 ../../libs/soccer/libs/debug/uart/libuart_lib.a(Uart.cpp.obj)
@@ -991,7 +991,7 @@ LOAD linker stubs
  .ARM.attributes
                 0x0000001e       0x2c /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v6-m/nofp/crtbegin.o
  .ARM.attributes
-                0x0000004a       0x26 /tmp/ccjPnw3i.ltrans0.ltrans.o
+                0x0000004a       0x26 /tmp/cc90lW4o.ltrans0.ltrans.o
  .ARM.attributes
                 0x00000070       0x21 CMakeFiles/motor_controller.dir/startup_stm32f031x6.s.obj
  .ARM.attributes
@@ -1070,7 +1070,7 @@ LOAD linker stubs
                 0x0000066b       0x1e /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v6-m/nofp/crtn.o
 
 .comment        0x00000000       0x43
- .comment       0x00000000       0x44 /tmp/ccjPnw3i.ltrans0.ltrans.o
+ .comment       0x00000000       0x44 /tmp/cc90lW4o.ltrans0.ltrans.o
  .comment       0x00000000       0x43 ../../libs/soccer/libs/debug/uart/libuart_lib.a(Uart.cpp.obj)
                                  0x44 (size before relaxing)
  .comment       0x00000043       0x44 ../../libs/soccer/libs/cfg/libcfg_lib.a(MotorConfig.cpp.obj)

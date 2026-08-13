@@ -222,7 +222,6 @@ apps/main_board/CMakeFiles/main_board.dir/Core/Src/SensorTask.cpp.obj: \
  /home/musab-farooq/Desktop/robocup/embedded/apps/main_board/cmake/stm32cubemx/../../Core/Inc/Sensors.h \
  /home/musab-farooq/Desktop/robocup/embedded/apps/main_board/cmake/stm32cubemx/../../Core/Inc/ColorSensor.h \
  /home/musab-farooq/Desktop/robocup/embedded/libs/embedded_libs/mag/include/Magnetometer.h \
- /home/musab-farooq/Desktop/robocup/embedded/apps/main_board/cmake/stm32cubemx/../../Core/Inc/dribbler.h \
  /home/musab-farooq/Desktop/robocup/embedded/apps/main_board/cmake/stm32cubemx/../../Core/Inc/Timer.h \
  /home/musab-farooq/Desktop/robocup/embedded/apps/main_board/cmake/stm32cubemx/../../Core/Inc/tim.h \
  /home/musab-farooq/Desktop/robocup/embedded/apps/main_board/cmake/stm32cubemx/../../Core/Inc/UartDMA.h \

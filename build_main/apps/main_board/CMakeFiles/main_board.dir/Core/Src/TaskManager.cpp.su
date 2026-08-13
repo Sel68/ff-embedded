@@ -3,25 +3,23 @@
 /home/musab-farooq/Desktop/robocup/embedded/libs/embedded_libs/mag/include/Magnetometer.h:39:7:constexpr MAG::MAG()	16	static
 /home/musab-farooq/Desktop/robocup/embedded/apps/main_board/cmake/stm32cubemx/../../Core/Inc/Sensors.h:8:7:constexpr Sensors::Sensors()	16	static
 /home/musab-farooq/Desktop/robocup/embedded/apps/main_board/cmake/stm32cubemx/../../Core/Inc/Motor.h:10:7:constexpr Motor::Motor()	24	static
-/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/cmake/stm32cubemx/../../Core/Inc/dribbler.h:10:7:constexpr Dribbler::Dribbler()	16	static
-/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/cmake/stm32cubemx/../../Core/Inc/Robot.h:13:7:Robot::Robot()	16	static
-/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/TaskManager.cpp:23:1:TaskManager::TaskManager()	16	static
-/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/TaskManager.cpp:25:6:void TaskManager::CreateTasks()	16	static
-/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/TaskManager.cpp:41:6:static void TaskManager::CreateKickerTask()	24	static
-/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/TaskManager.cpp:50:6:static void TaskManager::CreateRobotTask()	24	static
-/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/TaskManager.cpp:60:6:static void TaskManager::CreateImuTask()	24	static
-/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/TaskManager.cpp:68:6:static void TaskManager::CreateSensorTask()	24	static
-/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/TaskManager.cpp:78:6:static void TaskManager::CreatePositionTask()	24	static
-/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/TaskManager.cpp:88:6:static void TaskManager::CreateCommInterruptTask()	24	static
-/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/TaskManager.cpp:99:6:static void TaskManager::CreateCommTask()	24	static
-/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/TaskManager.cpp:109:6:static void TaskManager::CreateLoggingTask()	24	static
-/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/TaskManager.cpp:119:6:static void TaskManager::CreateSpiTask()	24	static
-/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/TaskManager.cpp:128:6:static void TaskManager::CreateDefaultTask()	24	static
-/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/TaskManager.cpp:138:6:static void TaskManager::CreateMotorTask()	24	static
-/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/TaskManager.cpp:148:6:static void TaskManager::CreateMotorSendTask()	24	static
-/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/TaskManager.cpp:158:6:static void TaskManager::CreateDribblerSendTask()	24	static
-/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/TaskManager.cpp:168:1:TaskManager::~TaskManager()	16	static
-/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/TaskManager.cpp:176:6:static void TaskManager::DefaultTask(void*)	16	static
-/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/cmake/stm32cubemx/../../Core/Inc/Robot.h:13:7:Robot::~Robot()	16	static
-/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/TaskManager.cpp:180:1:void __static_initialization_and_destruction_0()	8	static
-/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/TaskManager.cpp:180:1:cpp)	8	static
+/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/cmake/stm32cubemx/../../Core/Inc/Robot.h:12:7:Robot::Robot()	16	static
+/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/TaskManager.cpp:22:1:TaskManager::TaskManager()	16	static
+/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/TaskManager.cpp:24:6:void TaskManager::CreateTasks()	16	static
+/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/TaskManager.cpp:39:6:static void TaskManager::CreateKickerTask()	24	static
+/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/TaskManager.cpp:48:6:static void TaskManager::CreateRobotTask()	24	static
+/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/TaskManager.cpp:58:6:static void TaskManager::CreateImuTask()	24	static
+/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/TaskManager.cpp:66:6:static void TaskManager::CreateSensorTask()	24	static
+/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/TaskManager.cpp:76:6:static void TaskManager::CreatePositionTask()	24	static
+/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/TaskManager.cpp:86:6:static void TaskManager::CreateCommInterruptTask()	24	static
+/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/TaskManager.cpp:97:6:static void TaskManager::CreateCommTask()	24	static
+/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/TaskManager.cpp:107:6:static void TaskManager::CreateLoggingTask()	24	static
+/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/TaskManager.cpp:117:6:static void TaskManager::CreateSpiTask()	24	static
+/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/TaskManager.cpp:126:6:static void TaskManager::CreateDefaultTask()	24	static
+/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/TaskManager.cpp:136:6:static void TaskManager::CreateMotorTask()	24	static
+/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/TaskManager.cpp:146:6:static void TaskManager::CreateMotorSendTask()	24	static
+/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/TaskManager.cpp:156:1:TaskManager::~TaskManager()	16	static
+/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/TaskManager.cpp:164:6:static void TaskManager::DefaultTask(void*)	16	static
+/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/cmake/stm32cubemx/../../Core/Inc/Robot.h:12:7:Robot::~Robot()	16	static
+/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/TaskManager.cpp:168:1:void __static_initialization_and_destruction_0()	8	static
+/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/TaskManager.cpp:168:1:cpp)	8	static

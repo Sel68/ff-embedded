@@ -223,30 +223,6 @@ Core/Src/CommTask.cpp.s:
 	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/CommTask.cpp.s
 .PHONY : Core/Src/CommTask.cpp.s
 
-Core/Src/DribblerTask.obj: Core/Src/DribblerTask.cpp.obj
-.PHONY : Core/Src/DribblerTask.obj
-
-# target to build an object file
-Core/Src/DribblerTask.cpp.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/DribblerTask.cpp.obj
-.PHONY : Core/Src/DribblerTask.cpp.obj
-
-Core/Src/DribblerTask.i: Core/Src/DribblerTask.cpp.i
-.PHONY : Core/Src/DribblerTask.i
-
-# target to preprocess a source file
-Core/Src/DribblerTask.cpp.i:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/DribblerTask.cpp.i
-.PHONY : Core/Src/DribblerTask.cpp.i
-
-Core/Src/DribblerTask.s: Core/Src/DribblerTask.cpp.s
-.PHONY : Core/Src/DribblerTask.s
-
-# target to generate assembly for a file
-Core/Src/DribblerTask.cpp.s:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/DribblerTask.cpp.s
-.PHONY : Core/Src/DribblerTask.cpp.s
-
 Core/Src/FlashBoards.obj: Core/Src/FlashBoards.cpp.obj
 .PHONY : Core/Src/FlashBoards.obj
 
@@ -799,30 +775,6 @@ Core/Src/bootloader.cpp.s:
 	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/bootloader.cpp.s
 .PHONY : Core/Src/bootloader.cpp.s
 
-Core/Src/dribbler.obj: Core/Src/dribbler.cpp.obj
-.PHONY : Core/Src/dribbler.obj
-
-# target to build an object file
-Core/Src/dribbler.cpp.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/dribbler.cpp.obj
-.PHONY : Core/Src/dribbler.cpp.obj
-
-Core/Src/dribbler.i: Core/Src/dribbler.cpp.i
-.PHONY : Core/Src/dribbler.i
-
-# target to preprocess a source file
-Core/Src/dribbler.cpp.i:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/dribbler.cpp.i
-.PHONY : Core/Src/dribbler.cpp.i
-
-Core/Src/dribbler.s: Core/Src/dribbler.cpp.s
-.PHONY : Core/Src/dribbler.s
-
-# target to generate assembly for a file
-Core/Src/dribbler.cpp.s:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/dribbler.cpp.s
-.PHONY : Core/Src/dribbler.cpp.s
-
 Core/Src/freertos.obj: Core/Src/freertos.cpp.obj
 .PHONY : Core/Src/freertos.obj
 
@@ -1186,9 +1138,6 @@ help:
 	@echo "... Core/Src/CommTask.obj"
 	@echo "... Core/Src/CommTask.i"
 	@echo "... Core/Src/CommTask.s"
-	@echo "... Core/Src/DribblerTask.obj"
-	@echo "... Core/Src/DribblerTask.i"
-	@echo "... Core/Src/DribblerTask.s"
 	@echo "... Core/Src/FlashBoards.obj"
 	@echo "... Core/Src/FlashBoards.i"
 	@echo "... Core/Src/FlashBoards.s"
@@ -1258,9 +1207,6 @@ help:
 	@echo "... Core/Src/bootloader.obj"
 	@echo "... Core/Src/bootloader.i"
 	@echo "... Core/Src/bootloader.s"
-	@echo "... Core/Src/dribbler.obj"
-	@echo "... Core/Src/dribbler.i"
-	@echo "... Core/Src/dribbler.s"
 	@echo "... Core/Src/freertos.obj"
 	@echo "... Core/Src/freertos.i"
 	@echo "... Core/Src/freertos.s"

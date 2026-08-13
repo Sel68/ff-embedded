@@ -6,7 +6,6 @@
 #include "Motor.h"
 #include "Radio.h"
 #include "Sensors.h"
-#include "dribbler.h"
 
 enum RobotState { IDLE = 0, MOVING = 1, KICKING = 2 };
 
@@ -28,7 +27,6 @@ class Robot {
   Radio radio;
   Sensors sensors;
   Motor motor;
-  Dribbler dribbler;
 
  private:
   KickerBoard kicker;
