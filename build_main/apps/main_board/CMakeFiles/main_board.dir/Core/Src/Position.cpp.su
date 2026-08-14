@@ -1,5 +1,0 @@
-/home/nachovarga/Internship/Kicker2/embedded/apps/main_board/Core/Src/Position.cpp:5:7:float Position::NormalizeAngle(float)	16	static
-/home/nachovarga/Internship/Kicker2/embedded/apps/main_board/Core/Src/Position.cpp:11:7:float Position::NormalizeHeading(float)	16	static
-/home/nachovarga/Internship/Kicker2/embedded/apps/main_board/Core/Src/Position.cpp:17:6:void Position::KalmanUpdate(KalmanState&, float, float, float, float)	56	static
-/home/nachovarga/Internship/Kicker2/embedded/apps/main_board/Core/Src/Position.cpp:49:6:void Position::Init()	56	static
-/home/nachovarga/Internship/Kicker2/embedded/apps/main_board/Core/Src/Position.cpp:70:6:void Position::Update()	136	static

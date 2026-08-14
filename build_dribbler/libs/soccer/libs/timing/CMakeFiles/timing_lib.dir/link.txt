@@ -1,2 +1,0 @@
-/opt/arm-gnu-toolchain-15.3.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-ar qc libtiming_lib.a CMakeFiles/timing_lib.dir/src/Timing.cpp.obj
-/opt/arm-gnu-toolchain-15.3.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-ranlib libtiming_lib.a

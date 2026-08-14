@@ -1,7 +1,0 @@
-/home/nachovarga/Internship/Kicker2/embedded/apps/main_board/cmake/stm32cubemx/../../Core/Inc/Timer.h:14:17:uint32_t GetUs()	4	static
-/home/nachovarga/Internship/Kicker2/embedded/apps/main_board/Core/Src/Main.cpp:84:5:int main()	24	static
-/home/nachovarga/Internship/Kicker2/embedded/apps/main_board/Core/Src/Main.cpp:126:6:void SystemClock_Config()	120	static
-/home/nachovarga/Internship/Kicker2/embedded/apps/main_board/Core/Src/Main.cpp:180:6:void MPU_Config()	24	static
-/home/nachovarga/Internship/Kicker2/embedded/apps/main_board/Core/Src/Main.cpp:281:17:void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef*)	16	static
-/home/nachovarga/Internship/Kicker2/embedded/apps/main_board/Core/Src/Main.cpp:297:6:void Error_Handler()	4	static
-/home/nachovarga/Internship/Kicker2/embedded/apps/main_board/Core/Src/Main.cpp:321:5:int __io_putchar(int)	16	static

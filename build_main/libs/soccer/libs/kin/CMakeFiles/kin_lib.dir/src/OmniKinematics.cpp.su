@@ -1,3 +1,0 @@
-/home/nachovarga/Internship/Kicker2/embedded/libs/soccer/libs/kin/src/OmniKinematics.cpp:6:1:OmniKinematics::OmniKinematics(const std::array<WheelConfig, 4>&, double)	16	static
-/home/nachovarga/Internship/Kicker2/embedded/libs/soccer/libs/kin/src/OmniKinematics.cpp:11:55:std::array<double, 4> OmniKinematics::ChassisToWheels(ChassisVelocity)	192	static
-/home/nachovarga/Internship/Kicker2/embedded/libs/soccer/libs/kin/src/OmniKinematics.cpp:31:17:ChassisVelocity OmniKinematics::WheelsToChassis(const std::array<double, 4>&)	536	static

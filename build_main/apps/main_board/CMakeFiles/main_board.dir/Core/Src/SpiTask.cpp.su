@@ -1,5 +1,0 @@
-/home/nachovarga/Internship/Kicker2/embedded/apps/main_board/Core/Src/SpiTask.cpp:21:6:void SpiInit(SPI_HandleTypeDef*)	24	static
-/home/nachovarga/Internship/Kicker2/embedded/apps/main_board/Core/Src/SpiTask.cpp:28:6:static void TaskManager::SpiTask(void*)	48	static
-/home/nachovarga/Internship/Kicker2/embedded/apps/main_board/Core/Src/SpiTask.cpp:48:6:void SpiTransfer(uint8_t*, uint8_t*, uint16_t)	48	static
-/home/nachovarga/Internship/Kicker2/embedded/apps/main_board/Core/Src/SpiTask.cpp:59:17:void HAL_SPI_TxRxCpltCallback(SPI_HandleTypeDef*)	24	static
-/home/nachovarga/Internship/Kicker2/embedded/apps/main_board/Core/Src/SpiTask.cpp:71:17:void HAL_SPI_TxCpltCallback(SPI_HandleTypeDef*)	24	static

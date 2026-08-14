@@ -1,4 +1,0 @@
-/home/nachovarga/Internship/Kicker2/embedded/libs/soccer/libs/timing/include/Timing.h:19:17:uint32_t GetCurrentTimeUs()	8	static
-/home/nachovarga/Internship/Kicker2/embedded/apps/main_board/Core/Src/CommTask.cpp:13:6:static void TaskManager::CommTask(void*)	16	static
-/home/nachovarga/Internship/Kicker2/embedded/apps/main_board/Core/Src/CommTask.cpp:22:6:static void TaskManager::CommInterruptTask(void*)	32	static
-/home/nachovarga/Internship/Kicker2/embedded/apps/main_board/Core/Src/CommTask.cpp:67:17:void HAL_GPIO_EXTI_Callback(uint16_t)	16	static

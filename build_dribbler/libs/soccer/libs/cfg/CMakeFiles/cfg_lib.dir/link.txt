@@ -1,2 +1,0 @@
-/opt/arm-gnu-toolchain-15.3.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-ar qc libcfg_lib.a CMakeFiles/cfg_lib.dir/src/MotorConfig.cpp.obj CMakeFiles/cfg_lib.dir/src/SystemCoordinates.cpp.obj
-/opt/arm-gnu-toolchain-15.3.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-ranlib libcfg_lib.a

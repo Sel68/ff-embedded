@@ -1,2 +1,0 @@
-/opt/arm-gnu-toolchain-15.3.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-ar qc libuart_lib.a CMakeFiles/uart_lib.dir/src/Uart.cpp.obj
-/opt/arm-gnu-toolchain-15.3.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-ranlib libuart_lib.a

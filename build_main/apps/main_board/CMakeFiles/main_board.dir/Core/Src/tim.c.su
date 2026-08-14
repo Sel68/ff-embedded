@@ -1,3 +1,0 @@
-/home/nachovarga/Internship/Kicker2/embedded/apps/main_board/Core/Src/tim.c:30:6:MX_TIM2_Init	64	static
-/home/nachovarga/Internship/Kicker2/embedded/apps/main_board/Core/Src/tim.c:82:6:HAL_TIM_Base_MspInit	24	static
-/home/nachovarga/Internship/Kicker2/embedded/apps/main_board/Core/Src/tim.c:102:6:HAL_TIM_Base_MspDeInit	16	static

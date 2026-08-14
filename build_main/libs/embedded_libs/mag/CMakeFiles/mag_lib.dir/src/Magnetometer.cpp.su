@@ -1,8 +1,0 @@
-/home/nachovarga/Internship/Kicker2/embedded/libs/embedded_libs/mag/src/Magnetometer.cpp:10:6:void MAG::WriteReg(uint8_t, uint8_t)	24	static
-/home/nachovarga/Internship/Kicker2/embedded/libs/embedded_libs/mag/src/Magnetometer.cpp:21:9:uint8_t MAG::WhoAmI()	24	static
-/home/nachovarga/Internship/Kicker2/embedded/libs/embedded_libs/mag/src/Magnetometer.cpp:33:9:uint8_t MAG::ReadReg(uint8_t)	24	static
-/home/nachovarga/Internship/Kicker2/embedded/libs/embedded_libs/mag/src/Magnetometer.cpp:49:6:void MAG::ReadMulti(uint8_t, uint8_t*, uint8_t)	48	static
-/home/nachovarga/Internship/Kicker2/embedded/libs/embedded_libs/mag/src/Magnetometer.cpp:64:6:void MAG::Init()	16	static
-/home/nachovarga/Internship/Kicker2/embedded/libs/embedded_libs/mag/src/Magnetometer.cpp:86:6:bool MAG::NewData(uint8_t*)	24	static
-/home/nachovarga/Internship/Kicker2/embedded/libs/embedded_libs/mag/src/Magnetometer.cpp:101:6:void MAG::ReadMag()	32	static
-/home/nachovarga/Internship/Kicker2/embedded/libs/embedded_libs/mag/src/Magnetometer.cpp:123:6:void MAG::Calibrate()	16	static

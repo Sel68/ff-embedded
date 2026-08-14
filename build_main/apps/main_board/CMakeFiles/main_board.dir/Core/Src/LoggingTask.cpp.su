@@ -1,2 +1,0 @@
-/home/nachovarga/Internship/Kicker2/embedded/apps/main_board/Core/Src/LoggingTask.cpp:13:6:static void TaskManager::LoggingTask(void*)	32	static
-/home/nachovarga/Internship/Kicker2/embedded/apps/main_board/Core/Src/LoggingTask.cpp:36:6:void UART_TX_Send(const uint8_t*, uint16_t)	16	static
