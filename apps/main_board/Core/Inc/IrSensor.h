@@ -15,7 +15,7 @@ class IrSensor {
   static constexpr uint8_t num_sensors = 5;
   static constexpr uint16_t rx_buffer_size = 64;
 
-  // Flushes the UART8 fifo and arms the first DMA idle-line receive.
+  // Flushes the UART8 fifo and arms the first interrupt-based idle-line receive.
   // Call once, e.g. from IrTask on startup.
   void Init();
 
@@ -29,10 +29,8 @@ class IrSensor {
   // True once at least one valid line has been parsed.
   bool IsFresh() const { return fresh; }
 
-  // DMA-accessible buffer. Reuses the same RAM region Motor.h's
-  // rx_dma_buffer lives in (.ir_dma) since that's already proven
-  // to be DMA/cache safe on this board.
-  __attribute__((section(".ir_dma"), aligned(32))) static uint8_t rx_dma_buffer[rx_buffer_size];
+  // RX buffer for UART8 interrupt-based ReceiveToIdle.
+  static uint8_t rx_dma_buffer[rx_buffer_size];
 
  private:
   bool ParseLine(const uint8_t* data, uint16_t len);

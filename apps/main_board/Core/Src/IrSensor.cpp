@@ -61,8 +61,7 @@
 
 #include <charconv>
 
-__attribute__((section(".ir_dma"),
-               aligned(32))) uint8_t IrSensor::rx_dma_buffer[IrSensor::rx_buffer_size];
+uint8_t IrSensor::rx_dma_buffer[IrSensor::rx_buffer_size];
 
 void IrSensor::Init() {
   // Same "empty fifo + clear error flags" sequence MotorTask uses before
@@ -76,7 +75,7 @@ void IrSensor::Init() {
                         UART_CLEAR_OREF | UART_CLEAR_NEF | UART_CLEAR_FEF | UART_CLEAR_PEF);
   __HAL_UART_SEND_REQ(&huart8, UART_RXDATA_FLUSH_REQUEST);
 
-  HAL_UARTEx_ReceiveToIdle_DMA(&huart8, rx_dma_buffer, rx_buffer_size);
+  HAL_UARTEx_ReceiveToIdle_IT(&huart8, rx_dma_buffer, rx_buffer_size);
 }
 
 void IrSensor::HandleRxEvent(uint16_t size) {
@@ -84,7 +83,7 @@ void IrSensor::HandleRxEvent(uint16_t size) {
 
   // Re-arm for the next line. Idle-line DMA is one-shot per call, so this
   // has to happen every time or the sub-board's next line is dropped.
-  HAL_UARTEx_ReceiveToIdle_DMA(&huart8, rx_dma_buffer, rx_buffer_size);
+  HAL_UARTEx_ReceiveToIdle_IT(&huart8, rx_dma_buffer, rx_buffer_size);
 }
 
 bool IrSensor::ParseLine(const uint8_t* data, uint16_t len) {
