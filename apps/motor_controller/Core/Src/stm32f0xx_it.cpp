@@ -29,6 +29,8 @@ void PendSV_Handler(void) {}
 void SysTick_Handler(void) { uwTick += uwTickFreq; }
 void WWDG_IRQHandler(void) { HAL_WWDG_IRQHandler(&hwwdg); }
 
+#if !Dribbler
+
 extern volatile uint8_t uart_dma_tx_count;
 extern volatile uint8_t uart_dma_tx_busy;
 extern volatile uint8_t uart_dma_tx_queue_tail;
@@ -168,3 +170,5 @@ void TIM1_BRK_UP_TRG_COM_IRQHandler(void) {
     // TODO: Control
   }
 }
+
+#endif

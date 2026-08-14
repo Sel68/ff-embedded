@@ -4,6 +4,6 @@
 #include "main.h"
 
 void LedInit(void);
+void MX_GPIO_Init(void);
 
 #endif /*__ GPIO_H__ */
-

@@ -135,6 +135,7 @@ void Motor::SendMotorMessage() {
 
   // Send
   uart_print(motor_info, MotorComm::msg_size - 4);
+  
 }
 
 // void Motor::HallStep() {
@@ -308,14 +309,14 @@ void Motor::HallStep() {
   }
 
   // 6. Print the updated state and delta time over UART
-  // if (current_hall != last_hall_state) {
-  //   char msg[64];
-  //   int len = snprintf(msg, sizeof(msg), "Hall: %u | dt: %lu us\r\n", current_hall,
-  //                      (unsigned long)hall_dt_us);
+  if (current_hall != last_hall_state) {
+    char msg[64];
+    int len = snprintf(msg, sizeof(msg), "Hall: %u | dt: %lu us\r\n", current_hall,
+                       (unsigned long)hall_dt_us);
 
-  //   // Cast to const uint8_t* to match your uart_print signature
-  //   // uart_print(reinterpret_cast<const uint8_t*>(msg), len);
-  // }
+    // Cast to const uint8_t* to match your uart_print signature
+    uart_print(reinterpret_cast<const uint8_t*>(msg), len);
+  }
 
   // Update comm
   UpdateCommutation(hall_state);

@@ -38,8 +38,6 @@ DMA_HandleTypeDef hdma_usart6_tx;
 
 // IR Board
 UART_HandleTypeDef huart8;
-DMA_HandleTypeDef hdma_usart8_rx;
-DMA_HandleTypeDef hdma_usart8_tx;
 
 /* UART8 init function */
 void MX_UART8_Init(void) {
@@ -393,7 +391,10 @@ void HAL_UART_MspInit(UART_HandleTypeDef* uartHandle) {
     HAL_GPIO_Init(GPIOE, &GPIO_InitStruct);
 
     /* USER CODE BEGIN UART8_MspInit 1 */
-
+    /* No DMA for UART8 – all DMA1/DMA2 streams are occupied by SPI1,
+       SPI4, and the motor/logging UARTs.  Use interrupt mode instead. */
+    HAL_NVIC_SetPriority(UART8_IRQn, 5, 0);
+    HAL_NVIC_EnableIRQ(UART8_IRQn);
     /* USER CODE END UART8_MspInit 1 */
   } else if (uartHandle->Instance == UART4) {
     /* USER CODE BEGIN UART4_MspInit 0 */
@@ -847,7 +848,9 @@ void HAL_UART_MspDeInit(UART_HandleTypeDef* uartHandle) {
     HAL_GPIO_DeInit(GPIOE, GPIO_PIN_0 | GPIO_PIN_1);
 
     /* USER CODE BEGIN UART8_MspDeInit 1 */
-
+     HAL_DMA_DeInit(uartHandle->hdmarx);
+    HAL_DMA_DeInit(uartHandle->hdmatx);
+    HAL_NVIC_DisableIRQ(UART8_IRQn);
     /* USER CODE END UART8_MspDeInit 1 */
   } else if (uartHandle->Instance == UART4) {
     /* USER CODE BEGIN UART4_MspDeInit 0 */

@@ -27,11 +27,10 @@
 SPI_HandleTypeDef hspi1;  // Radio
 SPI_HandleTypeDef hspi4;  // Gyro
 
+DMA_HandleTypeDef hdma_spi1_rx;
+DMA_HandleTypeDef hdma_spi1_tx;
 DMA_HandleTypeDef hdma_spi4_rx;
 DMA_HandleTypeDef hdma_spi4_tx;
-
-// extern DMA_HandleTypeDef hdma_spi4_rx;
-// extern DMA_HandleTypeDef hdma_spi4_tx;
 
 /* SPI1 init function */
 void MX_SPI1_Init(void) {
@@ -143,6 +142,46 @@ void HAL_SPI_MspInit(SPI_HandleTypeDef* spiHandle) {
     /* USER CODE BEGIN SPI1_MspInit 1 */
 
     /* USER CODE END SPI1_MspInit 1 */
+
+    /* --- DMA for SPI1 (Radio) --- */
+    __HAL_RCC_DMA1_CLK_ENABLE();  // for RX on DMA1_Stream0
+    __HAL_RCC_DMA2_CLK_ENABLE();  // for TX on DMA2_Stream0
+
+    // RX DMA: Periph → Memory
+    hdma_spi1_rx.Instance                 = DMA1_Stream0;
+    hdma_spi1_rx.Init.Request             = DMA_REQUEST_SPI1_RX;
+    hdma_spi1_rx.Init.Direction           = DMA_PERIPH_TO_MEMORY;
+    hdma_spi1_rx.Init.PeriphInc           = DMA_PINC_DISABLE;
+    hdma_spi1_rx.Init.MemInc              = DMA_MINC_ENABLE;
+    hdma_spi1_rx.Init.PeriphDataAlignment = DMA_PDATAALIGN_BYTE;
+    hdma_spi1_rx.Init.MemDataAlignment    = DMA_MDATAALIGN_BYTE;
+    hdma_spi1_rx.Init.Mode                = DMA_NORMAL;
+    hdma_spi1_rx.Init.Priority            = DMA_PRIORITY_LOW;
+    hdma_spi1_rx.Init.FIFOMode            = DMA_FIFOMODE_DISABLE;
+    if (HAL_DMA_Init(&hdma_spi1_rx) != HAL_OK) { Error_Handler(); }
+    __HAL_LINKDMA(spiHandle, hdmarx, hdma_spi1_rx);
+
+    // TX DMA: Memory → Periph  (DMA2_Stream0 — the only remaining free stream)
+    hdma_spi1_tx.Instance                 = DMA2_Stream0;
+    hdma_spi1_tx.Init.Request             = DMA_REQUEST_SPI1_TX;
+    hdma_spi1_tx.Init.Direction           = DMA_MEMORY_TO_PERIPH;
+    hdma_spi1_tx.Init.PeriphInc           = DMA_PINC_DISABLE;
+    hdma_spi1_tx.Init.MemInc              = DMA_MINC_ENABLE;
+    hdma_spi1_tx.Init.PeriphDataAlignment = DMA_PDATAALIGN_BYTE;
+    hdma_spi1_tx.Init.MemDataAlignment    = DMA_MDATAALIGN_BYTE;
+    hdma_spi1_tx.Init.Mode                = DMA_NORMAL;
+    hdma_spi1_tx.Init.Priority            = DMA_PRIORITY_LOW;
+    hdma_spi1_tx.Init.FIFOMode            = DMA_FIFOMODE_DISABLE;
+    if (HAL_DMA_Init(&hdma_spi1_tx) != HAL_OK) { Error_Handler(); }
+    __HAL_LINKDMA(spiHandle, hdmatx, hdma_spi1_tx);
+
+    // NVIC for DMA streams and SPI1 global interrupt
+    HAL_NVIC_SetPriority(DMA1_Stream0_IRQn, 5, 0);
+    HAL_NVIC_EnableIRQ(DMA1_Stream0_IRQn);
+    HAL_NVIC_SetPriority(DMA2_Stream0_IRQn, 5, 0);
+    HAL_NVIC_EnableIRQ(DMA2_Stream0_IRQn);
+    HAL_NVIC_SetPriority(SPI1_IRQn, 5, 0);
+    HAL_NVIC_EnableIRQ(SPI1_IRQn);
   } else if (spiHandle->Instance == SPI4) {
     /* USER CODE BEGIN SPI4_MspInit 0 */
 
@@ -220,22 +259,11 @@ void HAL_SPI_MspInit(SPI_HandleTypeDef* spiHandle) {
 
 void HAL_SPI_MspDeInit(SPI_HandleTypeDef* spiHandle) {
   if (spiHandle->Instance == SPI1) {
-    /* USER CODE BEGIN SPI1_MspDeInit 0 */
-
-    /* USER CODE END SPI1_MspDeInit 0 */
-    /* Peripheral clock disable */
     __HAL_RCC_SPI1_CLK_DISABLE();
-
-    /**SPI1 GPIO Configuration
-    PA5     ------> SPI1_SCK
-    PA6     ------> SPI1_MISO
-    PA7     ------> SPI1_MOSI
-    */
     HAL_GPIO_DeInit(GPIOA, GPIO_PIN_5 | GPIO_PIN_6 | GPIO_PIN_7);
-
-    /* USER CODE BEGIN SPI1_MspDeInit 1 */
-
-    /* USER CODE END SPI1_MspDeInit 1 */
+    HAL_DMA_DeInit(spiHandle->hdmarx);
+    HAL_DMA_DeInit(spiHandle->hdmatx);
+    HAL_NVIC_DisableIRQ(SPI1_IRQn);
   } else if (spiHandle->Instance == SPI4) {
     /* USER CODE BEGIN SPI4_MspDeInit 0 */
 

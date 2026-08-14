@@ -35,18 +35,29 @@
 #include "tim.h"
 #include "usart.h"
 #include "wwdg.h"
+#include "Dribbler.h"
 
 void ClockInit();
 void VerifyUARTComm();
 
 uint8_t motor_id = 1;
 
+void SystemClock_Config(void);
+
 int main(void) {
+#if Dribbler
+  HAL_Init();
+  SystemClock_Config();
+  MX_GPIO_Init();
+  hallexti_sloop_init();
+
+#else
   ClockInit();
   HAL_Init();  // TODO: Swap?
-
-  SystemTime::Init();
   LedInit();
+
+  motor.Init();
+  SystemTime::Init();
   UARTInit();
   HallInit();
   // EncoderInit();
@@ -60,14 +71,19 @@ int main(void) {
   // Verify UART comm between motor and main board
   VerifyUARTComm();
 
-  motor.Init();
   // SysTick interrupts every 1ms to increment the time. We never use HAL time, so disable this
   // interrupt
   // HAL_SuspendTick();
+#endif
+
   while (1) {
+#if Dribbler
+    hallexti_sloop_task();
+#else
     // UART_PRINT("hey\r\n");
     motor.ControlStep();
     // SystemTime::DelayUs(200);
+#endif
   }
 }
 
@@ -133,3 +149,42 @@ void Error_Handler(void) {
   while (1) {
   }
 }
+
+#if Dribbler
+
+void SystemClock_Config(void) {
+  RCC_OscInitTypeDef RCC_OscInitStruct = {0};
+  RCC_ClkInitTypeDef RCC_ClkInitStruct = {0};
+
+  /** Initializes the RCC Oscillators according to the specified parameters
+   * in the RCC_OscInitTypeDef structure.
+   */
+  RCC_OscInitStruct.OscillatorType = RCC_OSCILLATORTYPE_HSE;
+  RCC_OscInitStruct.HSEState = RCC_HSE_BYPASS;
+  RCC_OscInitStruct.PLL.PLLState = RCC_PLL_ON;
+  RCC_OscInitStruct.PLL.PLLSource = RCC_PLLSOURCE_HSE;
+  RCC_OscInitStruct.PLL.PLLMUL = RCC_PLL_MUL12;
+  RCC_OscInitStruct.PLL.PREDIV = RCC_PREDIV_DIV1;
+  if (HAL_RCC_OscConfig(&RCC_OscInitStruct) != HAL_OK) {
+    Error_Handler();
+  }
+
+  /** Initializes the CPU, AHB and APB buses clocks
+   */
+  RCC_ClkInitStruct.ClockType = RCC_CLOCKTYPE_HCLK | RCC_CLOCKTYPE_SYSCLK | RCC_CLOCKTYPE_PCLK1;
+  RCC_ClkInitStruct.SYSCLKSource = RCC_SYSCLKSOURCE_PLLCLK;
+  RCC_ClkInitStruct.AHBCLKDivider = RCC_SYSCLK_DIV1;
+  RCC_ClkInitStruct.APB1CLKDivider = RCC_HCLK_DIV1;
+
+  if (HAL_RCC_ClockConfig(&RCC_ClkInitStruct, FLASH_LATENCY_1) != HAL_OK) {
+    Error_Handler();
+  }
+
+  /** Enables the Clock Security System
+   */
+  HAL_RCC_EnableCSS();
+}
+
+#else
+
+#endif

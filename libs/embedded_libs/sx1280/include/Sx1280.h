@@ -31,6 +31,7 @@ int sx1280_config_gfsk(void);
 void sx1280_print_config_check(void);
 
 uint8_t sx1280_get_mode(void);
+bool sx1280_set_standby(void);
 
 /* Clear the IRQ status bits in mask (mask=0xFFFF clears all). */
 void sx1280_clear_irq(uint16_t mask);

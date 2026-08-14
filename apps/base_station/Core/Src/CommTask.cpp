@@ -51,7 +51,10 @@ void TaskManager::CommInterruptTask(void* argument) {
     irq = sx1280_get_irq();
     // UART_PRINTF("[TaskManager::CommInterruptTask]: irq value: %02x\r\n", irq);
     sx1280_clear_irq(0xFFFF);
-    sx1280_port_def.sx1280_fem_off();
+
+    // sx1280_port_def.sx1280_fem_off();
+    // CLOSE THIS SAME REASON AS IN MAIN BAORD
+
 
     // 1. TIMEOUT
     if (irq & SX1280_IRQ_RX_TX_TIMEOUT) {
@@ -82,9 +85,12 @@ void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin) {
   if (GPIO_Pin == RADIO_IRQ_Pin) {
     vTaskNotifyGiveFromISR(TaskManager::comm_interrupt_task_handle, &higherPriorityTaskWoken);
   } else if (GPIO_Pin == RADIO_BUSY_Pin) {
-    BaseType_t woken = pdFALSE;
+    
+    // pass higherPriorityTaskWoken — not a separate
+    // local variable — so that if giving the semaphore unblocks a
+    // higher-priority task, portYIELD_FROM_ISR below actually yields.
     if (sx1280_busy_sem) {
-      xSemaphoreGiveFromISR(sx1280_busy_sem, &woken);
+      xSemaphoreGiveFromISR(sx1280_busy_sem, &higherPriorityTaskWoken);
     } else
       UART_PRINTF("noooooo bsy\r\n");
   }

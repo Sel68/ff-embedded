@@ -47,7 +47,7 @@ bool WaitUntilUs(uint32_t target_time_us) {
   return WaitUs((uint32_t)remaining);
 }
 
-void HAL_TIM_OC_DelayElapsedCallback(TIM_HandleTypeDef* htim) {
+extern "C" void HAL_TIM_OC_DelayElapsedCallback(TIM_HandleTypeDef* htim) {
   if (htim->Instance == TIM2 && htim->Channel == HAL_TIM_ACTIVE_CHANNEL_1) {
     BaseType_t xHigherPriorityTaskWoken = pdFALSE;
     vTaskNotifyGiveFromISR(waiting_task, &xHigherPriorityTaskWoken);
