@@ -217,6 +217,7 @@ apps/main_board/CMakeFiles/main_board.dir/Core/Src/Radio.cpp.obj: \
  /home/musab-farooq/Desktop/robocup/embedded/apps/main_board/cmake/stm32cubemx/../../Core/Inc/i2c.h \
  /home/musab-farooq/Desktop/robocup/embedded/libs/embedded_libs/mag/include/Magnetometer.h \
  /home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/debug/uart/include/Uart.h \
+ /home/musab-farooq/Desktop/robocup/embedded/apps/main_board/cmake/stm32cubemx/../../Core/Inc/IrSensor.h \
  /home/musab-farooq/Desktop/robocup/embedded/libs/embedded_libs/sx1280/include/Sx1280.h \
  /home/musab-farooq/Desktop/robocup/embedded/libs/embedded_libs/sx1280/include/Sx1280Flags.h \
  /home/musab-farooq/Desktop/robocup/embedded/apps/main_board/cmake/stm32cubemx/../../Core/Inc/Timer.h \

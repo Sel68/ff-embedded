@@ -210,4 +210,5 @@ apps/main_board/CMakeFiles/main_board.dir/Core/Src/Robot.cpp.obj: \
  /home/musab-farooq/Desktop/robocup/embedded/apps/main_board/cmake/stm32cubemx/../../Core/Inc/IMU.h \
  /home/musab-farooq/Desktop/robocup/embedded/apps/main_board/cmake/stm32cubemx/../../Core/Inc/spi.h \
  /home/musab-farooq/Desktop/robocup/embedded/libs/embedded_libs/mag/include/Magnetometer.h \
- /home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/debug/uart/include/Uart.h
+ /home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/debug/uart/include/Uart.h \
+ /home/musab-farooq/Desktop/robocup/embedded/apps/main_board/cmake/stm32cubemx/../../Core/Inc/IrSensor.h

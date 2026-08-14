@@ -42,12 +42,8 @@ struct TaskSize {
   static constexpr int spi_task_size_bytes = 512;
   static constexpr int kicker_task_size_bytes = 2048;
   static constexpr int motor_task_size_bytes = 2048;
-<<<<<<< HEAD
   static constexpr int motor_send_task_size_bytes = 2048;
-=======
-  static constexpr int motor_send_task_size_bytes = 1024;
   static constexpr int ir_task_size_bytes = 512;
->>>>>>> main
 };
 
 // We can call it kernel or OS

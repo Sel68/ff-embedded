@@ -118,4 +118,5 @@ apps/main_board/CMakeFiles/main_board.dir/Core/Src/Sensors.cpp.obj: \
  /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/arm-none-eabi/include/sys/stdio.h \
  /home/musab-farooq/Desktop/robocup/embedded/apps/main_board/cmake/stm32cubemx/../../Core/Inc/spi.h \
  /home/musab-farooq/Desktop/robocup/embedded/libs/embedded_libs/mag/include/Magnetometer.h \
- /home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/debug/uart/include/Uart.h
+ /home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/debug/uart/include/Uart.h \
+ /home/musab-farooq/Desktop/robocup/embedded/apps/main_board/cmake/stm32cubemx/../../Core/Inc/IrSensor.h

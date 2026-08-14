@@ -18,35 +18,44 @@ static SemaphoreHandle_t txDoneSem;  // singals DMA done
 
 static QueueHandle_t spiQueue;
 
-void TaskManager::SpiTask(void* argument) {
+void SpiInit(SPI_HandleTypeDef* hspi) {
+  _hspi = hspi;
+  txStream = xStreamBufferCreate(STREAM_BUF_SIZE_SPI, 1);
+  txDoneSem = xSemaphoreCreateBinary();
   spiQueue = xQueueCreate(8, sizeof(SpiRequest));
+}
 
+void TaskManager::SpiTask(void* argument) {
   for (;;) {
     SpiRequest req;
     xQueueReceive(spiQueue, &req, portMAX_DELAY);
 
+    // robot.sensors.imu.ResetGPIO();  // CS low
     if (req.rx) {
-      HAL_SPI_TransmitReceive_DMA(req.hspi, req.tx, req.rx, req.len);
+      HAL_SPI_TransmitReceive_DMA(_hspi, req.tx, req.rx, req.len);
     } else {
-      HAL_SPI_Transmit_DMA(req.hspi, req.tx, req.len);
+      HAL_SPI_Transmit_DMA(_hspi, req.tx, req.len);
     }
+
+    xSemaphoreTake(txDoneSem, portMAX_DELAY);  // ISR signals done
+    // CS raised in the callback
+
+    if (req.caller) xTaskNotifyGive(req.caller);  // wake the requester
   }
 }
 
 // Transmit + receive; blocks caller until rx is filled
 void SpiTransfer(uint8_t* tx, uint8_t* rx, uint16_t len) {
-  if (!spiQueue) {
-    UART_PRINTF(COLOR_RED "[SpiTransfer]: NO QUEUE\r\n");
-  }
-
-<<<<<<< HEAD
   SpiRequest req = {nullptr, tx, rx, len, xTaskGetCurrentTaskHandle()};
+  if (spiQueue) {
+    xQueueSend(spiQueue, &req, portMAX_DELAY);
+  } else {
+    UART_PRINTF("no queue\r\n");
+  }
+  ulTaskNotifyTake(pdTRUE, portMAX_DELAY);  // wait until SpiTask finishes it
+  // rx is now valid
+}
 
-  if (req.caller == TaskManager::imu_task_handle) {
-    req.hspi = &hspi4;
-  } else if (req.caller == TaskManager::comm_task_handle) {
-    req.hspi = &hspi1;
-=======
 extern "C" void HAL_SPI_TxRxCpltCallback(SPI_HandleTypeDef* hspi) {
   if (hspi == &hspi4) {
     // IMU/Gyro DMA done → wake SpiTask
@@ -64,10 +73,5 @@ extern "C" void HAL_SPI_TxCpltCallback(SPI_HandleTypeDef* hspi) {
     BaseType_t hpw = pdFALSE;
     xSemaphoreGiveFromISR(txDoneSem, &hpw);
     portYIELD_FROM_ISR(hpw);
->>>>>>> main
   }
-
-  xQueueSend(spiQueue, &req, portMAX_DELAY);
-
-  ulTaskNotifyTake(pdTRUE, portMAX_DELAY);  // Wait until spi is done
 }

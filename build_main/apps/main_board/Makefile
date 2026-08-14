@@ -295,6 +295,30 @@ Core/Src/ImuTask.cpp.s:
 	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/ImuTask.cpp.s
 .PHONY : Core/Src/ImuTask.cpp.s
 
+Core/Src/IrSensor.obj: Core/Src/IrSensor.cpp.obj
+.PHONY : Core/Src/IrSensor.obj
+
+# target to build an object file
+Core/Src/IrSensor.cpp.obj:
+	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/IrSensor.cpp.obj
+.PHONY : Core/Src/IrSensor.cpp.obj
+
+Core/Src/IrSensor.i: Core/Src/IrSensor.cpp.i
+.PHONY : Core/Src/IrSensor.i
+
+# target to preprocess a source file
+Core/Src/IrSensor.cpp.i:
+	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/IrSensor.cpp.i
+.PHONY : Core/Src/IrSensor.cpp.i
+
+Core/Src/IrSensor.s: Core/Src/IrSensor.cpp.s
+.PHONY : Core/Src/IrSensor.s
+
+# target to generate assembly for a file
+Core/Src/IrSensor.cpp.s:
+	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/IrSensor.cpp.s
+.PHONY : Core/Src/IrSensor.cpp.s
+
 Core/Src/KickerBoard.obj: Core/Src/KickerBoard.cpp.obj
 .PHONY : Core/Src/KickerBoard.obj
 
@@ -847,6 +871,30 @@ Core/Src/i2c.c.s:
 	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/i2c.c.s
 .PHONY : Core/Src/i2c.c.s
 
+Core/Src/irTask.obj: Core/Src/irTask.cpp.obj
+.PHONY : Core/Src/irTask.obj
+
+# target to build an object file
+Core/Src/irTask.cpp.obj:
+	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/irTask.cpp.obj
+.PHONY : Core/Src/irTask.cpp.obj
+
+Core/Src/irTask.i: Core/Src/irTask.cpp.i
+.PHONY : Core/Src/irTask.i
+
+# target to preprocess a source file
+Core/Src/irTask.cpp.i:
+	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/irTask.cpp.i
+.PHONY : Core/Src/irTask.cpp.i
+
+Core/Src/irTask.s: Core/Src/irTask.cpp.s
+.PHONY : Core/Src/irTask.s
+
+# target to generate assembly for a file
+Core/Src/irTask.cpp.s:
+	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/irTask.cpp.s
+.PHONY : Core/Src/irTask.cpp.s
+
 Core/Src/spi.obj: Core/Src/spi.c.obj
 .PHONY : Core/Src/spi.obj
 
@@ -1063,6 +1111,30 @@ Core/Src/usart.cpp.s:
 	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/usart.cpp.s
 .PHONY : Core/Src/usart.cpp.s
 
+__/__/build/apps/ir_controller/ir_controller_bin.obj: __/__/build/apps/ir_controller/ir_controller_bin.c.obj
+.PHONY : __/__/build/apps/ir_controller/ir_controller_bin.obj
+
+# target to build an object file
+__/__/build/apps/ir_controller/ir_controller_bin.c.obj:
+	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/__/__/build/apps/ir_controller/ir_controller_bin.c.obj
+.PHONY : __/__/build/apps/ir_controller/ir_controller_bin.c.obj
+
+__/__/build/apps/ir_controller/ir_controller_bin.i: __/__/build/apps/ir_controller/ir_controller_bin.c.i
+.PHONY : __/__/build/apps/ir_controller/ir_controller_bin.i
+
+# target to preprocess a source file
+__/__/build/apps/ir_controller/ir_controller_bin.c.i:
+	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/__/__/build/apps/ir_controller/ir_controller_bin.c.i
+.PHONY : __/__/build/apps/ir_controller/ir_controller_bin.c.i
+
+__/__/build/apps/ir_controller/ir_controller_bin.s: __/__/build/apps/ir_controller/ir_controller_bin.c.s
+.PHONY : __/__/build/apps/ir_controller/ir_controller_bin.s
+
+# target to generate assembly for a file
+__/__/build/apps/ir_controller/ir_controller_bin.c.s:
+	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/__/__/build/apps/ir_controller/ir_controller_bin.c.s
+.PHONY : __/__/build/apps/ir_controller/ir_controller_bin.c.s
+
 __/__/build_dribbler/apps/motor_controller/dribbler_motor_controller_bin.obj: __/__/build_dribbler/apps/motor_controller/dribbler_motor_controller_bin.c.obj
 .PHONY : __/__/build_dribbler/apps/motor_controller/dribbler_motor_controller_bin.obj
 
@@ -1147,6 +1219,9 @@ help:
 	@echo "... Core/Src/ImuTask.obj"
 	@echo "... Core/Src/ImuTask.i"
 	@echo "... Core/Src/ImuTask.s"
+	@echo "... Core/Src/IrSensor.obj"
+	@echo "... Core/Src/IrSensor.i"
+	@echo "... Core/Src/IrSensor.s"
 	@echo "... Core/Src/KickerBoard.obj"
 	@echo "... Core/Src/KickerBoard.i"
 	@echo "... Core/Src/KickerBoard.s"
@@ -1216,6 +1291,9 @@ help:
 	@echo "... Core/Src/i2c.obj"
 	@echo "... Core/Src/i2c.i"
 	@echo "... Core/Src/i2c.s"
+	@echo "... Core/Src/irTask.obj"
+	@echo "... Core/Src/irTask.i"
+	@echo "... Core/Src/irTask.s"
 	@echo "... Core/Src/spi.obj"
 	@echo "... Core/Src/spi.i"
 	@echo "... Core/Src/spi.s"
@@ -1243,6 +1321,9 @@ help:
 	@echo "... Core/Src/usart.obj"
 	@echo "... Core/Src/usart.i"
 	@echo "... Core/Src/usart.s"
+	@echo "... __/__/build/apps/ir_controller/ir_controller_bin.obj"
+	@echo "... __/__/build/apps/ir_controller/ir_controller_bin.i"
+	@echo "... __/__/build/apps/ir_controller/ir_controller_bin.s"
 	@echo "... __/__/build_dribbler/apps/motor_controller/dribbler_motor_controller_bin.obj"
 	@echo "... __/__/build_dribbler/apps/motor_controller/dribbler_motor_controller_bin.i"
 	@echo "... __/__/build_dribbler/apps/motor_controller/dribbler_motor_controller_bin.s"

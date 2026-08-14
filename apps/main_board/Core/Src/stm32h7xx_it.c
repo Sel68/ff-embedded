@@ -36,7 +36,7 @@ extern DMA_HandleTypeDef hdma_usart8_tx;
 /* USER CODE BEGIN EV */
 void DMA1_Stream0_IRQHandler(void) { HAL_DMA_IRQHandler(&hdma_spi1_rx); }  // SPI1 RX
 void DMA2_Stream0_IRQHandler(void) { HAL_DMA_IRQHandler(&hdma_spi1_tx); }  // SPI1 TX
-void SPI1_IRQHandler(void)         { HAL_SPI_IRQHandler(&hspi1); }
+void SPI1_IRQHandler(void) { HAL_SPI_IRQHandler(&hspi1); }
 void EXTI9_5_IRQHandler(void) { HAL_GPIO_EXTI_IRQHandler(RADIO_IRQ_Pin); }
 void EXTI4_IRQHandler(void) { HAL_GPIO_EXTI_IRQHandler(RADIO_BUSY_Pin); }
 void DMA2_Stream1_IRQHandler(void) { HAL_DMA_IRQHandler(&hdma_usart6_rx); }

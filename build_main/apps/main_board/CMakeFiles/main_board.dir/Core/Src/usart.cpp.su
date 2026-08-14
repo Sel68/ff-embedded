@@ -6,5 +6,5 @@
 /home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/usart.cpp:248:6:void MX_USART2_UART_Init()	8	static
 /home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/usart.cpp:285:6:void MX_USART3_UART_Init(uint32_t)	16	static
 /home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/usart.cpp:326:6:void MX_USART6_UART_Init()	8	static
-/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/usart.cpp:364:6:void HAL_UART_MspInit(UART_HandleTypeDef*)	328	static
-/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/usart.cpp:835:6:void HAL_UART_MspDeInit(UART_HandleTypeDef*)	16	static
+/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/usart.cpp:364:6:void HAL_UART_MspInit(UART_HandleTypeDef*)	336	static
+/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/usart.cpp:872:6:void HAL_UART_MspDeInit(UART_HandleTypeDef*)	16	static
