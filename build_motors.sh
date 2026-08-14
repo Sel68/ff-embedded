@@ -4,7 +4,7 @@
 
 set -euo pipefail # To stop on build error
 
-PROJECT_ROOT="$HOME/Desktop/robocup/embedded"
+PROJECT_ROOT="/home/nachovarga/Internship/Kicker2/embedded"
 MOTOR_BUILD_DIR="$PROJECT_ROOT/build_motor"
 DRIBBLER_BUILD_DIR="$PROJECT_ROOT/build_dribbler"
 MAIN_BUILD_DIR="$PROJECT_ROOT/build_main"

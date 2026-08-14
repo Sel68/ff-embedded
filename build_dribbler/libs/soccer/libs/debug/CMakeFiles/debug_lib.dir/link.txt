@@ -1,2 +1,2 @@
-/opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-ar qc libdebug_lib.a CMakeFiles/debug_lib.dir/src/Logger.cpp.obj
-/opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-ranlib libdebug_lib.a
+/opt/arm-gnu-toolchain-15.3.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-ar qc libdebug_lib.a CMakeFiles/debug_lib.dir/src/Logger.cpp.obj
+/opt/arm-gnu-toolchain-15.3.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-ranlib libdebug_lib.a

@@ -1,8 +1,8 @@
-/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/Robot.cpp:3:6:void Robot::Init()	16	static
-/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/Robot.cpp:5:6:void Robot::ReceiveCommand(const RobotCommandMsg&)	24	static
-/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/Robot.cpp:11:6:void Robot::chargeKicker()	16	static
-/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/Robot.cpp:16:6:void Robot::stopChargeKicker()	16	static
-/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/Robot.cpp:21:6:bool Robot::UpdateKickerChargeTimer()	16	static
-/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/Robot.cpp:23:6:bool Robot::IsKickerReady()	16	static
-/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/Robot.cpp:28:6:void Robot::TriggerKick(float)	16	static
-/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/Robot.cpp:33:6:void Robot::TriggerChip(float)	16	static
+/home/nachovarga/Internship/Kicker2/embedded/apps/main_board/Core/Src/Robot.cpp:3:6:void Robot::Init()	16	static
+/home/nachovarga/Internship/Kicker2/embedded/apps/main_board/Core/Src/Robot.cpp:5:6:void Robot::ReceiveCommand(const RobotCommandMsg&)	24	static
+/home/nachovarga/Internship/Kicker2/embedded/apps/main_board/Core/Src/Robot.cpp:11:6:void Robot::chargeKicker()	16	static
+/home/nachovarga/Internship/Kicker2/embedded/apps/main_board/Core/Src/Robot.cpp:16:6:void Robot::stopChargeKicker()	16	static
+/home/nachovarga/Internship/Kicker2/embedded/apps/main_board/Core/Src/Robot.cpp:21:6:bool Robot::UpdateKickerChargeTimer()	16	static
+/home/nachovarga/Internship/Kicker2/embedded/apps/main_board/Core/Src/Robot.cpp:23:6:bool Robot::IsKickerReady()	16	static
+/home/nachovarga/Internship/Kicker2/embedded/apps/main_board/Core/Src/Robot.cpp:28:6:void Robot::TriggerKick(float)	16	static
+/home/nachovarga/Internship/Kicker2/embedded/apps/main_board/Core/Src/Robot.cpp:33:6:void Robot::TriggerChip(float)	16	static

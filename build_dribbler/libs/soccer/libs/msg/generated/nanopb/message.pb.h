@@ -20,7 +20,7 @@ typedef struct _RobotCommandMsg {
     float camTheta;
     float chargeVal;
     float kickVal;
-    float dribbler;
+    float dribbler; /* 1.0 = dribbler ON, 0.0 = dribbler OFF */
 } RobotCommandMsg;
 
 typedef struct _RobotResponseMsg {

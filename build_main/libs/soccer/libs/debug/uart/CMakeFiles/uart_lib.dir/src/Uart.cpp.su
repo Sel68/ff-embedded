@@ -1,4 +1,4 @@
-/home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/debug/uart/src/Uart.cpp:29:6:void RegisterUartTransmitFunction(HALUartTransmitFunctionPtr)	16	static
-/home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/debug/uart/src/Uart.cpp:35:6:void uart_print(const char*)	24	static
-/home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/debug/uart/src/Uart.cpp:39:6:void uart_print(const uint8_t*, uint16_t)	16	static
-/home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/debug/uart/src/Uart.cpp:43:6:)	24	static
+/home/nachovarga/Internship/Kicker2/embedded/libs/soccer/libs/debug/uart/src/Uart.cpp:29:6:void RegisterUartTransmitFunction(HALUartTransmitFunctionPtr)	16	static
+/home/nachovarga/Internship/Kicker2/embedded/libs/soccer/libs/debug/uart/src/Uart.cpp:35:6:void uart_print(const char*)	24	static
+/home/nachovarga/Internship/Kicker2/embedded/libs/soccer/libs/debug/uart/src/Uart.cpp:39:6:void uart_print(const uint8_t*, uint16_t)	16	static
+/home/nachovarga/Internship/Kicker2/embedded/libs/soccer/libs/debug/uart/src/Uart.cpp:43:6:)	24	static

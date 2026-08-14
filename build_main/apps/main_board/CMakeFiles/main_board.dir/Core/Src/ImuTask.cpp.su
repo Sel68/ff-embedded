@@ -1,3 +1,3 @@
-/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/cmake/stm32cubemx/../../Core/Inc/IMU.h:47:16:float IMU::GetYaw() const	16	static
-/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/cmake/stm32cubemx/../../Core/Inc/Sensors.h:14:16:float Sensors::GetTheta()	16	static
-/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/ImuTask.cpp:10:6:static void TaskManager::ImuTask(void*)	24	static
+/home/nachovarga/Internship/Kicker2/embedded/apps/main_board/cmake/stm32cubemx/../../Core/Inc/IMU.h:47:16:float IMU::GetYaw() const	16	static
+/home/nachovarga/Internship/Kicker2/embedded/apps/main_board/cmake/stm32cubemx/../../Core/Inc/Sensors.h:14:16:float Sensors::GetTheta()	16	static
+/home/nachovarga/Internship/Kicker2/embedded/apps/main_board/Core/Src/ImuTask.cpp:10:6:static void TaskManager::ImuTask(void*)	24	static

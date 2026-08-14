@@ -48,27 +48,27 @@ cmake_force:
 SHELL = /bin/sh
 
 # The CMake executable.
-CMAKE_COMMAND = /opt/st/stm32cubeclt_1.21.0/CMake/bin/cmake
+CMAKE_COMMAND = /usr/bin/cmake
 
 # The command to remove a file.
-RM = /opt/st/stm32cubeclt_1.21.0/CMake/bin/cmake -E rm -f
+RM = /usr/bin/cmake -E rm -f
 
 # Escaping for special characters.
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /home/musab-farooq/Desktop/robocup/embedded
+CMAKE_SOURCE_DIR = /home/nachovarga/Internship/Kicker2/embedded
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /home/musab-farooq/Desktop/robocup/embedded/build_dribbler
+CMAKE_BINARY_DIR = /home/nachovarga/Internship/Kicker2/embedded/build_dribbler
 
 #=============================================================================
 # Targets provided globally by CMake.
 
 # Special rule for the target edit_cache
 edit_cache:
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --cyan "Running CMake cache editor..."
-	/opt/st/stm32cubeclt_1.21.0/CMake/bin/ccmake -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR)
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --cyan "No interactive CMake dialog available..."
+	/usr/bin/cmake -E echo No\ interactive\ CMake\ dialog\ available.
 .PHONY : edit_cache
 
 # Special rule for the target edit_cache
@@ -78,7 +78,7 @@ edit_cache/fast: edit_cache
 # Special rule for the target rebuild_cache
 rebuild_cache:
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --cyan "Running CMake to regenerate build system..."
-	/opt/st/stm32cubeclt_1.21.0/CMake/bin/cmake --regenerate-during-build -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR)
+	/usr/bin/cmake --regenerate-during-build -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR)
 .PHONY : rebuild_cache
 
 # Special rule for the target rebuild_cache
@@ -97,49 +97,49 @@ list_install_components/fast: list_install_components
 # Special rule for the target install
 install: preinstall
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --cyan "Install the project..."
-	/opt/st/stm32cubeclt_1.21.0/CMake/bin/cmake -P cmake_install.cmake
+	/usr/bin/cmake -P cmake_install.cmake
 .PHONY : install
 
 # Special rule for the target install
 install/fast: preinstall/fast
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --cyan "Install the project..."
-	/opt/st/stm32cubeclt_1.21.0/CMake/bin/cmake -P cmake_install.cmake
+	/usr/bin/cmake -P cmake_install.cmake
 .PHONY : install/fast
 
 # Special rule for the target install/local
 install/local: preinstall
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --cyan "Installing only the local directory..."
-	/opt/st/stm32cubeclt_1.21.0/CMake/bin/cmake -DCMAKE_INSTALL_LOCAL_ONLY=1 -P cmake_install.cmake
+	/usr/bin/cmake -DCMAKE_INSTALL_LOCAL_ONLY=1 -P cmake_install.cmake
 .PHONY : install/local
 
 # Special rule for the target install/local
 install/local/fast: preinstall/fast
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --cyan "Installing only the local directory..."
-	/opt/st/stm32cubeclt_1.21.0/CMake/bin/cmake -DCMAKE_INSTALL_LOCAL_ONLY=1 -P cmake_install.cmake
+	/usr/bin/cmake -DCMAKE_INSTALL_LOCAL_ONLY=1 -P cmake_install.cmake
 .PHONY : install/local/fast
 
 # Special rule for the target install/strip
 install/strip: preinstall
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --cyan "Installing the project stripped..."
-	/opt/st/stm32cubeclt_1.21.0/CMake/bin/cmake -DCMAKE_INSTALL_DO_STRIP=1 -P cmake_install.cmake
+	/usr/bin/cmake -DCMAKE_INSTALL_DO_STRIP=1 -P cmake_install.cmake
 .PHONY : install/strip
 
 # Special rule for the target install/strip
 install/strip/fast: preinstall/fast
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --cyan "Installing the project stripped..."
-	/opt/st/stm32cubeclt_1.21.0/CMake/bin/cmake -DCMAKE_INSTALL_DO_STRIP=1 -P cmake_install.cmake
+	/usr/bin/cmake -DCMAKE_INSTALL_DO_STRIP=1 -P cmake_install.cmake
 .PHONY : install/strip/fast
 
 # The main all target
 all: cmake_check_build_system
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler && $(CMAKE_COMMAND) -E cmake_progress_start /home/musab-farooq/Desktop/robocup/embedded/build_dribbler/CMakeFiles /home/musab-farooq/Desktop/robocup/embedded/build_dribbler/libs/soccer/libs/debug/uart//CMakeFiles/progress.marks
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 libs/soccer/libs/debug/uart/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/musab-farooq/Desktop/robocup/embedded/build_dribbler/CMakeFiles 0
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler && $(CMAKE_COMMAND) -E cmake_progress_start /home/nachovarga/Internship/Kicker2/embedded/build_dribbler/CMakeFiles /home/nachovarga/Internship/Kicker2/embedded/build_dribbler/libs/soccer/libs/debug/uart//CMakeFiles/progress.marks
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 libs/soccer/libs/debug/uart/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/nachovarga/Internship/Kicker2/embedded/build_dribbler/CMakeFiles 0
 .PHONY : all
 
 # The main clean target
 clean:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 libs/soccer/libs/debug/uart/clean
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 libs/soccer/libs/debug/uart/clean
 .PHONY : clean
 
 # The main clean target
@@ -148,22 +148,22 @@ clean/fast: clean
 
 # Prepare targets for installation.
 preinstall: all
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 libs/soccer/libs/debug/uart/preinstall
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 libs/soccer/libs/debug/uart/preinstall
 .PHONY : preinstall
 
 # Prepare targets for installation.
 preinstall/fast:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 libs/soccer/libs/debug/uart/preinstall
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 libs/soccer/libs/debug/uart/preinstall
 .PHONY : preinstall/fast
 
 # clear depends
 depend:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler && $(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles/Makefile.cmake 1
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler && $(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles/Makefile.cmake 1
 .PHONY : depend
 
 # Convenience name for target.
 libs/soccer/libs/debug/uart/CMakeFiles/uart_lib.dir/rule:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 libs/soccer/libs/debug/uart/CMakeFiles/uart_lib.dir/rule
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 libs/soccer/libs/debug/uart/CMakeFiles/uart_lib.dir/rule
 .PHONY : libs/soccer/libs/debug/uart/CMakeFiles/uart_lib.dir/rule
 
 # Convenience name for target.
@@ -172,7 +172,7 @@ uart_lib: libs/soccer/libs/debug/uart/CMakeFiles/uart_lib.dir/rule
 
 # fast build rule for target.
 uart_lib/fast:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f libs/soccer/libs/debug/uart/CMakeFiles/uart_lib.dir/build.make libs/soccer/libs/debug/uart/CMakeFiles/uart_lib.dir/build
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f libs/soccer/libs/debug/uart/CMakeFiles/uart_lib.dir/build.make libs/soccer/libs/debug/uart/CMakeFiles/uart_lib.dir/build
 .PHONY : uart_lib/fast
 
 src/Uart.obj: src/Uart.cpp.obj
@@ -180,7 +180,7 @@ src/Uart.obj: src/Uart.cpp.obj
 
 # target to build an object file
 src/Uart.cpp.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f libs/soccer/libs/debug/uart/CMakeFiles/uart_lib.dir/build.make libs/soccer/libs/debug/uart/CMakeFiles/uart_lib.dir/src/Uart.cpp.obj
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f libs/soccer/libs/debug/uart/CMakeFiles/uart_lib.dir/build.make libs/soccer/libs/debug/uart/CMakeFiles/uart_lib.dir/src/Uart.cpp.obj
 .PHONY : src/Uart.cpp.obj
 
 src/Uart.i: src/Uart.cpp.i
@@ -188,7 +188,7 @@ src/Uart.i: src/Uart.cpp.i
 
 # target to preprocess a source file
 src/Uart.cpp.i:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f libs/soccer/libs/debug/uart/CMakeFiles/uart_lib.dir/build.make libs/soccer/libs/debug/uart/CMakeFiles/uart_lib.dir/src/Uart.cpp.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f libs/soccer/libs/debug/uart/CMakeFiles/uart_lib.dir/build.make libs/soccer/libs/debug/uart/CMakeFiles/uart_lib.dir/src/Uart.cpp.i
 .PHONY : src/Uart.cpp.i
 
 src/Uart.s: src/Uart.cpp.s
@@ -196,7 +196,7 @@ src/Uart.s: src/Uart.cpp.s
 
 # target to generate assembly for a file
 src/Uart.cpp.s:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f libs/soccer/libs/debug/uart/CMakeFiles/uart_lib.dir/build.make libs/soccer/libs/debug/uart/CMakeFiles/uart_lib.dir/src/Uart.cpp.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f libs/soccer/libs/debug/uart/CMakeFiles/uart_lib.dir/build.make libs/soccer/libs/debug/uart/CMakeFiles/uart_lib.dir/src/Uart.cpp.s
 .PHONY : src/Uart.cpp.s
 
 # Help Target
@@ -226,6 +226,6 @@ help:
 # No rule that depends on this can have commands that come from listfiles
 # because they might be regenerated.
 cmake_check_build_system:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler && $(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles/Makefile.cmake 0
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler && $(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles/Makefile.cmake 0
 .PHONY : cmake_check_build_system
 

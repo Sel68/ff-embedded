@@ -48,27 +48,27 @@ cmake_force:
 SHELL = /bin/sh
 
 # The CMake executable.
-CMAKE_COMMAND = /opt/st/stm32cubeclt_1.21.0/CMake/bin/cmake
+CMAKE_COMMAND = /usr/bin/cmake
 
 # The command to remove a file.
-RM = /opt/st/stm32cubeclt_1.21.0/CMake/bin/cmake -E rm -f
+RM = /usr/bin/cmake -E rm -f
 
 # Escaping for special characters.
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /home/musab-farooq/Desktop/robocup/embedded
+CMAKE_SOURCE_DIR = /home/nachovarga/Internship/Kicker2/embedded
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /home/musab-farooq/Desktop/robocup/embedded/build_dribbler
+CMAKE_BINARY_DIR = /home/nachovarga/Internship/Kicker2/embedded/build_dribbler
 
 #=============================================================================
 # Targets provided globally by CMake.
 
 # Special rule for the target edit_cache
 edit_cache:
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --cyan "Running CMake cache editor..."
-	/opt/st/stm32cubeclt_1.21.0/CMake/bin/ccmake -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR)
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --cyan "No interactive CMake dialog available..."
+	/usr/bin/cmake -E echo No\ interactive\ CMake\ dialog\ available.
 .PHONY : edit_cache
 
 # Special rule for the target edit_cache
@@ -78,7 +78,7 @@ edit_cache/fast: edit_cache
 # Special rule for the target rebuild_cache
 rebuild_cache:
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --cyan "Running CMake to regenerate build system..."
-	/opt/st/stm32cubeclt_1.21.0/CMake/bin/cmake --regenerate-during-build -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR)
+	/usr/bin/cmake --regenerate-during-build -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR)
 .PHONY : rebuild_cache
 
 # Special rule for the target rebuild_cache
@@ -97,49 +97,49 @@ list_install_components/fast: list_install_components
 # Special rule for the target install
 install: preinstall
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --cyan "Install the project..."
-	/opt/st/stm32cubeclt_1.21.0/CMake/bin/cmake -P cmake_install.cmake
+	/usr/bin/cmake -P cmake_install.cmake
 .PHONY : install
 
 # Special rule for the target install
 install/fast: preinstall/fast
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --cyan "Install the project..."
-	/opt/st/stm32cubeclt_1.21.0/CMake/bin/cmake -P cmake_install.cmake
+	/usr/bin/cmake -P cmake_install.cmake
 .PHONY : install/fast
 
 # Special rule for the target install/local
 install/local: preinstall
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --cyan "Installing only the local directory..."
-	/opt/st/stm32cubeclt_1.21.0/CMake/bin/cmake -DCMAKE_INSTALL_LOCAL_ONLY=1 -P cmake_install.cmake
+	/usr/bin/cmake -DCMAKE_INSTALL_LOCAL_ONLY=1 -P cmake_install.cmake
 .PHONY : install/local
 
 # Special rule for the target install/local
 install/local/fast: preinstall/fast
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --cyan "Installing only the local directory..."
-	/opt/st/stm32cubeclt_1.21.0/CMake/bin/cmake -DCMAKE_INSTALL_LOCAL_ONLY=1 -P cmake_install.cmake
+	/usr/bin/cmake -DCMAKE_INSTALL_LOCAL_ONLY=1 -P cmake_install.cmake
 .PHONY : install/local/fast
 
 # Special rule for the target install/strip
 install/strip: preinstall
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --cyan "Installing the project stripped..."
-	/opt/st/stm32cubeclt_1.21.0/CMake/bin/cmake -DCMAKE_INSTALL_DO_STRIP=1 -P cmake_install.cmake
+	/usr/bin/cmake -DCMAKE_INSTALL_DO_STRIP=1 -P cmake_install.cmake
 .PHONY : install/strip
 
 # Special rule for the target install/strip
 install/strip/fast: preinstall/fast
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --cyan "Installing the project stripped..."
-	/opt/st/stm32cubeclt_1.21.0/CMake/bin/cmake -DCMAKE_INSTALL_DO_STRIP=1 -P cmake_install.cmake
+	/usr/bin/cmake -DCMAKE_INSTALL_DO_STRIP=1 -P cmake_install.cmake
 .PHONY : install/strip/fast
 
 # The main all target
 all: cmake_check_build_system
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler && $(CMAKE_COMMAND) -E cmake_progress_start /home/musab-farooq/Desktop/robocup/embedded/build_dribbler/CMakeFiles /home/musab-farooq/Desktop/robocup/embedded/build_dribbler/apps/motor_controller//CMakeFiles/progress.marks
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 apps/motor_controller/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/musab-farooq/Desktop/robocup/embedded/build_dribbler/CMakeFiles 0
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler && $(CMAKE_COMMAND) -E cmake_progress_start /home/nachovarga/Internship/Kicker2/embedded/build_dribbler/CMakeFiles /home/nachovarga/Internship/Kicker2/embedded/build_dribbler/apps/motor_controller//CMakeFiles/progress.marks
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 apps/motor_controller/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/nachovarga/Internship/Kicker2/embedded/build_dribbler/CMakeFiles 0
 .PHONY : all
 
 # The main clean target
 clean:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 apps/motor_controller/clean
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 apps/motor_controller/clean
 .PHONY : clean
 
 # The main clean target
@@ -148,22 +148,22 @@ clean/fast: clean
 
 # Prepare targets for installation.
 preinstall: all
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 apps/motor_controller/preinstall
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 apps/motor_controller/preinstall
 .PHONY : preinstall
 
 # Prepare targets for installation.
 preinstall/fast:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 apps/motor_controller/preinstall
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 apps/motor_controller/preinstall
 .PHONY : preinstall/fast
 
 # clear depends
 depend:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler && $(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles/Makefile.cmake 1
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler && $(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles/Makefile.cmake 1
 .PHONY : depend
 
 # Convenience name for target.
 apps/motor_controller/CMakeFiles/motor_controller.dir/rule:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 apps/motor_controller/CMakeFiles/motor_controller.dir/rule
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 apps/motor_controller/CMakeFiles/motor_controller.dir/rule
 .PHONY : apps/motor_controller/CMakeFiles/motor_controller.dir/rule
 
 # Convenience name for target.
@@ -172,7 +172,7 @@ motor_controller: apps/motor_controller/CMakeFiles/motor_controller.dir/rule
 
 # fast build rule for target.
 motor_controller/fast:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/build
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/build
 .PHONY : motor_controller/fast
 
 Core/Src/Dribbler.obj: Core/Src/Dribbler.cpp.obj
@@ -180,7 +180,7 @@ Core/Src/Dribbler.obj: Core/Src/Dribbler.cpp.obj
 
 # target to build an object file
 Core/Src/Dribbler.cpp.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/Dribbler.cpp.obj
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/Dribbler.cpp.obj
 .PHONY : Core/Src/Dribbler.cpp.obj
 
 Core/Src/Dribbler.i: Core/Src/Dribbler.cpp.i
@@ -188,7 +188,7 @@ Core/Src/Dribbler.i: Core/Src/Dribbler.cpp.i
 
 # target to preprocess a source file
 Core/Src/Dribbler.cpp.i:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/Dribbler.cpp.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/Dribbler.cpp.i
 .PHONY : Core/Src/Dribbler.cpp.i
 
 Core/Src/Dribbler.s: Core/Src/Dribbler.cpp.s
@@ -196,7 +196,7 @@ Core/Src/Dribbler.s: Core/Src/Dribbler.cpp.s
 
 # target to generate assembly for a file
 Core/Src/Dribbler.cpp.s:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/Dribbler.cpp.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/Dribbler.cpp.s
 .PHONY : Core/Src/Dribbler.cpp.s
 
 Core/Src/Encoder.obj: Core/Src/Encoder.cpp.obj
@@ -204,7 +204,7 @@ Core/Src/Encoder.obj: Core/Src/Encoder.cpp.obj
 
 # target to build an object file
 Core/Src/Encoder.cpp.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/Encoder.cpp.obj
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/Encoder.cpp.obj
 .PHONY : Core/Src/Encoder.cpp.obj
 
 Core/Src/Encoder.i: Core/Src/Encoder.cpp.i
@@ -212,7 +212,7 @@ Core/Src/Encoder.i: Core/Src/Encoder.cpp.i
 
 # target to preprocess a source file
 Core/Src/Encoder.cpp.i:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/Encoder.cpp.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/Encoder.cpp.i
 .PHONY : Core/Src/Encoder.cpp.i
 
 Core/Src/Encoder.s: Core/Src/Encoder.cpp.s
@@ -220,7 +220,7 @@ Core/Src/Encoder.s: Core/Src/Encoder.cpp.s
 
 # target to generate assembly for a file
 Core/Src/Encoder.cpp.s:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/Encoder.cpp.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/Encoder.cpp.s
 .PHONY : Core/Src/Encoder.cpp.s
 
 Core/Src/Hall.obj: Core/Src/Hall.cpp.obj
@@ -228,7 +228,7 @@ Core/Src/Hall.obj: Core/Src/Hall.cpp.obj
 
 # target to build an object file
 Core/Src/Hall.cpp.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/Hall.cpp.obj
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/Hall.cpp.obj
 .PHONY : Core/Src/Hall.cpp.obj
 
 Core/Src/Hall.i: Core/Src/Hall.cpp.i
@@ -236,7 +236,7 @@ Core/Src/Hall.i: Core/Src/Hall.cpp.i
 
 # target to preprocess a source file
 Core/Src/Hall.cpp.i:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/Hall.cpp.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/Hall.cpp.i
 .PHONY : Core/Src/Hall.cpp.i
 
 Core/Src/Hall.s: Core/Src/Hall.cpp.s
@@ -244,7 +244,7 @@ Core/Src/Hall.s: Core/Src/Hall.cpp.s
 
 # target to generate assembly for a file
 Core/Src/Hall.cpp.s:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/Hall.cpp.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/Hall.cpp.s
 .PHONY : Core/Src/Hall.cpp.s
 
 Core/Src/Interrupts.obj: Core/Src/Interrupts.cpp.obj
@@ -252,7 +252,7 @@ Core/Src/Interrupts.obj: Core/Src/Interrupts.cpp.obj
 
 # target to build an object file
 Core/Src/Interrupts.cpp.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/Interrupts.cpp.obj
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/Interrupts.cpp.obj
 .PHONY : Core/Src/Interrupts.cpp.obj
 
 Core/Src/Interrupts.i: Core/Src/Interrupts.cpp.i
@@ -260,7 +260,7 @@ Core/Src/Interrupts.i: Core/Src/Interrupts.cpp.i
 
 # target to preprocess a source file
 Core/Src/Interrupts.cpp.i:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/Interrupts.cpp.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/Interrupts.cpp.i
 .PHONY : Core/Src/Interrupts.cpp.i
 
 Core/Src/Interrupts.s: Core/Src/Interrupts.cpp.s
@@ -268,7 +268,7 @@ Core/Src/Interrupts.s: Core/Src/Interrupts.cpp.s
 
 # target to generate assembly for a file
 Core/Src/Interrupts.cpp.s:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/Interrupts.cpp.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/Interrupts.cpp.s
 .PHONY : Core/Src/Interrupts.cpp.s
 
 Core/Src/Logging.obj: Core/Src/Logging.cpp.obj
@@ -276,7 +276,7 @@ Core/Src/Logging.obj: Core/Src/Logging.cpp.obj
 
 # target to build an object file
 Core/Src/Logging.cpp.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/Logging.cpp.obj
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/Logging.cpp.obj
 .PHONY : Core/Src/Logging.cpp.obj
 
 Core/Src/Logging.i: Core/Src/Logging.cpp.i
@@ -284,7 +284,7 @@ Core/Src/Logging.i: Core/Src/Logging.cpp.i
 
 # target to preprocess a source file
 Core/Src/Logging.cpp.i:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/Logging.cpp.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/Logging.cpp.i
 .PHONY : Core/Src/Logging.cpp.i
 
 Core/Src/Logging.s: Core/Src/Logging.cpp.s
@@ -292,7 +292,7 @@ Core/Src/Logging.s: Core/Src/Logging.cpp.s
 
 # target to generate assembly for a file
 Core/Src/Logging.cpp.s:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/Logging.cpp.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/Logging.cpp.s
 .PHONY : Core/Src/Logging.cpp.s
 
 Core/Src/Motor.obj: Core/Src/Motor.cpp.obj
@@ -300,7 +300,7 @@ Core/Src/Motor.obj: Core/Src/Motor.cpp.obj
 
 # target to build an object file
 Core/Src/Motor.cpp.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/Motor.cpp.obj
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/Motor.cpp.obj
 .PHONY : Core/Src/Motor.cpp.obj
 
 Core/Src/Motor.i: Core/Src/Motor.cpp.i
@@ -308,7 +308,7 @@ Core/Src/Motor.i: Core/Src/Motor.cpp.i
 
 # target to preprocess a source file
 Core/Src/Motor.cpp.i:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/Motor.cpp.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/Motor.cpp.i
 .PHONY : Core/Src/Motor.cpp.i
 
 Core/Src/Motor.s: Core/Src/Motor.cpp.s
@@ -316,7 +316,7 @@ Core/Src/Motor.s: Core/Src/Motor.cpp.s
 
 # target to generate assembly for a file
 Core/Src/Motor.cpp.s:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/Motor.cpp.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/Motor.cpp.s
 .PHONY : Core/Src/Motor.cpp.s
 
 Core/Src/PidController.obj: Core/Src/PidController.cpp.obj
@@ -324,7 +324,7 @@ Core/Src/PidController.obj: Core/Src/PidController.cpp.obj
 
 # target to build an object file
 Core/Src/PidController.cpp.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/PidController.cpp.obj
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/PidController.cpp.obj
 .PHONY : Core/Src/PidController.cpp.obj
 
 Core/Src/PidController.i: Core/Src/PidController.cpp.i
@@ -332,7 +332,7 @@ Core/Src/PidController.i: Core/Src/PidController.cpp.i
 
 # target to preprocess a source file
 Core/Src/PidController.cpp.i:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/PidController.cpp.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/PidController.cpp.i
 .PHONY : Core/Src/PidController.cpp.i
 
 Core/Src/PidController.s: Core/Src/PidController.cpp.s
@@ -340,7 +340,7 @@ Core/Src/PidController.s: Core/Src/PidController.cpp.s
 
 # target to generate assembly for a file
 Core/Src/PidController.cpp.s:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/PidController.cpp.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/PidController.cpp.s
 .PHONY : Core/Src/PidController.cpp.s
 
 Core/Src/Pwm.obj: Core/Src/Pwm.cpp.obj
@@ -348,7 +348,7 @@ Core/Src/Pwm.obj: Core/Src/Pwm.cpp.obj
 
 # target to build an object file
 Core/Src/Pwm.cpp.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/Pwm.cpp.obj
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/Pwm.cpp.obj
 .PHONY : Core/Src/Pwm.cpp.obj
 
 Core/Src/Pwm.i: Core/Src/Pwm.cpp.i
@@ -356,7 +356,7 @@ Core/Src/Pwm.i: Core/Src/Pwm.cpp.i
 
 # target to preprocess a source file
 Core/Src/Pwm.cpp.i:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/Pwm.cpp.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/Pwm.cpp.i
 .PHONY : Core/Src/Pwm.cpp.i
 
 Core/Src/Pwm.s: Core/Src/Pwm.cpp.s
@@ -364,7 +364,7 @@ Core/Src/Pwm.s: Core/Src/Pwm.cpp.s
 
 # target to generate assembly for a file
 Core/Src/Pwm.cpp.s:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/Pwm.cpp.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/Pwm.cpp.s
 .PHONY : Core/Src/Pwm.cpp.s
 
 Core/Src/SystemTime.obj: Core/Src/SystemTime.cpp.obj
@@ -372,7 +372,7 @@ Core/Src/SystemTime.obj: Core/Src/SystemTime.cpp.obj
 
 # target to build an object file
 Core/Src/SystemTime.cpp.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/SystemTime.cpp.obj
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/SystemTime.cpp.obj
 .PHONY : Core/Src/SystemTime.cpp.obj
 
 Core/Src/SystemTime.i: Core/Src/SystemTime.cpp.i
@@ -380,7 +380,7 @@ Core/Src/SystemTime.i: Core/Src/SystemTime.cpp.i
 
 # target to preprocess a source file
 Core/Src/SystemTime.cpp.i:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/SystemTime.cpp.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/SystemTime.cpp.i
 .PHONY : Core/Src/SystemTime.cpp.i
 
 Core/Src/SystemTime.s: Core/Src/SystemTime.cpp.s
@@ -388,7 +388,7 @@ Core/Src/SystemTime.s: Core/Src/SystemTime.cpp.s
 
 # target to generate assembly for a file
 Core/Src/SystemTime.cpp.s:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/SystemTime.cpp.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/SystemTime.cpp.s
 .PHONY : Core/Src/SystemTime.cpp.s
 
 Core/Src/adc.obj: Core/Src/adc.cpp.obj
@@ -396,7 +396,7 @@ Core/Src/adc.obj: Core/Src/adc.cpp.obj
 
 # target to build an object file
 Core/Src/adc.cpp.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/adc.cpp.obj
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/adc.cpp.obj
 .PHONY : Core/Src/adc.cpp.obj
 
 Core/Src/adc.i: Core/Src/adc.cpp.i
@@ -404,7 +404,7 @@ Core/Src/adc.i: Core/Src/adc.cpp.i
 
 # target to preprocess a source file
 Core/Src/adc.cpp.i:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/adc.cpp.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/adc.cpp.i
 .PHONY : Core/Src/adc.cpp.i
 
 Core/Src/adc.s: Core/Src/adc.cpp.s
@@ -412,7 +412,7 @@ Core/Src/adc.s: Core/Src/adc.cpp.s
 
 # target to generate assembly for a file
 Core/Src/adc.cpp.s:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/adc.cpp.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/adc.cpp.s
 .PHONY : Core/Src/adc.cpp.s
 
 Core/Src/gpio.obj: Core/Src/gpio.cpp.obj
@@ -420,7 +420,7 @@ Core/Src/gpio.obj: Core/Src/gpio.cpp.obj
 
 # target to build an object file
 Core/Src/gpio.cpp.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/gpio.cpp.obj
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/gpio.cpp.obj
 .PHONY : Core/Src/gpio.cpp.obj
 
 Core/Src/gpio.i: Core/Src/gpio.cpp.i
@@ -428,7 +428,7 @@ Core/Src/gpio.i: Core/Src/gpio.cpp.i
 
 # target to preprocess a source file
 Core/Src/gpio.cpp.i:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/gpio.cpp.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/gpio.cpp.i
 .PHONY : Core/Src/gpio.cpp.i
 
 Core/Src/gpio.s: Core/Src/gpio.cpp.s
@@ -436,7 +436,7 @@ Core/Src/gpio.s: Core/Src/gpio.cpp.s
 
 # target to generate assembly for a file
 Core/Src/gpio.cpp.s:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/gpio.cpp.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/gpio.cpp.s
 .PHONY : Core/Src/gpio.cpp.s
 
 Core/Src/iwdg.obj: Core/Src/iwdg.c.obj
@@ -444,7 +444,7 @@ Core/Src/iwdg.obj: Core/Src/iwdg.c.obj
 
 # target to build an object file
 Core/Src/iwdg.c.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/iwdg.c.obj
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/iwdg.c.obj
 .PHONY : Core/Src/iwdg.c.obj
 
 Core/Src/iwdg.i: Core/Src/iwdg.c.i
@@ -452,7 +452,7 @@ Core/Src/iwdg.i: Core/Src/iwdg.c.i
 
 # target to preprocess a source file
 Core/Src/iwdg.c.i:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/iwdg.c.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/iwdg.c.i
 .PHONY : Core/Src/iwdg.c.i
 
 Core/Src/iwdg.s: Core/Src/iwdg.c.s
@@ -460,7 +460,7 @@ Core/Src/iwdg.s: Core/Src/iwdg.c.s
 
 # target to generate assembly for a file
 Core/Src/iwdg.c.s:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/iwdg.c.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/iwdg.c.s
 .PHONY : Core/Src/iwdg.c.s
 
 Core/Src/main.obj: Core/Src/main.cpp.obj
@@ -468,7 +468,7 @@ Core/Src/main.obj: Core/Src/main.cpp.obj
 
 # target to build an object file
 Core/Src/main.cpp.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/main.cpp.obj
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/main.cpp.obj
 .PHONY : Core/Src/main.cpp.obj
 
 Core/Src/main.i: Core/Src/main.cpp.i
@@ -476,7 +476,7 @@ Core/Src/main.i: Core/Src/main.cpp.i
 
 # target to preprocess a source file
 Core/Src/main.cpp.i:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/main.cpp.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/main.cpp.i
 .PHONY : Core/Src/main.cpp.i
 
 Core/Src/main.s: Core/Src/main.cpp.s
@@ -484,7 +484,7 @@ Core/Src/main.s: Core/Src/main.cpp.s
 
 # target to generate assembly for a file
 Core/Src/main.cpp.s:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/main.cpp.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/main.cpp.s
 .PHONY : Core/Src/main.cpp.s
 
 Core/Src/stm32f0xx_hal_msp.obj: Core/Src/stm32f0xx_hal_msp.c.obj
@@ -492,7 +492,7 @@ Core/Src/stm32f0xx_hal_msp.obj: Core/Src/stm32f0xx_hal_msp.c.obj
 
 # target to build an object file
 Core/Src/stm32f0xx_hal_msp.c.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/stm32f0xx_hal_msp.c.obj
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/stm32f0xx_hal_msp.c.obj
 .PHONY : Core/Src/stm32f0xx_hal_msp.c.obj
 
 Core/Src/stm32f0xx_hal_msp.i: Core/Src/stm32f0xx_hal_msp.c.i
@@ -500,7 +500,7 @@ Core/Src/stm32f0xx_hal_msp.i: Core/Src/stm32f0xx_hal_msp.c.i
 
 # target to preprocess a source file
 Core/Src/stm32f0xx_hal_msp.c.i:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/stm32f0xx_hal_msp.c.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/stm32f0xx_hal_msp.c.i
 .PHONY : Core/Src/stm32f0xx_hal_msp.c.i
 
 Core/Src/stm32f0xx_hal_msp.s: Core/Src/stm32f0xx_hal_msp.c.s
@@ -508,7 +508,7 @@ Core/Src/stm32f0xx_hal_msp.s: Core/Src/stm32f0xx_hal_msp.c.s
 
 # target to generate assembly for a file
 Core/Src/stm32f0xx_hal_msp.c.s:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/stm32f0xx_hal_msp.c.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/stm32f0xx_hal_msp.c.s
 .PHONY : Core/Src/stm32f0xx_hal_msp.c.s
 
 Core/Src/stm32f0xx_it.obj: Core/Src/stm32f0xx_it.cpp.obj
@@ -516,7 +516,7 @@ Core/Src/stm32f0xx_it.obj: Core/Src/stm32f0xx_it.cpp.obj
 
 # target to build an object file
 Core/Src/stm32f0xx_it.cpp.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/stm32f0xx_it.cpp.obj
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/stm32f0xx_it.cpp.obj
 .PHONY : Core/Src/stm32f0xx_it.cpp.obj
 
 Core/Src/stm32f0xx_it.i: Core/Src/stm32f0xx_it.cpp.i
@@ -524,7 +524,7 @@ Core/Src/stm32f0xx_it.i: Core/Src/stm32f0xx_it.cpp.i
 
 # target to preprocess a source file
 Core/Src/stm32f0xx_it.cpp.i:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/stm32f0xx_it.cpp.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/stm32f0xx_it.cpp.i
 .PHONY : Core/Src/stm32f0xx_it.cpp.i
 
 Core/Src/stm32f0xx_it.s: Core/Src/stm32f0xx_it.cpp.s
@@ -532,7 +532,7 @@ Core/Src/stm32f0xx_it.s: Core/Src/stm32f0xx_it.cpp.s
 
 # target to generate assembly for a file
 Core/Src/stm32f0xx_it.cpp.s:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/stm32f0xx_it.cpp.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/stm32f0xx_it.cpp.s
 .PHONY : Core/Src/stm32f0xx_it.cpp.s
 
 Core/Src/syscalls.obj: Core/Src/syscalls.c.obj
@@ -540,7 +540,7 @@ Core/Src/syscalls.obj: Core/Src/syscalls.c.obj
 
 # target to build an object file
 Core/Src/syscalls.c.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/syscalls.c.obj
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/syscalls.c.obj
 .PHONY : Core/Src/syscalls.c.obj
 
 Core/Src/syscalls.i: Core/Src/syscalls.c.i
@@ -548,7 +548,7 @@ Core/Src/syscalls.i: Core/Src/syscalls.c.i
 
 # target to preprocess a source file
 Core/Src/syscalls.c.i:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/syscalls.c.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/syscalls.c.i
 .PHONY : Core/Src/syscalls.c.i
 
 Core/Src/syscalls.s: Core/Src/syscalls.c.s
@@ -556,7 +556,7 @@ Core/Src/syscalls.s: Core/Src/syscalls.c.s
 
 # target to generate assembly for a file
 Core/Src/syscalls.c.s:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/syscalls.c.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/syscalls.c.s
 .PHONY : Core/Src/syscalls.c.s
 
 Core/Src/sysmem.obj: Core/Src/sysmem.c.obj
@@ -564,7 +564,7 @@ Core/Src/sysmem.obj: Core/Src/sysmem.c.obj
 
 # target to build an object file
 Core/Src/sysmem.c.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/sysmem.c.obj
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/sysmem.c.obj
 .PHONY : Core/Src/sysmem.c.obj
 
 Core/Src/sysmem.i: Core/Src/sysmem.c.i
@@ -572,7 +572,7 @@ Core/Src/sysmem.i: Core/Src/sysmem.c.i
 
 # target to preprocess a source file
 Core/Src/sysmem.c.i:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/sysmem.c.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/sysmem.c.i
 .PHONY : Core/Src/sysmem.c.i
 
 Core/Src/sysmem.s: Core/Src/sysmem.c.s
@@ -580,7 +580,7 @@ Core/Src/sysmem.s: Core/Src/sysmem.c.s
 
 # target to generate assembly for a file
 Core/Src/sysmem.c.s:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/sysmem.c.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/sysmem.c.s
 .PHONY : Core/Src/sysmem.c.s
 
 Core/Src/tim.obj: Core/Src/tim.cpp.obj
@@ -588,7 +588,7 @@ Core/Src/tim.obj: Core/Src/tim.cpp.obj
 
 # target to build an object file
 Core/Src/tim.cpp.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/tim.cpp.obj
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/tim.cpp.obj
 .PHONY : Core/Src/tim.cpp.obj
 
 Core/Src/tim.i: Core/Src/tim.cpp.i
@@ -596,7 +596,7 @@ Core/Src/tim.i: Core/Src/tim.cpp.i
 
 # target to preprocess a source file
 Core/Src/tim.cpp.i:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/tim.cpp.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/tim.cpp.i
 .PHONY : Core/Src/tim.cpp.i
 
 Core/Src/tim.s: Core/Src/tim.cpp.s
@@ -604,7 +604,7 @@ Core/Src/tim.s: Core/Src/tim.cpp.s
 
 # target to generate assembly for a file
 Core/Src/tim.cpp.s:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/tim.cpp.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/tim.cpp.s
 .PHONY : Core/Src/tim.cpp.s
 
 Core/Src/usart.obj: Core/Src/usart.cpp.obj
@@ -612,7 +612,7 @@ Core/Src/usart.obj: Core/Src/usart.cpp.obj
 
 # target to build an object file
 Core/Src/usart.cpp.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/usart.cpp.obj
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/usart.cpp.obj
 .PHONY : Core/Src/usart.cpp.obj
 
 Core/Src/usart.i: Core/Src/usart.cpp.i
@@ -620,7 +620,7 @@ Core/Src/usart.i: Core/Src/usart.cpp.i
 
 # target to preprocess a source file
 Core/Src/usart.cpp.i:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/usart.cpp.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/usart.cpp.i
 .PHONY : Core/Src/usart.cpp.i
 
 Core/Src/usart.s: Core/Src/usart.cpp.s
@@ -628,7 +628,7 @@ Core/Src/usart.s: Core/Src/usart.cpp.s
 
 # target to generate assembly for a file
 Core/Src/usart.cpp.s:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/usart.cpp.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/usart.cpp.s
 .PHONY : Core/Src/usart.cpp.s
 
 Core/Src/wwdg.obj: Core/Src/wwdg.c.obj
@@ -636,7 +636,7 @@ Core/Src/wwdg.obj: Core/Src/wwdg.c.obj
 
 # target to build an object file
 Core/Src/wwdg.c.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/wwdg.c.obj
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/wwdg.c.obj
 .PHONY : Core/Src/wwdg.c.obj
 
 Core/Src/wwdg.i: Core/Src/wwdg.c.i
@@ -644,7 +644,7 @@ Core/Src/wwdg.i: Core/Src/wwdg.c.i
 
 # target to preprocess a source file
 Core/Src/wwdg.c.i:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/wwdg.c.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/wwdg.c.i
 .PHONY : Core/Src/wwdg.c.i
 
 Core/Src/wwdg.s: Core/Src/wwdg.c.s
@@ -652,7 +652,7 @@ Core/Src/wwdg.s: Core/Src/wwdg.c.s
 
 # target to generate assembly for a file
 Core/Src/wwdg.c.s:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/wwdg.c.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/Core/Src/wwdg.c.s
 .PHONY : Core/Src/wwdg.c.s
 
 startup_stm32f031x6.obj: startup_stm32f031x6.s.obj
@@ -660,7 +660,7 @@ startup_stm32f031x6.obj: startup_stm32f031x6.s.obj
 
 # target to build an object file
 startup_stm32f031x6.s.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/startup_stm32f031x6.s.obj
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler && $(MAKE) $(MAKESILENT) -f apps/motor_controller/CMakeFiles/motor_controller.dir/build.make apps/motor_controller/CMakeFiles/motor_controller.dir/startup_stm32f031x6.s.obj
 .PHONY : startup_stm32f031x6.s.obj
 
 # Help Target
@@ -748,6 +748,6 @@ help:
 # No rule that depends on this can have commands that come from listfiles
 # because they might be regenerated.
 cmake_check_build_system:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler && $(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles/Makefile.cmake 0
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler && $(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles/Makefile.cmake 0
 .PHONY : cmake_check_build_system
 

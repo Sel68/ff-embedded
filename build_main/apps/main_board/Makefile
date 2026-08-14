@@ -48,27 +48,27 @@ cmake_force:
 SHELL = /bin/sh
 
 # The CMake executable.
-CMAKE_COMMAND = /opt/st/stm32cubeclt_1.21.0/CMake/bin/cmake
+CMAKE_COMMAND = /usr/bin/cmake
 
 # The command to remove a file.
-RM = /opt/st/stm32cubeclt_1.21.0/CMake/bin/cmake -E rm -f
+RM = /usr/bin/cmake -E rm -f
 
 # Escaping for special characters.
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /home/musab-farooq/Desktop/robocup/embedded
+CMAKE_SOURCE_DIR = /home/nachovarga/Internship/Kicker2/embedded
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /home/musab-farooq/Desktop/robocup/embedded/build_main
+CMAKE_BINARY_DIR = /home/nachovarga/Internship/Kicker2/embedded/build_main
 
 #=============================================================================
 # Targets provided globally by CMake.
 
 # Special rule for the target edit_cache
 edit_cache:
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --cyan "Running CMake cache editor..."
-	/opt/st/stm32cubeclt_1.21.0/CMake/bin/ccmake -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR)
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --cyan "No interactive CMake dialog available..."
+	/usr/bin/cmake -E echo No\ interactive\ CMake\ dialog\ available.
 .PHONY : edit_cache
 
 # Special rule for the target edit_cache
@@ -78,7 +78,7 @@ edit_cache/fast: edit_cache
 # Special rule for the target rebuild_cache
 rebuild_cache:
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --cyan "Running CMake to regenerate build system..."
-	/opt/st/stm32cubeclt_1.21.0/CMake/bin/cmake --regenerate-during-build -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR)
+	/usr/bin/cmake --regenerate-during-build -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR)
 .PHONY : rebuild_cache
 
 # Special rule for the target rebuild_cache
@@ -97,49 +97,49 @@ list_install_components/fast: list_install_components
 # Special rule for the target install
 install: preinstall
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --cyan "Install the project..."
-	/opt/st/stm32cubeclt_1.21.0/CMake/bin/cmake -P cmake_install.cmake
+	/usr/bin/cmake -P cmake_install.cmake
 .PHONY : install
 
 # Special rule for the target install
 install/fast: preinstall/fast
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --cyan "Install the project..."
-	/opt/st/stm32cubeclt_1.21.0/CMake/bin/cmake -P cmake_install.cmake
+	/usr/bin/cmake -P cmake_install.cmake
 .PHONY : install/fast
 
 # Special rule for the target install/local
 install/local: preinstall
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --cyan "Installing only the local directory..."
-	/opt/st/stm32cubeclt_1.21.0/CMake/bin/cmake -DCMAKE_INSTALL_LOCAL_ONLY=1 -P cmake_install.cmake
+	/usr/bin/cmake -DCMAKE_INSTALL_LOCAL_ONLY=1 -P cmake_install.cmake
 .PHONY : install/local
 
 # Special rule for the target install/local
 install/local/fast: preinstall/fast
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --cyan "Installing only the local directory..."
-	/opt/st/stm32cubeclt_1.21.0/CMake/bin/cmake -DCMAKE_INSTALL_LOCAL_ONLY=1 -P cmake_install.cmake
+	/usr/bin/cmake -DCMAKE_INSTALL_LOCAL_ONLY=1 -P cmake_install.cmake
 .PHONY : install/local/fast
 
 # Special rule for the target install/strip
 install/strip: preinstall
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --cyan "Installing the project stripped..."
-	/opt/st/stm32cubeclt_1.21.0/CMake/bin/cmake -DCMAKE_INSTALL_DO_STRIP=1 -P cmake_install.cmake
+	/usr/bin/cmake -DCMAKE_INSTALL_DO_STRIP=1 -P cmake_install.cmake
 .PHONY : install/strip
 
 # Special rule for the target install/strip
 install/strip/fast: preinstall/fast
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --cyan "Installing the project stripped..."
-	/opt/st/stm32cubeclt_1.21.0/CMake/bin/cmake -DCMAKE_INSTALL_DO_STRIP=1 -P cmake_install.cmake
+	/usr/bin/cmake -DCMAKE_INSTALL_DO_STRIP=1 -P cmake_install.cmake
 .PHONY : install/strip/fast
 
 # The main all target
 all: cmake_check_build_system
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(CMAKE_COMMAND) -E cmake_progress_start /home/musab-farooq/Desktop/robocup/embedded/build_main/CMakeFiles /home/musab-farooq/Desktop/robocup/embedded/build_main/apps/main_board//CMakeFiles/progress.marks
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 apps/main_board/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/musab-farooq/Desktop/robocup/embedded/build_main/CMakeFiles 0
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(CMAKE_COMMAND) -E cmake_progress_start /home/nachovarga/Internship/Kicker2/embedded/build_main/CMakeFiles /home/nachovarga/Internship/Kicker2/embedded/build_main/apps/main_board//CMakeFiles/progress.marks
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 apps/main_board/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/nachovarga/Internship/Kicker2/embedded/build_main/CMakeFiles 0
 .PHONY : all
 
 # The main clean target
 clean:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 apps/main_board/clean
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 apps/main_board/clean
 .PHONY : clean
 
 # The main clean target
@@ -148,22 +148,22 @@ clean/fast: clean
 
 # Prepare targets for installation.
 preinstall: all
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 apps/main_board/preinstall
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 apps/main_board/preinstall
 .PHONY : preinstall
 
 # Prepare targets for installation.
 preinstall/fast:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 apps/main_board/preinstall
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 apps/main_board/preinstall
 .PHONY : preinstall/fast
 
 # clear depends
 depend:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles/Makefile.cmake 1
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles/Makefile.cmake 1
 .PHONY : depend
 
 # Convenience name for target.
 apps/main_board/CMakeFiles/main_board.dir/rule:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 apps/main_board/CMakeFiles/main_board.dir/rule
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 apps/main_board/CMakeFiles/main_board.dir/rule
 .PHONY : apps/main_board/CMakeFiles/main_board.dir/rule
 
 # Convenience name for target.
@@ -172,7 +172,7 @@ main_board: apps/main_board/CMakeFiles/main_board.dir/rule
 
 # fast build rule for target.
 main_board/fast:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/build
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/build
 .PHONY : main_board/fast
 
 Core/Src/ColorSensor.obj: Core/Src/ColorSensor.cpp.obj
@@ -180,7 +180,7 @@ Core/Src/ColorSensor.obj: Core/Src/ColorSensor.cpp.obj
 
 # target to build an object file
 Core/Src/ColorSensor.cpp.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/ColorSensor.cpp.obj
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/ColorSensor.cpp.obj
 .PHONY : Core/Src/ColorSensor.cpp.obj
 
 Core/Src/ColorSensor.i: Core/Src/ColorSensor.cpp.i
@@ -188,7 +188,7 @@ Core/Src/ColorSensor.i: Core/Src/ColorSensor.cpp.i
 
 # target to preprocess a source file
 Core/Src/ColorSensor.cpp.i:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/ColorSensor.cpp.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/ColorSensor.cpp.i
 .PHONY : Core/Src/ColorSensor.cpp.i
 
 Core/Src/ColorSensor.s: Core/Src/ColorSensor.cpp.s
@@ -196,7 +196,7 @@ Core/Src/ColorSensor.s: Core/Src/ColorSensor.cpp.s
 
 # target to generate assembly for a file
 Core/Src/ColorSensor.cpp.s:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/ColorSensor.cpp.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/ColorSensor.cpp.s
 .PHONY : Core/Src/ColorSensor.cpp.s
 
 Core/Src/CommTask.obj: Core/Src/CommTask.cpp.obj
@@ -204,7 +204,7 @@ Core/Src/CommTask.obj: Core/Src/CommTask.cpp.obj
 
 # target to build an object file
 Core/Src/CommTask.cpp.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/CommTask.cpp.obj
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/CommTask.cpp.obj
 .PHONY : Core/Src/CommTask.cpp.obj
 
 Core/Src/CommTask.i: Core/Src/CommTask.cpp.i
@@ -212,7 +212,7 @@ Core/Src/CommTask.i: Core/Src/CommTask.cpp.i
 
 # target to preprocess a source file
 Core/Src/CommTask.cpp.i:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/CommTask.cpp.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/CommTask.cpp.i
 .PHONY : Core/Src/CommTask.cpp.i
 
 Core/Src/CommTask.s: Core/Src/CommTask.cpp.s
@@ -220,7 +220,7 @@ Core/Src/CommTask.s: Core/Src/CommTask.cpp.s
 
 # target to generate assembly for a file
 Core/Src/CommTask.cpp.s:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/CommTask.cpp.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/CommTask.cpp.s
 .PHONY : Core/Src/CommTask.cpp.s
 
 Core/Src/FlashBoards.obj: Core/Src/FlashBoards.cpp.obj
@@ -228,7 +228,7 @@ Core/Src/FlashBoards.obj: Core/Src/FlashBoards.cpp.obj
 
 # target to build an object file
 Core/Src/FlashBoards.cpp.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/FlashBoards.cpp.obj
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/FlashBoards.cpp.obj
 .PHONY : Core/Src/FlashBoards.cpp.obj
 
 Core/Src/FlashBoards.i: Core/Src/FlashBoards.cpp.i
@@ -236,7 +236,7 @@ Core/Src/FlashBoards.i: Core/Src/FlashBoards.cpp.i
 
 # target to preprocess a source file
 Core/Src/FlashBoards.cpp.i:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/FlashBoards.cpp.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/FlashBoards.cpp.i
 .PHONY : Core/Src/FlashBoards.cpp.i
 
 Core/Src/FlashBoards.s: Core/Src/FlashBoards.cpp.s
@@ -244,7 +244,7 @@ Core/Src/FlashBoards.s: Core/Src/FlashBoards.cpp.s
 
 # target to generate assembly for a file
 Core/Src/FlashBoards.cpp.s:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/FlashBoards.cpp.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/FlashBoards.cpp.s
 .PHONY : Core/Src/FlashBoards.cpp.s
 
 Core/Src/IMU.obj: Core/Src/IMU.cpp.obj
@@ -252,7 +252,7 @@ Core/Src/IMU.obj: Core/Src/IMU.cpp.obj
 
 # target to build an object file
 Core/Src/IMU.cpp.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/IMU.cpp.obj
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/IMU.cpp.obj
 .PHONY : Core/Src/IMU.cpp.obj
 
 Core/Src/IMU.i: Core/Src/IMU.cpp.i
@@ -260,7 +260,7 @@ Core/Src/IMU.i: Core/Src/IMU.cpp.i
 
 # target to preprocess a source file
 Core/Src/IMU.cpp.i:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/IMU.cpp.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/IMU.cpp.i
 .PHONY : Core/Src/IMU.cpp.i
 
 Core/Src/IMU.s: Core/Src/IMU.cpp.s
@@ -268,7 +268,7 @@ Core/Src/IMU.s: Core/Src/IMU.cpp.s
 
 # target to generate assembly for a file
 Core/Src/IMU.cpp.s:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/IMU.cpp.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/IMU.cpp.s
 .PHONY : Core/Src/IMU.cpp.s
 
 Core/Src/ImuTask.obj: Core/Src/ImuTask.cpp.obj
@@ -276,7 +276,7 @@ Core/Src/ImuTask.obj: Core/Src/ImuTask.cpp.obj
 
 # target to build an object file
 Core/Src/ImuTask.cpp.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/ImuTask.cpp.obj
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/ImuTask.cpp.obj
 .PHONY : Core/Src/ImuTask.cpp.obj
 
 Core/Src/ImuTask.i: Core/Src/ImuTask.cpp.i
@@ -284,7 +284,7 @@ Core/Src/ImuTask.i: Core/Src/ImuTask.cpp.i
 
 # target to preprocess a source file
 Core/Src/ImuTask.cpp.i:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/ImuTask.cpp.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/ImuTask.cpp.i
 .PHONY : Core/Src/ImuTask.cpp.i
 
 Core/Src/ImuTask.s: Core/Src/ImuTask.cpp.s
@@ -292,7 +292,7 @@ Core/Src/ImuTask.s: Core/Src/ImuTask.cpp.s
 
 # target to generate assembly for a file
 Core/Src/ImuTask.cpp.s:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/ImuTask.cpp.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/ImuTask.cpp.s
 .PHONY : Core/Src/ImuTask.cpp.s
 
 Core/Src/IrSensor.obj: Core/Src/IrSensor.cpp.obj
@@ -300,7 +300,7 @@ Core/Src/IrSensor.obj: Core/Src/IrSensor.cpp.obj
 
 # target to build an object file
 Core/Src/IrSensor.cpp.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/IrSensor.cpp.obj
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/IrSensor.cpp.obj
 .PHONY : Core/Src/IrSensor.cpp.obj
 
 Core/Src/IrSensor.i: Core/Src/IrSensor.cpp.i
@@ -308,7 +308,7 @@ Core/Src/IrSensor.i: Core/Src/IrSensor.cpp.i
 
 # target to preprocess a source file
 Core/Src/IrSensor.cpp.i:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/IrSensor.cpp.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/IrSensor.cpp.i
 .PHONY : Core/Src/IrSensor.cpp.i
 
 Core/Src/IrSensor.s: Core/Src/IrSensor.cpp.s
@@ -316,7 +316,7 @@ Core/Src/IrSensor.s: Core/Src/IrSensor.cpp.s
 
 # target to generate assembly for a file
 Core/Src/IrSensor.cpp.s:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/IrSensor.cpp.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/IrSensor.cpp.s
 .PHONY : Core/Src/IrSensor.cpp.s
 
 Core/Src/KickerBoard.obj: Core/Src/KickerBoard.cpp.obj
@@ -324,7 +324,7 @@ Core/Src/KickerBoard.obj: Core/Src/KickerBoard.cpp.obj
 
 # target to build an object file
 Core/Src/KickerBoard.cpp.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/KickerBoard.cpp.obj
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/KickerBoard.cpp.obj
 .PHONY : Core/Src/KickerBoard.cpp.obj
 
 Core/Src/KickerBoard.i: Core/Src/KickerBoard.cpp.i
@@ -332,7 +332,7 @@ Core/Src/KickerBoard.i: Core/Src/KickerBoard.cpp.i
 
 # target to preprocess a source file
 Core/Src/KickerBoard.cpp.i:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/KickerBoard.cpp.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/KickerBoard.cpp.i
 .PHONY : Core/Src/KickerBoard.cpp.i
 
 Core/Src/KickerBoard.s: Core/Src/KickerBoard.cpp.s
@@ -340,7 +340,7 @@ Core/Src/KickerBoard.s: Core/Src/KickerBoard.cpp.s
 
 # target to generate assembly for a file
 Core/Src/KickerBoard.cpp.s:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/KickerBoard.cpp.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/KickerBoard.cpp.s
 .PHONY : Core/Src/KickerBoard.cpp.s
 
 Core/Src/KickerTask.obj: Core/Src/KickerTask.cpp.obj
@@ -348,7 +348,7 @@ Core/Src/KickerTask.obj: Core/Src/KickerTask.cpp.obj
 
 # target to build an object file
 Core/Src/KickerTask.cpp.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/KickerTask.cpp.obj
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/KickerTask.cpp.obj
 .PHONY : Core/Src/KickerTask.cpp.obj
 
 Core/Src/KickerTask.i: Core/Src/KickerTask.cpp.i
@@ -356,7 +356,7 @@ Core/Src/KickerTask.i: Core/Src/KickerTask.cpp.i
 
 # target to preprocess a source file
 Core/Src/KickerTask.cpp.i:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/KickerTask.cpp.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/KickerTask.cpp.i
 .PHONY : Core/Src/KickerTask.cpp.i
 
 Core/Src/KickerTask.s: Core/Src/KickerTask.cpp.s
@@ -364,7 +364,7 @@ Core/Src/KickerTask.s: Core/Src/KickerTask.cpp.s
 
 # target to generate assembly for a file
 Core/Src/KickerTask.cpp.s:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/KickerTask.cpp.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/KickerTask.cpp.s
 .PHONY : Core/Src/KickerTask.cpp.s
 
 Core/Src/LoggingTask.obj: Core/Src/LoggingTask.cpp.obj
@@ -372,7 +372,7 @@ Core/Src/LoggingTask.obj: Core/Src/LoggingTask.cpp.obj
 
 # target to build an object file
 Core/Src/LoggingTask.cpp.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/LoggingTask.cpp.obj
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/LoggingTask.cpp.obj
 .PHONY : Core/Src/LoggingTask.cpp.obj
 
 Core/Src/LoggingTask.i: Core/Src/LoggingTask.cpp.i
@@ -380,7 +380,7 @@ Core/Src/LoggingTask.i: Core/Src/LoggingTask.cpp.i
 
 # target to preprocess a source file
 Core/Src/LoggingTask.cpp.i:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/LoggingTask.cpp.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/LoggingTask.cpp.i
 .PHONY : Core/Src/LoggingTask.cpp.i
 
 Core/Src/LoggingTask.s: Core/Src/LoggingTask.cpp.s
@@ -388,7 +388,7 @@ Core/Src/LoggingTask.s: Core/Src/LoggingTask.cpp.s
 
 # target to generate assembly for a file
 Core/Src/LoggingTask.cpp.s:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/LoggingTask.cpp.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/LoggingTask.cpp.s
 .PHONY : Core/Src/LoggingTask.cpp.s
 
 Core/Src/MagnetometerPort.obj: Core/Src/MagnetometerPort.cpp.obj
@@ -396,7 +396,7 @@ Core/Src/MagnetometerPort.obj: Core/Src/MagnetometerPort.cpp.obj
 
 # target to build an object file
 Core/Src/MagnetometerPort.cpp.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/MagnetometerPort.cpp.obj
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/MagnetometerPort.cpp.obj
 .PHONY : Core/Src/MagnetometerPort.cpp.obj
 
 Core/Src/MagnetometerPort.i: Core/Src/MagnetometerPort.cpp.i
@@ -404,7 +404,7 @@ Core/Src/MagnetometerPort.i: Core/Src/MagnetometerPort.cpp.i
 
 # target to preprocess a source file
 Core/Src/MagnetometerPort.cpp.i:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/MagnetometerPort.cpp.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/MagnetometerPort.cpp.i
 .PHONY : Core/Src/MagnetometerPort.cpp.i
 
 Core/Src/MagnetometerPort.s: Core/Src/MagnetometerPort.cpp.s
@@ -412,7 +412,7 @@ Core/Src/MagnetometerPort.s: Core/Src/MagnetometerPort.cpp.s
 
 # target to generate assembly for a file
 Core/Src/MagnetometerPort.cpp.s:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/MagnetometerPort.cpp.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/MagnetometerPort.cpp.s
 .PHONY : Core/Src/MagnetometerPort.cpp.s
 
 Core/Src/Main.obj: Core/Src/Main.cpp.obj
@@ -420,7 +420,7 @@ Core/Src/Main.obj: Core/Src/Main.cpp.obj
 
 # target to build an object file
 Core/Src/Main.cpp.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/Main.cpp.obj
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/Main.cpp.obj
 .PHONY : Core/Src/Main.cpp.obj
 
 Core/Src/Main.i: Core/Src/Main.cpp.i
@@ -428,7 +428,7 @@ Core/Src/Main.i: Core/Src/Main.cpp.i
 
 # target to preprocess a source file
 Core/Src/Main.cpp.i:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/Main.cpp.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/Main.cpp.i
 .PHONY : Core/Src/Main.cpp.i
 
 Core/Src/Main.s: Core/Src/Main.cpp.s
@@ -436,7 +436,7 @@ Core/Src/Main.s: Core/Src/Main.cpp.s
 
 # target to generate assembly for a file
 Core/Src/Main.cpp.s:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/Main.cpp.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/Main.cpp.s
 .PHONY : Core/Src/Main.cpp.s
 
 Core/Src/Motor.obj: Core/Src/Motor.cpp.obj
@@ -444,7 +444,7 @@ Core/Src/Motor.obj: Core/Src/Motor.cpp.obj
 
 # target to build an object file
 Core/Src/Motor.cpp.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/Motor.cpp.obj
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/Motor.cpp.obj
 .PHONY : Core/Src/Motor.cpp.obj
 
 Core/Src/Motor.i: Core/Src/Motor.cpp.i
@@ -452,7 +452,7 @@ Core/Src/Motor.i: Core/Src/Motor.cpp.i
 
 # target to preprocess a source file
 Core/Src/Motor.cpp.i:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/Motor.cpp.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/Motor.cpp.i
 .PHONY : Core/Src/Motor.cpp.i
 
 Core/Src/Motor.s: Core/Src/Motor.cpp.s
@@ -460,7 +460,7 @@ Core/Src/Motor.s: Core/Src/Motor.cpp.s
 
 # target to generate assembly for a file
 Core/Src/Motor.cpp.s:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/Motor.cpp.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/Motor.cpp.s
 .PHONY : Core/Src/Motor.cpp.s
 
 Core/Src/MotorTask.obj: Core/Src/MotorTask.cpp.obj
@@ -468,7 +468,7 @@ Core/Src/MotorTask.obj: Core/Src/MotorTask.cpp.obj
 
 # target to build an object file
 Core/Src/MotorTask.cpp.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/MotorTask.cpp.obj
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/MotorTask.cpp.obj
 .PHONY : Core/Src/MotorTask.cpp.obj
 
 Core/Src/MotorTask.i: Core/Src/MotorTask.cpp.i
@@ -476,7 +476,7 @@ Core/Src/MotorTask.i: Core/Src/MotorTask.cpp.i
 
 # target to preprocess a source file
 Core/Src/MotorTask.cpp.i:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/MotorTask.cpp.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/MotorTask.cpp.i
 .PHONY : Core/Src/MotorTask.cpp.i
 
 Core/Src/MotorTask.s: Core/Src/MotorTask.cpp.s
@@ -484,7 +484,7 @@ Core/Src/MotorTask.s: Core/Src/MotorTask.cpp.s
 
 # target to generate assembly for a file
 Core/Src/MotorTask.cpp.s:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/MotorTask.cpp.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/MotorTask.cpp.s
 .PHONY : Core/Src/MotorTask.cpp.s
 
 Core/Src/Position.obj: Core/Src/Position.cpp.obj
@@ -492,7 +492,7 @@ Core/Src/Position.obj: Core/Src/Position.cpp.obj
 
 # target to build an object file
 Core/Src/Position.cpp.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/Position.cpp.obj
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/Position.cpp.obj
 .PHONY : Core/Src/Position.cpp.obj
 
 Core/Src/Position.i: Core/Src/Position.cpp.i
@@ -500,7 +500,7 @@ Core/Src/Position.i: Core/Src/Position.cpp.i
 
 # target to preprocess a source file
 Core/Src/Position.cpp.i:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/Position.cpp.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/Position.cpp.i
 .PHONY : Core/Src/Position.cpp.i
 
 Core/Src/Position.s: Core/Src/Position.cpp.s
@@ -508,7 +508,7 @@ Core/Src/Position.s: Core/Src/Position.cpp.s
 
 # target to generate assembly for a file
 Core/Src/Position.cpp.s:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/Position.cpp.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/Position.cpp.s
 .PHONY : Core/Src/Position.cpp.s
 
 Core/Src/Radio.obj: Core/Src/Radio.cpp.obj
@@ -516,7 +516,7 @@ Core/Src/Radio.obj: Core/Src/Radio.cpp.obj
 
 # target to build an object file
 Core/Src/Radio.cpp.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/Radio.cpp.obj
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/Radio.cpp.obj
 .PHONY : Core/Src/Radio.cpp.obj
 
 Core/Src/Radio.i: Core/Src/Radio.cpp.i
@@ -524,7 +524,7 @@ Core/Src/Radio.i: Core/Src/Radio.cpp.i
 
 # target to preprocess a source file
 Core/Src/Radio.cpp.i:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/Radio.cpp.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/Radio.cpp.i
 .PHONY : Core/Src/Radio.cpp.i
 
 Core/Src/Radio.s: Core/Src/Radio.cpp.s
@@ -532,7 +532,7 @@ Core/Src/Radio.s: Core/Src/Radio.cpp.s
 
 # target to generate assembly for a file
 Core/Src/Radio.cpp.s:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/Radio.cpp.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/Radio.cpp.s
 .PHONY : Core/Src/Radio.cpp.s
 
 Core/Src/Robot.obj: Core/Src/Robot.cpp.obj
@@ -540,7 +540,7 @@ Core/Src/Robot.obj: Core/Src/Robot.cpp.obj
 
 # target to build an object file
 Core/Src/Robot.cpp.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/Robot.cpp.obj
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/Robot.cpp.obj
 .PHONY : Core/Src/Robot.cpp.obj
 
 Core/Src/Robot.i: Core/Src/Robot.cpp.i
@@ -548,7 +548,7 @@ Core/Src/Robot.i: Core/Src/Robot.cpp.i
 
 # target to preprocess a source file
 Core/Src/Robot.cpp.i:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/Robot.cpp.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/Robot.cpp.i
 .PHONY : Core/Src/Robot.cpp.i
 
 Core/Src/Robot.s: Core/Src/Robot.cpp.s
@@ -556,7 +556,7 @@ Core/Src/Robot.s: Core/Src/Robot.cpp.s
 
 # target to generate assembly for a file
 Core/Src/Robot.cpp.s:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/Robot.cpp.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/Robot.cpp.s
 .PHONY : Core/Src/Robot.cpp.s
 
 Core/Src/RobotTask.obj: Core/Src/RobotTask.cpp.obj
@@ -564,7 +564,7 @@ Core/Src/RobotTask.obj: Core/Src/RobotTask.cpp.obj
 
 # target to build an object file
 Core/Src/RobotTask.cpp.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/RobotTask.cpp.obj
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/RobotTask.cpp.obj
 .PHONY : Core/Src/RobotTask.cpp.obj
 
 Core/Src/RobotTask.i: Core/Src/RobotTask.cpp.i
@@ -572,7 +572,7 @@ Core/Src/RobotTask.i: Core/Src/RobotTask.cpp.i
 
 # target to preprocess a source file
 Core/Src/RobotTask.cpp.i:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/RobotTask.cpp.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/RobotTask.cpp.i
 .PHONY : Core/Src/RobotTask.cpp.i
 
 Core/Src/RobotTask.s: Core/Src/RobotTask.cpp.s
@@ -580,7 +580,7 @@ Core/Src/RobotTask.s: Core/Src/RobotTask.cpp.s
 
 # target to generate assembly for a file
 Core/Src/RobotTask.cpp.s:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/RobotTask.cpp.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/RobotTask.cpp.s
 .PHONY : Core/Src/RobotTask.cpp.s
 
 Core/Src/SensorTask.obj: Core/Src/SensorTask.cpp.obj
@@ -588,7 +588,7 @@ Core/Src/SensorTask.obj: Core/Src/SensorTask.cpp.obj
 
 # target to build an object file
 Core/Src/SensorTask.cpp.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/SensorTask.cpp.obj
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/SensorTask.cpp.obj
 .PHONY : Core/Src/SensorTask.cpp.obj
 
 Core/Src/SensorTask.i: Core/Src/SensorTask.cpp.i
@@ -596,7 +596,7 @@ Core/Src/SensorTask.i: Core/Src/SensorTask.cpp.i
 
 # target to preprocess a source file
 Core/Src/SensorTask.cpp.i:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/SensorTask.cpp.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/SensorTask.cpp.i
 .PHONY : Core/Src/SensorTask.cpp.i
 
 Core/Src/SensorTask.s: Core/Src/SensorTask.cpp.s
@@ -604,7 +604,7 @@ Core/Src/SensorTask.s: Core/Src/SensorTask.cpp.s
 
 # target to generate assembly for a file
 Core/Src/SensorTask.cpp.s:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/SensorTask.cpp.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/SensorTask.cpp.s
 .PHONY : Core/Src/SensorTask.cpp.s
 
 Core/Src/Sensors.obj: Core/Src/Sensors.cpp.obj
@@ -612,7 +612,7 @@ Core/Src/Sensors.obj: Core/Src/Sensors.cpp.obj
 
 # target to build an object file
 Core/Src/Sensors.cpp.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/Sensors.cpp.obj
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/Sensors.cpp.obj
 .PHONY : Core/Src/Sensors.cpp.obj
 
 Core/Src/Sensors.i: Core/Src/Sensors.cpp.i
@@ -620,7 +620,7 @@ Core/Src/Sensors.i: Core/Src/Sensors.cpp.i
 
 # target to preprocess a source file
 Core/Src/Sensors.cpp.i:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/Sensors.cpp.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/Sensors.cpp.i
 .PHONY : Core/Src/Sensors.cpp.i
 
 Core/Src/Sensors.s: Core/Src/Sensors.cpp.s
@@ -628,7 +628,7 @@ Core/Src/Sensors.s: Core/Src/Sensors.cpp.s
 
 # target to generate assembly for a file
 Core/Src/Sensors.cpp.s:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/Sensors.cpp.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/Sensors.cpp.s
 .PHONY : Core/Src/Sensors.cpp.s
 
 Core/Src/SpiComm.obj: Core/Src/SpiComm.cpp.obj
@@ -636,7 +636,7 @@ Core/Src/SpiComm.obj: Core/Src/SpiComm.cpp.obj
 
 # target to build an object file
 Core/Src/SpiComm.cpp.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/SpiComm.cpp.obj
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/SpiComm.cpp.obj
 .PHONY : Core/Src/SpiComm.cpp.obj
 
 Core/Src/SpiComm.i: Core/Src/SpiComm.cpp.i
@@ -644,7 +644,7 @@ Core/Src/SpiComm.i: Core/Src/SpiComm.cpp.i
 
 # target to preprocess a source file
 Core/Src/SpiComm.cpp.i:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/SpiComm.cpp.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/SpiComm.cpp.i
 .PHONY : Core/Src/SpiComm.cpp.i
 
 Core/Src/SpiComm.s: Core/Src/SpiComm.cpp.s
@@ -652,7 +652,7 @@ Core/Src/SpiComm.s: Core/Src/SpiComm.cpp.s
 
 # target to generate assembly for a file
 Core/Src/SpiComm.cpp.s:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/SpiComm.cpp.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/SpiComm.cpp.s
 .PHONY : Core/Src/SpiComm.cpp.s
 
 Core/Src/SpiTask.obj: Core/Src/SpiTask.cpp.obj
@@ -660,7 +660,7 @@ Core/Src/SpiTask.obj: Core/Src/SpiTask.cpp.obj
 
 # target to build an object file
 Core/Src/SpiTask.cpp.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/SpiTask.cpp.obj
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/SpiTask.cpp.obj
 .PHONY : Core/Src/SpiTask.cpp.obj
 
 Core/Src/SpiTask.i: Core/Src/SpiTask.cpp.i
@@ -668,7 +668,7 @@ Core/Src/SpiTask.i: Core/Src/SpiTask.cpp.i
 
 # target to preprocess a source file
 Core/Src/SpiTask.cpp.i:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/SpiTask.cpp.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/SpiTask.cpp.i
 .PHONY : Core/Src/SpiTask.cpp.i
 
 Core/Src/SpiTask.s: Core/Src/SpiTask.cpp.s
@@ -676,7 +676,7 @@ Core/Src/SpiTask.s: Core/Src/SpiTask.cpp.s
 
 # target to generate assembly for a file
 Core/Src/SpiTask.cpp.s:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/SpiTask.cpp.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/SpiTask.cpp.s
 .PHONY : Core/Src/SpiTask.cpp.s
 
 Core/Src/Sx1280Port.obj: Core/Src/Sx1280Port.cpp.obj
@@ -684,7 +684,7 @@ Core/Src/Sx1280Port.obj: Core/Src/Sx1280Port.cpp.obj
 
 # target to build an object file
 Core/Src/Sx1280Port.cpp.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/Sx1280Port.cpp.obj
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/Sx1280Port.cpp.obj
 .PHONY : Core/Src/Sx1280Port.cpp.obj
 
 Core/Src/Sx1280Port.i: Core/Src/Sx1280Port.cpp.i
@@ -692,7 +692,7 @@ Core/Src/Sx1280Port.i: Core/Src/Sx1280Port.cpp.i
 
 # target to preprocess a source file
 Core/Src/Sx1280Port.cpp.i:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/Sx1280Port.cpp.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/Sx1280Port.cpp.i
 .PHONY : Core/Src/Sx1280Port.cpp.i
 
 Core/Src/Sx1280Port.s: Core/Src/Sx1280Port.cpp.s
@@ -700,7 +700,7 @@ Core/Src/Sx1280Port.s: Core/Src/Sx1280Port.cpp.s
 
 # target to generate assembly for a file
 Core/Src/Sx1280Port.cpp.s:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/Sx1280Port.cpp.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/Sx1280Port.cpp.s
 .PHONY : Core/Src/Sx1280Port.cpp.s
 
 Core/Src/TaskManager.obj: Core/Src/TaskManager.cpp.obj
@@ -708,7 +708,7 @@ Core/Src/TaskManager.obj: Core/Src/TaskManager.cpp.obj
 
 # target to build an object file
 Core/Src/TaskManager.cpp.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/TaskManager.cpp.obj
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/TaskManager.cpp.obj
 .PHONY : Core/Src/TaskManager.cpp.obj
 
 Core/Src/TaskManager.i: Core/Src/TaskManager.cpp.i
@@ -716,7 +716,7 @@ Core/Src/TaskManager.i: Core/Src/TaskManager.cpp.i
 
 # target to preprocess a source file
 Core/Src/TaskManager.cpp.i:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/TaskManager.cpp.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/TaskManager.cpp.i
 .PHONY : Core/Src/TaskManager.cpp.i
 
 Core/Src/TaskManager.s: Core/Src/TaskManager.cpp.s
@@ -724,7 +724,7 @@ Core/Src/TaskManager.s: Core/Src/TaskManager.cpp.s
 
 # target to generate assembly for a file
 Core/Src/TaskManager.cpp.s:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/TaskManager.cpp.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/TaskManager.cpp.s
 .PHONY : Core/Src/TaskManager.cpp.s
 
 Core/Src/Timer.obj: Core/Src/Timer.cpp.obj
@@ -732,7 +732,7 @@ Core/Src/Timer.obj: Core/Src/Timer.cpp.obj
 
 # target to build an object file
 Core/Src/Timer.cpp.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/Timer.cpp.obj
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/Timer.cpp.obj
 .PHONY : Core/Src/Timer.cpp.obj
 
 Core/Src/Timer.i: Core/Src/Timer.cpp.i
@@ -740,7 +740,7 @@ Core/Src/Timer.i: Core/Src/Timer.cpp.i
 
 # target to preprocess a source file
 Core/Src/Timer.cpp.i:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/Timer.cpp.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/Timer.cpp.i
 .PHONY : Core/Src/Timer.cpp.i
 
 Core/Src/Timer.s: Core/Src/Timer.cpp.s
@@ -748,7 +748,7 @@ Core/Src/Timer.s: Core/Src/Timer.cpp.s
 
 # target to generate assembly for a file
 Core/Src/Timer.cpp.s:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/Timer.cpp.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/Timer.cpp.s
 .PHONY : Core/Src/Timer.cpp.s
 
 Core/Src/UartComm.obj: Core/Src/UartComm.cpp.obj
@@ -756,7 +756,7 @@ Core/Src/UartComm.obj: Core/Src/UartComm.cpp.obj
 
 # target to build an object file
 Core/Src/UartComm.cpp.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/UartComm.cpp.obj
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/UartComm.cpp.obj
 .PHONY : Core/Src/UartComm.cpp.obj
 
 Core/Src/UartComm.i: Core/Src/UartComm.cpp.i
@@ -764,7 +764,7 @@ Core/Src/UartComm.i: Core/Src/UartComm.cpp.i
 
 # target to preprocess a source file
 Core/Src/UartComm.cpp.i:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/UartComm.cpp.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/UartComm.cpp.i
 .PHONY : Core/Src/UartComm.cpp.i
 
 Core/Src/UartComm.s: Core/Src/UartComm.cpp.s
@@ -772,7 +772,7 @@ Core/Src/UartComm.s: Core/Src/UartComm.cpp.s
 
 # target to generate assembly for a file
 Core/Src/UartComm.cpp.s:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/UartComm.cpp.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/UartComm.cpp.s
 .PHONY : Core/Src/UartComm.cpp.s
 
 Core/Src/bootloader.obj: Core/Src/bootloader.cpp.obj
@@ -780,7 +780,7 @@ Core/Src/bootloader.obj: Core/Src/bootloader.cpp.obj
 
 # target to build an object file
 Core/Src/bootloader.cpp.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/bootloader.cpp.obj
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/bootloader.cpp.obj
 .PHONY : Core/Src/bootloader.cpp.obj
 
 Core/Src/bootloader.i: Core/Src/bootloader.cpp.i
@@ -788,7 +788,7 @@ Core/Src/bootloader.i: Core/Src/bootloader.cpp.i
 
 # target to preprocess a source file
 Core/Src/bootloader.cpp.i:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/bootloader.cpp.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/bootloader.cpp.i
 .PHONY : Core/Src/bootloader.cpp.i
 
 Core/Src/bootloader.s: Core/Src/bootloader.cpp.s
@@ -796,7 +796,7 @@ Core/Src/bootloader.s: Core/Src/bootloader.cpp.s
 
 # target to generate assembly for a file
 Core/Src/bootloader.cpp.s:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/bootloader.cpp.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/bootloader.cpp.s
 .PHONY : Core/Src/bootloader.cpp.s
 
 Core/Src/freertos.obj: Core/Src/freertos.cpp.obj
@@ -804,7 +804,7 @@ Core/Src/freertos.obj: Core/Src/freertos.cpp.obj
 
 # target to build an object file
 Core/Src/freertos.cpp.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/freertos.cpp.obj
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/freertos.cpp.obj
 .PHONY : Core/Src/freertos.cpp.obj
 
 Core/Src/freertos.i: Core/Src/freertos.cpp.i
@@ -812,7 +812,7 @@ Core/Src/freertos.i: Core/Src/freertos.cpp.i
 
 # target to preprocess a source file
 Core/Src/freertos.cpp.i:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/freertos.cpp.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/freertos.cpp.i
 .PHONY : Core/Src/freertos.cpp.i
 
 Core/Src/freertos.s: Core/Src/freertos.cpp.s
@@ -820,7 +820,7 @@ Core/Src/freertos.s: Core/Src/freertos.cpp.s
 
 # target to generate assembly for a file
 Core/Src/freertos.cpp.s:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/freertos.cpp.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/freertos.cpp.s
 .PHONY : Core/Src/freertos.cpp.s
 
 Core/Src/gpio.obj: Core/Src/gpio.c.obj
@@ -828,7 +828,7 @@ Core/Src/gpio.obj: Core/Src/gpio.c.obj
 
 # target to build an object file
 Core/Src/gpio.c.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/gpio.c.obj
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/gpio.c.obj
 .PHONY : Core/Src/gpio.c.obj
 
 Core/Src/gpio.i: Core/Src/gpio.c.i
@@ -836,7 +836,7 @@ Core/Src/gpio.i: Core/Src/gpio.c.i
 
 # target to preprocess a source file
 Core/Src/gpio.c.i:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/gpio.c.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/gpio.c.i
 .PHONY : Core/Src/gpio.c.i
 
 Core/Src/gpio.s: Core/Src/gpio.c.s
@@ -844,7 +844,7 @@ Core/Src/gpio.s: Core/Src/gpio.c.s
 
 # target to generate assembly for a file
 Core/Src/gpio.c.s:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/gpio.c.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/gpio.c.s
 .PHONY : Core/Src/gpio.c.s
 
 Core/Src/i2c.obj: Core/Src/i2c.c.obj
@@ -852,7 +852,7 @@ Core/Src/i2c.obj: Core/Src/i2c.c.obj
 
 # target to build an object file
 Core/Src/i2c.c.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/i2c.c.obj
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/i2c.c.obj
 .PHONY : Core/Src/i2c.c.obj
 
 Core/Src/i2c.i: Core/Src/i2c.c.i
@@ -860,7 +860,7 @@ Core/Src/i2c.i: Core/Src/i2c.c.i
 
 # target to preprocess a source file
 Core/Src/i2c.c.i:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/i2c.c.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/i2c.c.i
 .PHONY : Core/Src/i2c.c.i
 
 Core/Src/i2c.s: Core/Src/i2c.c.s
@@ -868,7 +868,7 @@ Core/Src/i2c.s: Core/Src/i2c.c.s
 
 # target to generate assembly for a file
 Core/Src/i2c.c.s:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/i2c.c.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/i2c.c.s
 .PHONY : Core/Src/i2c.c.s
 
 Core/Src/irTask.obj: Core/Src/irTask.cpp.obj
@@ -876,7 +876,7 @@ Core/Src/irTask.obj: Core/Src/irTask.cpp.obj
 
 # target to build an object file
 Core/Src/irTask.cpp.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/irTask.cpp.obj
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/irTask.cpp.obj
 .PHONY : Core/Src/irTask.cpp.obj
 
 Core/Src/irTask.i: Core/Src/irTask.cpp.i
@@ -884,7 +884,7 @@ Core/Src/irTask.i: Core/Src/irTask.cpp.i
 
 # target to preprocess a source file
 Core/Src/irTask.cpp.i:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/irTask.cpp.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/irTask.cpp.i
 .PHONY : Core/Src/irTask.cpp.i
 
 Core/Src/irTask.s: Core/Src/irTask.cpp.s
@@ -892,7 +892,7 @@ Core/Src/irTask.s: Core/Src/irTask.cpp.s
 
 # target to generate assembly for a file
 Core/Src/irTask.cpp.s:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/irTask.cpp.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/irTask.cpp.s
 .PHONY : Core/Src/irTask.cpp.s
 
 Core/Src/spi.obj: Core/Src/spi.c.obj
@@ -900,7 +900,7 @@ Core/Src/spi.obj: Core/Src/spi.c.obj
 
 # target to build an object file
 Core/Src/spi.c.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/spi.c.obj
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/spi.c.obj
 .PHONY : Core/Src/spi.c.obj
 
 Core/Src/spi.i: Core/Src/spi.c.i
@@ -908,7 +908,7 @@ Core/Src/spi.i: Core/Src/spi.c.i
 
 # target to preprocess a source file
 Core/Src/spi.c.i:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/spi.c.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/spi.c.i
 .PHONY : Core/Src/spi.c.i
 
 Core/Src/spi.s: Core/Src/spi.c.s
@@ -916,7 +916,7 @@ Core/Src/spi.s: Core/Src/spi.c.s
 
 # target to generate assembly for a file
 Core/Src/spi.c.s:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/spi.c.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/spi.c.s
 .PHONY : Core/Src/spi.c.s
 
 Core/Src/stm32h7xx_hal_msp.obj: Core/Src/stm32h7xx_hal_msp.c.obj
@@ -924,7 +924,7 @@ Core/Src/stm32h7xx_hal_msp.obj: Core/Src/stm32h7xx_hal_msp.c.obj
 
 # target to build an object file
 Core/Src/stm32h7xx_hal_msp.c.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/stm32h7xx_hal_msp.c.obj
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/stm32h7xx_hal_msp.c.obj
 .PHONY : Core/Src/stm32h7xx_hal_msp.c.obj
 
 Core/Src/stm32h7xx_hal_msp.i: Core/Src/stm32h7xx_hal_msp.c.i
@@ -932,7 +932,7 @@ Core/Src/stm32h7xx_hal_msp.i: Core/Src/stm32h7xx_hal_msp.c.i
 
 # target to preprocess a source file
 Core/Src/stm32h7xx_hal_msp.c.i:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/stm32h7xx_hal_msp.c.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/stm32h7xx_hal_msp.c.i
 .PHONY : Core/Src/stm32h7xx_hal_msp.c.i
 
 Core/Src/stm32h7xx_hal_msp.s: Core/Src/stm32h7xx_hal_msp.c.s
@@ -940,7 +940,7 @@ Core/Src/stm32h7xx_hal_msp.s: Core/Src/stm32h7xx_hal_msp.c.s
 
 # target to generate assembly for a file
 Core/Src/stm32h7xx_hal_msp.c.s:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/stm32h7xx_hal_msp.c.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/stm32h7xx_hal_msp.c.s
 .PHONY : Core/Src/stm32h7xx_hal_msp.c.s
 
 Core/Src/stm32h7xx_hal_timebase_tim.obj: Core/Src/stm32h7xx_hal_timebase_tim.c.obj
@@ -948,7 +948,7 @@ Core/Src/stm32h7xx_hal_timebase_tim.obj: Core/Src/stm32h7xx_hal_timebase_tim.c.o
 
 # target to build an object file
 Core/Src/stm32h7xx_hal_timebase_tim.c.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/stm32h7xx_hal_timebase_tim.c.obj
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/stm32h7xx_hal_timebase_tim.c.obj
 .PHONY : Core/Src/stm32h7xx_hal_timebase_tim.c.obj
 
 Core/Src/stm32h7xx_hal_timebase_tim.i: Core/Src/stm32h7xx_hal_timebase_tim.c.i
@@ -956,7 +956,7 @@ Core/Src/stm32h7xx_hal_timebase_tim.i: Core/Src/stm32h7xx_hal_timebase_tim.c.i
 
 # target to preprocess a source file
 Core/Src/stm32h7xx_hal_timebase_tim.c.i:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/stm32h7xx_hal_timebase_tim.c.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/stm32h7xx_hal_timebase_tim.c.i
 .PHONY : Core/Src/stm32h7xx_hal_timebase_tim.c.i
 
 Core/Src/stm32h7xx_hal_timebase_tim.s: Core/Src/stm32h7xx_hal_timebase_tim.c.s
@@ -964,7 +964,7 @@ Core/Src/stm32h7xx_hal_timebase_tim.s: Core/Src/stm32h7xx_hal_timebase_tim.c.s
 
 # target to generate assembly for a file
 Core/Src/stm32h7xx_hal_timebase_tim.c.s:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/stm32h7xx_hal_timebase_tim.c.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/stm32h7xx_hal_timebase_tim.c.s
 .PHONY : Core/Src/stm32h7xx_hal_timebase_tim.c.s
 
 Core/Src/stm32h7xx_it.obj: Core/Src/stm32h7xx_it.c.obj
@@ -972,7 +972,7 @@ Core/Src/stm32h7xx_it.obj: Core/Src/stm32h7xx_it.c.obj
 
 # target to build an object file
 Core/Src/stm32h7xx_it.c.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/stm32h7xx_it.c.obj
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/stm32h7xx_it.c.obj
 .PHONY : Core/Src/stm32h7xx_it.c.obj
 
 Core/Src/stm32h7xx_it.i: Core/Src/stm32h7xx_it.c.i
@@ -980,7 +980,7 @@ Core/Src/stm32h7xx_it.i: Core/Src/stm32h7xx_it.c.i
 
 # target to preprocess a source file
 Core/Src/stm32h7xx_it.c.i:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/stm32h7xx_it.c.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/stm32h7xx_it.c.i
 .PHONY : Core/Src/stm32h7xx_it.c.i
 
 Core/Src/stm32h7xx_it.s: Core/Src/stm32h7xx_it.c.s
@@ -988,7 +988,7 @@ Core/Src/stm32h7xx_it.s: Core/Src/stm32h7xx_it.c.s
 
 # target to generate assembly for a file
 Core/Src/stm32h7xx_it.c.s:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/stm32h7xx_it.c.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/stm32h7xx_it.c.s
 .PHONY : Core/Src/stm32h7xx_it.c.s
 
 Core/Src/syscalls.obj: Core/Src/syscalls.c.obj
@@ -996,7 +996,7 @@ Core/Src/syscalls.obj: Core/Src/syscalls.c.obj
 
 # target to build an object file
 Core/Src/syscalls.c.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/syscalls.c.obj
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/syscalls.c.obj
 .PHONY : Core/Src/syscalls.c.obj
 
 Core/Src/syscalls.i: Core/Src/syscalls.c.i
@@ -1004,7 +1004,7 @@ Core/Src/syscalls.i: Core/Src/syscalls.c.i
 
 # target to preprocess a source file
 Core/Src/syscalls.c.i:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/syscalls.c.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/syscalls.c.i
 .PHONY : Core/Src/syscalls.c.i
 
 Core/Src/syscalls.s: Core/Src/syscalls.c.s
@@ -1012,7 +1012,7 @@ Core/Src/syscalls.s: Core/Src/syscalls.c.s
 
 # target to generate assembly for a file
 Core/Src/syscalls.c.s:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/syscalls.c.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/syscalls.c.s
 .PHONY : Core/Src/syscalls.c.s
 
 Core/Src/sysmem.obj: Core/Src/sysmem.c.obj
@@ -1020,7 +1020,7 @@ Core/Src/sysmem.obj: Core/Src/sysmem.c.obj
 
 # target to build an object file
 Core/Src/sysmem.c.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/sysmem.c.obj
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/sysmem.c.obj
 .PHONY : Core/Src/sysmem.c.obj
 
 Core/Src/sysmem.i: Core/Src/sysmem.c.i
@@ -1028,7 +1028,7 @@ Core/Src/sysmem.i: Core/Src/sysmem.c.i
 
 # target to preprocess a source file
 Core/Src/sysmem.c.i:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/sysmem.c.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/sysmem.c.i
 .PHONY : Core/Src/sysmem.c.i
 
 Core/Src/sysmem.s: Core/Src/sysmem.c.s
@@ -1036,7 +1036,7 @@ Core/Src/sysmem.s: Core/Src/sysmem.c.s
 
 # target to generate assembly for a file
 Core/Src/sysmem.c.s:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/sysmem.c.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/sysmem.c.s
 .PHONY : Core/Src/sysmem.c.s
 
 Core/Src/tca9539.obj: Core/Src/tca9539.cpp.obj
@@ -1044,7 +1044,7 @@ Core/Src/tca9539.obj: Core/Src/tca9539.cpp.obj
 
 # target to build an object file
 Core/Src/tca9539.cpp.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/tca9539.cpp.obj
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/tca9539.cpp.obj
 .PHONY : Core/Src/tca9539.cpp.obj
 
 Core/Src/tca9539.i: Core/Src/tca9539.cpp.i
@@ -1052,7 +1052,7 @@ Core/Src/tca9539.i: Core/Src/tca9539.cpp.i
 
 # target to preprocess a source file
 Core/Src/tca9539.cpp.i:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/tca9539.cpp.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/tca9539.cpp.i
 .PHONY : Core/Src/tca9539.cpp.i
 
 Core/Src/tca9539.s: Core/Src/tca9539.cpp.s
@@ -1060,7 +1060,7 @@ Core/Src/tca9539.s: Core/Src/tca9539.cpp.s
 
 # target to generate assembly for a file
 Core/Src/tca9539.cpp.s:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/tca9539.cpp.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/tca9539.cpp.s
 .PHONY : Core/Src/tca9539.cpp.s
 
 Core/Src/tim.obj: Core/Src/tim.c.obj
@@ -1068,7 +1068,7 @@ Core/Src/tim.obj: Core/Src/tim.c.obj
 
 # target to build an object file
 Core/Src/tim.c.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/tim.c.obj
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/tim.c.obj
 .PHONY : Core/Src/tim.c.obj
 
 Core/Src/tim.i: Core/Src/tim.c.i
@@ -1076,7 +1076,7 @@ Core/Src/tim.i: Core/Src/tim.c.i
 
 # target to preprocess a source file
 Core/Src/tim.c.i:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/tim.c.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/tim.c.i
 .PHONY : Core/Src/tim.c.i
 
 Core/Src/tim.s: Core/Src/tim.c.s
@@ -1084,7 +1084,7 @@ Core/Src/tim.s: Core/Src/tim.c.s
 
 # target to generate assembly for a file
 Core/Src/tim.c.s:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/tim.c.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/tim.c.s
 .PHONY : Core/Src/tim.c.s
 
 Core/Src/usart.obj: Core/Src/usart.cpp.obj
@@ -1092,7 +1092,7 @@ Core/Src/usart.obj: Core/Src/usart.cpp.obj
 
 # target to build an object file
 Core/Src/usart.cpp.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/usart.cpp.obj
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/usart.cpp.obj
 .PHONY : Core/Src/usart.cpp.obj
 
 Core/Src/usart.i: Core/Src/usart.cpp.i
@@ -1100,7 +1100,7 @@ Core/Src/usart.i: Core/Src/usart.cpp.i
 
 # target to preprocess a source file
 Core/Src/usart.cpp.i:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/usart.cpp.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/usart.cpp.i
 .PHONY : Core/Src/usart.cpp.i
 
 Core/Src/usart.s: Core/Src/usart.cpp.s
@@ -1108,39 +1108,15 @@ Core/Src/usart.s: Core/Src/usart.cpp.s
 
 # target to generate assembly for a file
 Core/Src/usart.cpp.s:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/usart.cpp.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/Core/Src/usart.cpp.s
 .PHONY : Core/Src/usart.cpp.s
-
-__/__/build/apps/ir_controller/ir_controller_bin.obj: __/__/build/apps/ir_controller/ir_controller_bin.c.obj
-.PHONY : __/__/build/apps/ir_controller/ir_controller_bin.obj
-
-# target to build an object file
-__/__/build/apps/ir_controller/ir_controller_bin.c.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/__/__/build/apps/ir_controller/ir_controller_bin.c.obj
-.PHONY : __/__/build/apps/ir_controller/ir_controller_bin.c.obj
-
-__/__/build/apps/ir_controller/ir_controller_bin.i: __/__/build/apps/ir_controller/ir_controller_bin.c.i
-.PHONY : __/__/build/apps/ir_controller/ir_controller_bin.i
-
-# target to preprocess a source file
-__/__/build/apps/ir_controller/ir_controller_bin.c.i:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/__/__/build/apps/ir_controller/ir_controller_bin.c.i
-.PHONY : __/__/build/apps/ir_controller/ir_controller_bin.c.i
-
-__/__/build/apps/ir_controller/ir_controller_bin.s: __/__/build/apps/ir_controller/ir_controller_bin.c.s
-.PHONY : __/__/build/apps/ir_controller/ir_controller_bin.s
-
-# target to generate assembly for a file
-__/__/build/apps/ir_controller/ir_controller_bin.c.s:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/__/__/build/apps/ir_controller/ir_controller_bin.c.s
-.PHONY : __/__/build/apps/ir_controller/ir_controller_bin.c.s
 
 __/__/build_dribbler/apps/motor_controller/dribbler_motor_controller_bin.obj: __/__/build_dribbler/apps/motor_controller/dribbler_motor_controller_bin.c.obj
 .PHONY : __/__/build_dribbler/apps/motor_controller/dribbler_motor_controller_bin.obj
 
 # target to build an object file
 __/__/build_dribbler/apps/motor_controller/dribbler_motor_controller_bin.c.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/__/__/build_dribbler/apps/motor_controller/dribbler_motor_controller_bin.c.obj
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/__/__/build_dribbler/apps/motor_controller/dribbler_motor_controller_bin.c.obj
 .PHONY : __/__/build_dribbler/apps/motor_controller/dribbler_motor_controller_bin.c.obj
 
 __/__/build_dribbler/apps/motor_controller/dribbler_motor_controller_bin.i: __/__/build_dribbler/apps/motor_controller/dribbler_motor_controller_bin.c.i
@@ -1148,7 +1124,7 @@ __/__/build_dribbler/apps/motor_controller/dribbler_motor_controller_bin.i: __/_
 
 # target to preprocess a source file
 __/__/build_dribbler/apps/motor_controller/dribbler_motor_controller_bin.c.i:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/__/__/build_dribbler/apps/motor_controller/dribbler_motor_controller_bin.c.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/__/__/build_dribbler/apps/motor_controller/dribbler_motor_controller_bin.c.i
 .PHONY : __/__/build_dribbler/apps/motor_controller/dribbler_motor_controller_bin.c.i
 
 __/__/build_dribbler/apps/motor_controller/dribbler_motor_controller_bin.s: __/__/build_dribbler/apps/motor_controller/dribbler_motor_controller_bin.c.s
@@ -1156,7 +1132,7 @@ __/__/build_dribbler/apps/motor_controller/dribbler_motor_controller_bin.s: __/_
 
 # target to generate assembly for a file
 __/__/build_dribbler/apps/motor_controller/dribbler_motor_controller_bin.c.s:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/__/__/build_dribbler/apps/motor_controller/dribbler_motor_controller_bin.c.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/__/__/build_dribbler/apps/motor_controller/dribbler_motor_controller_bin.c.s
 .PHONY : __/__/build_dribbler/apps/motor_controller/dribbler_motor_controller_bin.c.s
 
 __/__/build_motor/apps/motor_controller/motor_controller_bin.obj: __/__/build_motor/apps/motor_controller/motor_controller_bin.c.obj
@@ -1164,7 +1140,7 @@ __/__/build_motor/apps/motor_controller/motor_controller_bin.obj: __/__/build_mo
 
 # target to build an object file
 __/__/build_motor/apps/motor_controller/motor_controller_bin.c.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/__/__/build_motor/apps/motor_controller/motor_controller_bin.c.obj
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/__/__/build_motor/apps/motor_controller/motor_controller_bin.c.obj
 .PHONY : __/__/build_motor/apps/motor_controller/motor_controller_bin.c.obj
 
 __/__/build_motor/apps/motor_controller/motor_controller_bin.i: __/__/build_motor/apps/motor_controller/motor_controller_bin.c.i
@@ -1172,7 +1148,7 @@ __/__/build_motor/apps/motor_controller/motor_controller_bin.i: __/__/build_moto
 
 # target to preprocess a source file
 __/__/build_motor/apps/motor_controller/motor_controller_bin.c.i:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/__/__/build_motor/apps/motor_controller/motor_controller_bin.c.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/__/__/build_motor/apps/motor_controller/motor_controller_bin.c.i
 .PHONY : __/__/build_motor/apps/motor_controller/motor_controller_bin.c.i
 
 __/__/build_motor/apps/motor_controller/motor_controller_bin.s: __/__/build_motor/apps/motor_controller/motor_controller_bin.c.s
@@ -1180,7 +1156,7 @@ __/__/build_motor/apps/motor_controller/motor_controller_bin.s: __/__/build_moto
 
 # target to generate assembly for a file
 __/__/build_motor/apps/motor_controller/motor_controller_bin.c.s:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/__/__/build_motor/apps/motor_controller/motor_controller_bin.c.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/__/__/build_motor/apps/motor_controller/motor_controller_bin.c.s
 .PHONY : __/__/build_motor/apps/motor_controller/motor_controller_bin.c.s
 
 startup_stm32h743xx.obj: startup_stm32h743xx.s.obj
@@ -1188,7 +1164,7 @@ startup_stm32h743xx.obj: startup_stm32h743xx.s.obj
 
 # target to build an object file
 startup_stm32h743xx.s.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/startup_stm32h743xx.s.obj
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(MAKE) $(MAKESILENT) -f apps/main_board/CMakeFiles/main_board.dir/build.make apps/main_board/CMakeFiles/main_board.dir/startup_stm32h743xx.s.obj
 .PHONY : startup_stm32h743xx.s.obj
 
 # Help Target
@@ -1321,9 +1297,6 @@ help:
 	@echo "... Core/Src/usart.obj"
 	@echo "... Core/Src/usart.i"
 	@echo "... Core/Src/usart.s"
-	@echo "... __/__/build/apps/ir_controller/ir_controller_bin.obj"
-	@echo "... __/__/build/apps/ir_controller/ir_controller_bin.i"
-	@echo "... __/__/build/apps/ir_controller/ir_controller_bin.s"
 	@echo "... __/__/build_dribbler/apps/motor_controller/dribbler_motor_controller_bin.obj"
 	@echo "... __/__/build_dribbler/apps/motor_controller/dribbler_motor_controller_bin.i"
 	@echo "... __/__/build_dribbler/apps/motor_controller/dribbler_motor_controller_bin.s"
@@ -1342,6 +1315,6 @@ help:
 # No rule that depends on this can have commands that come from listfiles
 # because they might be regenerated.
 cmake_check_build_system:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles/Makefile.cmake 0
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles/Makefile.cmake 0
 .PHONY : cmake_check_build_system
 

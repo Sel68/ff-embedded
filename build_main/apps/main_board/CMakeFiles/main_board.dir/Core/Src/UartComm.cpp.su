@@ -1,3 +1,3 @@
-/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/UartComm.cpp:9:17:void HAL_UART_ErrorCallback(UART_HandleTypeDef*)	24	static,ignoring_inline_asm
-/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/UartComm.cpp:21:17:void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef*, uint16_t)	32	static,ignoring_inline_asm
-/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/UartComm.cpp:43:17:void HAL_UART_TxCpltCallback(UART_HandleTypeDef*)	24	static,ignoring_inline_asm
+/home/nachovarga/Internship/Kicker2/embedded/apps/main_board/Core/Src/UartComm.cpp:9:17:void HAL_UART_ErrorCallback(UART_HandleTypeDef*)	24	static
+/home/nachovarga/Internship/Kicker2/embedded/apps/main_board/Core/Src/UartComm.cpp:21:17:void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef*, uint16_t)	32	static
+/home/nachovarga/Internship/Kicker2/embedded/apps/main_board/Core/Src/UartComm.cpp:43:17:void HAL_UART_TxCpltCallback(UART_HandleTypeDef*)	24	static

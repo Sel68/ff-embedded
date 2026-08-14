@@ -1,8 +1,8 @@
-/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/bootloader.cpp:12:13:void BL_flush_rx(UART_HandleTypeDef*)	24	static
-/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/bootloader.cpp:21:14:BL_RV BL_init(UART_HandleTypeDef*, uint8_t, uint8_t)	24	static
-/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/bootloader.cpp:80:14:BL_RV BL_GetCommand(UART_HandleTypeDef*, uint8_t*)	64	dynamic
-/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/bootloader.cpp:157:14:BL_RV BL_erase(UART_HandleTypeDef*)	24	static
-/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/bootloader.cpp:209:14:BL_RV BL_write_cmd(UART_HandleTypeDef*, uint32_t, uint8_t*, uint8_t)	48	static
-/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/bootloader.cpp:294:14:BL_RV BL_write_unprotect(UART_HandleTypeDef*)	24	static
-/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/bootloader.cpp:309:7:BL_RV BL_extended_erase(UART_HandleTypeDef*)	24	static
-/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/bootloader.cpp:352:7:BL_RV BL_burn_firmware(UART_HandleTypeDef*, uint8_t, uint8_t, uint8_t*, uint32_t*)	48	static
+/home/nachovarga/Internship/Kicker2/embedded/apps/main_board/Core/Src/bootloader.cpp:12:13:void BL_flush_rx(UART_HandleTypeDef*)	24	static
+/home/nachovarga/Internship/Kicker2/embedded/apps/main_board/Core/Src/bootloader.cpp:21:14:BL_RV BL_init(UART_HandleTypeDef*, uint8_t, uint8_t)	24	static
+/home/nachovarga/Internship/Kicker2/embedded/apps/main_board/Core/Src/bootloader.cpp:80:14:BL_RV BL_GetCommand(UART_HandleTypeDef*, uint8_t*)	64	dynamic
+/home/nachovarga/Internship/Kicker2/embedded/apps/main_board/Core/Src/bootloader.cpp:157:14:BL_RV BL_erase(UART_HandleTypeDef*)	24	static
+/home/nachovarga/Internship/Kicker2/embedded/apps/main_board/Core/Src/bootloader.cpp:209:14:BL_RV BL_write_cmd(UART_HandleTypeDef*, uint32_t, uint8_t*, uint8_t)	48	static
+/home/nachovarga/Internship/Kicker2/embedded/apps/main_board/Core/Src/bootloader.cpp:294:14:BL_RV BL_write_unprotect(UART_HandleTypeDef*)	24	static
+/home/nachovarga/Internship/Kicker2/embedded/apps/main_board/Core/Src/bootloader.cpp:309:7:BL_RV BL_extended_erase(UART_HandleTypeDef*)	24	static
+/home/nachovarga/Internship/Kicker2/embedded/apps/main_board/Core/Src/bootloader.cpp:352:7:BL_RV BL_burn_firmware(UART_HandleTypeDef*, uint8_t, uint8_t, uint8_t*, uint32_t*)	48	static

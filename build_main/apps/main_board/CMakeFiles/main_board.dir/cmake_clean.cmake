@@ -78,8 +78,6 @@ file(REMOVE_RECURSE
   "CMakeFiles/main_board.dir/Core/Src/tim.c.obj.d"
   "CMakeFiles/main_board.dir/Core/Src/usart.cpp.obj"
   "CMakeFiles/main_board.dir/Core/Src/usart.cpp.obj.d"
-  "CMakeFiles/main_board.dir/__/__/build/apps/ir_controller/ir_controller_bin.c.obj"
-  "CMakeFiles/main_board.dir/__/__/build/apps/ir_controller/ir_controller_bin.c.obj.d"
   "CMakeFiles/main_board.dir/__/__/build_dribbler/apps/motor_controller/dribbler_motor_controller_bin.c.obj"
   "CMakeFiles/main_board.dir/__/__/build_dribbler/apps/motor_controller/dribbler_motor_controller_bin.c.obj.d"
   "CMakeFiles/main_board.dir/__/__/build_motor/apps/motor_controller/motor_controller_bin.c.obj"

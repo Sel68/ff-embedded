@@ -44,19 +44,19 @@ cmake_force:
 SHELL = /bin/sh
 
 # The CMake executable.
-CMAKE_COMMAND = /opt/st/stm32cubeclt_1.21.0/CMake/bin/cmake
+CMAKE_COMMAND = /usr/bin/cmake
 
 # The command to remove a file.
-RM = /opt/st/stm32cubeclt_1.21.0/CMake/bin/cmake -E rm -f
+RM = /usr/bin/cmake -E rm -f
 
 # Escaping for special characters.
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /home/musab-farooq/Desktop/robocup/embedded
+CMAKE_SOURCE_DIR = /home/nachovarga/Internship/Kicker2/embedded
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /home/musab-farooq/Desktop/robocup/embedded/build_main
+CMAKE_BINARY_DIR = /home/nachovarga/Internship/Kicker2/embedded/build_main
 
 # Include any dependencies generated for this target.
 include libs/soccer/libs/debug/CMakeFiles/debug_lib.dir/depend.make
@@ -70,18 +70,18 @@ include libs/soccer/libs/debug/CMakeFiles/debug_lib.dir/progress.make
 include libs/soccer/libs/debug/CMakeFiles/debug_lib.dir/flags.make
 
 libs/soccer/libs/debug/CMakeFiles/debug_lib.dir/src/Logger.cpp.obj: libs/soccer/libs/debug/CMakeFiles/debug_lib.dir/flags.make
-libs/soccer/libs/debug/CMakeFiles/debug_lib.dir/src/Logger.cpp.obj: /home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/debug/src/Logger.cpp
+libs/soccer/libs/debug/CMakeFiles/debug_lib.dir/src/Logger.cpp.obj: /home/nachovarga/Internship/Kicker2/embedded/libs/soccer/libs/debug/src/Logger.cpp
 libs/soccer/libs/debug/CMakeFiles/debug_lib.dir/src/Logger.cpp.obj: libs/soccer/libs/debug/CMakeFiles/debug_lib.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/musab-farooq/Desktop/robocup/embedded/build_main/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object libs/soccer/libs/debug/CMakeFiles/debug_lib.dir/src/Logger.cpp.obj"
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main/libs/soccer/libs/debug && /usr/bin/ccache /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT libs/soccer/libs/debug/CMakeFiles/debug_lib.dir/src/Logger.cpp.obj -MF CMakeFiles/debug_lib.dir/src/Logger.cpp.obj.d -o CMakeFiles/debug_lib.dir/src/Logger.cpp.obj -c /home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/debug/src/Logger.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/nachovarga/Internship/Kicker2/embedded/build_main/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object libs/soccer/libs/debug/CMakeFiles/debug_lib.dir/src/Logger.cpp.obj"
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main/libs/soccer/libs/debug && /opt/arm-gnu-toolchain-15.3.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT libs/soccer/libs/debug/CMakeFiles/debug_lib.dir/src/Logger.cpp.obj -MF CMakeFiles/debug_lib.dir/src/Logger.cpp.obj.d -o CMakeFiles/debug_lib.dir/src/Logger.cpp.obj -c /home/nachovarga/Internship/Kicker2/embedded/libs/soccer/libs/debug/src/Logger.cpp
 
 libs/soccer/libs/debug/CMakeFiles/debug_lib.dir/src/Logger.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/debug_lib.dir/src/Logger.cpp.i"
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main/libs/soccer/libs/debug && /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/debug/src/Logger.cpp > CMakeFiles/debug_lib.dir/src/Logger.cpp.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main/libs/soccer/libs/debug && /opt/arm-gnu-toolchain-15.3.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/nachovarga/Internship/Kicker2/embedded/libs/soccer/libs/debug/src/Logger.cpp > CMakeFiles/debug_lib.dir/src/Logger.cpp.i
 
 libs/soccer/libs/debug/CMakeFiles/debug_lib.dir/src/Logger.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/debug_lib.dir/src/Logger.cpp.s"
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main/libs/soccer/libs/debug && /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/debug/src/Logger.cpp -o CMakeFiles/debug_lib.dir/src/Logger.cpp.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main/libs/soccer/libs/debug && /opt/arm-gnu-toolchain-15.3.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/nachovarga/Internship/Kicker2/embedded/libs/soccer/libs/debug/src/Logger.cpp -o CMakeFiles/debug_lib.dir/src/Logger.cpp.s
 
 # Object files for target debug_lib
 debug_lib_OBJECTS = \
@@ -93,19 +93,19 @@ debug_lib_EXTERNAL_OBJECTS =
 libs/soccer/libs/debug/libdebug_lib.a: libs/soccer/libs/debug/CMakeFiles/debug_lib.dir/src/Logger.cpp.obj
 libs/soccer/libs/debug/libdebug_lib.a: libs/soccer/libs/debug/CMakeFiles/debug_lib.dir/build.make
 libs/soccer/libs/debug/libdebug_lib.a: libs/soccer/libs/debug/CMakeFiles/debug_lib.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/musab-farooq/Desktop/robocup/embedded/build_main/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Linking CXX static library libdebug_lib.a"
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main/libs/soccer/libs/debug && $(CMAKE_COMMAND) -P CMakeFiles/debug_lib.dir/cmake_clean_target.cmake
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main/libs/soccer/libs/debug && $(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/debug_lib.dir/link.txt --verbose=$(VERBOSE)
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/nachovarga/Internship/Kicker2/embedded/build_main/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Linking CXX static library libdebug_lib.a"
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main/libs/soccer/libs/debug && $(CMAKE_COMMAND) -P CMakeFiles/debug_lib.dir/cmake_clean_target.cmake
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main/libs/soccer/libs/debug && $(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/debug_lib.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.
 libs/soccer/libs/debug/CMakeFiles/debug_lib.dir/build: libs/soccer/libs/debug/libdebug_lib.a
 .PHONY : libs/soccer/libs/debug/CMakeFiles/debug_lib.dir/build
 
 libs/soccer/libs/debug/CMakeFiles/debug_lib.dir/clean:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main/libs/soccer/libs/debug && $(CMAKE_COMMAND) -P CMakeFiles/debug_lib.dir/cmake_clean.cmake
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main/libs/soccer/libs/debug && $(CMAKE_COMMAND) -P CMakeFiles/debug_lib.dir/cmake_clean.cmake
 .PHONY : libs/soccer/libs/debug/CMakeFiles/debug_lib.dir/clean
 
 libs/soccer/libs/debug/CMakeFiles/debug_lib.dir/depend:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/musab-farooq/Desktop/robocup/embedded /home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/debug /home/musab-farooq/Desktop/robocup/embedded/build_main /home/musab-farooq/Desktop/robocup/embedded/build_main/libs/soccer/libs/debug /home/musab-farooq/Desktop/robocup/embedded/build_main/libs/soccer/libs/debug/CMakeFiles/debug_lib.dir/DependInfo.cmake "--color=$(COLOR)"
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/nachovarga/Internship/Kicker2/embedded /home/nachovarga/Internship/Kicker2/embedded/libs/soccer/libs/debug /home/nachovarga/Internship/Kicker2/embedded/build_main /home/nachovarga/Internship/Kicker2/embedded/build_main/libs/soccer/libs/debug /home/nachovarga/Internship/Kicker2/embedded/build_main/libs/soccer/libs/debug/CMakeFiles/debug_lib.dir/DependInfo.cmake "--color=$(COLOR)"
 .PHONY : libs/soccer/libs/debug/CMakeFiles/debug_lib.dir/depend
 

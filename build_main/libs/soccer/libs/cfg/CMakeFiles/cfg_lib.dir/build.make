@@ -44,19 +44,19 @@ cmake_force:
 SHELL = /bin/sh
 
 # The CMake executable.
-CMAKE_COMMAND = /opt/st/stm32cubeclt_1.21.0/CMake/bin/cmake
+CMAKE_COMMAND = /usr/bin/cmake
 
 # The command to remove a file.
-RM = /opt/st/stm32cubeclt_1.21.0/CMake/bin/cmake -E rm -f
+RM = /usr/bin/cmake -E rm -f
 
 # Escaping for special characters.
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /home/musab-farooq/Desktop/robocup/embedded
+CMAKE_SOURCE_DIR = /home/nachovarga/Internship/Kicker2/embedded
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /home/musab-farooq/Desktop/robocup/embedded/build_main
+CMAKE_BINARY_DIR = /home/nachovarga/Internship/Kicker2/embedded/build_main
 
 # Include any dependencies generated for this target.
 include libs/soccer/libs/cfg/CMakeFiles/cfg_lib.dir/depend.make
@@ -70,32 +70,32 @@ include libs/soccer/libs/cfg/CMakeFiles/cfg_lib.dir/progress.make
 include libs/soccer/libs/cfg/CMakeFiles/cfg_lib.dir/flags.make
 
 libs/soccer/libs/cfg/CMakeFiles/cfg_lib.dir/src/MotorConfig.cpp.obj: libs/soccer/libs/cfg/CMakeFiles/cfg_lib.dir/flags.make
-libs/soccer/libs/cfg/CMakeFiles/cfg_lib.dir/src/MotorConfig.cpp.obj: /home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/cfg/src/MotorConfig.cpp
+libs/soccer/libs/cfg/CMakeFiles/cfg_lib.dir/src/MotorConfig.cpp.obj: /home/nachovarga/Internship/Kicker2/embedded/libs/soccer/libs/cfg/src/MotorConfig.cpp
 libs/soccer/libs/cfg/CMakeFiles/cfg_lib.dir/src/MotorConfig.cpp.obj: libs/soccer/libs/cfg/CMakeFiles/cfg_lib.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/musab-farooq/Desktop/robocup/embedded/build_main/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object libs/soccer/libs/cfg/CMakeFiles/cfg_lib.dir/src/MotorConfig.cpp.obj"
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main/libs/soccer/libs/cfg && /usr/bin/ccache /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT libs/soccer/libs/cfg/CMakeFiles/cfg_lib.dir/src/MotorConfig.cpp.obj -MF CMakeFiles/cfg_lib.dir/src/MotorConfig.cpp.obj.d -o CMakeFiles/cfg_lib.dir/src/MotorConfig.cpp.obj -c /home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/cfg/src/MotorConfig.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/nachovarga/Internship/Kicker2/embedded/build_main/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object libs/soccer/libs/cfg/CMakeFiles/cfg_lib.dir/src/MotorConfig.cpp.obj"
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main/libs/soccer/libs/cfg && /opt/arm-gnu-toolchain-15.3.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT libs/soccer/libs/cfg/CMakeFiles/cfg_lib.dir/src/MotorConfig.cpp.obj -MF CMakeFiles/cfg_lib.dir/src/MotorConfig.cpp.obj.d -o CMakeFiles/cfg_lib.dir/src/MotorConfig.cpp.obj -c /home/nachovarga/Internship/Kicker2/embedded/libs/soccer/libs/cfg/src/MotorConfig.cpp
 
 libs/soccer/libs/cfg/CMakeFiles/cfg_lib.dir/src/MotorConfig.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/cfg_lib.dir/src/MotorConfig.cpp.i"
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main/libs/soccer/libs/cfg && /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/cfg/src/MotorConfig.cpp > CMakeFiles/cfg_lib.dir/src/MotorConfig.cpp.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main/libs/soccer/libs/cfg && /opt/arm-gnu-toolchain-15.3.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/nachovarga/Internship/Kicker2/embedded/libs/soccer/libs/cfg/src/MotorConfig.cpp > CMakeFiles/cfg_lib.dir/src/MotorConfig.cpp.i
 
 libs/soccer/libs/cfg/CMakeFiles/cfg_lib.dir/src/MotorConfig.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/cfg_lib.dir/src/MotorConfig.cpp.s"
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main/libs/soccer/libs/cfg && /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/cfg/src/MotorConfig.cpp -o CMakeFiles/cfg_lib.dir/src/MotorConfig.cpp.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main/libs/soccer/libs/cfg && /opt/arm-gnu-toolchain-15.3.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/nachovarga/Internship/Kicker2/embedded/libs/soccer/libs/cfg/src/MotorConfig.cpp -o CMakeFiles/cfg_lib.dir/src/MotorConfig.cpp.s
 
 libs/soccer/libs/cfg/CMakeFiles/cfg_lib.dir/src/SystemCoordinates.cpp.obj: libs/soccer/libs/cfg/CMakeFiles/cfg_lib.dir/flags.make
-libs/soccer/libs/cfg/CMakeFiles/cfg_lib.dir/src/SystemCoordinates.cpp.obj: /home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/cfg/src/SystemCoordinates.cpp
+libs/soccer/libs/cfg/CMakeFiles/cfg_lib.dir/src/SystemCoordinates.cpp.obj: /home/nachovarga/Internship/Kicker2/embedded/libs/soccer/libs/cfg/src/SystemCoordinates.cpp
 libs/soccer/libs/cfg/CMakeFiles/cfg_lib.dir/src/SystemCoordinates.cpp.obj: libs/soccer/libs/cfg/CMakeFiles/cfg_lib.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/musab-farooq/Desktop/robocup/embedded/build_main/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object libs/soccer/libs/cfg/CMakeFiles/cfg_lib.dir/src/SystemCoordinates.cpp.obj"
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main/libs/soccer/libs/cfg && /usr/bin/ccache /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT libs/soccer/libs/cfg/CMakeFiles/cfg_lib.dir/src/SystemCoordinates.cpp.obj -MF CMakeFiles/cfg_lib.dir/src/SystemCoordinates.cpp.obj.d -o CMakeFiles/cfg_lib.dir/src/SystemCoordinates.cpp.obj -c /home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/cfg/src/SystemCoordinates.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/nachovarga/Internship/Kicker2/embedded/build_main/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object libs/soccer/libs/cfg/CMakeFiles/cfg_lib.dir/src/SystemCoordinates.cpp.obj"
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main/libs/soccer/libs/cfg && /opt/arm-gnu-toolchain-15.3.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT libs/soccer/libs/cfg/CMakeFiles/cfg_lib.dir/src/SystemCoordinates.cpp.obj -MF CMakeFiles/cfg_lib.dir/src/SystemCoordinates.cpp.obj.d -o CMakeFiles/cfg_lib.dir/src/SystemCoordinates.cpp.obj -c /home/nachovarga/Internship/Kicker2/embedded/libs/soccer/libs/cfg/src/SystemCoordinates.cpp
 
 libs/soccer/libs/cfg/CMakeFiles/cfg_lib.dir/src/SystemCoordinates.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/cfg_lib.dir/src/SystemCoordinates.cpp.i"
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main/libs/soccer/libs/cfg && /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/cfg/src/SystemCoordinates.cpp > CMakeFiles/cfg_lib.dir/src/SystemCoordinates.cpp.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main/libs/soccer/libs/cfg && /opt/arm-gnu-toolchain-15.3.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/nachovarga/Internship/Kicker2/embedded/libs/soccer/libs/cfg/src/SystemCoordinates.cpp > CMakeFiles/cfg_lib.dir/src/SystemCoordinates.cpp.i
 
 libs/soccer/libs/cfg/CMakeFiles/cfg_lib.dir/src/SystemCoordinates.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/cfg_lib.dir/src/SystemCoordinates.cpp.s"
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main/libs/soccer/libs/cfg && /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/cfg/src/SystemCoordinates.cpp -o CMakeFiles/cfg_lib.dir/src/SystemCoordinates.cpp.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main/libs/soccer/libs/cfg && /opt/arm-gnu-toolchain-15.3.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/nachovarga/Internship/Kicker2/embedded/libs/soccer/libs/cfg/src/SystemCoordinates.cpp -o CMakeFiles/cfg_lib.dir/src/SystemCoordinates.cpp.s
 
 # Object files for target cfg_lib
 cfg_lib_OBJECTS = \
@@ -109,19 +109,19 @@ libs/soccer/libs/cfg/libcfg_lib.a: libs/soccer/libs/cfg/CMakeFiles/cfg_lib.dir/s
 libs/soccer/libs/cfg/libcfg_lib.a: libs/soccer/libs/cfg/CMakeFiles/cfg_lib.dir/src/SystemCoordinates.cpp.obj
 libs/soccer/libs/cfg/libcfg_lib.a: libs/soccer/libs/cfg/CMakeFiles/cfg_lib.dir/build.make
 libs/soccer/libs/cfg/libcfg_lib.a: libs/soccer/libs/cfg/CMakeFiles/cfg_lib.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/musab-farooq/Desktop/robocup/embedded/build_main/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Linking CXX static library libcfg_lib.a"
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main/libs/soccer/libs/cfg && $(CMAKE_COMMAND) -P CMakeFiles/cfg_lib.dir/cmake_clean_target.cmake
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main/libs/soccer/libs/cfg && $(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/cfg_lib.dir/link.txt --verbose=$(VERBOSE)
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/nachovarga/Internship/Kicker2/embedded/build_main/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Linking CXX static library libcfg_lib.a"
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main/libs/soccer/libs/cfg && $(CMAKE_COMMAND) -P CMakeFiles/cfg_lib.dir/cmake_clean_target.cmake
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main/libs/soccer/libs/cfg && $(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/cfg_lib.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.
 libs/soccer/libs/cfg/CMakeFiles/cfg_lib.dir/build: libs/soccer/libs/cfg/libcfg_lib.a
 .PHONY : libs/soccer/libs/cfg/CMakeFiles/cfg_lib.dir/build
 
 libs/soccer/libs/cfg/CMakeFiles/cfg_lib.dir/clean:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main/libs/soccer/libs/cfg && $(CMAKE_COMMAND) -P CMakeFiles/cfg_lib.dir/cmake_clean.cmake
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main/libs/soccer/libs/cfg && $(CMAKE_COMMAND) -P CMakeFiles/cfg_lib.dir/cmake_clean.cmake
 .PHONY : libs/soccer/libs/cfg/CMakeFiles/cfg_lib.dir/clean
 
 libs/soccer/libs/cfg/CMakeFiles/cfg_lib.dir/depend:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/musab-farooq/Desktop/robocup/embedded /home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/cfg /home/musab-farooq/Desktop/robocup/embedded/build_main /home/musab-farooq/Desktop/robocup/embedded/build_main/libs/soccer/libs/cfg /home/musab-farooq/Desktop/robocup/embedded/build_main/libs/soccer/libs/cfg/CMakeFiles/cfg_lib.dir/DependInfo.cmake "--color=$(COLOR)"
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/nachovarga/Internship/Kicker2/embedded /home/nachovarga/Internship/Kicker2/embedded/libs/soccer/libs/cfg /home/nachovarga/Internship/Kicker2/embedded/build_main /home/nachovarga/Internship/Kicker2/embedded/build_main/libs/soccer/libs/cfg /home/nachovarga/Internship/Kicker2/embedded/build_main/libs/soccer/libs/cfg/CMakeFiles/cfg_lib.dir/DependInfo.cmake "--color=$(COLOR)"
 .PHONY : libs/soccer/libs/cfg/CMakeFiles/cfg_lib.dir/depend
 

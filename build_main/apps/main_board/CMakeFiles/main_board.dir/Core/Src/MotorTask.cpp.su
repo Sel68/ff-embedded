@@ -1,2 +1,2 @@
-/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/MotorTask.cpp:12:6:static void TaskManager::MotorTask(void*)	40	static
-/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/MotorTask.cpp:55:6:static void TaskManager::MotorSendTask(void*)	32	static
+/home/nachovarga/Internship/Kicker2/embedded/apps/main_board/Core/Src/MotorTask.cpp:12:6:static void TaskManager::MotorTask(void*)	40	static
+/home/nachovarga/Internship/Kicker2/embedded/apps/main_board/Core/Src/MotorTask.cpp:55:6:static void TaskManager::MotorSendTask(void*)	32	static

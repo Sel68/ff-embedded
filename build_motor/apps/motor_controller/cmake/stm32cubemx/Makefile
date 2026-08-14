@@ -48,27 +48,27 @@ cmake_force:
 SHELL = /bin/sh
 
 # The CMake executable.
-CMAKE_COMMAND = /opt/st/stm32cubeclt_1.21.0/CMake/bin/cmake
+CMAKE_COMMAND = /usr/bin/cmake
 
 # The command to remove a file.
-RM = /opt/st/stm32cubeclt_1.21.0/CMake/bin/cmake -E rm -f
+RM = /usr/bin/cmake -E rm -f
 
 # Escaping for special characters.
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /home/musab-farooq/Desktop/robocup/embedded
+CMAKE_SOURCE_DIR = /home/nachovarga/Internship/Kicker2/embedded
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /home/musab-farooq/Desktop/robocup/embedded/build_motor
+CMAKE_BINARY_DIR = /home/nachovarga/Internship/Kicker2/embedded/build_motor
 
 #=============================================================================
 # Targets provided globally by CMake.
 
 # Special rule for the target edit_cache
 edit_cache:
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --cyan "Running CMake cache editor..."
-	/opt/st/stm32cubeclt_1.21.0/CMake/bin/ccmake -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR)
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --cyan "No interactive CMake dialog available..."
+	/usr/bin/cmake -E echo No\ interactive\ CMake\ dialog\ available.
 .PHONY : edit_cache
 
 # Special rule for the target edit_cache
@@ -78,7 +78,7 @@ edit_cache/fast: edit_cache
 # Special rule for the target rebuild_cache
 rebuild_cache:
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --cyan "Running CMake to regenerate build system..."
-	/opt/st/stm32cubeclt_1.21.0/CMake/bin/cmake --regenerate-during-build -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR)
+	/usr/bin/cmake --regenerate-during-build -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR)
 .PHONY : rebuild_cache
 
 # Special rule for the target rebuild_cache
@@ -97,49 +97,49 @@ list_install_components/fast: list_install_components
 # Special rule for the target install
 install: preinstall
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --cyan "Install the project..."
-	/opt/st/stm32cubeclt_1.21.0/CMake/bin/cmake -P cmake_install.cmake
+	/usr/bin/cmake -P cmake_install.cmake
 .PHONY : install
 
 # Special rule for the target install
 install/fast: preinstall/fast
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --cyan "Install the project..."
-	/opt/st/stm32cubeclt_1.21.0/CMake/bin/cmake -P cmake_install.cmake
+	/usr/bin/cmake -P cmake_install.cmake
 .PHONY : install/fast
 
 # Special rule for the target install/local
 install/local: preinstall
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --cyan "Installing only the local directory..."
-	/opt/st/stm32cubeclt_1.21.0/CMake/bin/cmake -DCMAKE_INSTALL_LOCAL_ONLY=1 -P cmake_install.cmake
+	/usr/bin/cmake -DCMAKE_INSTALL_LOCAL_ONLY=1 -P cmake_install.cmake
 .PHONY : install/local
 
 # Special rule for the target install/local
 install/local/fast: preinstall/fast
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --cyan "Installing only the local directory..."
-	/opt/st/stm32cubeclt_1.21.0/CMake/bin/cmake -DCMAKE_INSTALL_LOCAL_ONLY=1 -P cmake_install.cmake
+	/usr/bin/cmake -DCMAKE_INSTALL_LOCAL_ONLY=1 -P cmake_install.cmake
 .PHONY : install/local/fast
 
 # Special rule for the target install/strip
 install/strip: preinstall
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --cyan "Installing the project stripped..."
-	/opt/st/stm32cubeclt_1.21.0/CMake/bin/cmake -DCMAKE_INSTALL_DO_STRIP=1 -P cmake_install.cmake
+	/usr/bin/cmake -DCMAKE_INSTALL_DO_STRIP=1 -P cmake_install.cmake
 .PHONY : install/strip
 
 # Special rule for the target install/strip
 install/strip/fast: preinstall/fast
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --cyan "Installing the project stripped..."
-	/opt/st/stm32cubeclt_1.21.0/CMake/bin/cmake -DCMAKE_INSTALL_DO_STRIP=1 -P cmake_install.cmake
+	/usr/bin/cmake -DCMAKE_INSTALL_DO_STRIP=1 -P cmake_install.cmake
 .PHONY : install/strip/fast
 
 # The main all target
 all: cmake_check_build_system
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(CMAKE_COMMAND) -E cmake_progress_start /home/musab-farooq/Desktop/robocup/embedded/build_motor/CMakeFiles /home/musab-farooq/Desktop/robocup/embedded/build_motor/apps/motor_controller/cmake/stm32cubemx//CMakeFiles/progress.marks
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 apps/motor_controller/cmake/stm32cubemx/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/musab-farooq/Desktop/robocup/embedded/build_motor/CMakeFiles 0
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(CMAKE_COMMAND) -E cmake_progress_start /home/nachovarga/Internship/Kicker2/embedded/build_motor/CMakeFiles /home/nachovarga/Internship/Kicker2/embedded/build_motor/apps/motor_controller/cmake/stm32cubemx//CMakeFiles/progress.marks
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 apps/motor_controller/cmake/stm32cubemx/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/nachovarga/Internship/Kicker2/embedded/build_motor/CMakeFiles 0
 .PHONY : all
 
 # The main clean target
 clean:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 apps/motor_controller/cmake/stm32cubemx/clean
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 apps/motor_controller/cmake/stm32cubemx/clean
 .PHONY : clean
 
 # The main clean target
@@ -148,22 +148,22 @@ clean/fast: clean
 
 # Prepare targets for installation.
 preinstall: all
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 apps/motor_controller/cmake/stm32cubemx/preinstall
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 apps/motor_controller/cmake/stm32cubemx/preinstall
 .PHONY : preinstall
 
 # Prepare targets for installation.
 preinstall/fast:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 apps/motor_controller/cmake/stm32cubemx/preinstall
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 apps/motor_controller/cmake/stm32cubemx/preinstall
 .PHONY : preinstall/fast
 
 # clear depends
 depend:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles/Makefile.cmake 1
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles/Makefile.cmake 1
 .PHONY : depend
 
 # Convenience name for target.
 apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/rule:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/rule
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/rule
 .PHONY : apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/rule
 
 # Convenience name for target.
@@ -172,7 +172,7 @@ STM32_Drivers: apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.
 
 # fast build rule for target.
 STM32_Drivers/fast:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build
 .PHONY : STM32_Drivers/fast
 
 __/__/Core/Src/system_stm32f0xx.obj: __/__/Core/Src/system_stm32f0xx.c.obj
@@ -180,7 +180,7 @@ __/__/Core/Src/system_stm32f0xx.obj: __/__/Core/Src/system_stm32f0xx.c.obj
 
 # target to build an object file
 __/__/Core/Src/system_stm32f0xx.c.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32f0xx.c.obj
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32f0xx.c.obj
 .PHONY : __/__/Core/Src/system_stm32f0xx.c.obj
 
 __/__/Core/Src/system_stm32f0xx.i: __/__/Core/Src/system_stm32f0xx.c.i
@@ -188,7 +188,7 @@ __/__/Core/Src/system_stm32f0xx.i: __/__/Core/Src/system_stm32f0xx.c.i
 
 # target to preprocess a source file
 __/__/Core/Src/system_stm32f0xx.c.i:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32f0xx.c.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32f0xx.c.i
 .PHONY : __/__/Core/Src/system_stm32f0xx.c.i
 
 __/__/Core/Src/system_stm32f0xx.s: __/__/Core/Src/system_stm32f0xx.c.s
@@ -196,7 +196,7 @@ __/__/Core/Src/system_stm32f0xx.s: __/__/Core/Src/system_stm32f0xx.c.s
 
 # target to generate assembly for a file
 __/__/Core/Src/system_stm32f0xx.c.s:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32f0xx.c.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32f0xx.c.s
 .PHONY : __/__/Core/Src/system_stm32f0xx.c.s
 
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal.obj: __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal.c.obj
@@ -204,7 +204,7 @@ __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal.obj: __/__/Drivers/STM32F0x
 
 # target to build an object file
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal.c.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal.c.obj
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal.c.obj
 .PHONY : __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal.c.obj
 
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal.i: __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal.c.i
@@ -212,7 +212,7 @@ __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal.i: __/__/Drivers/STM32F0xx_
 
 # target to preprocess a source file
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal.c.i:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal.c.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal.c.i
 .PHONY : __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal.c.i
 
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal.s: __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal.c.s
@@ -220,7 +220,7 @@ __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal.s: __/__/Drivers/STM32F0xx_
 
 # target to generate assembly for a file
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal.c.s:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal.c.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal.c.s
 .PHONY : __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal.c.s
 
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_adc.obj: __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_adc.c.obj
@@ -228,7 +228,7 @@ __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_adc.obj: __/__/Drivers/STM3
 
 # target to build an object file
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_adc.c.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_adc.c.obj
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_adc.c.obj
 .PHONY : __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_adc.c.obj
 
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_adc.i: __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_adc.c.i
@@ -236,7 +236,7 @@ __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_adc.i: __/__/Drivers/STM32F
 
 # target to preprocess a source file
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_adc.c.i:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_adc.c.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_adc.c.i
 .PHONY : __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_adc.c.i
 
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_adc.s: __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_adc.c.s
@@ -244,7 +244,7 @@ __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_adc.s: __/__/Drivers/STM32F
 
 # target to generate assembly for a file
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_adc.c.s:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_adc.c.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_adc.c.s
 .PHONY : __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_adc.c.s
 
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_adc_ex.obj: __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_adc_ex.c.obj
@@ -252,7 +252,7 @@ __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_adc_ex.obj: __/__/Drivers/S
 
 # target to build an object file
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_adc_ex.c.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_adc_ex.c.obj
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_adc_ex.c.obj
 .PHONY : __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_adc_ex.c.obj
 
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_adc_ex.i: __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_adc_ex.c.i
@@ -260,7 +260,7 @@ __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_adc_ex.i: __/__/Drivers/STM
 
 # target to preprocess a source file
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_adc_ex.c.i:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_adc_ex.c.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_adc_ex.c.i
 .PHONY : __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_adc_ex.c.i
 
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_adc_ex.s: __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_adc_ex.c.s
@@ -268,7 +268,7 @@ __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_adc_ex.s: __/__/Drivers/STM
 
 # target to generate assembly for a file
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_adc_ex.c.s:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_adc_ex.c.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_adc_ex.c.s
 .PHONY : __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_adc_ex.c.s
 
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_cortex.obj: __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_cortex.c.obj
@@ -276,7 +276,7 @@ __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_cortex.obj: __/__/Drivers/S
 
 # target to build an object file
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_cortex.c.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_cortex.c.obj
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_cortex.c.obj
 .PHONY : __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_cortex.c.obj
 
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_cortex.i: __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_cortex.c.i
@@ -284,7 +284,7 @@ __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_cortex.i: __/__/Drivers/STM
 
 # target to preprocess a source file
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_cortex.c.i:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_cortex.c.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_cortex.c.i
 .PHONY : __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_cortex.c.i
 
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_cortex.s: __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_cortex.c.s
@@ -292,7 +292,7 @@ __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_cortex.s: __/__/Drivers/STM
 
 # target to generate assembly for a file
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_cortex.c.s:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_cortex.c.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_cortex.c.s
 .PHONY : __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_cortex.c.s
 
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_dma.obj: __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_dma.c.obj
@@ -300,7 +300,7 @@ __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_dma.obj: __/__/Drivers/STM3
 
 # target to build an object file
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_dma.c.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_dma.c.obj
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_dma.c.obj
 .PHONY : __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_dma.c.obj
 
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_dma.i: __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_dma.c.i
@@ -308,7 +308,7 @@ __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_dma.i: __/__/Drivers/STM32F
 
 # target to preprocess a source file
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_dma.c.i:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_dma.c.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_dma.c.i
 .PHONY : __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_dma.c.i
 
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_dma.s: __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_dma.c.s
@@ -316,7 +316,7 @@ __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_dma.s: __/__/Drivers/STM32F
 
 # target to generate assembly for a file
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_dma.c.s:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_dma.c.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_dma.c.s
 .PHONY : __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_dma.c.s
 
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_exti.obj: __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_exti.c.obj
@@ -324,7 +324,7 @@ __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_exti.obj: __/__/Drivers/STM
 
 # target to build an object file
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_exti.c.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_exti.c.obj
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_exti.c.obj
 .PHONY : __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_exti.c.obj
 
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_exti.i: __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_exti.c.i
@@ -332,7 +332,7 @@ __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_exti.i: __/__/Drivers/STM32
 
 # target to preprocess a source file
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_exti.c.i:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_exti.c.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_exti.c.i
 .PHONY : __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_exti.c.i
 
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_exti.s: __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_exti.c.s
@@ -340,7 +340,7 @@ __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_exti.s: __/__/Drivers/STM32
 
 # target to generate assembly for a file
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_exti.c.s:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_exti.c.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_exti.c.s
 .PHONY : __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_exti.c.s
 
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_flash.obj: __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_flash.c.obj
@@ -348,7 +348,7 @@ __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_flash.obj: __/__/Drivers/ST
 
 # target to build an object file
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_flash.c.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_flash.c.obj
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_flash.c.obj
 .PHONY : __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_flash.c.obj
 
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_flash.i: __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_flash.c.i
@@ -356,7 +356,7 @@ __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_flash.i: __/__/Drivers/STM3
 
 # target to preprocess a source file
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_flash.c.i:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_flash.c.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_flash.c.i
 .PHONY : __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_flash.c.i
 
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_flash.s: __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_flash.c.s
@@ -364,7 +364,7 @@ __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_flash.s: __/__/Drivers/STM3
 
 # target to generate assembly for a file
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_flash.c.s:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_flash.c.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_flash.c.s
 .PHONY : __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_flash.c.s
 
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_flash_ex.obj: __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_flash_ex.c.obj
@@ -372,7 +372,7 @@ __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_flash_ex.obj: __/__/Drivers
 
 # target to build an object file
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_flash_ex.c.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_flash_ex.c.obj
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_flash_ex.c.obj
 .PHONY : __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_flash_ex.c.obj
 
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_flash_ex.i: __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_flash_ex.c.i
@@ -380,7 +380,7 @@ __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_flash_ex.i: __/__/Drivers/S
 
 # target to preprocess a source file
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_flash_ex.c.i:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_flash_ex.c.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_flash_ex.c.i
 .PHONY : __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_flash_ex.c.i
 
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_flash_ex.s: __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_flash_ex.c.s
@@ -388,7 +388,7 @@ __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_flash_ex.s: __/__/Drivers/S
 
 # target to generate assembly for a file
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_flash_ex.c.s:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_flash_ex.c.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_flash_ex.c.s
 .PHONY : __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_flash_ex.c.s
 
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_gpio.obj: __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_gpio.c.obj
@@ -396,7 +396,7 @@ __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_gpio.obj: __/__/Drivers/STM
 
 # target to build an object file
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_gpio.c.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_gpio.c.obj
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_gpio.c.obj
 .PHONY : __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_gpio.c.obj
 
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_gpio.i: __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_gpio.c.i
@@ -404,7 +404,7 @@ __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_gpio.i: __/__/Drivers/STM32
 
 # target to preprocess a source file
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_gpio.c.i:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_gpio.c.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_gpio.c.i
 .PHONY : __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_gpio.c.i
 
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_gpio.s: __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_gpio.c.s
@@ -412,7 +412,7 @@ __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_gpio.s: __/__/Drivers/STM32
 
 # target to generate assembly for a file
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_gpio.c.s:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_gpio.c.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_gpio.c.s
 .PHONY : __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_gpio.c.s
 
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_i2c.obj: __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_i2c.c.obj
@@ -420,7 +420,7 @@ __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_i2c.obj: __/__/Drivers/STM3
 
 # target to build an object file
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_i2c.c.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_i2c.c.obj
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_i2c.c.obj
 .PHONY : __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_i2c.c.obj
 
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_i2c.i: __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_i2c.c.i
@@ -428,7 +428,7 @@ __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_i2c.i: __/__/Drivers/STM32F
 
 # target to preprocess a source file
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_i2c.c.i:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_i2c.c.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_i2c.c.i
 .PHONY : __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_i2c.c.i
 
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_i2c.s: __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_i2c.c.s
@@ -436,7 +436,7 @@ __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_i2c.s: __/__/Drivers/STM32F
 
 # target to generate assembly for a file
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_i2c.c.s:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_i2c.c.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_i2c.c.s
 .PHONY : __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_i2c.c.s
 
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_i2c_ex.obj: __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_i2c_ex.c.obj
@@ -444,7 +444,7 @@ __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_i2c_ex.obj: __/__/Drivers/S
 
 # target to build an object file
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_i2c_ex.c.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_i2c_ex.c.obj
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_i2c_ex.c.obj
 .PHONY : __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_i2c_ex.c.obj
 
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_i2c_ex.i: __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_i2c_ex.c.i
@@ -452,7 +452,7 @@ __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_i2c_ex.i: __/__/Drivers/STM
 
 # target to preprocess a source file
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_i2c_ex.c.i:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_i2c_ex.c.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_i2c_ex.c.i
 .PHONY : __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_i2c_ex.c.i
 
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_i2c_ex.s: __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_i2c_ex.c.s
@@ -460,7 +460,7 @@ __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_i2c_ex.s: __/__/Drivers/STM
 
 # target to generate assembly for a file
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_i2c_ex.c.s:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_i2c_ex.c.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_i2c_ex.c.s
 .PHONY : __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_i2c_ex.c.s
 
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_iwdg.obj: __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_iwdg.c.obj
@@ -468,7 +468,7 @@ __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_iwdg.obj: __/__/Drivers/STM
 
 # target to build an object file
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_iwdg.c.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_iwdg.c.obj
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_iwdg.c.obj
 .PHONY : __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_iwdg.c.obj
 
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_iwdg.i: __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_iwdg.c.i
@@ -476,7 +476,7 @@ __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_iwdg.i: __/__/Drivers/STM32
 
 # target to preprocess a source file
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_iwdg.c.i:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_iwdg.c.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_iwdg.c.i
 .PHONY : __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_iwdg.c.i
 
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_iwdg.s: __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_iwdg.c.s
@@ -484,7 +484,7 @@ __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_iwdg.s: __/__/Drivers/STM32
 
 # target to generate assembly for a file
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_iwdg.c.s:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_iwdg.c.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_iwdg.c.s
 .PHONY : __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_iwdg.c.s
 
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_pwr.obj: __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_pwr.c.obj
@@ -492,7 +492,7 @@ __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_pwr.obj: __/__/Drivers/STM3
 
 # target to build an object file
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_pwr.c.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_pwr.c.obj
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_pwr.c.obj
 .PHONY : __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_pwr.c.obj
 
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_pwr.i: __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_pwr.c.i
@@ -500,7 +500,7 @@ __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_pwr.i: __/__/Drivers/STM32F
 
 # target to preprocess a source file
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_pwr.c.i:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_pwr.c.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_pwr.c.i
 .PHONY : __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_pwr.c.i
 
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_pwr.s: __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_pwr.c.s
@@ -508,7 +508,7 @@ __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_pwr.s: __/__/Drivers/STM32F
 
 # target to generate assembly for a file
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_pwr.c.s:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_pwr.c.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_pwr.c.s
 .PHONY : __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_pwr.c.s
 
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_pwr_ex.obj: __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_pwr_ex.c.obj
@@ -516,7 +516,7 @@ __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_pwr_ex.obj: __/__/Drivers/S
 
 # target to build an object file
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_pwr_ex.c.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_pwr_ex.c.obj
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_pwr_ex.c.obj
 .PHONY : __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_pwr_ex.c.obj
 
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_pwr_ex.i: __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_pwr_ex.c.i
@@ -524,7 +524,7 @@ __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_pwr_ex.i: __/__/Drivers/STM
 
 # target to preprocess a source file
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_pwr_ex.c.i:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_pwr_ex.c.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_pwr_ex.c.i
 .PHONY : __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_pwr_ex.c.i
 
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_pwr_ex.s: __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_pwr_ex.c.s
@@ -532,7 +532,7 @@ __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_pwr_ex.s: __/__/Drivers/STM
 
 # target to generate assembly for a file
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_pwr_ex.c.s:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_pwr_ex.c.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_pwr_ex.c.s
 .PHONY : __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_pwr_ex.c.s
 
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_rcc.obj: __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_rcc.c.obj
@@ -540,7 +540,7 @@ __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_rcc.obj: __/__/Drivers/STM3
 
 # target to build an object file
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_rcc.c.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_rcc.c.obj
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_rcc.c.obj
 .PHONY : __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_rcc.c.obj
 
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_rcc.i: __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_rcc.c.i
@@ -548,7 +548,7 @@ __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_rcc.i: __/__/Drivers/STM32F
 
 # target to preprocess a source file
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_rcc.c.i:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_rcc.c.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_rcc.c.i
 .PHONY : __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_rcc.c.i
 
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_rcc.s: __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_rcc.c.s
@@ -556,7 +556,7 @@ __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_rcc.s: __/__/Drivers/STM32F
 
 # target to generate assembly for a file
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_rcc.c.s:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_rcc.c.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_rcc.c.s
 .PHONY : __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_rcc.c.s
 
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_rcc_ex.obj: __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_rcc_ex.c.obj
@@ -564,7 +564,7 @@ __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_rcc_ex.obj: __/__/Drivers/S
 
 # target to build an object file
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_rcc_ex.c.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_rcc_ex.c.obj
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_rcc_ex.c.obj
 .PHONY : __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_rcc_ex.c.obj
 
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_rcc_ex.i: __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_rcc_ex.c.i
@@ -572,7 +572,7 @@ __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_rcc_ex.i: __/__/Drivers/STM
 
 # target to preprocess a source file
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_rcc_ex.c.i:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_rcc_ex.c.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_rcc_ex.c.i
 .PHONY : __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_rcc_ex.c.i
 
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_rcc_ex.s: __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_rcc_ex.c.s
@@ -580,7 +580,7 @@ __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_rcc_ex.s: __/__/Drivers/STM
 
 # target to generate assembly for a file
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_rcc_ex.c.s:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_rcc_ex.c.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_rcc_ex.c.s
 .PHONY : __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_rcc_ex.c.s
 
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_tim.obj: __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_tim.c.obj
@@ -588,7 +588,7 @@ __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_tim.obj: __/__/Drivers/STM3
 
 # target to build an object file
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_tim.c.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_tim.c.obj
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_tim.c.obj
 .PHONY : __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_tim.c.obj
 
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_tim.i: __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_tim.c.i
@@ -596,7 +596,7 @@ __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_tim.i: __/__/Drivers/STM32F
 
 # target to preprocess a source file
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_tim.c.i:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_tim.c.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_tim.c.i
 .PHONY : __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_tim.c.i
 
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_tim.s: __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_tim.c.s
@@ -604,7 +604,7 @@ __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_tim.s: __/__/Drivers/STM32F
 
 # target to generate assembly for a file
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_tim.c.s:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_tim.c.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_tim.c.s
 .PHONY : __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_tim.c.s
 
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_tim_ex.obj: __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_tim_ex.c.obj
@@ -612,7 +612,7 @@ __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_tim_ex.obj: __/__/Drivers/S
 
 # target to build an object file
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_tim_ex.c.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_tim_ex.c.obj
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_tim_ex.c.obj
 .PHONY : __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_tim_ex.c.obj
 
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_tim_ex.i: __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_tim_ex.c.i
@@ -620,7 +620,7 @@ __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_tim_ex.i: __/__/Drivers/STM
 
 # target to preprocess a source file
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_tim_ex.c.i:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_tim_ex.c.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_tim_ex.c.i
 .PHONY : __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_tim_ex.c.i
 
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_tim_ex.s: __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_tim_ex.c.s
@@ -628,7 +628,7 @@ __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_tim_ex.s: __/__/Drivers/STM
 
 # target to generate assembly for a file
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_tim_ex.c.s:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_tim_ex.c.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_tim_ex.c.s
 .PHONY : __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_tim_ex.c.s
 
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_uart.obj: __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_uart.c.obj
@@ -636,7 +636,7 @@ __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_uart.obj: __/__/Drivers/STM
 
 # target to build an object file
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_uart.c.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_uart.c.obj
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_uart.c.obj
 .PHONY : __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_uart.c.obj
 
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_uart.i: __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_uart.c.i
@@ -644,7 +644,7 @@ __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_uart.i: __/__/Drivers/STM32
 
 # target to preprocess a source file
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_uart.c.i:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_uart.c.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_uart.c.i
 .PHONY : __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_uart.c.i
 
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_uart.s: __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_uart.c.s
@@ -652,7 +652,7 @@ __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_uart.s: __/__/Drivers/STM32
 
 # target to generate assembly for a file
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_uart.c.s:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_uart.c.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_uart.c.s
 .PHONY : __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_uart.c.s
 
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_uart_ex.obj: __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_uart_ex.c.obj
@@ -660,7 +660,7 @@ __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_uart_ex.obj: __/__/Drivers/
 
 # target to build an object file
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_uart_ex.c.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_uart_ex.c.obj
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_uart_ex.c.obj
 .PHONY : __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_uart_ex.c.obj
 
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_uart_ex.i: __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_uart_ex.c.i
@@ -668,7 +668,7 @@ __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_uart_ex.i: __/__/Drivers/ST
 
 # target to preprocess a source file
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_uart_ex.c.i:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_uart_ex.c.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_uart_ex.c.i
 .PHONY : __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_uart_ex.c.i
 
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_uart_ex.s: __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_uart_ex.c.s
@@ -676,7 +676,7 @@ __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_uart_ex.s: __/__/Drivers/ST
 
 # target to generate assembly for a file
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_uart_ex.c.s:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_uart_ex.c.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_uart_ex.c.s
 .PHONY : __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_uart_ex.c.s
 
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_wwdg.obj: __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_wwdg.c.obj
@@ -684,7 +684,7 @@ __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_wwdg.obj: __/__/Drivers/STM
 
 # target to build an object file
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_wwdg.c.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_wwdg.c.obj
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_wwdg.c.obj
 .PHONY : __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_wwdg.c.obj
 
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_wwdg.i: __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_wwdg.c.i
@@ -692,7 +692,7 @@ __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_wwdg.i: __/__/Drivers/STM32
 
 # target to preprocess a source file
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_wwdg.c.i:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_wwdg.c.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_wwdg.c.i
 .PHONY : __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_wwdg.c.i
 
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_wwdg.s: __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_wwdg.c.s
@@ -700,7 +700,7 @@ __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_wwdg.s: __/__/Drivers/STM32
 
 # target to generate assembly for a file
 __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_wwdg.c.s:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_wwdg.c.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make apps/motor_controller/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_wwdg.c.s
 .PHONY : __/__/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_wwdg.c.s
 
 # Help Target
@@ -793,6 +793,6 @@ help:
 # No rule that depends on this can have commands that come from listfiles
 # because they might be regenerated.
 cmake_check_build_system:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles/Makefile.cmake 0
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles/Makefile.cmake 0
 .PHONY : cmake_check_build_system
 

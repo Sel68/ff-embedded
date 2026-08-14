@@ -1,9 +1,9 @@
-/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/ColorSensor.cpp:4:6:void ColorSensor::Init()	24	static
-/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/ColorSensor.cpp:34:6:void ColorSensor::TurnOnLEDs()	16	static
-/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/ColorSensor.cpp:39:6:void ColorSensor::TurnOffLEDs()	16	static
-/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/ColorSensor.cpp:44:6:void ColorSensor::ReadAll()	120	static
-/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/ColorSensor.cpp:78:6:void ColorSensor::TCA9548A_SelectChannel(uint8_t)	32	static
-/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/ColorSensor.cpp:83:19:HAL_StatusTypeDef ColorSensor::TCS34727_WriteReg(uint8_t, uint8_t)	32	static
-/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/ColorSensor.cpp:88:19:HAL_StatusTypeDef ColorSensor::TCS34727_ReadReg(uint8_t, uint8_t*, uint16_t)	32	static
-/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/ColorSensor.cpp:93:19:HAL_StatusTypeDef ColorSensor::TCS34727_Init()	16	static
-/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/ColorSensor.cpp:106:19:HAL_StatusTypeDef ColorSensor::TCS34727_ReadRGBC(ColorSensorData*)	24	static
+/home/nachovarga/Internship/Kicker2/embedded/apps/main_board/Core/Src/ColorSensor.cpp:4:6:void ColorSensor::Init()	24	static
+/home/nachovarga/Internship/Kicker2/embedded/apps/main_board/Core/Src/ColorSensor.cpp:34:6:void ColorSensor::TurnOnLEDs()	16	static
+/home/nachovarga/Internship/Kicker2/embedded/apps/main_board/Core/Src/ColorSensor.cpp:39:6:void ColorSensor::TurnOffLEDs()	16	static
+/home/nachovarga/Internship/Kicker2/embedded/apps/main_board/Core/Src/ColorSensor.cpp:44:6:void ColorSensor::ReadAll()	120	static
+/home/nachovarga/Internship/Kicker2/embedded/apps/main_board/Core/Src/ColorSensor.cpp:78:6:void ColorSensor::TCA9548A_SelectChannel(uint8_t)	32	static
+/home/nachovarga/Internship/Kicker2/embedded/apps/main_board/Core/Src/ColorSensor.cpp:83:19:HAL_StatusTypeDef ColorSensor::TCS34727_WriteReg(uint8_t, uint8_t)	32	static
+/home/nachovarga/Internship/Kicker2/embedded/apps/main_board/Core/Src/ColorSensor.cpp:88:19:HAL_StatusTypeDef ColorSensor::TCS34727_ReadReg(uint8_t, uint8_t*, uint16_t)	32	static
+/home/nachovarga/Internship/Kicker2/embedded/apps/main_board/Core/Src/ColorSensor.cpp:93:19:HAL_StatusTypeDef ColorSensor::TCS34727_Init()	16	static
+/home/nachovarga/Internship/Kicker2/embedded/apps/main_board/Core/Src/ColorSensor.cpp:106:19:HAL_StatusTypeDef ColorSensor::TCS34727_ReadRGBC(ColorSensorData*)	24	static

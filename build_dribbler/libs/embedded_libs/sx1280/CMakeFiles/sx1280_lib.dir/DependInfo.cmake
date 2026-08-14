@@ -8,7 +8,7 @@ set(CMAKE_DEPENDS_LANGUAGES
 
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
-  "/home/musab-farooq/Desktop/robocup/embedded/libs/embedded_libs/sx1280/src/Sx1280.cpp" "libs/embedded_libs/sx1280/CMakeFiles/sx1280_lib.dir/src/Sx1280.cpp.obj" "gcc" "libs/embedded_libs/sx1280/CMakeFiles/sx1280_lib.dir/src/Sx1280.cpp.obj.d"
+  "/home/nachovarga/Internship/Kicker2/embedded/libs/embedded_libs/sx1280/src/Sx1280.cpp" "libs/embedded_libs/sx1280/CMakeFiles/sx1280_lib.dir/src/Sx1280.cpp.obj" "gcc" "libs/embedded_libs/sx1280/CMakeFiles/sx1280_lib.dir/src/Sx1280.cpp.obj.d"
   )
 
 # Targets to which this target links which contain Fortran sources.

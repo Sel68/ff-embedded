@@ -8,7 +8,7 @@ set(CMAKE_DEPENDS_LANGUAGES
 
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
-  "/home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/debug/src/Logger.cpp" "libs/soccer/libs/debug/CMakeFiles/debug_lib.dir/src/Logger.cpp.obj" "gcc" "libs/soccer/libs/debug/CMakeFiles/debug_lib.dir/src/Logger.cpp.obj.d"
+  "/home/nachovarga/Internship/Kicker2/embedded/libs/soccer/libs/debug/src/Logger.cpp" "libs/soccer/libs/debug/CMakeFiles/debug_lib.dir/src/Logger.cpp.obj" "gcc" "libs/soccer/libs/debug/CMakeFiles/debug_lib.dir/src/Logger.cpp.obj.d"
   )
 
 # Targets to which this target links which contain Fortran sources.

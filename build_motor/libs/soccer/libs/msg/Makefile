@@ -48,27 +48,27 @@ cmake_force:
 SHELL = /bin/sh
 
 # The CMake executable.
-CMAKE_COMMAND = /opt/st/stm32cubeclt_1.21.0/CMake/bin/cmake
+CMAKE_COMMAND = /usr/bin/cmake
 
 # The command to remove a file.
-RM = /opt/st/stm32cubeclt_1.21.0/CMake/bin/cmake -E rm -f
+RM = /usr/bin/cmake -E rm -f
 
 # Escaping for special characters.
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /home/musab-farooq/Desktop/robocup/embedded
+CMAKE_SOURCE_DIR = /home/nachovarga/Internship/Kicker2/embedded
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /home/musab-farooq/Desktop/robocup/embedded/build_motor
+CMAKE_BINARY_DIR = /home/nachovarga/Internship/Kicker2/embedded/build_motor
 
 #=============================================================================
 # Targets provided globally by CMake.
 
 # Special rule for the target edit_cache
 edit_cache:
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --cyan "Running CMake cache editor..."
-	/opt/st/stm32cubeclt_1.21.0/CMake/bin/ccmake -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR)
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --cyan "No interactive CMake dialog available..."
+	/usr/bin/cmake -E echo No\ interactive\ CMake\ dialog\ available.
 .PHONY : edit_cache
 
 # Special rule for the target edit_cache
@@ -78,7 +78,7 @@ edit_cache/fast: edit_cache
 # Special rule for the target rebuild_cache
 rebuild_cache:
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --cyan "Running CMake to regenerate build system..."
-	/opt/st/stm32cubeclt_1.21.0/CMake/bin/cmake --regenerate-during-build -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR)
+	/usr/bin/cmake --regenerate-during-build -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR)
 .PHONY : rebuild_cache
 
 # Special rule for the target rebuild_cache
@@ -97,49 +97,49 @@ list_install_components/fast: list_install_components
 # Special rule for the target install
 install: preinstall
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --cyan "Install the project..."
-	/opt/st/stm32cubeclt_1.21.0/CMake/bin/cmake -P cmake_install.cmake
+	/usr/bin/cmake -P cmake_install.cmake
 .PHONY : install
 
 # Special rule for the target install
 install/fast: preinstall/fast
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --cyan "Install the project..."
-	/opt/st/stm32cubeclt_1.21.0/CMake/bin/cmake -P cmake_install.cmake
+	/usr/bin/cmake -P cmake_install.cmake
 .PHONY : install/fast
 
 # Special rule for the target install/local
 install/local: preinstall
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --cyan "Installing only the local directory..."
-	/opt/st/stm32cubeclt_1.21.0/CMake/bin/cmake -DCMAKE_INSTALL_LOCAL_ONLY=1 -P cmake_install.cmake
+	/usr/bin/cmake -DCMAKE_INSTALL_LOCAL_ONLY=1 -P cmake_install.cmake
 .PHONY : install/local
 
 # Special rule for the target install/local
 install/local/fast: preinstall/fast
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --cyan "Installing only the local directory..."
-	/opt/st/stm32cubeclt_1.21.0/CMake/bin/cmake -DCMAKE_INSTALL_LOCAL_ONLY=1 -P cmake_install.cmake
+	/usr/bin/cmake -DCMAKE_INSTALL_LOCAL_ONLY=1 -P cmake_install.cmake
 .PHONY : install/local/fast
 
 # Special rule for the target install/strip
 install/strip: preinstall
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --cyan "Installing the project stripped..."
-	/opt/st/stm32cubeclt_1.21.0/CMake/bin/cmake -DCMAKE_INSTALL_DO_STRIP=1 -P cmake_install.cmake
+	/usr/bin/cmake -DCMAKE_INSTALL_DO_STRIP=1 -P cmake_install.cmake
 .PHONY : install/strip
 
 # Special rule for the target install/strip
 install/strip/fast: preinstall/fast
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --cyan "Installing the project stripped..."
-	/opt/st/stm32cubeclt_1.21.0/CMake/bin/cmake -DCMAKE_INSTALL_DO_STRIP=1 -P cmake_install.cmake
+	/usr/bin/cmake -DCMAKE_INSTALL_DO_STRIP=1 -P cmake_install.cmake
 .PHONY : install/strip/fast
 
 # The main all target
 all: cmake_check_build_system
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(CMAKE_COMMAND) -E cmake_progress_start /home/musab-farooq/Desktop/robocup/embedded/build_motor/CMakeFiles /home/musab-farooq/Desktop/robocup/embedded/build_motor/libs/soccer/libs/msg//CMakeFiles/progress.marks
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 libs/soccer/libs/msg/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/musab-farooq/Desktop/robocup/embedded/build_motor/CMakeFiles 0
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(CMAKE_COMMAND) -E cmake_progress_start /home/nachovarga/Internship/Kicker2/embedded/build_motor/CMakeFiles /home/nachovarga/Internship/Kicker2/embedded/build_motor/libs/soccer/libs/msg//CMakeFiles/progress.marks
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 libs/soccer/libs/msg/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/nachovarga/Internship/Kicker2/embedded/build_motor/CMakeFiles 0
 .PHONY : all
 
 # The main clean target
 clean:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 libs/soccer/libs/msg/clean
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 libs/soccer/libs/msg/clean
 .PHONY : clean
 
 # The main clean target
@@ -148,22 +148,22 @@ clean/fast: clean
 
 # Prepare targets for installation.
 preinstall: all
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 libs/soccer/libs/msg/preinstall
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 libs/soccer/libs/msg/preinstall
 .PHONY : preinstall
 
 # Prepare targets for installation.
 preinstall/fast:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 libs/soccer/libs/msg/preinstall
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 libs/soccer/libs/msg/preinstall
 .PHONY : preinstall/fast
 
 # clear depends
 depend:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles/Makefile.cmake 1
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles/Makefile.cmake 1
 .PHONY : depend
 
 # Convenience name for target.
 libs/soccer/libs/msg/CMakeFiles/proto_gen.dir/rule:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 libs/soccer/libs/msg/CMakeFiles/proto_gen.dir/rule
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 libs/soccer/libs/msg/CMakeFiles/proto_gen.dir/rule
 .PHONY : libs/soccer/libs/msg/CMakeFiles/proto_gen.dir/rule
 
 # Convenience name for target.
@@ -172,12 +172,12 @@ proto_gen: libs/soccer/libs/msg/CMakeFiles/proto_gen.dir/rule
 
 # fast build rule for target.
 proto_gen/fast:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f libs/soccer/libs/msg/CMakeFiles/proto_gen.dir/build.make libs/soccer/libs/msg/CMakeFiles/proto_gen.dir/build
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f libs/soccer/libs/msg/CMakeFiles/proto_gen.dir/build.make libs/soccer/libs/msg/CMakeFiles/proto_gen.dir/build
 .PHONY : proto_gen/fast
 
 # Convenience name for target.
 libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/rule:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/rule
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/rule
 .PHONY : libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/rule
 
 # Convenience name for target.
@@ -186,7 +186,7 @@ msg_lib: libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/rule
 
 # fast build rule for target.
 msg_lib/fast:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/build.make libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/build
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/build.make libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/build
 .PHONY : msg_lib/fast
 
 generated/nanopb/demo_message.pb.obj: generated/nanopb/demo_message.pb.c.obj
@@ -194,7 +194,7 @@ generated/nanopb/demo_message.pb.obj: generated/nanopb/demo_message.pb.c.obj
 
 # target to build an object file
 generated/nanopb/demo_message.pb.c.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/build.make libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/generated/nanopb/demo_message.pb.c.obj
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/build.make libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/generated/nanopb/demo_message.pb.c.obj
 .PHONY : generated/nanopb/demo_message.pb.c.obj
 
 generated/nanopb/demo_message.pb.i: generated/nanopb/demo_message.pb.c.i
@@ -202,7 +202,7 @@ generated/nanopb/demo_message.pb.i: generated/nanopb/demo_message.pb.c.i
 
 # target to preprocess a source file
 generated/nanopb/demo_message.pb.c.i:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/build.make libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/generated/nanopb/demo_message.pb.c.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/build.make libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/generated/nanopb/demo_message.pb.c.i
 .PHONY : generated/nanopb/demo_message.pb.c.i
 
 generated/nanopb/demo_message.pb.s: generated/nanopb/demo_message.pb.c.s
@@ -210,7 +210,7 @@ generated/nanopb/demo_message.pb.s: generated/nanopb/demo_message.pb.c.s
 
 # target to generate assembly for a file
 generated/nanopb/demo_message.pb.c.s:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/build.make libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/generated/nanopb/demo_message.pb.c.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/build.make libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/generated/nanopb/demo_message.pb.c.s
 .PHONY : generated/nanopb/demo_message.pb.c.s
 
 generated/nanopb/message.pb.obj: generated/nanopb/message.pb.c.obj
@@ -218,7 +218,7 @@ generated/nanopb/message.pb.obj: generated/nanopb/message.pb.c.obj
 
 # target to build an object file
 generated/nanopb/message.pb.c.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/build.make libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/generated/nanopb/message.pb.c.obj
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/build.make libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/generated/nanopb/message.pb.c.obj
 .PHONY : generated/nanopb/message.pb.c.obj
 
 generated/nanopb/message.pb.i: generated/nanopb/message.pb.c.i
@@ -226,7 +226,7 @@ generated/nanopb/message.pb.i: generated/nanopb/message.pb.c.i
 
 # target to preprocess a source file
 generated/nanopb/message.pb.c.i:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/build.make libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/generated/nanopb/message.pb.c.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/build.make libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/generated/nanopb/message.pb.c.i
 .PHONY : generated/nanopb/message.pb.c.i
 
 generated/nanopb/message.pb.s: generated/nanopb/message.pb.c.s
@@ -234,7 +234,7 @@ generated/nanopb/message.pb.s: generated/nanopb/message.pb.c.s
 
 # target to generate assembly for a file
 generated/nanopb/message.pb.c.s:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/build.make libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/generated/nanopb/message.pb.c.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/build.make libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/generated/nanopb/message.pb.c.s
 .PHONY : generated/nanopb/message.pb.c.s
 
 nanopb/pb_common.obj: nanopb/pb_common.c.obj
@@ -242,7 +242,7 @@ nanopb/pb_common.obj: nanopb/pb_common.c.obj
 
 # target to build an object file
 nanopb/pb_common.c.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/build.make libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/nanopb/pb_common.c.obj
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/build.make libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/nanopb/pb_common.c.obj
 .PHONY : nanopb/pb_common.c.obj
 
 nanopb/pb_common.i: nanopb/pb_common.c.i
@@ -250,7 +250,7 @@ nanopb/pb_common.i: nanopb/pb_common.c.i
 
 # target to preprocess a source file
 nanopb/pb_common.c.i:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/build.make libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/nanopb/pb_common.c.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/build.make libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/nanopb/pb_common.c.i
 .PHONY : nanopb/pb_common.c.i
 
 nanopb/pb_common.s: nanopb/pb_common.c.s
@@ -258,7 +258,7 @@ nanopb/pb_common.s: nanopb/pb_common.c.s
 
 # target to generate assembly for a file
 nanopb/pb_common.c.s:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/build.make libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/nanopb/pb_common.c.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/build.make libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/nanopb/pb_common.c.s
 .PHONY : nanopb/pb_common.c.s
 
 nanopb/pb_decode.obj: nanopb/pb_decode.c.obj
@@ -266,7 +266,7 @@ nanopb/pb_decode.obj: nanopb/pb_decode.c.obj
 
 # target to build an object file
 nanopb/pb_decode.c.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/build.make libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/nanopb/pb_decode.c.obj
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/build.make libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/nanopb/pb_decode.c.obj
 .PHONY : nanopb/pb_decode.c.obj
 
 nanopb/pb_decode.i: nanopb/pb_decode.c.i
@@ -274,7 +274,7 @@ nanopb/pb_decode.i: nanopb/pb_decode.c.i
 
 # target to preprocess a source file
 nanopb/pb_decode.c.i:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/build.make libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/nanopb/pb_decode.c.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/build.make libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/nanopb/pb_decode.c.i
 .PHONY : nanopb/pb_decode.c.i
 
 nanopb/pb_decode.s: nanopb/pb_decode.c.s
@@ -282,7 +282,7 @@ nanopb/pb_decode.s: nanopb/pb_decode.c.s
 
 # target to generate assembly for a file
 nanopb/pb_decode.c.s:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/build.make libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/nanopb/pb_decode.c.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/build.make libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/nanopb/pb_decode.c.s
 .PHONY : nanopb/pb_decode.c.s
 
 nanopb/pb_encode.obj: nanopb/pb_encode.c.obj
@@ -290,7 +290,7 @@ nanopb/pb_encode.obj: nanopb/pb_encode.c.obj
 
 # target to build an object file
 nanopb/pb_encode.c.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/build.make libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/nanopb/pb_encode.c.obj
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/build.make libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/nanopb/pb_encode.c.obj
 .PHONY : nanopb/pb_encode.c.obj
 
 nanopb/pb_encode.i: nanopb/pb_encode.c.i
@@ -298,7 +298,7 @@ nanopb/pb_encode.i: nanopb/pb_encode.c.i
 
 # target to preprocess a source file
 nanopb/pb_encode.c.i:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/build.make libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/nanopb/pb_encode.c.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/build.make libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/nanopb/pb_encode.c.i
 .PHONY : nanopb/pb_encode.c.i
 
 nanopb/pb_encode.s: nanopb/pb_encode.c.s
@@ -306,7 +306,7 @@ nanopb/pb_encode.s: nanopb/pb_encode.c.s
 
 # target to generate assembly for a file
 nanopb/pb_encode.c.s:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/build.make libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/nanopb/pb_encode.c.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/build.make libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/nanopb/pb_encode.c.s
 .PHONY : nanopb/pb_encode.c.s
 
 src/EncodingDecoding.obj: src/EncodingDecoding.cpp.obj
@@ -314,7 +314,7 @@ src/EncodingDecoding.obj: src/EncodingDecoding.cpp.obj
 
 # target to build an object file
 src/EncodingDecoding.cpp.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/build.make libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/src/EncodingDecoding.cpp.obj
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/build.make libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/src/EncodingDecoding.cpp.obj
 .PHONY : src/EncodingDecoding.cpp.obj
 
 src/EncodingDecoding.i: src/EncodingDecoding.cpp.i
@@ -322,7 +322,7 @@ src/EncodingDecoding.i: src/EncodingDecoding.cpp.i
 
 # target to preprocess a source file
 src/EncodingDecoding.cpp.i:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/build.make libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/src/EncodingDecoding.cpp.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/build.make libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/src/EncodingDecoding.cpp.i
 .PHONY : src/EncodingDecoding.cpp.i
 
 src/EncodingDecoding.s: src/EncodingDecoding.cpp.s
@@ -330,7 +330,7 @@ src/EncodingDecoding.s: src/EncodingDecoding.cpp.s
 
 # target to generate assembly for a file
 src/EncodingDecoding.cpp.s:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/build.make libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/src/EncodingDecoding.cpp.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/build.make libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/src/EncodingDecoding.cpp.s
 .PHONY : src/EncodingDecoding.cpp.s
 
 src/MessageInterface.obj: src/MessageInterface.cpp.obj
@@ -338,7 +338,7 @@ src/MessageInterface.obj: src/MessageInterface.cpp.obj
 
 # target to build an object file
 src/MessageInterface.cpp.obj:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/build.make libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/src/MessageInterface.cpp.obj
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/build.make libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/src/MessageInterface.cpp.obj
 .PHONY : src/MessageInterface.cpp.obj
 
 src/MessageInterface.i: src/MessageInterface.cpp.i
@@ -346,7 +346,7 @@ src/MessageInterface.i: src/MessageInterface.cpp.i
 
 # target to preprocess a source file
 src/MessageInterface.cpp.i:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/build.make libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/src/MessageInterface.cpp.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/build.make libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/src/MessageInterface.cpp.i
 .PHONY : src/MessageInterface.cpp.i
 
 src/MessageInterface.s: src/MessageInterface.cpp.s
@@ -354,7 +354,7 @@ src/MessageInterface.s: src/MessageInterface.cpp.s
 
 # target to generate assembly for a file
 src/MessageInterface.cpp.s:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(MAKE) $(MAKESILENT) -f libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/build.make libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/src/MessageInterface.cpp.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(MAKE) $(MAKESILENT) -f libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/build.make libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/src/MessageInterface.cpp.s
 .PHONY : src/MessageInterface.cpp.s
 
 # Help Target
@@ -403,6 +403,6 @@ help:
 # No rule that depends on this can have commands that come from listfiles
 # because they might be regenerated.
 cmake_check_build_system:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles/Makefile.cmake 0
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles/Makefile.cmake 0
 .PHONY : cmake_check_build_system
 

@@ -8,8 +8,8 @@ set(CMAKE_DEPENDS_LANGUAGES
 
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
-  "/home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/cfg/src/MotorConfig.cpp" "libs/soccer/libs/cfg/CMakeFiles/cfg_lib.dir/src/MotorConfig.cpp.obj" "gcc" "libs/soccer/libs/cfg/CMakeFiles/cfg_lib.dir/src/MotorConfig.cpp.obj.d"
-  "/home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/cfg/src/SystemCoordinates.cpp" "libs/soccer/libs/cfg/CMakeFiles/cfg_lib.dir/src/SystemCoordinates.cpp.obj" "gcc" "libs/soccer/libs/cfg/CMakeFiles/cfg_lib.dir/src/SystemCoordinates.cpp.obj.d"
+  "/home/nachovarga/Internship/Kicker2/embedded/libs/soccer/libs/cfg/src/MotorConfig.cpp" "libs/soccer/libs/cfg/CMakeFiles/cfg_lib.dir/src/MotorConfig.cpp.obj" "gcc" "libs/soccer/libs/cfg/CMakeFiles/cfg_lib.dir/src/MotorConfig.cpp.obj.d"
+  "/home/nachovarga/Internship/Kicker2/embedded/libs/soccer/libs/cfg/src/SystemCoordinates.cpp" "libs/soccer/libs/cfg/CMakeFiles/cfg_lib.dir/src/SystemCoordinates.cpp.obj" "gcc" "libs/soccer/libs/cfg/CMakeFiles/cfg_lib.dir/src/SystemCoordinates.cpp.obj.d"
   )
 
 # Targets to which this target links which contain Fortran sources.

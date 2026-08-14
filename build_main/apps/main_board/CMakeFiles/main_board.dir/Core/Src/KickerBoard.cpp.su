@@ -1,12 +1,12 @@
-/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/KickerBoard.cpp:14:17:uint32_t GetAPB2TimerClockHz()	16	static
-/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/KickerBoard.cpp:24:13:void InitDischargeTimer(TIM_HandleTypeDef*, TIM_TypeDef*)	72	static
-/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/KickerBoard.cpp:50:1:KickerBoard::KickerBoard()	16	static
-/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/KickerBoard.cpp:52:6:void KickerBoard::Init()	72	static
-/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/KickerBoard.cpp:99:1:KickerBoard::~KickerBoard()	16	static
-/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/KickerBoard.cpp:105:6:void KickerBoard::Charge()	16	static
-/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/KickerBoard.cpp:111:6:void KickerBoard::StopCharge()	16	static
-/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/KickerBoard.cpp:116:6:bool KickerBoard::IsChargeTimeElapsed()	16	static
-/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/KickerBoard.cpp:125:6:bool KickerBoard::IsCharged()	16	static
-/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/KickerBoard.cpp:129:13:void FireDischargePulse(TIM_HandleTypeDef*, uint32_t)	24	static
-/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/KickerBoard.cpp:145:6:void KickerBoard::Kick(float)	24	static
-/home/musab-farooq/Desktop/robocup/embedded/apps/main_board/Core/Src/KickerBoard.cpp:164:6:void KickerBoard::Chip(float)	24	static
+/home/nachovarga/Internship/Kicker2/embedded/apps/main_board/Core/Src/KickerBoard.cpp:14:17:uint32_t GetAPB2TimerClockHz()	16	static
+/home/nachovarga/Internship/Kicker2/embedded/apps/main_board/Core/Src/KickerBoard.cpp:24:13:void InitDischargeTimer(TIM_HandleTypeDef*, TIM_TypeDef*)	72	static
+/home/nachovarga/Internship/Kicker2/embedded/apps/main_board/Core/Src/KickerBoard.cpp:50:1:KickerBoard::KickerBoard()	16	static
+/home/nachovarga/Internship/Kicker2/embedded/apps/main_board/Core/Src/KickerBoard.cpp:52:6:void KickerBoard::Init()	72	static
+/home/nachovarga/Internship/Kicker2/embedded/apps/main_board/Core/Src/KickerBoard.cpp:99:1:KickerBoard::~KickerBoard()	16	static
+/home/nachovarga/Internship/Kicker2/embedded/apps/main_board/Core/Src/KickerBoard.cpp:105:6:void KickerBoard::Charge()	16	static
+/home/nachovarga/Internship/Kicker2/embedded/apps/main_board/Core/Src/KickerBoard.cpp:111:6:void KickerBoard::StopCharge()	16	static
+/home/nachovarga/Internship/Kicker2/embedded/apps/main_board/Core/Src/KickerBoard.cpp:116:6:bool KickerBoard::IsChargeTimeElapsed()	16	static
+/home/nachovarga/Internship/Kicker2/embedded/apps/main_board/Core/Src/KickerBoard.cpp:125:6:bool KickerBoard::IsCharged()	16	static
+/home/nachovarga/Internship/Kicker2/embedded/apps/main_board/Core/Src/KickerBoard.cpp:129:13:void FireDischargePulse(TIM_HandleTypeDef*, uint32_t)	24	static
+/home/nachovarga/Internship/Kicker2/embedded/apps/main_board/Core/Src/KickerBoard.cpp:145:6:void KickerBoard::Kick(float)	24	static
+/home/nachovarga/Internship/Kicker2/embedded/apps/main_board/Core/Src/KickerBoard.cpp:164:6:void KickerBoard::Chip(float)	24	static

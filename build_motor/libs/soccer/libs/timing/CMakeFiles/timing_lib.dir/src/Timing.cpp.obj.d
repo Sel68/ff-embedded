@@ -1,10 +1,10 @@
 libs/soccer/libs/timing/CMakeFiles/timing_lib.dir/src/Timing.cpp.obj: \
- /home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/timing/src/Timing.cpp \
- /home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/timing/include/Timing.h \
- /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/lib/gcc/arm-none-eabi/14.3.1/include/stdint.h \
- /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/arm-none-eabi/include/stdint.h \
- /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/arm-none-eabi/include/machine/_default_types.h \
- /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/arm-none-eabi/include/sys/features.h \
- /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/arm-none-eabi/include/_newlib_version.h \
- /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/arm-none-eabi/include/sys/_intsup.h \
- /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/arm-none-eabi/include/sys/_stdint.h
+ /home/nachovarga/Internship/Kicker2/embedded/libs/soccer/libs/timing/src/Timing.cpp \
+ /home/nachovarga/Internship/Kicker2/embedded/libs/soccer/libs/timing/include/Timing.h \
+ /opt/arm-gnu-toolchain-15.3.rel1-x86_64-arm-none-eabi/lib/gcc/arm-none-eabi/15.3.1/include/stdint.h \
+ /opt/arm-gnu-toolchain-15.3.rel1-x86_64-arm-none-eabi/arm-none-eabi/include/stdint.h \
+ /opt/arm-gnu-toolchain-15.3.rel1-x86_64-arm-none-eabi/arm-none-eabi/include/machine/_default_types.h \
+ /opt/arm-gnu-toolchain-15.3.rel1-x86_64-arm-none-eabi/arm-none-eabi/include/sys/features.h \
+ /opt/arm-gnu-toolchain-15.3.rel1-x86_64-arm-none-eabi/arm-none-eabi/include/_newlib_version.h \
+ /opt/arm-gnu-toolchain-15.3.rel1-x86_64-arm-none-eabi/arm-none-eabi/include/sys/_intsup.h \
+ /opt/arm-gnu-toolchain-15.3.rel1-x86_64-arm-none-eabi/arm-none-eabi/include/sys/_stdint.h

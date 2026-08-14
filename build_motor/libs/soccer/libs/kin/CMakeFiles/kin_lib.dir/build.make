@@ -44,19 +44,19 @@ cmake_force:
 SHELL = /bin/sh
 
 # The CMake executable.
-CMAKE_COMMAND = /opt/st/stm32cubeclt_1.21.0/CMake/bin/cmake
+CMAKE_COMMAND = /usr/bin/cmake
 
 # The command to remove a file.
-RM = /opt/st/stm32cubeclt_1.21.0/CMake/bin/cmake -E rm -f
+RM = /usr/bin/cmake -E rm -f
 
 # Escaping for special characters.
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /home/musab-farooq/Desktop/robocup/embedded
+CMAKE_SOURCE_DIR = /home/nachovarga/Internship/Kicker2/embedded
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /home/musab-farooq/Desktop/robocup/embedded/build_motor
+CMAKE_BINARY_DIR = /home/nachovarga/Internship/Kicker2/embedded/build_motor
 
 # Include any dependencies generated for this target.
 include libs/soccer/libs/kin/CMakeFiles/kin_lib.dir/depend.make
@@ -70,32 +70,32 @@ include libs/soccer/libs/kin/CMakeFiles/kin_lib.dir/progress.make
 include libs/soccer/libs/kin/CMakeFiles/kin_lib.dir/flags.make
 
 libs/soccer/libs/kin/CMakeFiles/kin_lib.dir/src/KinematicTransforms.cpp.obj: libs/soccer/libs/kin/CMakeFiles/kin_lib.dir/flags.make
-libs/soccer/libs/kin/CMakeFiles/kin_lib.dir/src/KinematicTransforms.cpp.obj: /home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/kin/src/KinematicTransforms.cpp
+libs/soccer/libs/kin/CMakeFiles/kin_lib.dir/src/KinematicTransforms.cpp.obj: /home/nachovarga/Internship/Kicker2/embedded/libs/soccer/libs/kin/src/KinematicTransforms.cpp
 libs/soccer/libs/kin/CMakeFiles/kin_lib.dir/src/KinematicTransforms.cpp.obj: libs/soccer/libs/kin/CMakeFiles/kin_lib.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/musab-farooq/Desktop/robocup/embedded/build_motor/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object libs/soccer/libs/kin/CMakeFiles/kin_lib.dir/src/KinematicTransforms.cpp.obj"
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor/libs/soccer/libs/kin && /usr/bin/ccache /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT libs/soccer/libs/kin/CMakeFiles/kin_lib.dir/src/KinematicTransforms.cpp.obj -MF CMakeFiles/kin_lib.dir/src/KinematicTransforms.cpp.obj.d -o CMakeFiles/kin_lib.dir/src/KinematicTransforms.cpp.obj -c /home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/kin/src/KinematicTransforms.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/nachovarga/Internship/Kicker2/embedded/build_motor/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object libs/soccer/libs/kin/CMakeFiles/kin_lib.dir/src/KinematicTransforms.cpp.obj"
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor/libs/soccer/libs/kin && /opt/arm-gnu-toolchain-15.3.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT libs/soccer/libs/kin/CMakeFiles/kin_lib.dir/src/KinematicTransforms.cpp.obj -MF CMakeFiles/kin_lib.dir/src/KinematicTransforms.cpp.obj.d -o CMakeFiles/kin_lib.dir/src/KinematicTransforms.cpp.obj -c /home/nachovarga/Internship/Kicker2/embedded/libs/soccer/libs/kin/src/KinematicTransforms.cpp
 
 libs/soccer/libs/kin/CMakeFiles/kin_lib.dir/src/KinematicTransforms.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/kin_lib.dir/src/KinematicTransforms.cpp.i"
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor/libs/soccer/libs/kin && /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/kin/src/KinematicTransforms.cpp > CMakeFiles/kin_lib.dir/src/KinematicTransforms.cpp.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor/libs/soccer/libs/kin && /opt/arm-gnu-toolchain-15.3.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/nachovarga/Internship/Kicker2/embedded/libs/soccer/libs/kin/src/KinematicTransforms.cpp > CMakeFiles/kin_lib.dir/src/KinematicTransforms.cpp.i
 
 libs/soccer/libs/kin/CMakeFiles/kin_lib.dir/src/KinematicTransforms.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/kin_lib.dir/src/KinematicTransforms.cpp.s"
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor/libs/soccer/libs/kin && /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/kin/src/KinematicTransforms.cpp -o CMakeFiles/kin_lib.dir/src/KinematicTransforms.cpp.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor/libs/soccer/libs/kin && /opt/arm-gnu-toolchain-15.3.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/nachovarga/Internship/Kicker2/embedded/libs/soccer/libs/kin/src/KinematicTransforms.cpp -o CMakeFiles/kin_lib.dir/src/KinematicTransforms.cpp.s
 
 libs/soccer/libs/kin/CMakeFiles/kin_lib.dir/src/OmniKinematics.cpp.obj: libs/soccer/libs/kin/CMakeFiles/kin_lib.dir/flags.make
-libs/soccer/libs/kin/CMakeFiles/kin_lib.dir/src/OmniKinematics.cpp.obj: /home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/kin/src/OmniKinematics.cpp
+libs/soccer/libs/kin/CMakeFiles/kin_lib.dir/src/OmniKinematics.cpp.obj: /home/nachovarga/Internship/Kicker2/embedded/libs/soccer/libs/kin/src/OmniKinematics.cpp
 libs/soccer/libs/kin/CMakeFiles/kin_lib.dir/src/OmniKinematics.cpp.obj: libs/soccer/libs/kin/CMakeFiles/kin_lib.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/musab-farooq/Desktop/robocup/embedded/build_motor/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object libs/soccer/libs/kin/CMakeFiles/kin_lib.dir/src/OmniKinematics.cpp.obj"
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor/libs/soccer/libs/kin && /usr/bin/ccache /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT libs/soccer/libs/kin/CMakeFiles/kin_lib.dir/src/OmniKinematics.cpp.obj -MF CMakeFiles/kin_lib.dir/src/OmniKinematics.cpp.obj.d -o CMakeFiles/kin_lib.dir/src/OmniKinematics.cpp.obj -c /home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/kin/src/OmniKinematics.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/nachovarga/Internship/Kicker2/embedded/build_motor/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object libs/soccer/libs/kin/CMakeFiles/kin_lib.dir/src/OmniKinematics.cpp.obj"
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor/libs/soccer/libs/kin && /opt/arm-gnu-toolchain-15.3.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT libs/soccer/libs/kin/CMakeFiles/kin_lib.dir/src/OmniKinematics.cpp.obj -MF CMakeFiles/kin_lib.dir/src/OmniKinematics.cpp.obj.d -o CMakeFiles/kin_lib.dir/src/OmniKinematics.cpp.obj -c /home/nachovarga/Internship/Kicker2/embedded/libs/soccer/libs/kin/src/OmniKinematics.cpp
 
 libs/soccer/libs/kin/CMakeFiles/kin_lib.dir/src/OmniKinematics.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/kin_lib.dir/src/OmniKinematics.cpp.i"
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor/libs/soccer/libs/kin && /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/kin/src/OmniKinematics.cpp > CMakeFiles/kin_lib.dir/src/OmniKinematics.cpp.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor/libs/soccer/libs/kin && /opt/arm-gnu-toolchain-15.3.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/nachovarga/Internship/Kicker2/embedded/libs/soccer/libs/kin/src/OmniKinematics.cpp > CMakeFiles/kin_lib.dir/src/OmniKinematics.cpp.i
 
 libs/soccer/libs/kin/CMakeFiles/kin_lib.dir/src/OmniKinematics.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/kin_lib.dir/src/OmniKinematics.cpp.s"
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor/libs/soccer/libs/kin && /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/kin/src/OmniKinematics.cpp -o CMakeFiles/kin_lib.dir/src/OmniKinematics.cpp.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor/libs/soccer/libs/kin && /opt/arm-gnu-toolchain-15.3.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/nachovarga/Internship/Kicker2/embedded/libs/soccer/libs/kin/src/OmniKinematics.cpp -o CMakeFiles/kin_lib.dir/src/OmniKinematics.cpp.s
 
 # Object files for target kin_lib
 kin_lib_OBJECTS = \
@@ -109,19 +109,19 @@ libs/soccer/libs/kin/libkin_lib.a: libs/soccer/libs/kin/CMakeFiles/kin_lib.dir/s
 libs/soccer/libs/kin/libkin_lib.a: libs/soccer/libs/kin/CMakeFiles/kin_lib.dir/src/OmniKinematics.cpp.obj
 libs/soccer/libs/kin/libkin_lib.a: libs/soccer/libs/kin/CMakeFiles/kin_lib.dir/build.make
 libs/soccer/libs/kin/libkin_lib.a: libs/soccer/libs/kin/CMakeFiles/kin_lib.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/musab-farooq/Desktop/robocup/embedded/build_motor/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Linking CXX static library libkin_lib.a"
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor/libs/soccer/libs/kin && $(CMAKE_COMMAND) -P CMakeFiles/kin_lib.dir/cmake_clean_target.cmake
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor/libs/soccer/libs/kin && $(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/kin_lib.dir/link.txt --verbose=$(VERBOSE)
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/nachovarga/Internship/Kicker2/embedded/build_motor/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Linking CXX static library libkin_lib.a"
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor/libs/soccer/libs/kin && $(CMAKE_COMMAND) -P CMakeFiles/kin_lib.dir/cmake_clean_target.cmake
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor/libs/soccer/libs/kin && $(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/kin_lib.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.
 libs/soccer/libs/kin/CMakeFiles/kin_lib.dir/build: libs/soccer/libs/kin/libkin_lib.a
 .PHONY : libs/soccer/libs/kin/CMakeFiles/kin_lib.dir/build
 
 libs/soccer/libs/kin/CMakeFiles/kin_lib.dir/clean:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor/libs/soccer/libs/kin && $(CMAKE_COMMAND) -P CMakeFiles/kin_lib.dir/cmake_clean.cmake
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor/libs/soccer/libs/kin && $(CMAKE_COMMAND) -P CMakeFiles/kin_lib.dir/cmake_clean.cmake
 .PHONY : libs/soccer/libs/kin/CMakeFiles/kin_lib.dir/clean
 
 libs/soccer/libs/kin/CMakeFiles/kin_lib.dir/depend:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_motor && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/musab-farooq/Desktop/robocup/embedded /home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/kin /home/musab-farooq/Desktop/robocup/embedded/build_motor /home/musab-farooq/Desktop/robocup/embedded/build_motor/libs/soccer/libs/kin /home/musab-farooq/Desktop/robocup/embedded/build_motor/libs/soccer/libs/kin/CMakeFiles/kin_lib.dir/DependInfo.cmake "--color=$(COLOR)"
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_motor && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/nachovarga/Internship/Kicker2/embedded /home/nachovarga/Internship/Kicker2/embedded/libs/soccer/libs/kin /home/nachovarga/Internship/Kicker2/embedded/build_motor /home/nachovarga/Internship/Kicker2/embedded/build_motor/libs/soccer/libs/kin /home/nachovarga/Internship/Kicker2/embedded/build_motor/libs/soccer/libs/kin/CMakeFiles/kin_lib.dir/DependInfo.cmake "--color=$(COLOR)"
 .PHONY : libs/soccer/libs/kin/CMakeFiles/kin_lib.dir/depend
 

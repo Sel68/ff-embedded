@@ -44,19 +44,19 @@ cmake_force:
 SHELL = /bin/sh
 
 # The CMake executable.
-CMAKE_COMMAND = /opt/st/stm32cubeclt_1.21.0/CMake/bin/cmake
+CMAKE_COMMAND = /usr/bin/cmake
 
 # The command to remove a file.
-RM = /opt/st/stm32cubeclt_1.21.0/CMake/bin/cmake -E rm -f
+RM = /usr/bin/cmake -E rm -f
 
 # Escaping for special characters.
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /home/musab-farooq/Desktop/robocup/embedded
+CMAKE_SOURCE_DIR = /home/nachovarga/Internship/Kicker2/embedded
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /home/musab-farooq/Desktop/robocup/embedded/build_main
+CMAKE_BINARY_DIR = /home/nachovarga/Internship/Kicker2/embedded/build_main
 
 # Include any dependencies generated for this target.
 include libs/soccer/libs/timing/CMakeFiles/timing_lib.dir/depend.make
@@ -70,18 +70,18 @@ include libs/soccer/libs/timing/CMakeFiles/timing_lib.dir/progress.make
 include libs/soccer/libs/timing/CMakeFiles/timing_lib.dir/flags.make
 
 libs/soccer/libs/timing/CMakeFiles/timing_lib.dir/src/Timing.cpp.obj: libs/soccer/libs/timing/CMakeFiles/timing_lib.dir/flags.make
-libs/soccer/libs/timing/CMakeFiles/timing_lib.dir/src/Timing.cpp.obj: /home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/timing/src/Timing.cpp
+libs/soccer/libs/timing/CMakeFiles/timing_lib.dir/src/Timing.cpp.obj: /home/nachovarga/Internship/Kicker2/embedded/libs/soccer/libs/timing/src/Timing.cpp
 libs/soccer/libs/timing/CMakeFiles/timing_lib.dir/src/Timing.cpp.obj: libs/soccer/libs/timing/CMakeFiles/timing_lib.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/musab-farooq/Desktop/robocup/embedded/build_main/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object libs/soccer/libs/timing/CMakeFiles/timing_lib.dir/src/Timing.cpp.obj"
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main/libs/soccer/libs/timing && /usr/bin/ccache /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT libs/soccer/libs/timing/CMakeFiles/timing_lib.dir/src/Timing.cpp.obj -MF CMakeFiles/timing_lib.dir/src/Timing.cpp.obj.d -o CMakeFiles/timing_lib.dir/src/Timing.cpp.obj -c /home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/timing/src/Timing.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/nachovarga/Internship/Kicker2/embedded/build_main/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object libs/soccer/libs/timing/CMakeFiles/timing_lib.dir/src/Timing.cpp.obj"
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main/libs/soccer/libs/timing && /opt/arm-gnu-toolchain-15.3.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT libs/soccer/libs/timing/CMakeFiles/timing_lib.dir/src/Timing.cpp.obj -MF CMakeFiles/timing_lib.dir/src/Timing.cpp.obj.d -o CMakeFiles/timing_lib.dir/src/Timing.cpp.obj -c /home/nachovarga/Internship/Kicker2/embedded/libs/soccer/libs/timing/src/Timing.cpp
 
 libs/soccer/libs/timing/CMakeFiles/timing_lib.dir/src/Timing.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/timing_lib.dir/src/Timing.cpp.i"
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main/libs/soccer/libs/timing && /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/timing/src/Timing.cpp > CMakeFiles/timing_lib.dir/src/Timing.cpp.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main/libs/soccer/libs/timing && /opt/arm-gnu-toolchain-15.3.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/nachovarga/Internship/Kicker2/embedded/libs/soccer/libs/timing/src/Timing.cpp > CMakeFiles/timing_lib.dir/src/Timing.cpp.i
 
 libs/soccer/libs/timing/CMakeFiles/timing_lib.dir/src/Timing.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/timing_lib.dir/src/Timing.cpp.s"
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main/libs/soccer/libs/timing && /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/timing/src/Timing.cpp -o CMakeFiles/timing_lib.dir/src/Timing.cpp.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main/libs/soccer/libs/timing && /opt/arm-gnu-toolchain-15.3.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/nachovarga/Internship/Kicker2/embedded/libs/soccer/libs/timing/src/Timing.cpp -o CMakeFiles/timing_lib.dir/src/Timing.cpp.s
 
 # Object files for target timing_lib
 timing_lib_OBJECTS = \
@@ -93,19 +93,19 @@ timing_lib_EXTERNAL_OBJECTS =
 libs/soccer/libs/timing/libtiming_lib.a: libs/soccer/libs/timing/CMakeFiles/timing_lib.dir/src/Timing.cpp.obj
 libs/soccer/libs/timing/libtiming_lib.a: libs/soccer/libs/timing/CMakeFiles/timing_lib.dir/build.make
 libs/soccer/libs/timing/libtiming_lib.a: libs/soccer/libs/timing/CMakeFiles/timing_lib.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/musab-farooq/Desktop/robocup/embedded/build_main/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Linking CXX static library libtiming_lib.a"
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main/libs/soccer/libs/timing && $(CMAKE_COMMAND) -P CMakeFiles/timing_lib.dir/cmake_clean_target.cmake
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main/libs/soccer/libs/timing && $(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/timing_lib.dir/link.txt --verbose=$(VERBOSE)
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/nachovarga/Internship/Kicker2/embedded/build_main/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Linking CXX static library libtiming_lib.a"
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main/libs/soccer/libs/timing && $(CMAKE_COMMAND) -P CMakeFiles/timing_lib.dir/cmake_clean_target.cmake
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main/libs/soccer/libs/timing && $(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/timing_lib.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.
 libs/soccer/libs/timing/CMakeFiles/timing_lib.dir/build: libs/soccer/libs/timing/libtiming_lib.a
 .PHONY : libs/soccer/libs/timing/CMakeFiles/timing_lib.dir/build
 
 libs/soccer/libs/timing/CMakeFiles/timing_lib.dir/clean:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main/libs/soccer/libs/timing && $(CMAKE_COMMAND) -P CMakeFiles/timing_lib.dir/cmake_clean.cmake
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main/libs/soccer/libs/timing && $(CMAKE_COMMAND) -P CMakeFiles/timing_lib.dir/cmake_clean.cmake
 .PHONY : libs/soccer/libs/timing/CMakeFiles/timing_lib.dir/clean
 
 libs/soccer/libs/timing/CMakeFiles/timing_lib.dir/depend:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_main && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/musab-farooq/Desktop/robocup/embedded /home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/timing /home/musab-farooq/Desktop/robocup/embedded/build_main /home/musab-farooq/Desktop/robocup/embedded/build_main/libs/soccer/libs/timing /home/musab-farooq/Desktop/robocup/embedded/build_main/libs/soccer/libs/timing/CMakeFiles/timing_lib.dir/DependInfo.cmake "--color=$(COLOR)"
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_main && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/nachovarga/Internship/Kicker2/embedded /home/nachovarga/Internship/Kicker2/embedded/libs/soccer/libs/timing /home/nachovarga/Internship/Kicker2/embedded/build_main /home/nachovarga/Internship/Kicker2/embedded/build_main/libs/soccer/libs/timing /home/nachovarga/Internship/Kicker2/embedded/build_main/libs/soccer/libs/timing/CMakeFiles/timing_lib.dir/DependInfo.cmake "--color=$(COLOR)"
 .PHONY : libs/soccer/libs/timing/CMakeFiles/timing_lib.dir/depend
 

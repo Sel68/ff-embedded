@@ -44,19 +44,19 @@ cmake_force:
 SHELL = /bin/sh
 
 # The CMake executable.
-CMAKE_COMMAND = /opt/st/stm32cubeclt_1.21.0/CMake/bin/cmake
+CMAKE_COMMAND = /usr/bin/cmake
 
 # The command to remove a file.
-RM = /opt/st/stm32cubeclt_1.21.0/CMake/bin/cmake -E rm -f
+RM = /usr/bin/cmake -E rm -f
 
 # Escaping for special characters.
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /home/musab-farooq/Desktop/robocup/embedded
+CMAKE_SOURCE_DIR = /home/nachovarga/Internship/Kicker2/embedded
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /home/musab-farooq/Desktop/robocup/embedded/build_dribbler
+CMAKE_BINARY_DIR = /home/nachovarga/Internship/Kicker2/embedded/build_dribbler
 
 # Include any dependencies generated for this target.
 include libs/embedded_libs/mag/CMakeFiles/mag_lib.dir/depend.make
@@ -70,18 +70,18 @@ include libs/embedded_libs/mag/CMakeFiles/mag_lib.dir/progress.make
 include libs/embedded_libs/mag/CMakeFiles/mag_lib.dir/flags.make
 
 libs/embedded_libs/mag/CMakeFiles/mag_lib.dir/src/Magnetometer.cpp.obj: libs/embedded_libs/mag/CMakeFiles/mag_lib.dir/flags.make
-libs/embedded_libs/mag/CMakeFiles/mag_lib.dir/src/Magnetometer.cpp.obj: /home/musab-farooq/Desktop/robocup/embedded/libs/embedded_libs/mag/src/Magnetometer.cpp
+libs/embedded_libs/mag/CMakeFiles/mag_lib.dir/src/Magnetometer.cpp.obj: /home/nachovarga/Internship/Kicker2/embedded/libs/embedded_libs/mag/src/Magnetometer.cpp
 libs/embedded_libs/mag/CMakeFiles/mag_lib.dir/src/Magnetometer.cpp.obj: libs/embedded_libs/mag/CMakeFiles/mag_lib.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/musab-farooq/Desktop/robocup/embedded/build_dribbler/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object libs/embedded_libs/mag/CMakeFiles/mag_lib.dir/src/Magnetometer.cpp.obj"
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler/libs/embedded_libs/mag && /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT libs/embedded_libs/mag/CMakeFiles/mag_lib.dir/src/Magnetometer.cpp.obj -MF CMakeFiles/mag_lib.dir/src/Magnetometer.cpp.obj.d -o CMakeFiles/mag_lib.dir/src/Magnetometer.cpp.obj -c /home/musab-farooq/Desktop/robocup/embedded/libs/embedded_libs/mag/src/Magnetometer.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/nachovarga/Internship/Kicker2/embedded/build_dribbler/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object libs/embedded_libs/mag/CMakeFiles/mag_lib.dir/src/Magnetometer.cpp.obj"
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler/libs/embedded_libs/mag && /opt/arm-gnu-toolchain-15.3.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT libs/embedded_libs/mag/CMakeFiles/mag_lib.dir/src/Magnetometer.cpp.obj -MF CMakeFiles/mag_lib.dir/src/Magnetometer.cpp.obj.d -o CMakeFiles/mag_lib.dir/src/Magnetometer.cpp.obj -c /home/nachovarga/Internship/Kicker2/embedded/libs/embedded_libs/mag/src/Magnetometer.cpp
 
 libs/embedded_libs/mag/CMakeFiles/mag_lib.dir/src/Magnetometer.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/mag_lib.dir/src/Magnetometer.cpp.i"
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler/libs/embedded_libs/mag && /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/musab-farooq/Desktop/robocup/embedded/libs/embedded_libs/mag/src/Magnetometer.cpp > CMakeFiles/mag_lib.dir/src/Magnetometer.cpp.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler/libs/embedded_libs/mag && /opt/arm-gnu-toolchain-15.3.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/nachovarga/Internship/Kicker2/embedded/libs/embedded_libs/mag/src/Magnetometer.cpp > CMakeFiles/mag_lib.dir/src/Magnetometer.cpp.i
 
 libs/embedded_libs/mag/CMakeFiles/mag_lib.dir/src/Magnetometer.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/mag_lib.dir/src/Magnetometer.cpp.s"
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler/libs/embedded_libs/mag && /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/musab-farooq/Desktop/robocup/embedded/libs/embedded_libs/mag/src/Magnetometer.cpp -o CMakeFiles/mag_lib.dir/src/Magnetometer.cpp.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler/libs/embedded_libs/mag && /opt/arm-gnu-toolchain-15.3.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/nachovarga/Internship/Kicker2/embedded/libs/embedded_libs/mag/src/Magnetometer.cpp -o CMakeFiles/mag_lib.dir/src/Magnetometer.cpp.s
 
 # Object files for target mag_lib
 mag_lib_OBJECTS = \
@@ -93,19 +93,19 @@ mag_lib_EXTERNAL_OBJECTS =
 libs/embedded_libs/mag/libmag_lib.a: libs/embedded_libs/mag/CMakeFiles/mag_lib.dir/src/Magnetometer.cpp.obj
 libs/embedded_libs/mag/libmag_lib.a: libs/embedded_libs/mag/CMakeFiles/mag_lib.dir/build.make
 libs/embedded_libs/mag/libmag_lib.a: libs/embedded_libs/mag/CMakeFiles/mag_lib.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/musab-farooq/Desktop/robocup/embedded/build_dribbler/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Linking CXX static library libmag_lib.a"
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler/libs/embedded_libs/mag && $(CMAKE_COMMAND) -P CMakeFiles/mag_lib.dir/cmake_clean_target.cmake
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler/libs/embedded_libs/mag && $(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/mag_lib.dir/link.txt --verbose=$(VERBOSE)
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/nachovarga/Internship/Kicker2/embedded/build_dribbler/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Linking CXX static library libmag_lib.a"
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler/libs/embedded_libs/mag && $(CMAKE_COMMAND) -P CMakeFiles/mag_lib.dir/cmake_clean_target.cmake
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler/libs/embedded_libs/mag && $(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/mag_lib.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.
 libs/embedded_libs/mag/CMakeFiles/mag_lib.dir/build: libs/embedded_libs/mag/libmag_lib.a
 .PHONY : libs/embedded_libs/mag/CMakeFiles/mag_lib.dir/build
 
 libs/embedded_libs/mag/CMakeFiles/mag_lib.dir/clean:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler/libs/embedded_libs/mag && $(CMAKE_COMMAND) -P CMakeFiles/mag_lib.dir/cmake_clean.cmake
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler/libs/embedded_libs/mag && $(CMAKE_COMMAND) -P CMakeFiles/mag_lib.dir/cmake_clean.cmake
 .PHONY : libs/embedded_libs/mag/CMakeFiles/mag_lib.dir/clean
 
 libs/embedded_libs/mag/CMakeFiles/mag_lib.dir/depend:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/musab-farooq/Desktop/robocup/embedded /home/musab-farooq/Desktop/robocup/embedded/libs/embedded_libs/mag /home/musab-farooq/Desktop/robocup/embedded/build_dribbler /home/musab-farooq/Desktop/robocup/embedded/build_dribbler/libs/embedded_libs/mag /home/musab-farooq/Desktop/robocup/embedded/build_dribbler/libs/embedded_libs/mag/CMakeFiles/mag_lib.dir/DependInfo.cmake "--color=$(COLOR)"
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/nachovarga/Internship/Kicker2/embedded /home/nachovarga/Internship/Kicker2/embedded/libs/embedded_libs/mag /home/nachovarga/Internship/Kicker2/embedded/build_dribbler /home/nachovarga/Internship/Kicker2/embedded/build_dribbler/libs/embedded_libs/mag /home/nachovarga/Internship/Kicker2/embedded/build_dribbler/libs/embedded_libs/mag/CMakeFiles/mag_lib.dir/DependInfo.cmake "--color=$(COLOR)"
 .PHONY : libs/embedded_libs/mag/CMakeFiles/mag_lib.dir/depend
 

@@ -8,7 +8,7 @@ set(CMAKE_DEPENDS_LANGUAGES
 
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
-  "/home/musab-farooq/Desktop/robocup/embedded/libs/embedded_libs/mag/src/Magnetometer.cpp" "libs/embedded_libs/mag/CMakeFiles/mag_lib.dir/src/Magnetometer.cpp.obj" "gcc" "libs/embedded_libs/mag/CMakeFiles/mag_lib.dir/src/Magnetometer.cpp.obj.d"
+  "/home/nachovarga/Internship/Kicker2/embedded/libs/embedded_libs/mag/src/Magnetometer.cpp" "libs/embedded_libs/mag/CMakeFiles/mag_lib.dir/src/Magnetometer.cpp.obj" "gcc" "libs/embedded_libs/mag/CMakeFiles/mag_lib.dir/src/Magnetometer.cpp.obj.d"
   )
 
 # Targets to which this target links which contain Fortran sources.

@@ -44,19 +44,19 @@ cmake_force:
 SHELL = /bin/sh
 
 # The CMake executable.
-CMAKE_COMMAND = /opt/st/stm32cubeclt_1.21.0/CMake/bin/cmake
+CMAKE_COMMAND = /usr/bin/cmake
 
 # The command to remove a file.
-RM = /opt/st/stm32cubeclt_1.21.0/CMake/bin/cmake -E rm -f
+RM = /usr/bin/cmake -E rm -f
 
 # Escaping for special characters.
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /home/musab-farooq/Desktop/robocup/embedded
+CMAKE_SOURCE_DIR = /home/nachovarga/Internship/Kicker2/embedded
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /home/musab-farooq/Desktop/robocup/embedded/build_dribbler
+CMAKE_BINARY_DIR = /home/nachovarga/Internship/Kicker2/embedded/build_dribbler
 
 # Include any dependencies generated for this target.
 include libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/depend.make
@@ -69,117 +69,117 @@ include libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/progress.make
 # Include the compile flags for this target's objects.
 include libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/flags.make
 
-libs/soccer/libs/msg/generated/nanopb/demo_message.pb.c: /home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/msg/proto/demo_message.proto
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=/home/musab-farooq/Desktop/robocup/embedded/build_dribbler/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Running nanopb generator on demo_message.proto"
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler/libs/soccer/libs/msg && protoc --proto_path=/home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/msg/proto --plugin=protoc-gen-nanopb=/home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/msg/nanopb/generator/protoc-gen-nanopb --nanopb_out=/home/musab-farooq/Desktop/robocup/embedded/build_dribbler/libs/soccer/libs/msg/generated/nanopb /home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/msg/proto/demo_message.proto
+libs/soccer/libs/msg/generated/nanopb/demo_message.pb.c: /home/nachovarga/Internship/Kicker2/embedded/libs/soccer/libs/msg/proto/demo_message.proto
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=/home/nachovarga/Internship/Kicker2/embedded/build_dribbler/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Running nanopb generator on demo_message.proto"
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler/libs/soccer/libs/msg && protoc --proto_path=/home/nachovarga/Internship/Kicker2/embedded/libs/soccer/libs/msg/proto --plugin=protoc-gen-nanopb=/home/nachovarga/Internship/Kicker2/embedded/libs/soccer/libs/msg/nanopb/generator/protoc-gen-nanopb --nanopb_out=/home/nachovarga/Internship/Kicker2/embedded/build_dribbler/libs/soccer/libs/msg/generated/nanopb /home/nachovarga/Internship/Kicker2/embedded/libs/soccer/libs/msg/proto/demo_message.proto
 
 libs/soccer/libs/msg/generated/nanopb/demo_message.pb.h: libs/soccer/libs/msg/generated/nanopb/demo_message.pb.c
 	@$(CMAKE_COMMAND) -E touch_nocreate libs/soccer/libs/msg/generated/nanopb/demo_message.pb.h
 
-libs/soccer/libs/msg/generated/nanopb/message.pb.c: /home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/msg/proto/message.proto
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=/home/musab-farooq/Desktop/robocup/embedded/build_dribbler/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Running nanopb generator on message.proto"
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler/libs/soccer/libs/msg && protoc --proto_path=/home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/msg/proto --plugin=protoc-gen-nanopb=/home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/msg/nanopb/generator/protoc-gen-nanopb --nanopb_out=/home/musab-farooq/Desktop/robocup/embedded/build_dribbler/libs/soccer/libs/msg/generated/nanopb /home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/msg/proto/message.proto
+libs/soccer/libs/msg/generated/nanopb/message.pb.c: /home/nachovarga/Internship/Kicker2/embedded/libs/soccer/libs/msg/proto/message.proto
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=/home/nachovarga/Internship/Kicker2/embedded/build_dribbler/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Running nanopb generator on message.proto"
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler/libs/soccer/libs/msg && protoc --proto_path=/home/nachovarga/Internship/Kicker2/embedded/libs/soccer/libs/msg/proto --plugin=protoc-gen-nanopb=/home/nachovarga/Internship/Kicker2/embedded/libs/soccer/libs/msg/nanopb/generator/protoc-gen-nanopb --nanopb_out=/home/nachovarga/Internship/Kicker2/embedded/build_dribbler/libs/soccer/libs/msg/generated/nanopb /home/nachovarga/Internship/Kicker2/embedded/libs/soccer/libs/msg/proto/message.proto
 
 libs/soccer/libs/msg/generated/nanopb/message.pb.h: libs/soccer/libs/msg/generated/nanopb/message.pb.c
 	@$(CMAKE_COMMAND) -E touch_nocreate libs/soccer/libs/msg/generated/nanopb/message.pb.h
 
 libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/src/EncodingDecoding.cpp.obj: libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/flags.make
-libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/src/EncodingDecoding.cpp.obj: /home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/msg/src/EncodingDecoding.cpp
+libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/src/EncodingDecoding.cpp.obj: /home/nachovarga/Internship/Kicker2/embedded/libs/soccer/libs/msg/src/EncodingDecoding.cpp
 libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/src/EncodingDecoding.cpp.obj: libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/musab-farooq/Desktop/robocup/embedded/build_dribbler/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/src/EncodingDecoding.cpp.obj"
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler/libs/soccer/libs/msg && /usr/bin/ccache /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/src/EncodingDecoding.cpp.obj -MF CMakeFiles/msg_lib.dir/src/EncodingDecoding.cpp.obj.d -o CMakeFiles/msg_lib.dir/src/EncodingDecoding.cpp.obj -c /home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/msg/src/EncodingDecoding.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/nachovarga/Internship/Kicker2/embedded/build_dribbler/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/src/EncodingDecoding.cpp.obj"
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler/libs/soccer/libs/msg && /opt/arm-gnu-toolchain-15.3.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/src/EncodingDecoding.cpp.obj -MF CMakeFiles/msg_lib.dir/src/EncodingDecoding.cpp.obj.d -o CMakeFiles/msg_lib.dir/src/EncodingDecoding.cpp.obj -c /home/nachovarga/Internship/Kicker2/embedded/libs/soccer/libs/msg/src/EncodingDecoding.cpp
 
 libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/src/EncodingDecoding.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/msg_lib.dir/src/EncodingDecoding.cpp.i"
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler/libs/soccer/libs/msg && /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/msg/src/EncodingDecoding.cpp > CMakeFiles/msg_lib.dir/src/EncodingDecoding.cpp.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler/libs/soccer/libs/msg && /opt/arm-gnu-toolchain-15.3.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/nachovarga/Internship/Kicker2/embedded/libs/soccer/libs/msg/src/EncodingDecoding.cpp > CMakeFiles/msg_lib.dir/src/EncodingDecoding.cpp.i
 
 libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/src/EncodingDecoding.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/msg_lib.dir/src/EncodingDecoding.cpp.s"
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler/libs/soccer/libs/msg && /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/msg/src/EncodingDecoding.cpp -o CMakeFiles/msg_lib.dir/src/EncodingDecoding.cpp.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler/libs/soccer/libs/msg && /opt/arm-gnu-toolchain-15.3.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/nachovarga/Internship/Kicker2/embedded/libs/soccer/libs/msg/src/EncodingDecoding.cpp -o CMakeFiles/msg_lib.dir/src/EncodingDecoding.cpp.s
 
 libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/src/MessageInterface.cpp.obj: libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/flags.make
-libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/src/MessageInterface.cpp.obj: /home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/msg/src/MessageInterface.cpp
+libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/src/MessageInterface.cpp.obj: /home/nachovarga/Internship/Kicker2/embedded/libs/soccer/libs/msg/src/MessageInterface.cpp
 libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/src/MessageInterface.cpp.obj: libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/musab-farooq/Desktop/robocup/embedded/build_dribbler/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/src/MessageInterface.cpp.obj"
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler/libs/soccer/libs/msg && /usr/bin/ccache /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/src/MessageInterface.cpp.obj -MF CMakeFiles/msg_lib.dir/src/MessageInterface.cpp.obj.d -o CMakeFiles/msg_lib.dir/src/MessageInterface.cpp.obj -c /home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/msg/src/MessageInterface.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/nachovarga/Internship/Kicker2/embedded/build_dribbler/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/src/MessageInterface.cpp.obj"
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler/libs/soccer/libs/msg && /opt/arm-gnu-toolchain-15.3.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/src/MessageInterface.cpp.obj -MF CMakeFiles/msg_lib.dir/src/MessageInterface.cpp.obj.d -o CMakeFiles/msg_lib.dir/src/MessageInterface.cpp.obj -c /home/nachovarga/Internship/Kicker2/embedded/libs/soccer/libs/msg/src/MessageInterface.cpp
 
 libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/src/MessageInterface.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/msg_lib.dir/src/MessageInterface.cpp.i"
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler/libs/soccer/libs/msg && /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/msg/src/MessageInterface.cpp > CMakeFiles/msg_lib.dir/src/MessageInterface.cpp.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler/libs/soccer/libs/msg && /opt/arm-gnu-toolchain-15.3.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/nachovarga/Internship/Kicker2/embedded/libs/soccer/libs/msg/src/MessageInterface.cpp > CMakeFiles/msg_lib.dir/src/MessageInterface.cpp.i
 
 libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/src/MessageInterface.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/msg_lib.dir/src/MessageInterface.cpp.s"
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler/libs/soccer/libs/msg && /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/msg/src/MessageInterface.cpp -o CMakeFiles/msg_lib.dir/src/MessageInterface.cpp.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler/libs/soccer/libs/msg && /opt/arm-gnu-toolchain-15.3.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/nachovarga/Internship/Kicker2/embedded/libs/soccer/libs/msg/src/MessageInterface.cpp -o CMakeFiles/msg_lib.dir/src/MessageInterface.cpp.s
 
 libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/generated/nanopb/demo_message.pb.c.obj: libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/flags.make
 libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/generated/nanopb/demo_message.pb.c.obj: libs/soccer/libs/msg/generated/nanopb/demo_message.pb.c
 libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/generated/nanopb/demo_message.pb.c.obj: libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/musab-farooq/Desktop/robocup/embedded/build_dribbler/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building C object libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/generated/nanopb/demo_message.pb.c.obj"
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler/libs/soccer/libs/msg && /usr/bin/ccache /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/generated/nanopb/demo_message.pb.c.obj -MF CMakeFiles/msg_lib.dir/generated/nanopb/demo_message.pb.c.obj.d -o CMakeFiles/msg_lib.dir/generated/nanopb/demo_message.pb.c.obj -c /home/musab-farooq/Desktop/robocup/embedded/build_dribbler/libs/soccer/libs/msg/generated/nanopb/demo_message.pb.c
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/nachovarga/Internship/Kicker2/embedded/build_dribbler/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building C object libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/generated/nanopb/demo_message.pb.c.obj"
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler/libs/soccer/libs/msg && /opt/arm-gnu-toolchain-15.3.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/generated/nanopb/demo_message.pb.c.obj -MF CMakeFiles/msg_lib.dir/generated/nanopb/demo_message.pb.c.obj.d -o CMakeFiles/msg_lib.dir/generated/nanopb/demo_message.pb.c.obj -c /home/nachovarga/Internship/Kicker2/embedded/build_dribbler/libs/soccer/libs/msg/generated/nanopb/demo_message.pb.c
 
 libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/generated/nanopb/demo_message.pb.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/msg_lib.dir/generated/nanopb/demo_message.pb.c.i"
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler/libs/soccer/libs/msg && /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/musab-farooq/Desktop/robocup/embedded/build_dribbler/libs/soccer/libs/msg/generated/nanopb/demo_message.pb.c > CMakeFiles/msg_lib.dir/generated/nanopb/demo_message.pb.c.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler/libs/soccer/libs/msg && /opt/arm-gnu-toolchain-15.3.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/nachovarga/Internship/Kicker2/embedded/build_dribbler/libs/soccer/libs/msg/generated/nanopb/demo_message.pb.c > CMakeFiles/msg_lib.dir/generated/nanopb/demo_message.pb.c.i
 
 libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/generated/nanopb/demo_message.pb.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/msg_lib.dir/generated/nanopb/demo_message.pb.c.s"
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler/libs/soccer/libs/msg && /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/musab-farooq/Desktop/robocup/embedded/build_dribbler/libs/soccer/libs/msg/generated/nanopb/demo_message.pb.c -o CMakeFiles/msg_lib.dir/generated/nanopb/demo_message.pb.c.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler/libs/soccer/libs/msg && /opt/arm-gnu-toolchain-15.3.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/nachovarga/Internship/Kicker2/embedded/build_dribbler/libs/soccer/libs/msg/generated/nanopb/demo_message.pb.c -o CMakeFiles/msg_lib.dir/generated/nanopb/demo_message.pb.c.s
 
 libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/generated/nanopb/message.pb.c.obj: libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/flags.make
 libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/generated/nanopb/message.pb.c.obj: libs/soccer/libs/msg/generated/nanopb/message.pb.c
 libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/generated/nanopb/message.pb.c.obj: libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/musab-farooq/Desktop/robocup/embedded/build_dribbler/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building C object libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/generated/nanopb/message.pb.c.obj"
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler/libs/soccer/libs/msg && /usr/bin/ccache /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/generated/nanopb/message.pb.c.obj -MF CMakeFiles/msg_lib.dir/generated/nanopb/message.pb.c.obj.d -o CMakeFiles/msg_lib.dir/generated/nanopb/message.pb.c.obj -c /home/musab-farooq/Desktop/robocup/embedded/build_dribbler/libs/soccer/libs/msg/generated/nanopb/message.pb.c
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/nachovarga/Internship/Kicker2/embedded/build_dribbler/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building C object libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/generated/nanopb/message.pb.c.obj"
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler/libs/soccer/libs/msg && /opt/arm-gnu-toolchain-15.3.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/generated/nanopb/message.pb.c.obj -MF CMakeFiles/msg_lib.dir/generated/nanopb/message.pb.c.obj.d -o CMakeFiles/msg_lib.dir/generated/nanopb/message.pb.c.obj -c /home/nachovarga/Internship/Kicker2/embedded/build_dribbler/libs/soccer/libs/msg/generated/nanopb/message.pb.c
 
 libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/generated/nanopb/message.pb.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/msg_lib.dir/generated/nanopb/message.pb.c.i"
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler/libs/soccer/libs/msg && /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/musab-farooq/Desktop/robocup/embedded/build_dribbler/libs/soccer/libs/msg/generated/nanopb/message.pb.c > CMakeFiles/msg_lib.dir/generated/nanopb/message.pb.c.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler/libs/soccer/libs/msg && /opt/arm-gnu-toolchain-15.3.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/nachovarga/Internship/Kicker2/embedded/build_dribbler/libs/soccer/libs/msg/generated/nanopb/message.pb.c > CMakeFiles/msg_lib.dir/generated/nanopb/message.pb.c.i
 
 libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/generated/nanopb/message.pb.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/msg_lib.dir/generated/nanopb/message.pb.c.s"
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler/libs/soccer/libs/msg && /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/musab-farooq/Desktop/robocup/embedded/build_dribbler/libs/soccer/libs/msg/generated/nanopb/message.pb.c -o CMakeFiles/msg_lib.dir/generated/nanopb/message.pb.c.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler/libs/soccer/libs/msg && /opt/arm-gnu-toolchain-15.3.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/nachovarga/Internship/Kicker2/embedded/build_dribbler/libs/soccer/libs/msg/generated/nanopb/message.pb.c -o CMakeFiles/msg_lib.dir/generated/nanopb/message.pb.c.s
 
 libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/nanopb/pb_encode.c.obj: libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/flags.make
-libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/nanopb/pb_encode.c.obj: /home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/msg/nanopb/pb_encode.c
+libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/nanopb/pb_encode.c.obj: /home/nachovarga/Internship/Kicker2/embedded/libs/soccer/libs/msg/nanopb/pb_encode.c
 libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/nanopb/pb_encode.c.obj: libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/musab-farooq/Desktop/robocup/embedded/build_dribbler/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building C object libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/nanopb/pb_encode.c.obj"
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler/libs/soccer/libs/msg && /usr/bin/ccache /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/nanopb/pb_encode.c.obj -MF CMakeFiles/msg_lib.dir/nanopb/pb_encode.c.obj.d -o CMakeFiles/msg_lib.dir/nanopb/pb_encode.c.obj -c /home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/msg/nanopb/pb_encode.c
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/nachovarga/Internship/Kicker2/embedded/build_dribbler/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building C object libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/nanopb/pb_encode.c.obj"
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler/libs/soccer/libs/msg && /opt/arm-gnu-toolchain-15.3.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/nanopb/pb_encode.c.obj -MF CMakeFiles/msg_lib.dir/nanopb/pb_encode.c.obj.d -o CMakeFiles/msg_lib.dir/nanopb/pb_encode.c.obj -c /home/nachovarga/Internship/Kicker2/embedded/libs/soccer/libs/msg/nanopb/pb_encode.c
 
 libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/nanopb/pb_encode.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/msg_lib.dir/nanopb/pb_encode.c.i"
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler/libs/soccer/libs/msg && /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/msg/nanopb/pb_encode.c > CMakeFiles/msg_lib.dir/nanopb/pb_encode.c.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler/libs/soccer/libs/msg && /opt/arm-gnu-toolchain-15.3.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/nachovarga/Internship/Kicker2/embedded/libs/soccer/libs/msg/nanopb/pb_encode.c > CMakeFiles/msg_lib.dir/nanopb/pb_encode.c.i
 
 libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/nanopb/pb_encode.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/msg_lib.dir/nanopb/pb_encode.c.s"
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler/libs/soccer/libs/msg && /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/msg/nanopb/pb_encode.c -o CMakeFiles/msg_lib.dir/nanopb/pb_encode.c.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler/libs/soccer/libs/msg && /opt/arm-gnu-toolchain-15.3.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/nachovarga/Internship/Kicker2/embedded/libs/soccer/libs/msg/nanopb/pb_encode.c -o CMakeFiles/msg_lib.dir/nanopb/pb_encode.c.s
 
 libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/nanopb/pb_decode.c.obj: libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/flags.make
-libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/nanopb/pb_decode.c.obj: /home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/msg/nanopb/pb_decode.c
+libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/nanopb/pb_decode.c.obj: /home/nachovarga/Internship/Kicker2/embedded/libs/soccer/libs/msg/nanopb/pb_decode.c
 libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/nanopb/pb_decode.c.obj: libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/musab-farooq/Desktop/robocup/embedded/build_dribbler/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building C object libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/nanopb/pb_decode.c.obj"
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler/libs/soccer/libs/msg && /usr/bin/ccache /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/nanopb/pb_decode.c.obj -MF CMakeFiles/msg_lib.dir/nanopb/pb_decode.c.obj.d -o CMakeFiles/msg_lib.dir/nanopb/pb_decode.c.obj -c /home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/msg/nanopb/pb_decode.c
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/nachovarga/Internship/Kicker2/embedded/build_dribbler/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building C object libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/nanopb/pb_decode.c.obj"
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler/libs/soccer/libs/msg && /opt/arm-gnu-toolchain-15.3.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/nanopb/pb_decode.c.obj -MF CMakeFiles/msg_lib.dir/nanopb/pb_decode.c.obj.d -o CMakeFiles/msg_lib.dir/nanopb/pb_decode.c.obj -c /home/nachovarga/Internship/Kicker2/embedded/libs/soccer/libs/msg/nanopb/pb_decode.c
 
 libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/nanopb/pb_decode.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/msg_lib.dir/nanopb/pb_decode.c.i"
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler/libs/soccer/libs/msg && /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/msg/nanopb/pb_decode.c > CMakeFiles/msg_lib.dir/nanopb/pb_decode.c.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler/libs/soccer/libs/msg && /opt/arm-gnu-toolchain-15.3.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/nachovarga/Internship/Kicker2/embedded/libs/soccer/libs/msg/nanopb/pb_decode.c > CMakeFiles/msg_lib.dir/nanopb/pb_decode.c.i
 
 libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/nanopb/pb_decode.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/msg_lib.dir/nanopb/pb_decode.c.s"
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler/libs/soccer/libs/msg && /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/msg/nanopb/pb_decode.c -o CMakeFiles/msg_lib.dir/nanopb/pb_decode.c.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler/libs/soccer/libs/msg && /opt/arm-gnu-toolchain-15.3.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/nachovarga/Internship/Kicker2/embedded/libs/soccer/libs/msg/nanopb/pb_decode.c -o CMakeFiles/msg_lib.dir/nanopb/pb_decode.c.s
 
 libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/nanopb/pb_common.c.obj: libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/flags.make
-libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/nanopb/pb_common.c.obj: /home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/msg/nanopb/pb_common.c
+libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/nanopb/pb_common.c.obj: /home/nachovarga/Internship/Kicker2/embedded/libs/soccer/libs/msg/nanopb/pb_common.c
 libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/nanopb/pb_common.c.obj: libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/musab-farooq/Desktop/robocup/embedded/build_dribbler/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building C object libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/nanopb/pb_common.c.obj"
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler/libs/soccer/libs/msg && /usr/bin/ccache /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/nanopb/pb_common.c.obj -MF CMakeFiles/msg_lib.dir/nanopb/pb_common.c.obj.d -o CMakeFiles/msg_lib.dir/nanopb/pb_common.c.obj -c /home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/msg/nanopb/pb_common.c
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/nachovarga/Internship/Kicker2/embedded/build_dribbler/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building C object libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/nanopb/pb_common.c.obj"
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler/libs/soccer/libs/msg && /opt/arm-gnu-toolchain-15.3.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/nanopb/pb_common.c.obj -MF CMakeFiles/msg_lib.dir/nanopb/pb_common.c.obj.d -o CMakeFiles/msg_lib.dir/nanopb/pb_common.c.obj -c /home/nachovarga/Internship/Kicker2/embedded/libs/soccer/libs/msg/nanopb/pb_common.c
 
 libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/nanopb/pb_common.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/msg_lib.dir/nanopb/pb_common.c.i"
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler/libs/soccer/libs/msg && /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/msg/nanopb/pb_common.c > CMakeFiles/msg_lib.dir/nanopb/pb_common.c.i
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler/libs/soccer/libs/msg && /opt/arm-gnu-toolchain-15.3.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/nachovarga/Internship/Kicker2/embedded/libs/soccer/libs/msg/nanopb/pb_common.c > CMakeFiles/msg_lib.dir/nanopb/pb_common.c.i
 
 libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/nanopb/pb_common.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/msg_lib.dir/nanopb/pb_common.c.s"
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler/libs/soccer/libs/msg && /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/msg/nanopb/pb_common.c -o CMakeFiles/msg_lib.dir/nanopb/pb_common.c.s
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler/libs/soccer/libs/msg && /opt/arm-gnu-toolchain-15.3.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/nachovarga/Internship/Kicker2/embedded/libs/soccer/libs/msg/nanopb/pb_common.c -o CMakeFiles/msg_lib.dir/nanopb/pb_common.c.s
 
 # Object files for target msg_lib
 msg_lib_OBJECTS = \
@@ -203,22 +203,22 @@ libs/soccer/libs/msg/libmsg_lib.a: libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/n
 libs/soccer/libs/msg/libmsg_lib.a: libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/nanopb/pb_common.c.obj
 libs/soccer/libs/msg/libmsg_lib.a: libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/build.make
 libs/soccer/libs/msg/libmsg_lib.a: libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/musab-farooq/Desktop/robocup/embedded/build_dribbler/CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Linking CXX static library libmsg_lib.a"
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler/libs/soccer/libs/msg && $(CMAKE_COMMAND) -P CMakeFiles/msg_lib.dir/cmake_clean_target.cmake
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler/libs/soccer/libs/msg && $(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/msg_lib.dir/link.txt --verbose=$(VERBOSE)
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/nachovarga/Internship/Kicker2/embedded/build_dribbler/CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Linking CXX static library libmsg_lib.a"
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler/libs/soccer/libs/msg && $(CMAKE_COMMAND) -P CMakeFiles/msg_lib.dir/cmake_clean_target.cmake
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler/libs/soccer/libs/msg && $(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/msg_lib.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.
 libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/build: libs/soccer/libs/msg/libmsg_lib.a
 .PHONY : libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/build
 
 libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/clean:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler/libs/soccer/libs/msg && $(CMAKE_COMMAND) -P CMakeFiles/msg_lib.dir/cmake_clean.cmake
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler/libs/soccer/libs/msg && $(CMAKE_COMMAND) -P CMakeFiles/msg_lib.dir/cmake_clean.cmake
 .PHONY : libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/clean
 
 libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/depend: libs/soccer/libs/msg/generated/nanopb/demo_message.pb.c
 libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/depend: libs/soccer/libs/msg/generated/nanopb/demo_message.pb.h
 libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/depend: libs/soccer/libs/msg/generated/nanopb/message.pb.c
 libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/depend: libs/soccer/libs/msg/generated/nanopb/message.pb.h
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/musab-farooq/Desktop/robocup/embedded /home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/msg /home/musab-farooq/Desktop/robocup/embedded/build_dribbler /home/musab-farooq/Desktop/robocup/embedded/build_dribbler/libs/soccer/libs/msg /home/musab-farooq/Desktop/robocup/embedded/build_dribbler/libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/DependInfo.cmake "--color=$(COLOR)"
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/nachovarga/Internship/Kicker2/embedded /home/nachovarga/Internship/Kicker2/embedded/libs/soccer/libs/msg /home/nachovarga/Internship/Kicker2/embedded/build_dribbler /home/nachovarga/Internship/Kicker2/embedded/build_dribbler/libs/soccer/libs/msg /home/nachovarga/Internship/Kicker2/embedded/build_dribbler/libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/DependInfo.cmake "--color=$(COLOR)"
 .PHONY : libs/soccer/libs/msg/CMakeFiles/msg_lib.dir/depend
 

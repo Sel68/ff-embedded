@@ -44,19 +44,19 @@ cmake_force:
 SHELL = /bin/sh
 
 # The CMake executable.
-CMAKE_COMMAND = /opt/st/stm32cubeclt_1.21.0/CMake/bin/cmake
+CMAKE_COMMAND = /usr/bin/cmake
 
 # The command to remove a file.
-RM = /opt/st/stm32cubeclt_1.21.0/CMake/bin/cmake -E rm -f
+RM = /usr/bin/cmake -E rm -f
 
 # Escaping for special characters.
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /home/musab-farooq/Desktop/robocup/embedded
+CMAKE_SOURCE_DIR = /home/nachovarga/Internship/Kicker2/embedded
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /home/musab-farooq/Desktop/robocup/embedded/build_dribbler
+CMAKE_BINARY_DIR = /home/nachovarga/Internship/Kicker2/embedded/build_dribbler
 
 # Utility rule file for proto_gen.
 
@@ -71,27 +71,27 @@ libs/soccer/libs/msg/CMakeFiles/proto_gen: libs/soccer/libs/msg/generated/nanopb
 libs/soccer/libs/msg/CMakeFiles/proto_gen: libs/soccer/libs/msg/generated/python/demo_message_pb2.py
 libs/soccer/libs/msg/CMakeFiles/proto_gen: libs/soccer/libs/msg/generated/python/message_pb2.py
 
-libs/soccer/libs/msg/generated/nanopb/demo_message.pb.c: /home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/msg/proto/demo_message.proto
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=/home/musab-farooq/Desktop/robocup/embedded/build_dribbler/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Running nanopb generator on demo_message.proto"
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler/libs/soccer/libs/msg && protoc --proto_path=/home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/msg/proto --plugin=protoc-gen-nanopb=/home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/msg/nanopb/generator/protoc-gen-nanopb --nanopb_out=/home/musab-farooq/Desktop/robocup/embedded/build_dribbler/libs/soccer/libs/msg/generated/nanopb /home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/msg/proto/demo_message.proto
+libs/soccer/libs/msg/generated/nanopb/demo_message.pb.c: /home/nachovarga/Internship/Kicker2/embedded/libs/soccer/libs/msg/proto/demo_message.proto
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=/home/nachovarga/Internship/Kicker2/embedded/build_dribbler/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Running nanopb generator on demo_message.proto"
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler/libs/soccer/libs/msg && protoc --proto_path=/home/nachovarga/Internship/Kicker2/embedded/libs/soccer/libs/msg/proto --plugin=protoc-gen-nanopb=/home/nachovarga/Internship/Kicker2/embedded/libs/soccer/libs/msg/nanopb/generator/protoc-gen-nanopb --nanopb_out=/home/nachovarga/Internship/Kicker2/embedded/build_dribbler/libs/soccer/libs/msg/generated/nanopb /home/nachovarga/Internship/Kicker2/embedded/libs/soccer/libs/msg/proto/demo_message.proto
 
 libs/soccer/libs/msg/generated/nanopb/demo_message.pb.h: libs/soccer/libs/msg/generated/nanopb/demo_message.pb.c
 	@$(CMAKE_COMMAND) -E touch_nocreate libs/soccer/libs/msg/generated/nanopb/demo_message.pb.h
 
-libs/soccer/libs/msg/generated/nanopb/message.pb.c: /home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/msg/proto/message.proto
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=/home/musab-farooq/Desktop/robocup/embedded/build_dribbler/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Running nanopb generator on message.proto"
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler/libs/soccer/libs/msg && protoc --proto_path=/home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/msg/proto --plugin=protoc-gen-nanopb=/home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/msg/nanopb/generator/protoc-gen-nanopb --nanopb_out=/home/musab-farooq/Desktop/robocup/embedded/build_dribbler/libs/soccer/libs/msg/generated/nanopb /home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/msg/proto/message.proto
+libs/soccer/libs/msg/generated/nanopb/message.pb.c: /home/nachovarga/Internship/Kicker2/embedded/libs/soccer/libs/msg/proto/message.proto
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=/home/nachovarga/Internship/Kicker2/embedded/build_dribbler/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Running nanopb generator on message.proto"
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler/libs/soccer/libs/msg && protoc --proto_path=/home/nachovarga/Internship/Kicker2/embedded/libs/soccer/libs/msg/proto --plugin=protoc-gen-nanopb=/home/nachovarga/Internship/Kicker2/embedded/libs/soccer/libs/msg/nanopb/generator/protoc-gen-nanopb --nanopb_out=/home/nachovarga/Internship/Kicker2/embedded/build_dribbler/libs/soccer/libs/msg/generated/nanopb /home/nachovarga/Internship/Kicker2/embedded/libs/soccer/libs/msg/proto/message.proto
 
 libs/soccer/libs/msg/generated/nanopb/message.pb.h: libs/soccer/libs/msg/generated/nanopb/message.pb.c
 	@$(CMAKE_COMMAND) -E touch_nocreate libs/soccer/libs/msg/generated/nanopb/message.pb.h
 
-libs/soccer/libs/msg/generated/python/demo_message_pb2.py: /home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/msg/proto/demo_message.proto
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=/home/musab-farooq/Desktop/robocup/embedded/build_dribbler/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Running python protobuf generator on demo_message.proto"
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler/libs/soccer/libs/msg && protoc --proto_path=/home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/msg/proto --python_out=/home/musab-farooq/Desktop/robocup/embedded/build_dribbler/libs/soccer/libs/msg/generated/python /home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/msg/proto/demo_message.proto
+libs/soccer/libs/msg/generated/python/demo_message_pb2.py: /home/nachovarga/Internship/Kicker2/embedded/libs/soccer/libs/msg/proto/demo_message.proto
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=/home/nachovarga/Internship/Kicker2/embedded/build_dribbler/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Running python protobuf generator on demo_message.proto"
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler/libs/soccer/libs/msg && protoc --proto_path=/home/nachovarga/Internship/Kicker2/embedded/libs/soccer/libs/msg/proto --python_out=/home/nachovarga/Internship/Kicker2/embedded/build_dribbler/libs/soccer/libs/msg/generated/python /home/nachovarga/Internship/Kicker2/embedded/libs/soccer/libs/msg/proto/demo_message.proto
 
-libs/soccer/libs/msg/generated/python/message_pb2.py: /home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/msg/proto/message.proto
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=/home/musab-farooq/Desktop/robocup/embedded/build_dribbler/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Running python protobuf generator on message.proto"
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler/libs/soccer/libs/msg && protoc --proto_path=/home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/msg/proto --python_out=/home/musab-farooq/Desktop/robocup/embedded/build_dribbler/libs/soccer/libs/msg/generated/python /home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/msg/proto/message.proto
+libs/soccer/libs/msg/generated/python/message_pb2.py: /home/nachovarga/Internship/Kicker2/embedded/libs/soccer/libs/msg/proto/message.proto
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=/home/nachovarga/Internship/Kicker2/embedded/build_dribbler/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Running python protobuf generator on message.proto"
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler/libs/soccer/libs/msg && protoc --proto_path=/home/nachovarga/Internship/Kicker2/embedded/libs/soccer/libs/msg/proto --python_out=/home/nachovarga/Internship/Kicker2/embedded/build_dribbler/libs/soccer/libs/msg/generated/python /home/nachovarga/Internship/Kicker2/embedded/libs/soccer/libs/msg/proto/message.proto
 
 proto_gen: libs/soccer/libs/msg/CMakeFiles/proto_gen
 proto_gen: libs/soccer/libs/msg/generated/nanopb/demo_message.pb.c
@@ -108,10 +108,10 @@ libs/soccer/libs/msg/CMakeFiles/proto_gen.dir/build: proto_gen
 .PHONY : libs/soccer/libs/msg/CMakeFiles/proto_gen.dir/build
 
 libs/soccer/libs/msg/CMakeFiles/proto_gen.dir/clean:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler/libs/soccer/libs/msg && $(CMAKE_COMMAND) -P CMakeFiles/proto_gen.dir/cmake_clean.cmake
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler/libs/soccer/libs/msg && $(CMAKE_COMMAND) -P CMakeFiles/proto_gen.dir/cmake_clean.cmake
 .PHONY : libs/soccer/libs/msg/CMakeFiles/proto_gen.dir/clean
 
 libs/soccer/libs/msg/CMakeFiles/proto_gen.dir/depend:
-	cd /home/musab-farooq/Desktop/robocup/embedded/build_dribbler && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/musab-farooq/Desktop/robocup/embedded /home/musab-farooq/Desktop/robocup/embedded/libs/soccer/libs/msg /home/musab-farooq/Desktop/robocup/embedded/build_dribbler /home/musab-farooq/Desktop/robocup/embedded/build_dribbler/libs/soccer/libs/msg /home/musab-farooq/Desktop/robocup/embedded/build_dribbler/libs/soccer/libs/msg/CMakeFiles/proto_gen.dir/DependInfo.cmake "--color=$(COLOR)"
+	cd /home/nachovarga/Internship/Kicker2/embedded/build_dribbler && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/nachovarga/Internship/Kicker2/embedded /home/nachovarga/Internship/Kicker2/embedded/libs/soccer/libs/msg /home/nachovarga/Internship/Kicker2/embedded/build_dribbler /home/nachovarga/Internship/Kicker2/embedded/build_dribbler/libs/soccer/libs/msg /home/nachovarga/Internship/Kicker2/embedded/build_dribbler/libs/soccer/libs/msg/CMakeFiles/proto_gen.dir/DependInfo.cmake "--color=$(COLOR)"
 .PHONY : libs/soccer/libs/msg/CMakeFiles/proto_gen.dir/depend
 

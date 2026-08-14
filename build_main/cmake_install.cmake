@@ -1,4 +1,4 @@
-# Install script for directory: /home/musab-farooq/Desktop/robocup/embedded
+# Install script for directory: /home/nachovarga/Internship/Kicker2/embedded
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)
@@ -34,17 +34,17 @@ endif()
 
 # Set default install directory permissions.
 if(NOT DEFINED CMAKE_OBJDUMP)
-  set(CMAKE_OBJDUMP "/opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/arm-none-eabi-objdump")
+  set(CMAKE_OBJDUMP "/opt/arm-gnu-toolchain-15.3.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-objdump")
 endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("/home/musab-farooq/Desktop/robocup/embedded/build_main/libs/cmake_install.cmake")
+  include("/home/nachovarga/Internship/Kicker2/embedded/build_main/libs/cmake_install.cmake")
 endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("/home/musab-farooq/Desktop/robocup/embedded/build_main/apps/cmake_install.cmake")
+  include("/home/nachovarga/Internship/Kicker2/embedded/build_main/apps/cmake_install.cmake")
 endif()
 
 if(CMAKE_INSTALL_COMPONENT)
@@ -55,5 +55,5 @@ endif()
 
 string(REPLACE ";" "\n" CMAKE_INSTALL_MANIFEST_CONTENT
        "${CMAKE_INSTALL_MANIFEST_FILES}")
-file(WRITE "/home/musab-farooq/Desktop/robocup/embedded/build_main/${CMAKE_INSTALL_MANIFEST}"
+file(WRITE "/home/nachovarga/Internship/Kicker2/embedded/build_main/${CMAKE_INSTALL_MANIFEST}"
      "${CMAKE_INSTALL_MANIFEST_CONTENT}")
