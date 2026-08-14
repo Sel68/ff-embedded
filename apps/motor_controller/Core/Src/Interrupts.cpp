@@ -28,25 +28,84 @@ void HAL_ADC_LevelOutOfWindowCallback(ADC_HandleTypeDef* hadc) {
   }
 }
 
+bool voltage_measurement = false;
+void VoltageMeasurement() {}
+
 /* End of each regular conversion. STM32F0 ADC in scan/forward mode
  * converts enabled channels in ascending channel-number order, so with
  * CH3 (voltage) and CH4 (current) both enabled, CH3 completes first each
  * scan regardless of the order you picked them in CubeMX. Verify this on
- * the bench with a known voltage before trusting g_adc_voltage_raw. */
+ * the bench with a known voltage before trusting g_adc_voltage_raw. This is the same as
+ * DMA1_Channel1 Callback*/
 void HAL_ADC_ConvCpltCallback(ADC_HandleTypeDef* hadc) {
   if (hadc->Instance != ADC1) {
     return;
   }
 
-  uint16_t val = (uint16_t)HAL_ADC_GetValue(hadc);
+  if (hadc->Init.DMAContinuousRequests == ENABLE) {
+    // DMA burst complete
+    HAL_ADC_Stop_DMA(hadc);
+    hadc->Init.ContinuousConvMode = DISABLE;
+    hadc->Init.DMAContinuousRequests = DISABLE;
+    hadc->Init.ExternalTrigConv = ADC_SOFTWARE_START;
+    hadc->Init.ExternalTrigConvEdge = ADC_EXTERNALTRIGCONVEDGE_NONE;
+    HAL_ADC_Init(hadc);
 
-  if (motor.s_adc_seq_rank == 0) {
-    motor.g_adc_voltage_raw = val;
-    motor.s_adc_seq_rank = 1;
+    // Reconfigure for voltage
+    ADC_ChannelConfTypeDef sConfig{};
+    sConfig.Channel = ADC_CHANNEL_3;
+    sConfig.Rank = ADC_RANK_CHANNEL_NUMBER;
+    sConfig.SamplingTime =
+        ADC_SAMPLETIME_1CYCLE_5;  // TODO: does voltage have same sampling rate as current?
+    HAL_ADC_ConfigChannel(hadc, &sConfig);
+
+    // Software start conversion on CH3
+    HAL_ADC_Start_IT(hadc);
+
+    voltage_measurement = true;
+
+    // uint16_t val = (uint16_t)HAL_ADC_GetValue(hadc);
+
+    // if (motor.s_adc_seq_rank == 0) {
+    //   motor.g_adc_voltage_raw = val;
+    //   motor.s_adc_seq_rank = 1;
+    // } else {
+    //   motor.g_adc_current_raw = val;
+    //   motor.s_adc_seq_rank = 0;
+    //   HAL_ADC_Start_IT(hadc); /* re-arm for the next TIM1-triggered scan */
+    // }
+  } else if (voltage_measurement) {
+    // VoltageMeasurement();
+    // Voltage
+    // int volts = HAL_ADC_GetValue(hadc);
+    hadc->Init.SamplingTimeCommon = ADC_SAMPLETIME_71CYCLES_5;
+    HAL_ADC_Init(hadc);
+
+    ADC_ChannelConfTypeDef ch{};
+    ch.Channel = ADC_CHANNEL_TEMPSENSOR;  // enables TSEN internally
+    ch.Rank = ADC_RANK_CHANNEL_NUMBER;
+    HAL_ADC_ConfigChannel(hadc, &ch);
+    HAL_ADC_Start_IT(hadc);
+
+    voltage_measurement = false;
   } else {
-    motor.g_adc_current_raw = val;
-    motor.s_adc_seq_rank = 0;
-    HAL_ADC_Start_IT(hadc); /* re-arm for the next TIM1-triggered scan */
+    // temperature
+    // int temperature = HAL_ADC_GetValue(hadc);
+
+    // back to current
+    hadc->Init.SamplingTimeCommon = ADC_SAMPLETIME_1CYCLE_5;
+    hadc->Init.ContinuousConvMode = ENABLE;
+    hadc->Init.DMAContinuousRequests = ENABLE;
+    hadc->Init.ExternalTrigConv = ADC_EXTERNALTRIGCONV_T1_CC4;
+    hadc->Init.ExternalTrigConvEdge = ADC_EXTERNALTRIGCONVEDGE_RISING;
+    HAL_ADC_Init(hadc);
+
+    ADC_ChannelConfTypeDef ch{};
+    ch.Channel = ADC_CHANNEL_4;
+    ch.Rank = ADC_RANK_CHANNEL_NUMBER;
+    HAL_ADC_ConfigChannel(hadc, &ch);
+
+    // HAL_ADC_Start_DMA(hadc, (uint32_t*)adc.dmaData, adc.numCurSamples);
   }
 }
 

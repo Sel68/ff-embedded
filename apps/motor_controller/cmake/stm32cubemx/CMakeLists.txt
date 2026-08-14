@@ -20,14 +20,16 @@ set(MX_Include_Dirs
 # STM32CubeMX generated application sources
 set(MX_Application_Src
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/main.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/gpio.c
-    ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/adc.c
-    ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/dma.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/gpio.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/adc.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/Hall.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/Pwm.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/Encoder.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/iwdg.c
-    ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/tim.c
-    ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/usart.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/tim.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/usart.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/wwdg.c
-    ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/stm32f0xx_it.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/stm32f0xx_it.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/stm32f0xx_hal_msp.c
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/sysmem.c
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/syscalls.c

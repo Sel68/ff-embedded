@@ -24,20 +24,17 @@ TaskManager::TaskManager() {}
 void TaskManager::CreateTasks() {
   CreateDefaultTask();
   CreateLoggingTask();
-  // CreateUartTask();
-  CreateLoggingTask();
-  osDelay(100);
-
-  // CreateSpiTask();
   // CreateSensorTask();
   // CreatePositionTask();
   CreateCommInterruptTask();
   CreateCommTask();
+  CreateKickerTask();
   // CreateRobotTask();
-  CreateSpiTask();
-  CreateImuTask();
+  // CreateSpiTask();
+  // CreateImuTask();
+  CreateMotorTask();
   CreateMotorSendTask();
-  CreateIrTask();
+  // CreateIrTask();
 }
 
 void TaskManager::CreateKickerTask() {
@@ -110,7 +107,6 @@ void TaskManager::CreateCommTask() {
 
 void TaskManager::CreateLoggingTask() {
   // NOTE: Task size is taken in words
-  UART_TX_Init(&huart6);  // TODO: Might have to move
   BaseType_t logging_task_status =
       xTaskCreate(LoggingTask, "LoggingTask", TaskSize::uart_task_size_bytes / 4, NULL,
                   tskIDLE_PRIORITY + 2, &logging_task_handle);
@@ -120,8 +116,6 @@ void TaskManager::CreateLoggingTask() {
 }
 
 void TaskManager::CreateSpiTask() {
-  SpiInit(&hspi4);
-
   // NOTE: Task size is taken in words
   BaseType_t spi_task_status = xTaskCreate(SpiTask, "SpiTask", TaskSize::spi_task_size_bytes / 4,
                                            NULL, tskIDLE_PRIORITY + 3, &spi_task_handle);

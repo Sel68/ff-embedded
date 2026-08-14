@@ -2,5 +2,8 @@
 **/.metadata/
 **/build/
 **/build2/
+**/build_main"
+**/build_dribbler
+**/build_motor
 others
 **/.vscode/

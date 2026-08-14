@@ -46,7 +46,7 @@ void TaskManager::SpiTask(void* argument) {
 
 // Transmit + receive; blocks caller until rx is filled
 void SpiTransfer(uint8_t* tx, uint8_t* rx, uint16_t len) {
-  SpiRequest req = {tx, rx, len, xTaskGetCurrentTaskHandle()};
+  SpiRequest req = {nullptr, tx, rx, len, xTaskGetCurrentTaskHandle()};
   if (spiQueue) {
     xQueueSend(spiQueue, &req, portMAX_DELAY);
   } else {

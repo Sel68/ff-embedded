@@ -35,6 +35,7 @@ set(MX_Application_Src
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/Main.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/Robot.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/UartComm.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/SpiComm.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/RobotTask.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/Radio.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/MotorTask.cpp

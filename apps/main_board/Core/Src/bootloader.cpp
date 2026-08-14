@@ -1,5 +1,7 @@
 #include "bootloader.h"
 
+#include "TaskManager.h"
+
 /*
  * Drain any bytes already sitting in the RX path so a stale byte isn't mistaken
  * for the reply to the 0x7F we are about to send. A 0 ms timeout makes each
@@ -7,38 +9,35 @@
  * once. Afterwards clear any error flags the drain may have surfaced
  * (ORE/FE/NE/PE).
  */
-static void BL_flush_rx(UART_HandleTypeDef *uart) {
+static void BL_flush_rx(UART_HandleTypeDef* uart) {
   uint8_t junk;
-  while (HAL_UART_Receive(uart, &junk, 1, 0) == HAL_OK)
-    ;
-  __HAL_UART_CLEAR_OREFLAG(uart); // then clear flags
+  while (HAL_UART_Receive(uart, &junk, 1, 0) == HAL_OK);
+  __HAL_UART_CLEAR_OREFLAG(uart);  // then clear flags
   __HAL_UART_CLEAR_FEFLAG(uart);
   __HAL_UART_CLEAR_NEFLAG(uart);
-  __HAL_UART_CLEAR_PEFLAG(uart); // PE clears properly because RDR already read
+  __HAL_UART_CLEAR_PEFLAG(uart);  // PE clears properly because RDR already read
 }
 
 static BL_RV BL_init(UART_HandleTypeDef* uart, uint8_t reset_pin, uint8_t boot_pin) {
-
   for (int i = 0; i < 5; i++) {
-
     tca9539_enter_bootloader(reset_pin, boot_pin);
-    HAL_Delay(100); // After BOOT0 assert before sending 0x7F, bootloader needs
-                    // time to loadup
+    osDelay(pdMS_TO_TICKS(100));  // After BOOT0 assert before sending 0x7F, bootloader needs
+                                  // time to loadup
     //   // put the mcu in the boot mode
     //   HAL_GPIO_WritePin(GPIOA, BOOT0, GPIO_PIN_SET);
 
     //   // Now, the boot mode is sampled at the RESET (as per datasheet of the
     //   // stm32f031), thus, we must reset our PC as well.
 
-    //   HAL_Delay(10);
+    //   osDelay(10);
 
     //   // Pulse NRST
     //   HAL_GPIO_WritePin(NRST_Port, NRST_Pin, GPIO_PIN_RESET);
-    //   HAL_Delay(10);
+    //   osDelay(10);
     //   HAL_GPIO_WritePin(NRST_Port, NRST_Pin, GPIO_PIN_SET);
 
     //   // Wait for the MCU to load up
-    //   HAL_Delay(50);
+    //   osDelay(50);
 
     // flushing the receiver
     BL_flush_rx(uart);
@@ -49,12 +48,12 @@ static BL_RV BL_init(UART_HandleTypeDef* uart, uint8_t reset_pin, uint8_t boot_p
     uint8_t frameBit = 0x7F;
     HAL_UART_Transmit(uart, &frameBit, sizeof(frameBit), BL_UART_TIMEOUT_MS);
 
-    HAL_Delay(100); // give BL time to respond
+    osDelay(pdMS_TO_TICKS(100));  // give BL time to respond
 
     // Wait for ACK signal which is also 0x7F
-    uint8_t ack_resp = 0xAA; // sentinel: If this returns; nothing comes back
-    HAL_StatusTypeDef status = HAL_UART_Receive(
-        uart, &ack_resp, sizeof(ack_resp), BL_UART_TIMEOUT_MS);
+    uint8_t ack_resp = 0xAA;  // sentinel: If this returns; nothing comes back
+    HAL_StatusTypeDef status =
+        HAL_UART_Receive(uart, &ack_resp, sizeof(ack_resp), BL_UART_TIMEOUT_MS);
 
     if (status != HAL_OK) {
       // UART error or timeout
@@ -78,7 +77,7 @@ static BL_RV BL_init(UART_HandleTypeDef* uart, uint8_t reset_pin, uint8_t boot_p
 For each commands, we send the command and its complement as well.
 This is safety rule defined in the protocol.
 */
-static BL_RV BL_GetCommand(UART_HandleTypeDef* uart,uint8_t *erase_cmd) {
+static BL_RV BL_GetCommand(UART_HandleTypeDef* uart, uint8_t* erase_cmd) {
   // We send the command to check if the target MCU is active and confirm which
   // type of write command is supported.
 
@@ -89,8 +88,8 @@ static BL_RV BL_GetCommand(UART_HandleTypeDef* uart,uint8_t *erase_cmd) {
   HAL_UART_Transmit(uart, cmd, 2, BL_UART_TIMEOUT_MS);
 
   uint8_t ack_resp;
-  HAL_StatusTypeDef status = HAL_UART_Receive(
-      uart, &ack_resp, sizeof(ack_resp), BL_UART_TIMEOUT_MS);
+  HAL_StatusTypeDef status =
+      HAL_UART_Receive(uart, &ack_resp, sizeof(ack_resp), BL_UART_TIMEOUT_MS);
 
   if (status != HAL_OK) {
     // UART error or timeout
@@ -107,9 +106,8 @@ static BL_RV BL_GetCommand(UART_HandleTypeDef* uart,uint8_t *erase_cmd) {
   // 2. protocol version.
   // 3. supported commands.
   uint8_t numBytes, protocol_version;
-  status = HAL_UART_Receive(uart, &numBytes, sizeof(numBytes),
-                            BL_UART_TIMEOUT_MS);
-  numBytes += 1; // +1 because we got no of bytes to follow - 1
+  status = HAL_UART_Receive(uart, &numBytes, sizeof(numBytes), BL_UART_TIMEOUT_MS);
+  numBytes += 1;  // +1 because we got no of bytes to follow - 1
 
   if (status != HAL_OK) {
     // UART error or timeout
@@ -124,11 +122,9 @@ static BL_RV BL_GetCommand(UART_HandleTypeDef* uart,uint8_t *erase_cmd) {
   }
 
   uint8_t supported_commands[numBytes];
-  status = HAL_UART_Receive(uart, supported_commands, numBytes - 1,
-                            BL_UART_TIMEOUT_MS);
+  status = HAL_UART_Receive(uart, supported_commands, numBytes - 1, BL_UART_TIMEOUT_MS);
 
-  status = HAL_UART_Receive(uart, &ack_resp, sizeof(ack_resp),
-                            BL_UART_TIMEOUT_MS);
+  status = HAL_UART_Receive(uart, &ack_resp, sizeof(ack_resp), BL_UART_TIMEOUT_MS);
 
   if (status != HAL_OK) {
     // UART error or timeout
@@ -146,7 +142,7 @@ static BL_RV BL_GetCommand(UART_HandleTypeDef* uart,uint8_t *erase_cmd) {
       return BL_OKAY;
     }
   }
-  return BL_ERR; // write command not found
+  return BL_ERR;  // write command not found
 }
 
 // stm32 f103 supports erase only (no extended erase).
@@ -166,8 +162,8 @@ static BL_RV BL_erase(UART_HandleTypeDef* uart) {
   HAL_UART_Transmit(uart, cmd, 2, BL_UART_TIMEOUT_MS);
 
   uint8_t ack_resp;
-  HAL_StatusTypeDef status = HAL_UART_Receive(
-      uart, &ack_resp, sizeof(ack_resp), BL_UART_TIMEOUT_MS);
+  HAL_StatusTypeDef status =
+      HAL_UART_Receive(uart, &ack_resp, sizeof(ack_resp), BL_UART_TIMEOUT_MS);
 
   // ADD THIS
   uart_printf("Erase cmd ACK: status=%d ack=0x%02X\r\n", (int)status, ack_resp);
@@ -187,16 +183,15 @@ static BL_RV BL_erase(UART_HandleTypeDef* uart) {
   // We can simply erase the entire memory and it would clear the whole flash
   // region.
   uint8_t erase_cmd[2];
-  erase_cmd[0] = 0xFF; // to indicate removing the entire memory
-  erase_cmd[1] = 0x00; // complement of the above
+  erase_cmd[0] = 0xFF;  // to indicate removing the entire memory
+  erase_cmd[1] = 0x00;  // complement of the above
 
   status = HAL_UART_Transmit(uart, erase_cmd, 2, BL_UART_TIMEOUT_MS);
 
   status = HAL_UART_Receive(uart, &ack_resp, sizeof(ack_resp), 5000);
 
   // ADD THIS
-  uart_printf("Erase done ACK: status=%d ack=0x%02X\r\n", (int)status,
-              ack_resp);
+  uart_printf("Erase done ACK: status=%d ack=0x%02X\r\n", (int)status, ack_resp);
   if (status != HAL_OK) {
     // UART error or timeout
     return BL_ERR;
@@ -211,7 +206,8 @@ static BL_RV BL_erase(UART_HandleTypeDef* uart) {
   return BL_OKAY;
 }
 
-static BL_RV BL_write_cmd(UART_HandleTypeDef*uart, uint32_t address, uint8_t *data, uint8_t numBytes) {
+static BL_RV BL_write_cmd(UART_HandleTypeDef* uart, uint32_t address, uint8_t* data,
+                          uint8_t numBytes) {
   uint8_t cmd[2];
   cmd[0] = 0x31;
   cmd[1] = 0xCE;
@@ -220,8 +216,8 @@ static BL_RV BL_write_cmd(UART_HandleTypeDef*uart, uint32_t address, uint8_t *da
   HAL_UART_Transmit(uart, cmd, 2, BL_UART_TIMEOUT_MS);
 
   uint8_t ack_resp;
-  HAL_StatusTypeDef status = HAL_UART_Receive(
-      uart, &ack_resp, sizeof(ack_resp), BL_UART_TIMEOUT_MS);
+  HAL_StatusTypeDef status =
+      HAL_UART_Receive(uart, &ack_resp, sizeof(ack_resp), BL_UART_TIMEOUT_MS);
 
   if (status != HAL_OK) {
     // UART error or timeout
@@ -239,10 +235,10 @@ static BL_RV BL_write_cmd(UART_HandleTypeDef*uart, uint32_t address, uint8_t *da
 
   // ARM is little endian
   uint8_t addr_buf[4];
-  addr_buf[0] = address >> 24 & 0xFF; // 0x08
-  addr_buf[1] = address >> 16 & 0xFF; // 0x00
-  addr_buf[2] = address >> 8 & 0xFF;  // 0x00
-  addr_buf[3] = address >> 0 & 0xFF;  // 0x00
+  addr_buf[0] = address >> 24 & 0xFF;  // 0x08
+  addr_buf[1] = address >> 16 & 0xFF;  // 0x00
+  addr_buf[2] = address >> 8 & 0xFF;   // 0x00
+  addr_buf[3] = address >> 0 & 0xFF;   // 0x00
   uint8_t checksum = addr_buf[0] ^ addr_buf[1] ^ addr_buf[2] ^ addr_buf[3];
 
   HAL_UART_Transmit(uart, addr_buf, 4, BL_UART_TIMEOUT_MS);
@@ -267,7 +263,7 @@ static BL_RV BL_write_cmd(UART_HandleTypeDef*uart, uint32_t address, uint8_t *da
   uint8_t data_checksum = numBytes;
 
   // casting becasue numBytes = 255 ===> 255 + 1 wraps to 0 for uint8_t
-  uint16_t count = (uint16_t)numBytes + 1; // cast numBytes first, THEN add
+  uint16_t count = (uint16_t)numBytes + 1;  // cast numBytes first, THEN add
 
   for (uint16_t i = 0; i < count; i++) {
     data_checksum ^= data[i];
@@ -278,11 +274,9 @@ static BL_RV BL_write_cmd(UART_HandleTypeDef*uart, uint32_t address, uint8_t *da
   // send N + 1 bytes
   HAL_UART_Transmit(uart, data, numBytes + 1, 5000);
   // send checksum
-  HAL_UART_Transmit(uart, &data_checksum, sizeof(data_checksum),
-                    BL_UART_TIMEOUT_MS);
+  HAL_UART_Transmit(uart, &data_checksum, sizeof(data_checksum), BL_UART_TIMEOUT_MS);
 
-  status = HAL_UART_Receive(uart, &ack_resp, sizeof(ack_resp),
-                            BL_UART_TIMEOUT_MS);
+  status = HAL_UART_Receive(uart, &ack_resp, sizeof(ack_resp), BL_UART_TIMEOUT_MS);
 
   if (status != HAL_OK) {
     // UART error or timeout
@@ -302,15 +296,12 @@ static BL_RV BL_write_unprotect(UART_HandleTypeDef* uart) {
   HAL_UART_Transmit(uart, cmd, 2, BL_UART_TIMEOUT_MS);
 
   uint8_t ack;
-  HAL_StatusTypeDef status =
-      HAL_UART_Receive(uart, &ack, 1, BL_UART_TIMEOUT_MS);
-  if (status != HAL_OK || ack != BL_ACK)
-    return BL_ERR;
+  HAL_StatusTypeDef status = HAL_UART_Receive(uart, &ack, 1, BL_UART_TIMEOUT_MS);
+  if (status != HAL_OK || ack != BL_ACK) return BL_ERR;
 
   // Chip erases option bytes and resets itself — wait for second ACK
   status = HAL_UART_Receive(uart, &ack, 1, 10000);
-  if (status != HAL_OK || ack != BL_ACK)
-    return BL_ERR;
+  if (status != HAL_OK || ack != BL_ACK) return BL_ERR;
 
   return BL_OKAY;
 }
@@ -325,8 +316,8 @@ BL_RV BL_extended_erase(UART_HandleTypeDef* uart) {
 
   // Wait for ACK or NACK
   uint8_t ack_resp;
-  HAL_StatusTypeDef status = HAL_UART_Receive(
-      uart, &ack_resp, sizeof(ack_resp), BL_UART_TIMEOUT_MS);
+  HAL_StatusTypeDef status =
+      HAL_UART_Receive(uart, &ack_resp, sizeof(ack_resp), BL_UART_TIMEOUT_MS);
 
   if (status != HAL_OK) {
     // UART error or timeout
@@ -338,7 +329,7 @@ BL_RV BL_extended_erase(UART_HandleTypeDef* uart) {
     return BL_ERR;
   }
 
-  uint8_t erase_cmd[3] = {0xFF, 0xFF, 0xFF ^ 0xFF}; // Mass erase + checksum
+  uint8_t erase_cmd[3] = {0xFF, 0xFF, 0xFF ^ 0xFF};  // Mass erase + checksum
 
   HAL_UART_Transmit(uart, erase_cmd, 3, BL_UART_TIMEOUT_MS);
 
@@ -358,8 +349,8 @@ BL_RV BL_extended_erase(UART_HandleTypeDef* uart) {
   return BL_OKAY;
 }
 
-BL_RV BL_burn_firmware(UART_HandleTypeDef* uart, uint8_t reset_pin,uint8_t boot_pin, uint8_t* image, uint32_t* image_len) {
-
+BL_RV BL_burn_firmware(UART_HandleTypeDef* uart, uint8_t reset_pin, uint8_t boot_pin,
+                       uint8_t* image, uint32_t* image_len) {
   uint8_t attempts = 3;
   BL_RV rv = BL_OKAY;
 
@@ -374,7 +365,7 @@ BL_RV BL_burn_firmware(UART_HandleTypeDef* uart, uint8_t reset_pin,uint8_t boot_
 
   if (rv == BL_OKAY) {
     uart_print("WRP disabled, chip reset. Re-entering bootloader...\r\n");
-    rv = BL_init(uart, reset_pin, boot_pin); // must re-init after chip resets
+    rv = BL_init(uart, reset_pin, boot_pin);  // must re-init after chip resets
 
     uart_print("After WRP disabled, BL_Init\r\n");
     if (rv != BL_OKAY) {
@@ -386,7 +377,6 @@ BL_RV BL_burn_firmware(UART_HandleTypeDef* uart, uint8_t reset_pin,uint8_t boot_
   }
 
   while (attempts > 0) {
-
     rv = BL_init(uart, reset_pin, boot_pin);
 
     if (rv != BL_OKAY) {
@@ -400,7 +390,7 @@ BL_RV BL_burn_firmware(UART_HandleTypeDef* uart, uint8_t reset_pin,uint8_t boot_
     rv = BL_GetCommand(uart, &erase_cmd_byte);
     if (rv != BL_OKAY) {
       uart_print("GetCommand NACK — RDP likely active!\r\n");
-    } 
+    }
 
     if (erase_cmd_byte == 0x43) {
       rv = BL_erase(uart);
@@ -417,7 +407,7 @@ BL_RV BL_burn_firmware(UART_HandleTypeDef* uart, uint8_t reset_pin,uint8_t boot_
     // We start from the address 0x0800 0000
     uint32_t address = 0x08000000;
     uint32_t remaining = *image_len;
-    uint8_t *data = image;
+    uint8_t* data = image;
 
     while (remaining > 0) {
       uint16_t chunk = (remaining >= 256) ? 256 : (uint16_t)remaining;
@@ -443,5 +433,5 @@ BL_RV BL_burn_firmware(UART_HandleTypeDef* uart, uint8_t reset_pin,uint8_t boot_
     attempts--;
   }
 
-  return BL_ERR; // attempts exhausted
+  return BL_ERR;  // attempts exhausted
 }

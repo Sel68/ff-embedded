@@ -1,174 +1,166 @@
-/* USER CODE BEGIN Header */
-/**
- ******************************************************************************
- * @file           : main.c
- * @brief          : Main program body
- ******************************************************************************
- * @attention
- *
- * Copyright (c) 2026 STMicroelectronics.
- * All rights reserved.
- *
- * This software is licensed under terms that can be found in the LICENSE file
- * in the root directory of this software component.
- * If no LICENSE file comes with this software, it is provided AS-IS.
- *
- ******************************************************************************
- */
-/* USER CODE END Header */
-/* Includes ------------------------------------------------------------------*/
+/*
+  ADC:
+    ADC1 Channel 4:  Motor current
+    ADC1 Channel 3:  Bus voltage
+    ADC1 Channel 16: Temperature
+
+  DMA:
+    DMA1 Channel 1: ADC             (High Priority)
+    DMA1 Channel 2: USART 1 TX      (Medium Priority)
+    DMA1 Channel 3: USART 1 RX      (Low Priority)
+    DMA1 Channel 4: TIM1_CH4        (Very High Priority)    (ADC Trigger & Encoder Capturer)
+
+  Timers:
+  TIM6  = SysTick
+  TIM1  = PWM           Motor Control and ADC
+  TIM2  = Hall
+  TIM3  = Encoder
+  TIM14 = Speed Loop
+  TIM16 = Free 1 MHz counter
+  TIM17 = Nothing
+*/
+
 #include "main.h"
 
+#include <stdio.h>
+#include <string.h>
+
+#include "Motor.h"
+#include "Uart.h"
 #include "adc.h"
 #include "dma.h"
 #include "gpio.h"
 #include "iwdg.h"
+#include "stm32f031x6.h"
 #include "tim.h"
 #include "usart.h"
 #include "wwdg.h"
+#include "Dribbler.h"
 
-/* Private includes ----------------------------------------------------------*/
-/* USER CODE BEGIN Includes */
-#include <stdio.h>
-#include <string.h>
+void ClockInit();
+void VerifyUARTComm();
 
-#include "DmaUart.h"
-#include "Motor.h"
-#include "Uart.h"
+uint8_t motor_id = 1;
 
-/*
-  TIM6  = SysTick
-  TIM1  = PWM
-                  Advanced
-  TIM2  = Hall
-                  General purpose
-                  32-bit
-  TIM3  = Encoder
-                  General purpose
-                  16-bit
-  TIM14 = Speed Loop
-                  One-channel
-  TIM16 = Free 1 MHz counter
-                  One-channel with complementary output
-  TIM17 = Nothing
-                  One-channel with complementary output
-  ADC   = Current sampling
-
-
-  TIM1 = Advanced
-  TIM
-*/
-
-/* USER CODE END Includes */
-
-/* Private typedef -----------------------------------------------------------*/
-/* USER CODE BEGIN PTD */
-
-/* USER CODE END PTD */
-
-/* Private define ------------------------------------------------------------*/
-/* USER CODE BEGIN PD */
-
-/* USER CODE END PD */
-
-/* Private macro -------------------------------------------------------------*/
-/* USER CODE BEGIN PM */
-/* USER CODE END PM */
-
-/* Private variables ---------------------------------------------------------*/
-
-/* USER CODE BEGIN PV */
-
-/* USER CODE END PV */
-
-/* Private function prototypes -----------------------------------------------*/
 void SystemClock_Config(void);
-/* USER CODE BEGIN PFP */
 
-/* USER CODE END PFP */
-
-/* Private user code ---------------------------------------------------------*/
-/* USER CODE BEGIN 0 */
-
-/* USER CODE END 0 */
-
-/**
- * @brief  The application entry point.
- * @retval int
- */
 int main(void) {
-  /* USER CODE BEGIN 1 */
-
-  /* USER CODE END 1 */
-
-  /* MCU Configuration--------------------------------------------------------*/
-
-  /* Reset of all peripherals, Initializes the Flash interface and the Systick. */
+#if Dribbler
   HAL_Init();
-
-  /* USER CODE BEGIN Init */
-
-  /* USER CODE END Init */
-
-  /* Configure the system clock */
   SystemClock_Config();
-
-  /* USER CODE BEGIN SysInit */
-
-  /* USER CODE END SysInit */
-
-  /* Initialize all configured peripherals */
   MX_GPIO_Init();
-  MX_DMA_Init();
-  MX_TIM2_Init();
-  // MX_TIM3_Init();
-  MX_TIM1_Init();
+  hallexti_sloop_init();
+
+#else
+  ClockInit();
+  HAL_Init();  // TODO: Swap?
+  LedInit();
+
+  motor.Init();
+  SystemTime::Init();
+  UARTInit();
+  HallInit();
+  // EncoderInit();
+  PWMInit();
   // MX_ADC_Init();
   // MX_IWDG_Init(); REFRESH?
   // MX_WWDG_Init();
-  MX_USART1_UART_Init();
   // MX_TIM14_Init();
   // MX_TIM17_Init();
-  /* USER CODE BEGIN 2 */
-  SystemTime::DelayUsInit();
 
-  RegisterUartTransmitFunction(DMA_UART_Send);
+  // Verify UART comm between motor and main board
+  VerifyUARTComm();
 
-  // Wait until main board reinitializes its uart. If you send too fast, it will cause
-  // overrun/noise error on main board
-  HAL_Delay(2000);
-  
-  motor.Init();
   // SysTick interrupts every 1ms to increment the time. We never use HAL time, so disable this
   // interrupt
-  HAL_SuspendTick();
-  /* USER CODE END 2 */
+  // HAL_SuspendTick();
+#endif
 
-  /* Infinite loop */
-  /* USER CODE BEGIN WHILE */
   while (1) {
-    /* USER CODE END WHILE */
-    /* USER CODE BEGIN 3 */
+#if Dribbler
+    hallexti_sloop_task();
+#else
+    // UART_PRINT("hey\r\n");
     motor.ControlStep();
+    // SystemTime::DelayUs(200);
+#endif
   }
-  /* USER CODE END 3 */
 }
 
-/**
- * @brief System Clock Configuration
- * @retval None
- */
+void VerifyUARTComm() {
+  // 0. Wait until main board reinitializes its uart. If you send too fast, it will cause
+  // overrun/noise error on main board
+  HAL_Delay(8000);
+
+  // 1. Send message to main board
+  UART_PRINT(MotorComm::registration_msg);
+
+  // 2. Wait until you receive the reply
+}
+
+void ClockInit() {
+  // 1. Flash latency (must be set before raising SYSCLK past 24 MHz)
+  // LATENCY_1 = 1 wait state, required for 24 to 48 MHz
+  FLASH->ACR = (FLASH->ACR & ~FLASH_ACR_LATENCY) | FLASH_ACR_LATENCY;
+  while ((FLASH->ACR & FLASH_ACR_LATENCY) != FLASH_ACR_LATENCY);
+
+  // 2. HSE in bypass mode (external clock)
+  // HYEBYP can only be written while HSEON is clear
+  RCC->CR &= ~RCC_CR_HSEON;
+  while (RCC->CR & RCC_CR_HSERDY);
+  RCC->CR |= RCC_CR_HSEBYP;
+  RCC->CR |= RCC_CR_HSEON;
+  while (!(RCC->CR & RCC_CR_HSERDY));
+
+  // 3. LSI ON (for watchdog / RTC source)
+  RCC->CSR |= RCC_CSR_LSION;
+  while (!(RCC->CSR & RCC_CSR_LSIRDY));
+
+  // 4. PLL: source = HSE, PREDIV = /1, MUL = x12
+  // 4 MHz / 1 * 12 = 48 MHz
+  // PLL must be off to change its config
+  RCC->CR &= ~RCC_CR_PLLON;
+  while (RCC->CR & RCC_CR_PLLRDY);
+  RCC->CFGR2 = (RCC->CFGR2 & ~RCC_CFGR2_PREDIV) | RCC_CFGR2_PREDIV_DIV1;
+  RCC->CFGR = (RCC->CFGR & ~(RCC_CFGR_PLLSRC | RCC_CFGR_PLLXTPRE | RCC_CFGR_PLLMUL)) |
+              RCC_CFGR_PLLSRC_HSE_PREDIV | RCC_CFGR_PLLMUL12;
+  RCC->CR |= RCC_CR_PLLON;
+  while (!(RCC->CR & RCC_CR_PLLRDY));
+
+  // 5. Bus prescalars: AHB /1, APB1 /1 -> HCLK = PCLK = 48MHz
+  // Set BEFORE the switch so no bus is momentarily overlocked
+  RCC->CFGR =
+      (RCC->CFGR & ~(RCC_CFGR_HPRE | RCC_CFGR_PPRE)) | RCC_CFGR_HPRE_DIV1 | RCC_CFGR_PPRE_DIV1;
+
+  // 6. Switch SYSCLK to PLL
+  RCC->CFGR = (RCC->CFGR & ~RCC_CFGR_SW) | RCC_CFGR_SW_PLL;
+  while ((RCC->CFGR & RCC_CFGR_SWS) != RCC_CFGR_SWS_PLL);
+
+  // 7. USART1 clock source = PCLK (48 MHz)
+  RCC->CFGR3 = (RCC->CFGR3 & ~RCC_CFGR3_USART1SW) | RCC_CFGR3_USART1SW_PCLK;
+
+  // 8. Keep CMSIS's cached value in sync -- HAL_Delay, HAL_RCC_GetHCLKFreq,
+  //    and SysTick config all read this.
+  SystemCoreClock = 48000000UL;
+}
+
+void Error_Handler(void) {
+  __disable_irq();
+  while (1) {
+  }
+}
+
+#if Dribbler
+
 void SystemClock_Config(void) {
   RCC_OscInitTypeDef RCC_OscInitStruct = {0};
   RCC_ClkInitTypeDef RCC_ClkInitStruct = {0};
-  RCC_PeriphCLKInitTypeDef PeriphClkInit = {0};
 
   /** Initializes the RCC Oscillators according to the specified parameters
    * in the RCC_OscInitTypeDef structure.
    */
-  RCC_OscInitStruct.OscillatorType = RCC_OSCILLATORTYPE_LSI | RCC_OSCILLATORTYPE_HSE;
+  RCC_OscInitStruct.OscillatorType = RCC_OSCILLATORTYPE_HSE;
   RCC_OscInitStruct.HSEState = RCC_HSE_BYPASS;
-  RCC_OscInitStruct.LSIState = RCC_LSI_ON;
   RCC_OscInitStruct.PLL.PLLState = RCC_PLL_ON;
   RCC_OscInitStruct.PLL.PLLSource = RCC_PLLSOURCE_HSE;
   RCC_OscInitStruct.PLL.PLLMUL = RCC_PLL_MUL12;
@@ -187,41 +179,12 @@ void SystemClock_Config(void) {
   if (HAL_RCC_ClockConfig(&RCC_ClkInitStruct, FLASH_LATENCY_1) != HAL_OK) {
     Error_Handler();
   }
-  PeriphClkInit.PeriphClockSelection = RCC_PERIPHCLK_USART1;
-  PeriphClkInit.Usart1ClockSelection = RCC_USART1CLKSOURCE_PCLK1;
-  if (HAL_RCCEx_PeriphCLKConfig(&PeriphClkInit) != HAL_OK) {
-    Error_Handler();
-  }
+
+  /** Enables the Clock Security System
+   */
+  HAL_RCC_EnableCSS();
 }
 
-/* USER CODE BEGIN 4 */
+#else
 
-/* USER CODE END 4 */
-
-/**
- * @brief  This function is executed in case of error occurrence.
- * @retval None
- */
-void Error_Handler(void) {
-  /* USER CODE BEGIN Error_Handler_Debug */
-  /* User can add his own implementation to report the HAL error return state */
-  __disable_irq();
-  while (1) {
-  }
-  /* USER CODE END Error_Handler_Debug */
-}
-#ifdef USE_FULL_ASSERT
-/**
- * @brief  Reports the name of the source file and the source line number
- *         where the assert_param error has occurred.
- * @param  file: pointer to the source file name
- * @param  line: assert_param error line source number
- * @retval None
- */
-void assert_failed(uint8_t* file, uint32_t line) {
-  /* USER CODE BEGIN 6 */
-  /* User can add his own implementation to report the file name and line number,
-     ex: printf("Wrong parameters value: file %s on line %d\r\n", file, line) */
-  /* USER CODE END 6 */
-}
-#endif /* USE_FULL_ASSERT */
+#endif

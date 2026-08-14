@@ -496,6 +496,6 @@ void sx1280_get_status() {
 
   sx1280_xfer(tx, rx, 2);
 
-  uint8_t mode = (rx[0] >> 5) & 0x7;
-  UART_PRINTF("mode=%u\r\n", mode);
+  // uint8_t mode = (rx[0] >> 5) & 0x7;
+  // UART_PRINTF("mode=%u\r\n", mode);
 }

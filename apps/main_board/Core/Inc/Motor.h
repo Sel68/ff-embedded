@@ -44,6 +44,10 @@ class Motor {
  private:
   void SendWheelSpeed(int wheel_id, float speed);
   void SanityCheck();
+  void RegisterMotor(uint8_t motor_id);
+
+  // Motors registration
+  bool registered_motor[SystemConstants::num_motors] = {false};
 
   // Sanity Check
   uint32_t lastCount = 0;

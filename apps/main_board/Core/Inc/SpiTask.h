@@ -4,10 +4,11 @@
 #include <cstdint>
 
 #include "FreeRTOS.h"
-#include "task.h"
 #include "spi.h"
+#include "task.h"
 
 struct SpiRequest {
+  SPI_HandleTypeDef* hspi;
   uint8_t* tx;  // points into a DMA-safe buffer
   uint8_t* rx;  // NULL for transmit-only
   uint16_t len;
@@ -15,6 +16,5 @@ struct SpiRequest {
 };
 
 void SpiTransfer(uint8_t* tx, uint8_t* rx, uint16_t len);
-void SpiInit(SPI_HandleTypeDef* hspi);
 
 #endif  // SPI_TASK_H
