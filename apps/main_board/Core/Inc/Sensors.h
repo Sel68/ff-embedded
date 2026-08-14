@@ -4,6 +4,7 @@
 #include "ColorSensor.h"
 #include "IMU.h"
 #include "Magnetometer.h"
+#include "IrSensor.h"
 
 class Sensors {
  public:
@@ -13,6 +14,7 @@ class Sensors {
   inline float GetTheta() { return imu.GetYaw(); }  // theta is already in degrees
 
   IMU imu;
+  IrSensor ir_sensor;
 
  private:
   MAG mag;

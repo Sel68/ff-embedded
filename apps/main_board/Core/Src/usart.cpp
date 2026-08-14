@@ -394,6 +394,43 @@ void HAL_UART_MspInit(UART_HandleTypeDef* uartHandle) {
 
     /* USER CODE BEGIN UART8_MspInit 1 */
 
+ /* UART8 RX DMA */
+    __HAL_RCC_DMA1_CLK_ENABLE();
+    hdma_usart8_rx.Instance = DMA1_Stream0;
+    hdma_usart8_rx.Init.Request = DMA_REQUEST_UART8_RX;
+    hdma_usart8_rx.Init.Direction = DMA_PERIPH_TO_MEMORY;
+    hdma_usart8_rx.Init.PeriphInc = DMA_PINC_DISABLE;
+    hdma_usart8_rx.Init.MemInc = DMA_MINC_ENABLE;
+    hdma_usart8_rx.Init.PeriphDataAlignment = DMA_PDATAALIGN_BYTE;
+    hdma_usart8_rx.Init.MemDataAlignment = DMA_MDATAALIGN_BYTE;
+    hdma_usart8_rx.Init.Mode = DMA_NORMAL;
+    hdma_usart8_rx.Init.Priority = DMA_PRIORITY_LOW;
+    hdma_usart8_rx.Init.FIFOMode = DMA_FIFOMODE_DISABLE;
+    if (HAL_DMA_Init(&hdma_usart8_rx) != HAL_OK) Error_Handler();
+    __HAL_LINKDMA(uartHandle, hdmarx, hdma_usart8_rx);
+
+    /* UART8 TX DMA */
+    __HAL_RCC_DMA2_CLK_ENABLE();
+    hdma_usart8_tx.Instance = DMA2_Stream0;
+    hdma_usart8_tx.Init.Request = DMA_REQUEST_UART8_TX;
+    hdma_usart8_tx.Init.Direction = DMA_MEMORY_TO_PERIPH;
+    hdma_usart8_tx.Init.PeriphInc = DMA_PINC_DISABLE;
+    hdma_usart8_tx.Init.MemInc = DMA_MINC_ENABLE;
+    hdma_usart8_tx.Init.PeriphDataAlignment = DMA_PDATAALIGN_BYTE;
+    hdma_usart8_tx.Init.MemDataAlignment = DMA_MDATAALIGN_BYTE;
+    hdma_usart8_tx.Init.Mode = DMA_NORMAL;
+    hdma_usart8_tx.Init.Priority = DMA_PRIORITY_LOW;
+    hdma_usart8_tx.Init.FIFOMode = DMA_FIFOMODE_DISABLE;
+    if (HAL_DMA_Init(&hdma_usart8_tx) != HAL_OK) Error_Handler();
+    __HAL_LINKDMA(uartHandle, hdmatx, hdma_usart8_tx);
+
+    HAL_NVIC_SetPriority(DMA1_Stream0_IRQn, 5, 0);
+    HAL_NVIC_EnableIRQ(DMA1_Stream0_IRQn);
+    HAL_NVIC_SetPriority(DMA2_Stream0_IRQn, 5, 0);
+    HAL_NVIC_EnableIRQ(DMA2_Stream0_IRQn);
+
+    HAL_NVIC_SetPriority(UART8_IRQn, 5, 0);
+    HAL_NVIC_EnableIRQ(UART8_IRQn);
     /* USER CODE END UART8_MspInit 1 */
   } else if (uartHandle->Instance == UART4) {
     /* USER CODE BEGIN UART4_MspInit 0 */
@@ -847,7 +884,9 @@ void HAL_UART_MspDeInit(UART_HandleTypeDef* uartHandle) {
     HAL_GPIO_DeInit(GPIOE, GPIO_PIN_0 | GPIO_PIN_1);
 
     /* USER CODE BEGIN UART8_MspDeInit 1 */
-
+     HAL_DMA_DeInit(uartHandle->hdmarx);
+    HAL_DMA_DeInit(uartHandle->hdmatx);
+    HAL_NVIC_DisableIRQ(UART8_IRQn);
     /* USER CODE END UART8_MspDeInit 1 */
   } else if (uartHandle->Instance == UART4) {
     /* USER CODE BEGIN UART4_MspDeInit 0 */

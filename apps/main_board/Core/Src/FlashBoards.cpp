@@ -7,13 +7,13 @@
 
 static const flash_driver_def f_drivers[] = {
     {"IRBoard", &huart8, TCA9539_P0(0), TCA9539_P0(1), ir_controller_bin, &ir_controller_bin_len,
-     false},
+     true},
     {"M1", &huart1, TCA9539_P1(4), TCA9539_P1(5), motor_controller_bin, &motor_controller_bin_len,
-     true},
+     false},
     {"M2", &huart7, TCA9539_P0(4), TCA9539_P0(5), motor_controller_bin, &motor_controller_bin_len,
-     true},
+     false},
     {"M3", &huart4, TCA9539_P1(0), TCA9539_P1(1), motor_controller_bin, &motor_controller_bin_len,
-     true},
+     false},
     {"M4", &huart3, TCA9539_P1(2), TCA9539_P1(3), motor_controller_bin, &motor_controller_bin_len,
      true},
     {"Dribbler", &huart5, TCA9539_P0(2), TCA9539_P0(3), dribbler_motor_controller_bin,

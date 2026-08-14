@@ -6,7 +6,7 @@
 extern SemaphoreHandle_t log_tx_done_sem;
 extern SemaphoreHandle_t motor_tx_done_sem;
 
-void HAL_UART_ErrorCallback(UART_HandleTypeDef* huart) {
+extern "C" void HAL_UART_ErrorCallback(UART_HandleTypeDef* huart) {
   BaseType_t xHigherPriorityTaskWoken = pdFALSE;
   if (huart->Instance == USART1) {
     // circular DMA usually survives ORE; clear and notify the task to resync if needed
@@ -18,8 +18,18 @@ void HAL_UART_ErrorCallback(UART_HandleTypeDef* huart) {
   portYIELD_FROM_ISR(xHigherPriorityTaskWoken);
 }
 
-void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef* huart, uint16_t Size) {
+extern "C" void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef* huart, uint16_t Size) {
   BaseType_t hpw = pdFALSE;
+
+  if (huart->Instance == UART8) {
+    // Pass the received byte count straight through as the notification
+    // value - IrSensor::HandleRxEvent needs it to know where the line ends.
+    if (TaskManager::ir_task_handle)
+      xTaskNotifyFromISR(TaskManager::ir_task_handle, Size, eSetValueWithOverwrite, &hpw);
+    portYIELD_FROM_ISR(hpw);
+    return;
+  }
+
   uint8_t motor_id = robot.motor.UartToWheel(huart);
   if (motor_id >= SystemConstants::num_motors) return;
 
@@ -30,7 +40,7 @@ void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef* huart, uint16_t Size) {
   portYIELD_FROM_ISR(hpw);
 }
 
-void HAL_UART_TxCpltCallback(UART_HandleTypeDef* huart) {
+extern "C" void HAL_UART_TxCpltCallback(UART_HandleTypeDef* huart) {
   BaseType_t xHigherPriorityTaskWoken = pdFALSE;
   if (huart->Instance == USART1) {
     if (motor_tx_done_sem) xSemaphoreGiveFromISR(motor_tx_done_sem, &xHigherPriorityTaskWoken);

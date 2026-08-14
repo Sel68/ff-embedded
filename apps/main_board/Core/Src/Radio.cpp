@@ -79,7 +79,18 @@ void Radio::RunRobotScheduler() {
   // }
 
   // 3. Robot commands
-  ReceiveRobotCommand();
+  if (ReceiveRobotCommand()) {
+    missed_sync_cycles = 0;
+  } else {
+    missed_sync_cycles++;
+    if (missed_sync_cycles >= missed_sync_cycles_limit) {
+      UART_PRINTF(COLOR_RED "[RunRobotScheduler]: Lost sync after %d missed cycles" COLOR_RESET
+                            "\r\n",
+                  missed_sync_cycles);
+      robot_time_synchronized = false;
+      missed_sync_cycles = 0;
+    }
+  }
 
   // 4. Wait until the next step
   t = NetworkTime::GetRobotResponseStartTime(robot_current_cycle_time, device_id);
@@ -111,12 +122,7 @@ void Radio::RunRobotScheduler() {
 bool Radio::ReceiveRobotCommand(uint32_t timeout) {
   uint32_t t_now = GetCurrentTimeUs();
   uint32_t end_time = t_now + timeout + NetworkTime::receive_offset;
-  while (t_now < end_time) {
-    t_now = GetCurrentTimeUs();
-    // uint32_t t_should = NetworkTime::GetRobotCommandStartTime(robot_current_cycle_time,
-    // device_id); UART_PRINTF("[ReceiveRobotCommand]: t = %d (should be t = %d). gap t = %d\r\n",
-    // t_now, t_should, t_now - t_should);
-
+  while (GetCurrentTimeUs() < end_time) {
     if (ReceiveRadioMsg(command_msg, end_time)) {
       if (command_msg[8] != (uint8_t)RadioMsgType::COMMAND) {
         UART_PRINTF("other msg. type: %d, dest: %d. ignore\r\n", command_msg[8], command_msg[9]);
@@ -132,10 +138,7 @@ bool Radio::ReceiveRobotCommand(uint32_t timeout) {
       return ProcessRobotCommand(command_msg);
     }
   }
-  // UART_PRINTF(COLOR_RED "[ReceiveRobotCommand]: FAILED. t: %d" COLOR_RESET "\r\n",
-  // GetCurrentTimeUs());
   sx1280_get_status();
-  robot_time_synchronized = false;
   return false;
 }
 
@@ -382,25 +385,31 @@ bool Radio::SendRadioMsg(uint8_t* msg) {
 }
 
 bool Radio::ReceiveRadioMsg(uint8_t* msg, uint32_t timeout) {
+  // Clear any stale notification that may have been left
+  xTaskNotifyStateClear(NULL);
+  ulTaskNotifyValueClear(NULL, UINT32_MAX);
+
   if (!sx1280_start_rx(timeout)) {
-    UART_PRINTF(COLOR_RED "[ReceiveRadioMsg]: Couldn't Start RX" COLOR_RESET "\r\n");
-    GPIO_PinState s = HAL_GPIO_ReadPin(RADIO_BUSY_GPIO_Port, RADIO_BUSY_Pin);
-    UART_PRINTF("busy peek 2: %d\r\n", (int)s);
-    if (__HAL_GPIO_EXTI_GET_FLAG(RADIO_IRQ_Pin)) {
-      UART_PRINTF("edge latched, ISR not running\r\n");
-    }
-    osDelay(pdMS_TO_TICKS(1000));
-    sx1280_clear_irq(0xFFFF);
-    sx1280_first_contact();  // SX_RESET pulse
-    sx1280_config_gfsk();
+    sx1280_port_def.sx1280_fem_off();
     return false;
   }
 
-  uint32_t notification;
+  // use deadline_ticks instead of portMAX_DELAY.
+  // portMAX_DELAY would block the task forever if the IRQ is never delivered
 
-  xTaskNotifyWait(0,           // Don't clear bits on entry
-                  UINT32_MAX,  // Clear all bits on exit
-                  &notification, portMAX_DELAY);
+  // times out (no notification arrived), return false so the slot is released.
+  uint32_t remaining_us = (uint32_t)((int32_t)(timeout - GetCurrentTimeUs()));
+  TickType_t deadline_ticks = pdMS_TO_TICKS(remaining_us / 1000 + 2);
+
+  uint32_t notification;
+  if (xTaskNotifyWait(UINT32_MAX,  // Clear all stale bits on entry (belt-and-suspenders)
+                      UINT32_MAX,  // Clear all bits on exit
+                      &notification, deadline_ticks) == pdFALSE) {
+    // The FreeRTOS wait itself timed out — no IRQ arrived in time.
+    UART_PRINTF("[ReceiveRadioMsg]: Notification wait timed out\r\n");
+    sx1280_set_standby();
+    return false;
+  }
 
   if (notification & NetworkConfig::radio_rx_irq) {
     uint8_t rx[NetworkConfig::radio_msg_size];

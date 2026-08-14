@@ -42,7 +42,12 @@ struct TaskSize {
   static constexpr int spi_task_size_bytes = 512;
   static constexpr int kicker_task_size_bytes = 2048;
   static constexpr int motor_task_size_bytes = 2048;
+<<<<<<< HEAD
   static constexpr int motor_send_task_size_bytes = 2048;
+=======
+  static constexpr int motor_send_task_size_bytes = 1024;
+  static constexpr int ir_task_size_bytes = 512;
+>>>>>>> main
 };
 
 // We can call it kernel or OS
@@ -66,6 +71,7 @@ class TaskManager {
   static TaskHandle_t kicker_task_handle;
   static TaskHandle_t motor_task_handle;
   static TaskHandle_t motor_send_task_handle;
+  static TaskHandle_t ir_task_handle;
 
  private:
   static void CreateSensorTask();
@@ -80,6 +86,7 @@ class TaskManager {
   static void CreateKickerTask();
   static void CreateMotorTask();
   static void CreateMotorSendTask();
+  static void CreateIrTask();
 
   static void SensorTask(void* argument);
   static void PositionTask(void* argument);
@@ -93,6 +100,7 @@ class TaskManager {
   static void KickerTask(void* argument);
   static void MotorTask(void* argument);
   static void MotorSendTask(void* argument);
+  static void IrTask(void* argument);
 };
 
 #endif  // TASK_MANAGER_Hbbbb
