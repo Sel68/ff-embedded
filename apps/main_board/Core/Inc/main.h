@@ -38,11 +38,21 @@ void Error_Handler(void);
 #define SMB_RST_Pin GPIO_PIN_13
 #define SMB_RST_GPIO_Port GPIOG
 
-// PATTERN DETECTION
-#define COLOR_DET_LED3_Pin GPIO_PIN_7
-#define COLOR_DET_LED2_Pin GPIO_PIN_6
-#define COLOR_DET_LED1_Pin GPIO_PIN_5
-#define COLOR_DET_GPIO_Port GPIOG
+// PATTERN DETECTION - exact pin mapping ported from the
+// Color_sensor_bit_banging test project (its LED1/LED2/LED3/I2C_SDA/I2C_SCL
+// on GPIOG). Renamed with a COLOR_ prefix here only because LED1_Pin/LED2_Pin
+// above are already taken by the status LEDs on GPIOE -- same ports/pins,
+// just disambiguated names. This REPLACES the old COLOR_DET_LED1/2/3 pins
+// (which used to sit on PG5/PG6/PG7) -- see ColorSensor.cpp for the LED
+// grouping logic that goes with these exact pins.
+
+#define COLOR_LED1_Pin GPIO_PIN_4       // was PG4 in bit-bang test -> group {0,3}
+#define COLOR_LED2_Pin GPIO_PIN_3       // was PG3 in bit-bang test -> group {2,4}
+#define COLOR_LED3_Pin GPIO_PIN_2       // was PG2 in bit-bang test -> channel 1
+#define COLOR_LED_GPIO_Port GPIOG
+#define COLOR_I2C_SCL_Pin GPIO_PIN_5
+#define COLOR_I2C_SDA_Pin GPIO_PIN_6
+#define COLOR_I2C_GPIO_Port GPIOG
 
 // IMU Sensor
 #define IMU_CS_GPIO_Pin GPIO_PIN_7
