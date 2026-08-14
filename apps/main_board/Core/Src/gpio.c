@@ -69,16 +69,28 @@ void MX_GPIO_Init(void) {
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
   HAL_GPIO_Init(SMB_RST_GPIO_Port, &GPIO_InitStruct);
 
-  // Pattern Detection PCB (Color Sensors)
-  HAL_GPIO_WritePin(COLOR_DET_GPIO_Port,
-                    COLOR_DET_LED1_Pin | COLOR_DET_LED2_Pin | COLOR_DET_LED3_Pin, GPIO_PIN_RESET);
+  // Pattern Detection PCB (Color Sensors) -- exact pin config ported from
+  // Color_sensor_bit_banging: LEDs are active-low (idle HIGH/off), I2C lines
+  // are open-drain with the STM32's internal pull-up enabled (that test
+  // project didn't rely on external pull-ups).
+  HAL_GPIO_WritePin(COLOR_LED_GPIO_Port, COLOR_LED1_Pin | COLOR_LED2_Pin | COLOR_LED3_Pin,
+                    GPIO_PIN_SET);
+  HAL_GPIO_WritePin(COLOR_I2C_GPIO_Port, COLOR_I2C_SCL_Pin | COLOR_I2C_SDA_Pin, GPIO_PIN_RESET);
 
-  /*Configure GPIO pins : PG5 PG6 PG7 */
-  GPIO_InitStruct.Pin = COLOR_DET_LED1_Pin | COLOR_DET_LED2_Pin | COLOR_DET_LED3_Pin;
+  /*Configure GPIO pins : PG2 PG3 PG4 (color sensor LEDs) */
+  GPIO_InitStruct.Pin = COLOR_LED1_Pin | COLOR_LED2_Pin | COLOR_LED3_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
-  HAL_GPIO_Init(COLOR_DET_GPIO_Port, &GPIO_InitStruct);
+  HAL_GPIO_Init(COLOR_LED_GPIO_Port, &GPIO_InitStruct);
+
+  /*Configure GPIO pins : PG5 PG6 (color sensor bit-banged I2C) */
+  GPIO_InitStruct.Pin = COLOR_I2C_SCL_Pin | COLOR_I2C_SDA_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_OD;
+  GPIO_InitStruct.Pull = GPIO_PULLUP;
+  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+  HAL_GPIO_Init(COLOR_I2C_GPIO_Port, &GPIO_InitStruct);
+
 
   // IMU Sensor
   HAL_GPIO_WritePin(IMU_CS_GPIO_Port, IMU_CS_GPIO_Pin, GPIO_PIN_SET);

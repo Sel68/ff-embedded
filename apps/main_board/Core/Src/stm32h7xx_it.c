@@ -30,6 +30,8 @@ extern DMA_HandleTypeDef hdma_usart3_rx;
 extern DMA_HandleTypeDef hdma_usart3_tx;
 extern DMA_HandleTypeDef hdma_usart1_rx;
 extern DMA_HandleTypeDef hdma_usart1_tx;
+// extern DMA_HandleTypeDef hdma_usart8_rx;
+// extern DMA_HandleTypeDef hdma_usart8_tx;
 
 /* USER CODE BEGIN EV */
 void DMA1_Stream0_IRQHandler(void) { HAL_DMA_IRQHandler(&hdma_spi1_rx); }  // SPI1 RX
