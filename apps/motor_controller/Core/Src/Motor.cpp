@@ -135,6 +135,7 @@ void Motor::SendMotorMessage() {
 
   // Send
   uart_print(motor_info, MotorComm::msg_size - 4);
+  
 }
 
 // void Motor::HallStep() {
