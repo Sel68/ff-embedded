@@ -1,11 +1,13 @@
+#include "Motor.h"
 #include "Uart.h"
 #include "stm32f031x6.h"
-#include "Motor.h"
 
 void PWMInit(void) {
   // 1. Enable all the necessary clocks
   RCC->APB2ENR |= RCC_APB2ENR_TIM1EN | RCC_APB2ENR_SYSCFGCOMPEN;
   RCC->AHBENR |= RCC_AHBENR_GPIOAEN | RCC_AHBENR_GPIOBEN | RCC_AHBENR_GPIOFEN | RCC_AHBENR_DMA1EN;
+
+  __DSB();
 
   // 2. Configure GPIO Pins
   // 2a. Output pins
@@ -29,7 +31,7 @@ void PWMInit(void) {
   // 2c. Input pins
   GPIO_InitStruct.Pin = TIM1_CH1N_Pin | TIM1_CH2N_Pin | TIM1_CH3N_Pin | TIM1_BKIN_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
-  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  GPIO_InitStruct.Pull = GPIO_NOPULL;  // TODO: BKIN might float
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
   GPIO_InitStruct.Alternate = GPIO_AF2_TIM1;
   HAL_GPIO_Init(TIM1_CHxN_Port, &GPIO_InitStruct);
@@ -47,8 +49,8 @@ void PWMInit(void) {
   TIM1->RCR = 0;
   TIM1->CR1 = TIM_CR1_ARPE | TIM_CR1_CMS_0 | TIM_CR1_CKD_0;
 
-  // 5. Enable preload for CC1E, CC1NE, OC1M (TODO: Understand this)
-  // Preload configuration bits to update with COM event
+  // 5. Enable preload for CC1E, CC1NE, OC1M
+  // Preload configuration bits to update with next COM event
   TIM1->CR2 = TIM_CR2_CCPC;
 
   // 6. Over current protection (HARD SHUTDOWN)
@@ -66,15 +68,15 @@ void PWMInit(void) {
   TIM1->DIER = 0;
   TIM1->SR = 0;
 
-  // 7. Phase commutation (TODO: Do this)
+  // 7. Phase commutation
   TIM1->CCMR1 = CCMR1_PHASE1_OFF | CCMR1_PHASE2_OFF;   // CH2 | CH1
-  TIM1->CCMR2 = CCMR2_PHASE3_OFF | CCMR2_PHASE4_PWM2;  // CH4 | CH3 // TODO: PWM2 or 1???
+  TIM1->CCMR2 = CCMR2_PHASE3_OFF | CCMR2_PHASE4_PWM2;  // CH4 | CH3
   TIM1->CCER = CCER_PHASE1_OFF | CCER_PHASE2_OFF | CCER_PHASE3_OFF | CCER_PHASE4_PWM2;
   // Load initial benchmark values into comparison registers
   TIM1->CCR1 = 1004;
   TIM1->CCR2 = 1004;
   TIM1->CCR3 = 1004;
-  TIM1->CCR4 = 20;  // 400ns ADC conversion trigger isolation window
+  TIM1->CCR4 = 20;  // 400ns. Fires once per PWM period
 
   // 8. Configure break and dead-time register
   // OSSR/OSS: outputs forced to inactive level when MOE = 0

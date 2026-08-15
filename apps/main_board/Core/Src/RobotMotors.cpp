@@ -1,8 +1,9 @@
-#include "Motor.h"
+#include <stm32h743xx.h>
 
 #include <cmath>
 #include <cstring>
 
+#include "RobotMotors.h"
 #include "OmniKinematics.h"
 #include "SystemConstants.h"
 #include "TaskManager.h"
@@ -16,16 +17,16 @@
 
 // Static members must carry the section attribute
 __attribute__((section(".motor_dma"), aligned(32))) uint8_t
-    Motor::rx_dma_buffer[SystemConstants::num_motors][MotorComm::msg_size];
+    Motors::rx_dma_buffer[SystemConstants::num_motors][MotorComm::msg_size];
 
 __attribute__((section(".motor_dma"), aligned(32))) uint8_t
-    Motor::tx_dma_buffer[SystemConstants::num_motors][MotorComm::msg_size];
+    Motors::tx_dma_buffer[SystemConstants::num_motors][MotorComm::msg_size];
 
-void Motor::Init() {
+void Motors::Init() {
   // initialization logic for the motor
 }
 
-void Motor::SetBodyVelocity(float vx, float vy, float w) {
+void Motors::SetBodyVelocity(float vx, float vy, float w) {
   ChassisVelocity target = {vx, vy, w};
 
   // X-Drive omni configuration for WSAD mapping
@@ -42,67 +43,32 @@ void Motor::SetBodyVelocity(float vx, float vy, float w) {
   // send wheel speedss
   for (int i = 0; i < SystemConstants::num_drive_motors; ++i) {
     SendWheelSpeed(i + 1, wheel_vels[i]);
-    UART_PRINTF("whleel %d speed %0.2f\r\n", i + 1, wheel_vels[i]);
+    // UART_PRINTF("whleel %d speed %0.2f\r\n", i + 1, wheel_vels[i]);
   }
 }
 
-void Motor::GetEncoderData(float* encoder_outputs) {
+void Motors::GetEncoderData(float* encoder_outputs) {
   // Read encoder data
 }
 
-void Motor::StopAll() {
+void Motors::StopAll() {
   for (int i = 0; i < SystemConstants::num_drive_motors; ++i) {
     SendWheelSpeed(i + 1, 0.0f);
   }
 }
 
-void Motor::SendWheelSpeed(int wheel_id, float speed) {
+void Motors::SendWheelSpeed(int wheel_id, float speed) {
   // hardware logic
   current_speed[wheel_id] = speed;
-}
-
-void ParseMotorResponse(const uint8_t* buffer) {
-  uint8_t motor_id = buffer[0];
-  uint16_t dt = (uint16_t)buffer[1] | ((uint16_t)buffer[2] << 8);
-  uint8_t state = buffer[3];
-  uint8_t fault = buffer[4];
-  UART_PRINTF(COLOR_GREEN "[MotorTask]: id=%d, dt=%d, state=%d, fault=%d" COLOR_RESET "\r\n",
-              motor_id, dt, state, fault);
-}
-
-// void Motor::ReceiveMotorResponse(uint8_t motor_id) {
-//   uint8_t i = idx[motor_id];
-//   uint8_t rx_tail = rxTail[motor_id];
-//   UART_HandleTypeDef* uart = wheel_to_uart[motor_id];
-//   uint8_t ctr = __HAL_DMA_GET_COUNTER(uart->hdmarx);
-//   uint16_t head = MotorComm::msg_size - ctr;
-//   UART_PRINTF("head %d, ctr %d, rx_tail %d, i %d\r\n", head, ctr, rx_tail, i);
-//   while (rx_tail != head) {
-//     uint8_t c = rx_dma_buffer[motor_id][rx_tail];
-//     UART_PRINTF("c %d\r\n", c);
-//     rx_tail = (rx_tail + 1u) & MotorComm::msg_mask;
-//     if (c == 0xff) {
-//       ParseMotorResponse(rx_buffer[motor_id]);
-//       i = 0;
-//     } else if (c != 0xfe && i < MotorComm::temp_buffer_size - 1u) {
-//       rx_buffer[motor_id][i] = c;
-//       ++i;
-//     }
-//   }
-//   rxTail[motor_id] = rx_tail;
-//   idx[motor_id] = i;
-// }
-
-void Motor::RegisterMotor(uint8_t motor_id) {
-  UART_PRINTF("Registered %d. %s\r\n", motor_id, rx_buffer);
 }
 
 void Motor::ReceiveMotorResponse(uint8_t motor_id) {
   uint8_t i = idx[motor_id];
   uint8_t rx_tail = rxTail[motor_id];
   UART_HandleTypeDef* uart = wheel_to_uart[motor_id];
-  uint8_t ctr = __HAL_DMA_GET_COUNTER(uart->hdmarx);
+  uint8_t ctr = static_cast<DMA_Stream_TypeDef*>(uart->hdmarx->Instance)->NDTR;
   uint16_t head = MotorComm::msg_size - ctr;
+  // UART_PRINTF("head %d, ndtr %d, rx_tail %d, i %d\r\n", head, ctr, rx_tail, i);
   while (rx_tail != head) {
     char c = (char)rx_dma_buffer[motor_id][rx_tail];
     rx_tail = (rx_tail + 1u) & MotorComm::msg_mask;
@@ -113,8 +79,8 @@ void Motor::ReceiveMotorResponse(uint8_t motor_id) {
         registered_motor[motor_id] = true;
         return;
       }
-      UART_PRINTF(COLOR_GREEN "[MotorTask]: %d, %d, %d, %s" COLOR_RESET "\r\n", motor_id, head,
-                  rx_tail, rx_buffer[motor_id]);
+      UART_PRINTF(COLOR_GREEN "[MotorTask]: %d, %s" COLOR_RESET "\r\n", motor_id,
+                  rx_buffer[motor_id]);
       SanityCheck();
       i = 0;
     } else if (c != '\r' && i < MotorComm::temp_buffer_size - 1u) {
@@ -126,7 +92,7 @@ void Motor::ReceiveMotorResponse(uint8_t motor_id) {
   idx[motor_id] = i;
 }
 
-void Motor::SanityCheck() {
+void Motors::SanityCheck() {
   // parse trailing integer from "I am motor N"
   uint32_t count;
   if (sscanf((char*)MotorComm::temp_receive_buffer, "I am motor %lu", &count) == 1) {
@@ -151,7 +117,7 @@ void Motor::SanityCheck() {
   }
 }
 
-uint8_t Motor::UartToWheel(UART_HandleTypeDef* huart) {
+uint8_t Motors::UartToWheel(UART_HandleTypeDef* huart) {
   if (huart == &huart5) return 0;  // Dribbler
   if (huart == &huart1) return 1;
   if (huart == &huart7) return 2;

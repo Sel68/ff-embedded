@@ -270,12 +270,12 @@ bool Radio::ProcessRobotCommand(uint8_t* command_msg) {
   if (!DeserializeRobotCommandMsg(rob_i, rob_cmd)) {
     UART_PRINTF("[RobotComm:UdpComm]: Failed to deserialize robot command message\r\n");
   }
-  UART_PRINTF(
-      "[RobotComm:UdpComm]: Deserialized. Robot %d: vx=%0.3f, "
-      "vy=%0.3f, omega=%0.3f, camX=%0.3f, camY=%0.3f, camTheta=%0.3f, chargeVal=%0.3f, "
-      "kickVal=%0.3f\r\n",
-      rob_cmd.id, rob_cmd.vx, rob_cmd.vy, rob_cmd.w, rob_cmd.camX, rob_cmd.camY, rob_cmd.camTheta,
-      rob_cmd.chargeVal, rob_cmd.kickVal);
+  // UART_PRINTF(
+  //     "[RobotComm:UdpComm]: Deserialized. Robot %d: vx=%0.3f, "
+  //     "vy=%0.3f, omega=%0.3f, camX=%0.3f, camY=%0.3f, camTheta=%0.3f, chargeVal=%0.3f, "
+  //     "kickVal=%0.3f\r\n",
+  //     rob_cmd.id, rob_cmd.vx, rob_cmd.vy, rob_cmd.w, rob_cmd.camX, rob_cmd.camY, rob_cmd.camTheta,
+  //     rob_cmd.chargeVal, rob_cmd.kickVal);
   robot.ReceiveCommand(rob_cmd);
 
   // offset *= -1;

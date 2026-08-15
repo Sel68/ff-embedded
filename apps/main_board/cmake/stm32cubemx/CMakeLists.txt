@@ -36,10 +36,11 @@ set(MX_Application_Src
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/Robot.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/UartComm.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/SpiComm.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/SpiComm.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/RobotTask.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/Radio.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/MotorTask.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/Motor.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/RobotMotors.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/ColorSensor.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/SensorTask.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/ImuTask.cpp
@@ -104,7 +105,7 @@ set(STM32_Drivers_Src
 )
 
 # Drivers Midllewares
-
+message(STATUS "Main Board FreeRTOS Src: ${CMAKE_CURRENT_SOURCE_DIR}")
 
 set(FreeRTOS_Src
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Middlewares/Third_Party/FreeRTOS/Source/portable/Common/mpu_wrappers_v2.c
@@ -126,9 +127,9 @@ set(MX_LINK_DIRS
 )
 # Project static libraries
 set(MX_LINK_LIBS 
-    STM32_Drivers
+    STM32_Drivers_MainBoard
     ${TOOLCHAIN_LINK_LIBRARIES}
-    FreeRTOS
+    FreeRTOS_MainBoard
 	
 )
 # Interface library for includes and symbols
@@ -137,15 +138,15 @@ target_include_directories(stm32cubemx INTERFACE ${MX_Include_Dirs})
 target_compile_definitions(stm32cubemx INTERFACE ${MX_Defines_Syms})
 
 # Create STM32_Drivers static library
-add_library(STM32_Drivers OBJECT)
-target_sources(STM32_Drivers PRIVATE ${STM32_Drivers_Src})
-target_link_libraries(STM32_Drivers PUBLIC stm32cubemx)
+add_library(STM32_Drivers_MainBoard OBJECT)
+target_sources(STM32_Drivers_MainBoard PRIVATE ${STM32_Drivers_Src})
+target_link_libraries(STM32_Drivers_MainBoard PUBLIC stm32cubemx)
 
 
 # Create FreeRTOS static library
-add_library(FreeRTOS OBJECT)
-target_sources(FreeRTOS PRIVATE ${FreeRTOS_Src})
-target_link_libraries(FreeRTOS PUBLIC stm32cubemx)
+add_library(FreeRTOS_MainBoard OBJECT)
+target_sources(FreeRTOS_MainBoard PRIVATE ${FreeRTOS_Src})
+target_link_libraries(FreeRTOS_MainBoard PUBLIC stm32cubemx)
 
 # Add STM32CubeMX generated application sources to the project
 target_sources(${CMAKE_PROJECT_NAME} PRIVATE ${MX_Application_Src})

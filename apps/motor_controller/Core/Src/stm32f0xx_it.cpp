@@ -29,8 +29,6 @@ void PendSV_Handler(void) {}
 void SysTick_Handler(void) { uwTick += uwTickFreq; }
 void WWDG_IRQHandler(void) { HAL_WWDG_IRQHandler(&hwwdg); }
 
-#if !Dribbler
-
 extern volatile uint8_t uart_dma_tx_count;
 extern volatile uint8_t uart_dma_tx_busy;
 extern volatile uint8_t uart_dma_tx_queue_tail;
@@ -161,8 +159,7 @@ void TIM1_BRK_UP_TRG_COM_IRQHandler(void) {
   if (sr & TIM_SR_BIF) {
     TIM1->SR = ~TIM_SR_BIF;
     // Hardware has already cleared MOE. Just record it
-    motor.motor_state = MotorState::FAULT;
-    motor.fault_type = MotorFault::BREAK_PIN_PULLED_ACTIVE;
+    motor.EnterFault(MotorFault::BREAK_PIN_PULLED_ACTIVE);
   }
 
   if (sr & TIM_SR_UIF) {
@@ -170,5 +167,3 @@ void TIM1_BRK_UP_TRG_COM_IRQHandler(void) {
     // TODO: Control
   }
 }
-
-#endif

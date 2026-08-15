@@ -31,6 +31,8 @@ add_subdirectory(cmake/stm32cubemx)
 
 target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/Core/Src/Interrupts.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/Core/Src/Motor.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/Core/Src/PidController.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/Core/Src/Logging.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/Core/Src/SystemTime.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/Core/Src/Motor.cpp

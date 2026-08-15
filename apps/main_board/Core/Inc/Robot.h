@@ -3,7 +3,7 @@
 
 #include "EncodingDecoding.h"
 #include "KickerBoard.h"
-#include "Motor.h"
+#include "RobotMotors.h"
 #include "Radio.h"
 #include "Sensors.h"
 
@@ -27,7 +27,7 @@ class Robot {
 
   Radio radio;
   Sensors sensors;
-  Motor motor;
+  Motors motor;
 
  private:
   KickerBoard kicker;

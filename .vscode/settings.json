@@ -9,7 +9,7 @@
         "**/build2/**": true,
     },
     "files.exclude": {
-        // "**/base_station/**": true,
+        "**/base_station/**": true,
         // "**/main_board/**": true,
         "**/ir_controller/**": true,
         "**/nucleo_f103rb_demo/**": true,

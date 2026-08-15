@@ -22,4 +22,6 @@ void SystemTime::DelayUs(uint16_t us) {
 
   while ((uint16_t)(TIM16->CNT - start) < us) {
   }
+
+  // 1007
 }

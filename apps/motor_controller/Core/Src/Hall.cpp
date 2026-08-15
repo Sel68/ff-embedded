@@ -10,7 +10,7 @@ void HallInit(void) {
   GPIO_InitTypeDef GPIO_InitStruct{};
   GPIO_InitStruct.Pin = HallA_Pin | HallB_Pin | HallC_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
-  GPIO_InitStruct.Pull = GPIO_NOPULL;           // Schmitt trigger does push-pull
+  GPIO_InitStruct.Pull = GPIO_NOPULL;            // Schmitt trigger does push-pull
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_HIGH;  // Unused for input pins
   GPIO_InitStruct.Alternate = GPIO_AF2_TIM2;
   HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
@@ -29,19 +29,19 @@ void HallInit(void) {
   TIM2->SR = 0;
   TIM2->DIER = 0;  // polled via CC1IF, no interrupt
 
-  // 5. IC1 mapped to TRC (the XOR output), UNUSED(filter = 7). Using filter = 15 because we have
-  // too much noise (was reduced by moving the PWM / Hall wires away from each other but noise
-  // still exists)
-  // [Channel 2, Channel 1] = [, ]
+  // 5. IC1 mapped to TRC (the XOR output) = BOTH edges via TI1F_ED, so CCR1 holds a 60-degree
+  // interval.
+  // UNUSED(filter = 7). Using filter = 15 because we have too much noise (was reduced by
+  // moving the PWM / Hall wires away from each other but noise still exists). Problem is that
+  // GPIOA pin itself has no filtering, so noise there. CCMR1 = [Channel 2, Channel 1] = [, ]
   TIM2->CCMR1 = TIM_CCMR1_CC1S | (15U << TIM_CCMR1_IC1F_Pos);
-  TIM2->CCMR2 = 0;
+  TIM2->CCMR2 = 0;  // Nothing on channel 3 and 4
 
-  // 6. Capture enabled, rising edge only.
-  //    Counter still resets on BOTH edges via TI1F_ED, so CCR1 holds a
-  //    60-degree interval, sampled every 120 degrees.
+  // 6. Capture enabled
   TIM2->CCER = TIM_CCER_CC1E;
 
   // 7. Clear stale flags, then start
   TIM2->EGR = TIM_EGR_UG;
+  TIM2->SR = 0;
   TIM2->CR1 |= TIM_CR1_CEN;
 }

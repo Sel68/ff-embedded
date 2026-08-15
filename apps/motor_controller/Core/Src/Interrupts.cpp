@@ -8,6 +8,7 @@
 // Runs when break pin is pulled active. TIM1 Break event - hardware has already forced MOE=0 by
 // the time this ISR runs (that's the whole point of a hardware break input). This is
 // just software becoming aware of it.
+// TODO: Remove
 void HAL_TIMEx_BreakCallback(TIM_HandleTypeDef* htim) {
   if (htim->Instance == TIM1) {
     motor.motor_state = MotorState::FAULT;
@@ -22,9 +23,7 @@ void HAL_TIMEx_BreakCallback(TIM_HandleTypeDef* htim) {
 // replacement for it.
 void HAL_ADC_LevelOutOfWindowCallback(ADC_HandleTypeDef* hadc) {
   if (hadc->Instance == ADC1) {
-    motor.motor_state = MotorState::FAULT;
-    motor.fault_type = MotorFault::ADC_PROBLEM;
-    motor.EnterFault();
+    motor.EnterFault(MotorFault::ADC_PROBLEM);
   }
 }
 

@@ -18,29 +18,18 @@ static SemaphoreHandle_t txDoneSem;  // singals DMA done
 
 static QueueHandle_t spiQueue;
 
-void SpiInit(SPI_HandleTypeDef* hspi) {
-  _hspi = hspi;
-  txStream = xStreamBufferCreate(STREAM_BUF_SIZE_SPI, 1);
-  txDoneSem = xSemaphoreCreateBinary();
-  spiQueue = xQueueCreate(8, sizeof(SpiRequest));
-}
-
 void TaskManager::SpiTask(void* argument) {
+  spiQueue = xQueueCreate(8, sizeof(SpiRequest));
+
   for (;;) {
     SpiRequest req;
     xQueueReceive(spiQueue, &req, portMAX_DELAY);
 
-    // robot.sensors.imu.ResetGPIO();  // CS low
     if (req.rx) {
-      HAL_SPI_TransmitReceive_DMA(_hspi, req.tx, req.rx, req.len);
+      HAL_SPI_TransmitReceive_DMA(req.hspi, req.tx, req.rx, req.len);
     } else {
-      HAL_SPI_Transmit_DMA(_hspi, req.tx, req.len);
+      HAL_SPI_Transmit_DMA(req.hspi, req.tx, req.len);
     }
-
-    xSemaphoreTake(txDoneSem, portMAX_DELAY);  // ISR signals done
-    // CS raised in the callback
-
-    if (req.caller) xTaskNotifyGive(req.caller);  // wake the requester
   }
 }
 
@@ -74,4 +63,19 @@ extern "C" void HAL_SPI_TxCpltCallback(SPI_HandleTypeDef* hspi) {
     xSemaphoreGiveFromISR(txDoneSem, &hpw);
     portYIELD_FROM_ISR(hpw);
   }
+  if (!spiQueue) {
+    UART_PRINTF(COLOR_RED "[SpiTransfer]: NO QUEUE\r\n");
+  }
+
+  SpiRequest req = {nullptr, tx, rx, len, xTaskGetCurrentTaskHandle()};
+
+  if (req.caller == TaskManager::imu_task_handle) {
+    req.hspi = &hspi4;
+  } else if (req.caller == TaskManager::comm_task_handle) {
+    req.hspi = &hspi1;
+  }
+
+  xQueueSend(spiQueue, &req, portMAX_DELAY);
+
+  ulTaskNotifyTake(pdTRUE, portMAX_DELAY);  // Wait until spi is done
 }

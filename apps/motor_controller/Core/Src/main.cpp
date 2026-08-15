@@ -11,13 +11,20 @@
     DMA1 Channel 4: TIM1_CH4        (Very High Priority)    (ADC Trigger & Encoder Capturer)
 
   Timers:
-  TIM6  = SysTick
-  TIM1  = PWM           Motor Control and ADC
-  TIM2  = Hall
-  TIM3  = Encoder
-  TIM14 = Speed Loop
-  TIM16 = Free 1 MHz counter
-  TIM17 = Nothing
+    TIM6  = SysTick
+    TIM1  = PWM
+                Input:
+                Output: CH1, 2, 3 are PWM
+                        CH4 puts TIM3->CNT ==> memory_encoder_value
+    TIM2  = Hall
+                Input:  CH1, 2, 3 are XORed into CH1 and are hall edges
+                Output: ....
+    TIM3  = Encoder
+                Input: Encoder A and B values into channel 1 and 2
+                Output: Just read CNT
+    TIM14 = Speed Loop
+    TIM16 = Free 1 MHz counter
+    TIM17 = Nothing
 */
 
 #include "main.h"
@@ -27,10 +34,16 @@
 
 #include "Motor.h"
 #include "Uart.h"
+#include <stdio.h>
+#include <string.h>
+
+#include "Motor.h"
+#include "Uart.h"
 #include "adc.h"
 #include "dma.h"
 #include "gpio.h"
 #include "iwdg.h"
+#include "stm32f031x6.h"
 #include "stm32f031x6.h"
 #include "tim.h"
 #include "usart.h"

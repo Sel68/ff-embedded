@@ -33,7 +33,7 @@
   CCR = 0: CNT < 0 is never true. CNT > CRR is always true. So OxREF is always active. HIGH SIDE
   always on. High Duty CCR = 2000. CNT < 2000 is always true. CNT > 2000 is always false. So OxREF
   is always inactive. LOW SIDE always on.
-
+                                                                                                                                                                                                                            
 
 
 
@@ -57,6 +57,15 @@
   (TIM_CCMR2_OC3PE | TIM_CCMR2_OC3M_0 | TIM_CCMR2_OC3M_1 | TIM_CCMR2_OC3M_2 | TIM_CCMR2_OC3CE)
 #define CCER_PHASE3_PWM2 (TIM_CCER_CC3E | TIM_CCER_CC3NE)
 
+#define CCMR1_PHASE1_LOW (TIM_CCMR1_OC1PE | TIM_CCMR1_OC1M_2)
+#define CCER_PHASE1_LOW (TIM_CCER_CC1E | TIM_CCER_CC1NE)
+
+#define CCMR1_PHASE2_LOW (TIM_CCMR1_OC2PE | TIM_CCMR1_OC2M_2)
+#define CCER_PHASE2_LOW (TIM_CCER_CC2E | TIM_CCER_CC2NE)
+
+#define CCMR2_PHASE3_LOW (TIM_CCMR2_OC3PE | TIM_CCMR2_OC3M_2)
+#define CCER_PHASE3_LOW (TIM_CCER_CC3E | TIM_CCER_CC3NE)
+
 // Channel 4 is used to trigger ADC
 #define CCMR2_PHASE4_PWM2 \
   (TIM_CCMR2_OC4M_0 | TIM_CCMR2_OC4M_1 | TIM_CCMR2_OC4M_2 | TIM_CCMR2_OC4PE)
@@ -66,9 +75,14 @@ static constexpr uint32_t ccmr_off_channel[3] = {CCMR1_PHASE1_OFF, CCMR1_PHASE2_
                                                  CCMR2_PHASE3_OFF};
 static constexpr uint32_t ccmr_pwm2_channel[3] = {CCMR1_PHASE1_PWM2, CCMR1_PHASE2_PWM2,
                                                   CCMR2_PHASE3_PWM2};
+static constexpr uint32_t ccmr_low_channel[3] = {CCMR1_PHASE1_LOW, CCMR1_PHASE2_LOW,
+                                                 CCMR2_PHASE3_LOW};
+
 static constexpr uint32_t ccer_off_channel[3] = {CCER_PHASE1_OFF, CCER_PHASE2_OFF,
                                                  CCER_PHASE3_OFF};
 static constexpr uint32_t ccer_pwm2_channel[3] = {CCER_PHASE1_PWM2, CCER_PHASE2_PWM2,
                                                   CCER_PHASE3_PWM2};
+static constexpr uint32_t ccer_low_channel[3] = {CCER_PHASE1_LOW, CCER_PHASE2_LOW,
+                                                 CCER_PHASE3_LOW};
 
 #endif  // MOTOR_FLAGS_H

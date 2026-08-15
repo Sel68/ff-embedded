@@ -7,7 +7,7 @@
 #include "SystemConstants.h"
 #include "usart.h"
 
-class Motor {
+class Motors {
  public:
   // Hw
   void ReceiveMotorResponse(uint8_t motor_id);

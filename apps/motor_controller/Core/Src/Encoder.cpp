@@ -1,10 +1,12 @@
-#include "stm32f031x6.h"
 #include "Motor.h"
+#include "stm32f031x6.h"
 
 void EncoderInit(void) {
   // 0. Clocks
   RCC->APB1ENR |= RCC_APB1ENR_TIM3EN;
   RCC->AHBENR |= RCC_AHBENR_GPIOAEN;
+
+  __DSB();
 
   // 1. Encoder A/B pins as AF1 (TIM3_CH1 and CH2), no pull
   GPIO_InitTypeDef GPIO_InitStruct{};
@@ -15,14 +17,17 @@ void EncoderInit(void) {
   GPIO_InitStruct.Alternate = GPIO_AF1_TIM3;
   HAL_GPIO_Init(Encoder_Port, &GPIO_InitStruct);
 
+  // Calculations
+  uint16_t ppr = 360;
+  uint16_t arr = 4 * 4 * 360; // 4 * ppr;
+
   // 2. Time base
-  // TODO: What is my encoder's cpr?
   TIM3->CR1 = TIM_CR1_ARPE;
   TIM3->CR2 = 0;
-  TIM3->PSC = 0;     // 48 MHz
-  TIM3->ARR = 2879;  // TODO: Fix based on CPR
+  TIM3->PSC = 0;     // Divides encoder pulses, which we don't want, so 0
+  TIM3->ARR = arr - 1;  // 4 * PPR = 4 * 360 = 1440
   TIM3->DIER = 0;
-  TIM3->EGR = TIM_EGR_UG;  // i forgot what this does
+  TIM3->EGR = TIM_EGR_UG;  // Simulate an update event. Preloads are loaded
   TIM3->SR = 0;
 
   // 3. Slave mode (encoder mode 3, count both edge on TI1, TI2)
@@ -36,8 +41,8 @@ void EncoderInit(void) {
   // 5. IC3 <- TRC (TIM2's TRGO) => latch encoder position on each Hall edge
   TIM3->CCMR2 = TIM_CCMR2_CC3S;
 
-  // 6. Enable all three captures, rising polarity
-  TIM3->CCER = TIM_CCER_CC1E | TIM_CCER_CC2E | TIM_CCER_CC3E;
+  // 6. Enable all three captures
+  TIM3->CCER = TIM_CCER_CC3E; // for CC1 and 2?
 
   // 7. Start
   TIM3->CR1 |= TIM_CR1_CEN;
