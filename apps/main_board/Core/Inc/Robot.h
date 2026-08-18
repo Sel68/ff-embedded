@@ -1,11 +1,14 @@
 #ifndef ROBOT_H
 #define ROBOT_H
 
+#include "ColorSensor.h"
 #include "EncodingDecoding.h"
+#include "IrSensor.h"
 #include "KickerBoard.h"
-#include "RobotMotors.h"
+#include "Magnetometer.h"
 #include "Radio.h"
-#include "Sensors.h"
+#include "RobotMotors.h"
+#include "TaskManager.h"
 
 enum RobotState { IDLE = 0, MOVING = 1, KICKING = 2 };
 
@@ -26,8 +29,11 @@ class Robot {
   void TriggerChip(float power);
 
   Radio radio;
-  Sensors sensors;
   Motors motor;
+  IMU imu;
+  IrSensor ir_sensor;
+  MAG mag;
+  ColorSensor color_sensor;
 
  private:
   KickerBoard kicker;

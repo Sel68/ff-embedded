@@ -15,6 +15,6 @@ struct SpiRequest {
   TaskHandle_t caller;  // who to notify on completion
 };
 
-void SpiTransfer(uint8_t* tx, uint8_t* rx, uint16_t len);
+void SpiTransfer(SPI_HandleTypeDef* hspi, uint8_t* tx, uint8_t* rx, uint16_t len);
 
 #endif  // SPI_TASK_H

@@ -4,7 +4,7 @@ set(CMAKE_C_STANDARD 11)
 set(CMAKE_C_STANDARD_REQUIRED ON)
 set(CMAKE_C_EXTENSIONS ON)
 
-#option(Dribbler "Build firmware for the dribbler STM32F0" OFF)
+option(Dribbler "Build firmware for the dribbler STM32F0" OFF)
 
 if(NOT CMAKE_BUILD_TYPE)
     set(CMAKE_BUILD_TYPE Release) # VERY VERY IMPORTANT!!! Saves around 15KB Flash

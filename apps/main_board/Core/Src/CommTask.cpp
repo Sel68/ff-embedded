@@ -23,17 +23,16 @@ void TaskManager::CommInterruptTask(void* argument) {
   uint16_t irq = 0;
 
   while (1) {
+    // 0. Sleep until TX, RX, or Timeout occurs. Through Radio IRQ Pin
     ulTaskNotifyTake(pdTRUE, portMAX_DELAY);
 
     // 1. Get interrupt status from the chip
     irq = sx1280_get_irq();
-    // UART_PRINTF("[TaskManager::CommInterruptTask]: irq value: %02x\r\n",
-    // irq);
     sx1280_clear_irq(0xFFFF);
     // do NOT call sx1280_fem_off() here.
     // CommInterruptTask does not know whether a TX or RX was in flight.
     // Turning the FEM off unconditionally here races with SendRadioMsg/ ReceiveRadioMsg
-    
+
     // Already in RX?
     sx1280_get_mode();
     // UART_PRINTF("[TaskManager::CommInterruptTask]: current status: %2x\r\n",
@@ -62,9 +61,8 @@ void TaskManager::CommInterruptTask(void* argument) {
   }
 }
 
-BaseType_t higher_priority_task_worken = pdFALSE;
-
 extern "C" void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin) {
+  BaseType_t higher_priority_task_worken = pdFALSE;
   if (GPIO_Pin == RADIO_IRQ_Pin) {  // TX, RX, TIMEOUT
     vTaskNotifyGiveFromISR(TaskManager::comm_interrupt_task_handle, &higher_priority_task_worken);
   } else if (GPIO_Pin == RADIO_BUSY_Pin) {  // BUSY

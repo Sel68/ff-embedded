@@ -16,21 +16,15 @@ bool WaitUs(uint32_t us) {
   ulTaskNotifyValueClear(NULL, 0xFFFFFFFF);
 
   uint32_t target = TIM2->CNT + us;
-  // UART_PRINTF("target: %d\r\n", target);
-  // __HAL_TIM_SET_COMPARE(&htim2, TIM_CHANNEL_1, target);
-  // __HAL_TIM_CLEAR_FLAG(&htim2, TIM_FLAG_CC1);
   __HAL_TIM_SET_COMPARE(&htim2, TIM_CHANNEL_1, target);
   __HAL_TIM_CLEAR_FLAG(&htim2, TIM_FLAG_CC1);
   __HAL_TIM_ENABLE_IT(&htim2, TIM_IT_CC1);  // ensure CC1 IRQ is on
-  // UART_PRINTF("target2: %d\r\n", target);
   ulTaskNotifyTake(pdTRUE, portMAX_DELAY);
-  // UART_PRINTF("leaving...: %d\r\n", target);
   return true;
 }
 
 bool WaitUntilUs(uint32_t target_time_us) {
   uint32_t now = GetCurrentTimeUs();
-  // UART_PRINTF("now: %d\r\n", now);
 
   // Already at or past the target.
   if (now >= target_time_us) {

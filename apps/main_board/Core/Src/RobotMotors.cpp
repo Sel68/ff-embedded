@@ -1,9 +1,10 @@
+#include "RobotMotors.h"
+
 #include <stm32h743xx.h>
 
 #include <cmath>
 #include <cstring>
 
-#include "RobotMotors.h"
 #include "OmniKinematics.h"
 #include "SystemConstants.h"
 #include "TaskManager.h"
@@ -62,7 +63,7 @@ void Motors::SendWheelSpeed(int wheel_id, float speed) {
   current_speed[wheel_id] = speed;
 }
 
-void Motor::ReceiveMotorResponse(uint8_t motor_id) {
+void Motors::ReceiveMotorResponse(uint8_t motor_id) {
   uint8_t i = idx[motor_id];
   uint8_t rx_tail = rxTail[motor_id];
   UART_HandleTypeDef* uart = wheel_to_uart[motor_id];
@@ -75,7 +76,7 @@ void Motor::ReceiveMotorResponse(uint8_t motor_id) {
     if (c == '\n') {
       rx_buffer[motor_id][i] = '\0';
       if (!registered_motor[motor_id]) {
-        RegisterMotor(motor_id);
+        // RegisterMotor(motor_id);
         registered_motor[motor_id] = true;
         return;
       }
@@ -119,9 +120,9 @@ void Motors::SanityCheck() {
 
 uint8_t Motors::UartToWheel(UART_HandleTypeDef* huart) {
   if (huart == &huart5) return 0;  // Dribbler
-  if (huart == &huart1) return 1;
+  if (huart == &husart1) return 1;
   if (huart == &huart7) return 2;
   if (huart == &huart4) return 3;
-  if (huart == &huart3) return 4;
+  if (huart == &husart3) return 4;
   return 5;
 }

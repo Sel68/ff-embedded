@@ -90,11 +90,6 @@ struct MotorInfo {
   uint8_t dt;
 };
 
-struct MotorInfo {
-  uint8_t id;
-  uint8_t dt;
-};
-
 class Motor {
  public:
   // Timing
@@ -124,19 +119,14 @@ class Motor {
   uint8_t last_hall_state = 0xFF;
   CommutationState next_hall_step;
   bool update_commutation = false;
-  bool update_commutation = false;
 
   // Speed
-  float final_duty = 2.f;
-  float duty_setpoint = 0.f;
   float final_duty = 2.f;
   float duty_setpoint = 0.f;
   bool forward_direction = true;
   float current_duty = 2.0f;             // Starts with this
   volatile int32_t g_speed_mrad_s = 0;   // speed in milli-rad/s (i.e. rad/s * 1000)
   volatile float g_target_speed = 50.f;  // rad/s -- 0 at start
-  PidController speed_controller;
-  volatile uint16_t ccr_shadow[3];  // CCR1, CCR2, CCR3
   PidController speed_controller;
   volatile uint16_t ccr_shadow[3];  // CCR1, CCR2, CCR3
 
@@ -151,13 +141,10 @@ class Motor {
   uint16_t initial_encoder = 0;
   volatile uint16_t enc_last_cnt = 0;
   volatile uint16_t encoder_dma_data[8];
-  volatile uint16_t encoder_dma_data[8];
 
   void Init(void);
   void EnterFault(MotorFault fault_type_);
   void ForceOutputsOff(void);
-  void ControlStep();
-  void SetDutyPercent(float percent);
   void ControlStep();
   void SetDutyPercent(float percent);
 

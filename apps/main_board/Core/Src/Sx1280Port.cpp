@@ -1,11 +1,12 @@
+#include "FreeRTOS.h"
+#include "SpiTask.h"
 #include "Sx1280Conf.h"
+#include "TaskManager.h"
 #include "Uart.h"
 #include "main.h"
+#include "semphr.h"
 #include "spi.h"
 #include "stm32h7xx_hal_conf.h"
-#include "TaskManager.h"
-#include "FreeRTOS.h"
-#include "semphr.h"
 
 static void sx1280_write_pwr(bool set) {
   HAL_GPIO_WritePin(RADIO_PWR_GPIO_Port, RADIO_PWR_Pin, set ? GPIO_PIN_SET : GPIO_PIN_RESET);
@@ -29,7 +30,7 @@ static bool sx1280_read_busy(void) {
 static SemaphoreHandle_t radio_spi_done_sem = nullptr;
 
 // Called from HAL_SPI_TxRxCpltCallback (SpiTask.cpp) inside the ISR.
-extern "C" void sx1280_spi_dma_done_callback(void) {
+void sx1280_spi_dma_done_callback(void) {
   if (radio_spi_done_sem == nullptr) return;
   BaseType_t woken = pdFALSE;
   xSemaphoreGiveFromISR(radio_spi_done_sem, &woken);
@@ -47,19 +48,16 @@ static void sx1280_transmit_receive(const uint8_t* tx, uint8_t* rx, uint16_t len
   uint8_t* const dma_tx_buf = (uint8_t*)0x30000400;
   uint8_t* const dma_rx_buf = (uint8_t*)0x30000500;
 
+  // Clear [0x30000500, 0x30000600)
+  memcpy(dma_rx_buf, rx, 256);
+
   if (tx != nullptr) {
     memcpy(dma_tx_buf, tx, len);
   } else {
-    memset(dma_tx_buf, 0, len);
+    memset(dma_tx_buf, 0, 256);
   }
 
-  HAL_StatusTypeDef status = HAL_SPI_TransmitReceive_DMA(&hspi1, dma_tx_buf, dma_rx_buf, len);
-  if (status != HAL_OK) {
-    return;
-  }
-
-  // Block this FreeRTOS task until the DMA ISR signals completion.
-  xSemaphoreTake(radio_spi_done_sem, portMAX_DELAY);
+  SpiTransfer(&hspi1, dma_tx_buf, dma_rx_buf, len);
 
   if (rx != nullptr) {
     memcpy(rx, dma_rx_buf, len);

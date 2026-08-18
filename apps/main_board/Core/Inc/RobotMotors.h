@@ -36,8 +36,8 @@ class Motors {
                                                            UART4_IRQn, USART3_IRQn};
 
   // Lookup: UART <---> Wheel
-  UART_HandleTypeDef* wheel_to_uart[SystemConstants::num_motors] = {&huart5, &huart1, &huart7,
-                                                                    &huart4, &huart3};
+  UART_HandleTypeDef* wheel_to_uart[SystemConstants::num_motors] = {&huart5, &husart1, &huart7,
+                                                                    &huart4, &husart3};
 
   int32_t current_speed[SystemConstants::num_motors] = {0, 0, 0, 0, 0};
 

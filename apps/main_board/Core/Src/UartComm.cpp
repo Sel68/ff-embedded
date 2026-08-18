@@ -4,7 +4,7 @@
 #include "usart.h"
 
 extern SemaphoreHandle_t log_tx_done_sem;
-extern SemaphoreHandle_t motor_tx_done_sem;
+SemaphoreHandle_t motor_tx_done_sem;
 
 extern "C" void HAL_UART_ErrorCallback(UART_HandleTypeDef* huart) {
   BaseType_t xHigherPriorityTaskWoken = pdFALSE;
@@ -42,9 +42,7 @@ extern "C" void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef* huart, uint16_t S
 
 extern "C" void HAL_UART_TxCpltCallback(UART_HandleTypeDef* huart) {
   BaseType_t xHigherPriorityTaskWoken = pdFALSE;
-  if (huart->Instance == USART1) {
-    if (motor_tx_done_sem) xSemaphoreGiveFromISR(motor_tx_done_sem, &xHigherPriorityTaskWoken);
-  } else if (huart->Instance == USART6) {
+  if (huart->Instance == USART6) {
     if (log_tx_done_sem) xSemaphoreGiveFromISR(log_tx_done_sem, &xHigherPriorityTaskWoken);
   }
   portYIELD_FROM_ISR(xHigherPriorityTaskWoken);

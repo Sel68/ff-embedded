@@ -35,25 +35,26 @@ set(MX_Application_Src
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/Main.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/Robot.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/UartComm.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/SpiComm.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/SpiComm.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/RobotTask.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/Radio.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/MotorTask.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/RobotMotors.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/ColorSensor.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/SensorTask.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/ColorSensorTask.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/ImuTask.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/LoggingTask.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/SpiTask.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/tim.c
-    ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/Sensors.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/IMU.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/MagnetometerPort.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/Position.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/Sx1280Port.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/CommTask.cpp 
-    ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/Timer.cpp    
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/Timer.cpp   
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/Clock.cpp   
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/GPIO.cpp   
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/DMA.cpp    
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/Peripherals.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/freertos.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/TaskManager.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/FlashBoards.cpp
@@ -62,12 +63,11 @@ set(MX_Application_Src
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/usart.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/KickerBoard.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/KickerTask.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/Motor.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/RobotMotors.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/IrSensor.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/irTask.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/i2c.c
-    ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/gpio.c
-    ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/spi.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/SPI.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/stm32h7xx_it.c
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/stm32h7xx_hal_msp.c
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/stm32h7xx_hal_timebase_tim.c

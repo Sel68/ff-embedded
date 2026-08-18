@@ -85,7 +85,7 @@ if(FLASH_POWER_BOARD)
 
     set(MOTOR_CONTROLLER_BIN_C "${CMAKE_SOURCE_DIR}/build_motor/apps/motor_controller/motor_controller_bin.c")
 
-    set(DRIBBLER_MOTOR_CONTROLLER_BIN_C "${CMAKE_SOURCE_DIR}/build_dribbler/apps/motor_controller/dribbler_motor_controller_bin.c")
+    # set(DRIBBLER_MOTOR_CONTROLLER_BIN_C "${CMAKE_SOURCE_DIR}/build_dribbler/apps/motor_controller/dribbler_motor_controller_bin.c")
 
     set_source_files_properties( ${MOTOR_CONTROLLER_BIN_C} PROPERTIES GENERATED TRUE)
 

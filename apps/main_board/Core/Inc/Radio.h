@@ -13,6 +13,7 @@ class Radio {
  public:
   Radio() {};
   void Init();
+  void InitGPIO();
   void RunRobotScheduler();
 
   void PrepareRobotRadioMsg(uint8_t* msg, uint8_t msg_type, const std::string& payload = "");
@@ -25,6 +26,7 @@ class Radio {
   bool ReceiveBeacon(uint32_t timeout = NetworkTime::beacon_time);
   bool AttemptRegistration();
   bool SendRobotResponse();
+  bool SetupNewOffset(uint8_t* command_msg);
   bool ReceiveRobotCommand(uint32_t timeout = NetworkTime::robot_command_time);
 
   bool SendRadioMsg(uint8_t* msg);
@@ -41,6 +43,9 @@ class Radio {
 
   // The actual chip
   // TODO: Sx1280 class
+
+  // Rx when polling from sx1280
+  uint8_t rx[NetworkConfig::radio_msg_size];
 
   // Reused in radio functions
   uint8_t command_msg[NetworkConfig::radio_msg_payload_size + 1];

@@ -6,38 +6,40 @@
 #include "spi.h"
 #include "stream_buffer.h"
 
-// Forward declaration of the radio SPI DMA completion callback defined in Sx1280Port.cpp
-extern "C" void sx1280_spi_dma_done_callback(void);
+/*
+  TODO: Radio should use this SpiTransfer
+*/
 
-#define SPI_TX_SIZE 32
-#define STREAM_BUF_SIZE_SPI 128
-
-static SPI_HandleTypeDef* _hspi;
-static StreamBufferHandle_t txStream;
-static SemaphoreHandle_t txDoneSem;  // singals DMA done
-
-static QueueHandle_t spiQueue;
+SemaphoreHandle_t spi_tx_done_sem;  // signals DMA done
+static QueueHandle_t spi_queue;
 
 void TaskManager::SpiTask(void* argument) {
-  spiQueue = xQueueCreate(8, sizeof(SpiRequest));
+  spi_queue = xQueueCreate(8, sizeof(SpiRequest));
+  spi_tx_done_sem = xSemaphoreCreateBinary();
 
   for (;;) {
     SpiRequest req;
-    xQueueReceive(spiQueue, &req, portMAX_DELAY);
+    xQueueReceive(spi_queue, &req, portMAX_DELAY);
 
     if (req.rx) {
       HAL_SPI_TransmitReceive_DMA(req.hspi, req.tx, req.rx, req.len);
     } else {
       HAL_SPI_Transmit_DMA(req.hspi, req.tx, req.len);
     }
+
+    // Sleep until DMA finishes
+    xSemaphoreTake(spi_tx_done_sem, portMAX_DELAY);
+
+    // Wake up SPITransfer
+    if (req.caller) xTaskNotifyGive(req.caller);
   }
 }
 
 // Transmit + receive; blocks caller until rx is filled
-void SpiTransfer(uint8_t* tx, uint8_t* rx, uint16_t len) {
-  SpiRequest req = {nullptr, tx, rx, len, xTaskGetCurrentTaskHandle()};
-  if (spiQueue) {
-    xQueueSend(spiQueue, &req, portMAX_DELAY);
+void SpiTransfer(SPI_HandleTypeDef* hspi, uint8_t* tx, uint8_t* rx, uint16_t len) {
+  SpiRequest req = {hspi, tx, rx, len, xTaskGetCurrentTaskHandle()};
+  if (spi_queue) {
+    xQueueSend(spi_queue, &req, portMAX_DELAY);
   } else {
     UART_PRINTF("no queue\r\n");
   }
@@ -45,37 +47,15 @@ void SpiTransfer(uint8_t* tx, uint8_t* rx, uint16_t len) {
   // rx is now valid
 }
 
+// TODO: If interrupt is not working, try extern "C"
 extern "C" void HAL_SPI_TxRxCpltCallback(SPI_HandleTypeDef* hspi) {
-  if (hspi == &hspi4) {
-    // IMU/Gyro DMA done → wake SpiTask
-    BaseType_t hpw = pdFALSE;
-    xSemaphoreGiveFromISR(txDoneSem, &hpw);
-    portYIELD_FROM_ISR(hpw);
-  } else if (hspi == &hspi1) {
-    // when Radio DMA done, wake CommTask via Sx1280Port semaphore
-    sx1280_spi_dma_done_callback();
-  }
+  BaseType_t hpw = pdFALSE;
+  if (spi_tx_done_sem) xSemaphoreGiveFromISR(spi_tx_done_sem, &hpw);
+  portYIELD_FROM_ISR(hpw);
 }
 
 extern "C" void HAL_SPI_TxCpltCallback(SPI_HandleTypeDef* hspi) {
-  if (hspi == &hspi4) {
-    BaseType_t hpw = pdFALSE;
-    xSemaphoreGiveFromISR(txDoneSem, &hpw);
-    portYIELD_FROM_ISR(hpw);
-  }
-  if (!spiQueue) {
-    UART_PRINTF(COLOR_RED "[SpiTransfer]: NO QUEUE\r\n");
-  }
-
-  SpiRequest req = {nullptr, tx, rx, len, xTaskGetCurrentTaskHandle()};
-
-  if (req.caller == TaskManager::imu_task_handle) {
-    req.hspi = &hspi4;
-  } else if (req.caller == TaskManager::comm_task_handle) {
-    req.hspi = &hspi1;
-  }
-
-  xQueueSend(spiQueue, &req, portMAX_DELAY);
-
-  ulTaskNotifyTake(pdTRUE, portMAX_DELAY);  // Wait until spi is done
+  BaseType_t hpw = pdFALSE;
+  if (spi_tx_done_sem) xSemaphoreGiveFromISR(spi_tx_done_sem, &hpw);
+  portYIELD_FROM_ISR(hpw);
 }

@@ -9,17 +9,18 @@
 #include "IMU.h"
 #include "MotorConfig.h"
 #include "NetworkConfig.h"
+#include "Peripherals.h"
 #include "Radio.h"
 #include "RadioMsg.h"
 #include "Robot.h"
 #include "Sx1280.h"
+#include "Sx1280Port.h"
 #include "SystemConstants.h"
 #include "Timer.h"
 #include "Timing.h"
 #include "Uart.h"
 #include "UartDMA.h"
 #include "cmsis_os.h"
-#include "gpio.h"
 #include "main.h"
 #include "semphr.h"
 #include "task.h"
@@ -49,10 +50,7 @@ struct TaskSize {
 // We can call it kernel or OS
 class TaskManager {
  public:
-  TaskManager();
-  ~TaskManager();
-
-  void CreateTasks();
+  static void CreateTasks();
 
   // Task handles
   static TaskHandle_t sensor_task_handle;
@@ -70,8 +68,7 @@ class TaskManager {
   static TaskHandle_t ir_task_handle;
 
  private:
-  static void CreateSensorTask();
-  static void CreatePositionTask();
+  static void CreateColorSensorTask();
   static void CreateCommTask();
   static void CreateCommInterruptTask();
   static void CreateLoggingTask();
@@ -84,8 +81,7 @@ class TaskManager {
   static void CreateMotorSendTask();
   static void CreateIrTask();
 
-  static void SensorTask(void* argument);
-  static void PositionTask(void* argument);
+  static void ColorSensorTask(void* argument);
   static void CommTask(void* argument);
   static void CommInterruptTask(void* argument);
   static void LoggingTask(void* argument);

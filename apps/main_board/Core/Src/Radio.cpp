@@ -3,11 +3,11 @@
 #include "RadioMsg.h"
 #include "Sx1280.h"
 #include "Sx1280Port.h"
+#include "TaskManager.h"
 #include "Timer.h"
 #include "Timing.h"
 #include "Uart.h"
 #include "main.h"
-#include "TaskManager.h"
 
 extern uint8_t device_id;
 
@@ -45,14 +45,6 @@ void Radio::RunRobotScheduler() {
   }
 
   {
-    // Now sync the time
-    // int t = GetCurrentCalibratedTimeUs();
-    // robot_current_cycle_time =
-    // t - (t % NetworkTime::network_cycle_time) + NetworkTime::network_cycle_time;
-    // t = robot_current_cycle_time;
-    // robot_current_cycle_time = ToDeviceTime(robot_current_cycle_time, offset);
-    // UART_PRINTF("new cycle time is : %d. host: %d\r\n", robot_current_cycle_time, t);
-    // osDelayUntil(pdMS_TO_TICKS(robot_current_cycle_time - NetworkTime::receive_offset));
     uint32_t t_start = robot_current_cycle_time - NetworkTime::receive_offset;
     WaitUntilUs(t_start);
 
@@ -89,6 +81,7 @@ void Radio::RunRobotScheduler() {
                   missed_sync_cycles);
       robot_time_synchronized = false;
       missed_sync_cycles = 0;
+      return;
     }
   }
 
@@ -115,8 +108,6 @@ void Radio::RunRobotScheduler() {
   t = robot_next_cycle_time;
   robot_next_cycle_time = ToDeviceTime(robot_next_cycle_time, offset);
   robot_current_cycle_time = robot_next_cycle_time;
-  // UART_PRINTF("for next cycle. t_host now is %d. my cycle will be %d\r\n", t,
-  // robot_next_cycle_time);
 }
 
 bool Radio::ReceiveRobotCommand(uint32_t timeout) {
@@ -168,10 +159,6 @@ bool Radio::ReceiveBeacon(uint32_t timeout) {
   uint32_t end_time = current_time + timeout;
 
   while (GetCurrentTimeUs() < end_time) {
-    // uint32_t t_should = NetworkTime::GetBeaconStartTime(robot_current_cycle_time);
-    // uint32_t t = GetCurrentTimeUs();
-    // UART_PRINTF("[ReceiveBeacon]: t = %d (should be t = %d). gap t = %d\r\n", t, t_should,
-    // t - t_should);
     if (ReceiveRadioMsg(msg, end_time)) {
       if (msg[8] != 0) {
         UART_PRINTF("[ReceiveBeacon]: Other msg. Ignore\r\n");
@@ -254,12 +241,24 @@ bool Radio::AttemptRegistration() {
   return true;
 }
 
-bool Radio::ProcessRobotCommand(uint8_t* command_msg) {
-  // uint32_t t1 = ((uint32_t)command_msg[0] << 24) | ((uint32_t)command_msg[1] << 16) |
-  // ((uint32_t)command_msg[2] << 8) | ((uint32_t)command_msg[3]);
+bool Radio::SetupNewOffset(uint8_t* command_msg) {
   offset = (static_cast<int32_t>(command_msg[4]) << 24) |
            (static_cast<int32_t>(command_msg[5]) << 16) |
            (static_cast<int32_t>(command_msg[6]) << 8) | (static_cast<int32_t>(command_msg[7]));
+
+  uint32_t offset_diff = std::abs(offset - GetTimeOffset());
+  if (robot_time_synchronized && offset_diff > NetworkTime::time_offset_diff_thresh) {
+    UART_PRINTF(COLOR_RED "[ReceiveRobotCommand]: TIME OFFSET DIFFERENCE" COLOR_RESET "\r\n");
+    robot_time_synchronized = false;
+    return false;
+  }
+
+  UpdateTimeOffset(offset);
+  return true;
+}
+
+bool Radio::ProcessRobotCommand(uint8_t* command_msg) {
+  if (!SetupNewOffset(command_msg)) return false;
 
   uint16_t payload_len =
       (static_cast<uint16_t>(command_msg[10]) << 8) | static_cast<uint16_t>(command_msg[11]);
@@ -270,30 +269,8 @@ bool Radio::ProcessRobotCommand(uint8_t* command_msg) {
   if (!DeserializeRobotCommandMsg(rob_i, rob_cmd)) {
     UART_PRINTF("[RobotComm:UdpComm]: Failed to deserialize robot command message\r\n");
   }
-  // UART_PRINTF(
-  //     "[RobotComm:UdpComm]: Deserialized. Robot %d: vx=%0.3f, "
-  //     "vy=%0.3f, omega=%0.3f, camX=%0.3f, camY=%0.3f, camTheta=%0.3f, chargeVal=%0.3f, "
-  //     "kickVal=%0.3f\r\n",
-  //     rob_cmd.id, rob_cmd.vx, rob_cmd.vy, rob_cmd.w, rob_cmd.camX, rob_cmd.camY, rob_cmd.camTheta,
-  //     rob_cmd.chargeVal, rob_cmd.kickVal);
   robot.ReceiveCommand(rob_cmd);
 
-  // offset *= -1;
-  // SetTimeOffset(offset);
-  // TODO: see the payload...
-  uint32_t offset_diff = std::abs(offset - GetTimeOffset());
-  if (robot_time_synchronized && offset_diff > NetworkTime::time_offset_diff_thresh) {
-    UART_PRINTF(COLOR_RED "[ReceiveRobotCommand]: TIME OFFSET DIFFERENCE" COLOR_RESET "\r\n");
-    robot_time_synchronized = false;
-    return false;
-  }
-
-  // UART_PRINTF("change in offset: %d\r\n", (offset - GetTimeOffset()));
-  UpdateTimeOffset(offset);
-
-  // UART_PRINTF(COLOR_GREEN "[ReceiveRobotCommand]: T1 = %d. Offset: %d. offset: %d" COLOR_RESET
-  // "\r\n",
-  // t1, offset, GetTimeOffset());
   // Now sync the time
   if (!robot_time_synchronized) {
     int t = GetCurrentCalibratedTimeUs();
@@ -301,7 +278,8 @@ bool Radio::ProcessRobotCommand(uint8_t* command_msg) {
         t - (t % NetworkTime::network_cycle_time) + NetworkTime::network_cycle_time;
     t = robot_next_cycle_time;
     robot_next_cycle_time = ToDeviceTime(robot_next_cycle_time, offset);
-    UART_PRINTF("new cycle time is : %d. host: %d\r\n", robot_next_cycle_time, t);
+    UART_PRINTF("[Radio::ProcessRobotCommand]: Next cycle time = %d. host: %d\r\n",
+                robot_next_cycle_time, t);
 
     robot_time_synchronized = true;
   }
@@ -331,6 +309,8 @@ void Radio::PrepareRobotRadioMsg(uint8_t* msg, uint8_t msg_type, const std::stri
   // Destination id (0 for base station)
   msg[9] = 0;
 
+  // TODO: Source ID
+
   int n = payload.size();
 
   if (n > (NetworkConfig::radio_msg_payload_size - header_len)) {
@@ -344,16 +324,11 @@ void Radio::PrepareRobotRadioMsg(uint8_t* msg, uint8_t msg_type, const std::stri
 
   std::memcpy(&msg[header_len], payload.data(), n);
   std::memset(&msg[header_len + n], 0, NetworkConfig::radio_msg_payload_size - header_len - n);
-
-  // UART_PRINTF("[PrepareRobotRadioMsg]: T: %d\r\n", t);
 }
 
 bool Radio::SendRadioMsg(uint8_t* msg) {
   uint8_t tx[NetworkConfig::radio_msg_size];
   frame_build(tx, radio_msg_seq_id++, msg);
-
-  // uint32_t t_start = GetCurrentTimeUs();
-  // UART_PRINTF("[SendRadioMsg]: t = %d\r\n", t_start);
 
   bool sent = (sx1280_tx_packet(tx, NetworkConfig::radio_msg_size) == 0);
 
@@ -361,8 +336,6 @@ bool Radio::SendRadioMsg(uint8_t* msg) {
     sx1280_port_def.sx1280_fem_off();
     return false;
   }
-
-  // UART_PRINTF("[SendRadioMsg]: Sent. t = %d\r\n", GetCurrentTimeUs());
 
   // Now wait for tx done irq
   uint32_t notification;
@@ -399,6 +372,9 @@ bool Radio::ReceiveRadioMsg(uint8_t* msg, uint32_t timeout) {
 
   // times out (no notification arrived), return false so the slot is released.
   uint32_t remaining_us = (uint32_t)((int32_t)(timeout - GetCurrentTimeUs()));
+
+  // TODO: Reduce this to be more accurate. In this case, if it misses its command, it will keep on
+  // receiving next one
   TickType_t deadline_ticks = pdMS_TO_TICKS(remaining_us / 1000 + 2);
 
   uint32_t notification;
@@ -412,7 +388,6 @@ bool Radio::ReceiveRadioMsg(uint8_t* msg, uint32_t timeout) {
   }
 
   if (notification & NetworkConfig::radio_rx_irq) {
-    uint8_t rx[NetworkConfig::radio_msg_size];
     uint8_t n = 0;
     uint8_t rseq = 0;
     bool status = sx1280_poll_rx(rx, &n) && FrameParse(rx, &rseq, msg);
