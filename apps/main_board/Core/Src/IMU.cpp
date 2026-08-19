@@ -22,7 +22,7 @@ uint8_t IMU::ReadReg(SPI_HandleTypeDef* hspi, uint8_t reg) {
   rxData_reg[1] = 0x00;
 
   ResetGPIO();
-  SpiTransfer(&hspi4, txData_reg, rxData_reg, 2);
+  SpiTransfer(hspi, txData_reg, rxData_reg, 2);
   SetGPIO();
 
   return rxData_reg[1];
@@ -32,7 +32,7 @@ void IMU::WriteReg(SPI_HandleTypeDef* hspi, uint8_t reg, uint8_t data) {
   txData_reg[1] = data;
 
   ResetGPIO();
-  SpiTransfer(&hspi4, txData_reg, nullptr, 2);
+  SpiTransfer(hspi, txData_reg, nullptr, 2);
   SetGPIO();
 }
 
@@ -43,7 +43,7 @@ void IMU::ReadSensors(SPI_HandleTypeDef* hspi, int16_t* a, int16_t* g) {
   txData_reg[0] = ICM42688_ACCEL_DATA_X1 | SPI_READ_BIT;
 
   ResetGPIO();
-  SpiTransfer(&hspi4, txData_reg, rxData_reg, 13);
+  SpiTransfer(hspi, txData_reg, rxData_reg, 13);
   SetGPIO();
 
   a[0] = (int16_t)((rxData_reg[1] << 8) | rxData_reg[2]);
@@ -84,7 +84,7 @@ void IMU::Calibrate_Gyro(void) {
   osDelay(pdMS_TO_TICKS(5));
 }
 
-void IMU::Init() {
+bool IMU::Init() {
   SetGPIO();
   WriteReg(&hspi4, ICM42688_DEVICE_CONFIG, 0x01);  // soft reset
   osDelay(pdMS_TO_TICKS(5));
@@ -96,8 +96,8 @@ void IMU::Init() {
   imu_whoami = ReadReg(&hspi4, ICM42688_WHO_AM_I);
 
   if (imu_whoami != 0x47) {
-    UART_PRINTF(COLOR_RED "IMU NOT FOUND. Halting." COLOR_RESET "\r\n");
-    return;
+    UART_PRINTF(COLOR_RED "IMU NOT FOUND. Halting. %d" COLOR_RESET "\r\n", imu_whoami);
+    return false;
   }
 
   WriteReg(&hspi4, ICM42688_GYRO_CONFIG0, 0x06);  // ±2000 dps
@@ -123,6 +123,8 @@ void IMU::Init() {
 
   tStart = HAL_GetTick();
   yawComp = 0.0f;
+
+  return true;
 }
 
 float IMU::ReadAll() {

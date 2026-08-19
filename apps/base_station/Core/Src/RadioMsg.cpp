@@ -9,7 +9,7 @@ extern int32_t device_offset[SystemConstants::num_robots + 1];
 
 void PrepareBaseStationRadioMsg(uint8_t* msg, uint8_t msg_type, uint8_t destination_id,
                                 const std::string_view& payload) {
-  UART_PRINTF("[PrepareBaseStationRadioMsg]: t_start = %d\r\n", GetCurrentTimeUs());
+  UART_PRINTF("[PrepareBaseStationRadioMsg]: t_start = %u\r\n", GetCurrentTimeUs());
   uint8_t header_len = 13;
 
   // Time
@@ -46,20 +46,18 @@ void PrepareBaseStationRadioMsg(uint8_t* msg, uint8_t msg_type, uint8_t destinat
   static uint8_t seq = 0;
   ++seq;
   msg[12] = seq;
-  UART_PRINTF("sent seq %d\r\n", seq);
 
   std::memcpy(&msg[header_len], payload.data(), n);
   std::memset(&msg[header_len + n], 0, NetworkConfig::radio_msg_payload_size - header_len - n);
 
-  UART_PRINTF("[PrepareBaseStationRadioMsg]: T: %d. Offset: %d\r\n", t,
+  UART_PRINTF("[PrepareBaseStationRadioMsg]: T: %u. Offset: %d\r\n", t,
               device_offset[destination_id]);
-  UART_PRINTF("[PrepareBaseStationRadioMsg]: t_finis = %d\r\n", GetCurrentTimeUs());
 }
+
 uint8_t tx[NetworkConfig::radio_msg_size];
 
 bool SendRadioMsg(uint8_t* msg) {
   uint32_t t_start = GetCurrentTimeUs();
-  UART_PRINTF("[SendRadioMsg]: START tz = %d\r\n", t_start);
   frame_build(tx, radio_msg_seq_id, msg);
   bool sent = (sx1280_tx_packet(tx, NetworkConfig::radio_msg_size) == 0);
 
@@ -77,7 +75,6 @@ bool SendRadioMsg(uint8_t* msg) {
   sx1280_port_def.sx1280_fem_off();
 
   uint32_t t_finish = GetCurrentTimeUs();
-  UART_PRINTF("[SendRadioMsg]: START tb = %d, gap = %d\r\n", t_finish, t_finish - t_start);
 
   if (notification & NetworkConfig::radio_tx_irq) return true;
 
@@ -105,14 +102,13 @@ bool ReceiveRadioMsg(uint8_t* msg, uint32_t timeout) {
 
   // use deadline_ticks instead of portMAX_DELAY.
   // portMAX_DELAY would block the task forever if the IRQ is never delivered
-  
+
   uint32_t remaining_us = (uint32_t)((int32_t)(timeout - GetCurrentTimeUs()));
   TickType_t deadline_ticks = pdMS_TO_TICKS(remaining_us / 1000 + 2);
 
-  if (xTaskNotifyWait(UINT32_MAX,   // Clear all stale bits on entry (belt-and-suspenders)
-                      UINT32_MAX,   // Clear all bits on exit
-                      &notification_rx,
-                      deadline_ticks) == pdFALSE) {
+  if (xTaskNotifyWait(UINT32_MAX,  // Clear all stale bits on entry (belt-and-suspenders)
+                      UINT32_MAX,  // Clear all bits on exit
+                      &notification_rx, deadline_ticks) == pdFALSE) {
     // The FreeRTOS wait itself timed out — no IRQ arrived in time.
     UART_PRINTF("[ReceiveRadioMsg]: Notification wait timed out\r\n");
     sx1280_set_standby();

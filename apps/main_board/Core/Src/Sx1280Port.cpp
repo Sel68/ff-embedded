@@ -26,23 +26,7 @@ static bool sx1280_read_busy(void) {
   return (HAL_GPIO_ReadPin(RADIO_BUSY_GPIO_Port, RADIO_BUSY_Pin) == GPIO_PIN_SET);
 }
 
-// Binary semaphore: given by HAL_SPI_TxRxCpltCallback when DMA finishes.
-static SemaphoreHandle_t radio_spi_done_sem = nullptr;
-
-// Called from HAL_SPI_TxRxCpltCallback (SpiTask.cpp) inside the ISR.
-void sx1280_spi_dma_done_callback(void) {
-  if (radio_spi_done_sem == nullptr) return;
-  BaseType_t woken = pdFALSE;
-  xSemaphoreGiveFromISR(radio_spi_done_sem, &woken);
-  portYIELD_FROM_ISR(woken);
-}
-
 static void sx1280_transmit_receive(const uint8_t* tx, uint8_t* rx, uint16_t len) {
-  // Lazy-create the semaphore once (safe: only CommTask calls this).
-  if (radio_spi_done_sem == nullptr) {
-    radio_spi_done_sem = xSemaphoreCreateBinary();
-  }
-
   if (len > 256) return;
 
   uint8_t* const dma_tx_buf = (uint8_t*)0x30000400;
@@ -51,7 +35,7 @@ static void sx1280_transmit_receive(const uint8_t* tx, uint8_t* rx, uint16_t len
   // Clear [0x30000500, 0x30000600)
   memcpy(dma_rx_buf, rx, 256);
 
-  if (tx != nullptr) {
+  if (tx) {
     memcpy(dma_tx_buf, tx, len);
   } else {
     memset(dma_tx_buf, 0, 256);
@@ -59,7 +43,7 @@ static void sx1280_transmit_receive(const uint8_t* tx, uint8_t* rx, uint16_t len
 
   SpiTransfer(&hspi1, dma_tx_buf, dma_rx_buf, len);
 
-  if (rx != nullptr) {
+  if (rx) {
     memcpy(rx, dma_rx_buf, len);
   }
 }

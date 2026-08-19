@@ -34,7 +34,6 @@ void TaskManager::CommTask(void* argument) {
     HAL_GPIO_TogglePin(LED_GPIO_Port, LED_Pin);
 
     RunBaseStationScheduler();
-    // RunDummyScheduler();
 
     UBaseType_t wordsRemaining = uxTaskGetStackHighWaterMark(nullptr);
     UART_PRINTF("Stack remaining: %lu words\r\n", wordsRemaining);
@@ -58,7 +57,7 @@ void TaskManager::CommInterruptTask(void* argument) {
 
     // 1. TIMEOUT
     if (irq & SX1280_IRQ_RX_TX_TIMEOUT) {
-      UART_PRINTF(COLOR_RED "[TaskManager::CommInterruptTask]: TIMEOUT. t: %d" COLOR_RESET "\r\n",
+      UART_PRINTF(COLOR_RED "[TaskManager::CommInterruptTask]: TIMEOUT. t: %u" COLOR_RESET "\r\n",
                   GetCurrentTimeUs());
       xTaskNotify(comm_task_handle, NetworkConfig::radio_timeout_irq, eSetBits);
       continue;

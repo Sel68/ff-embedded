@@ -106,7 +106,7 @@ int sx1280_tx_packet(const uint8_t* payload, uint8_t len) {
   /* SetTx: timeout = PERIOD_1MS * 0x0064 = 100 ms. */
   p[0] = SX1280_PERIOD_1MS;
   p[1] = 0x00;
-  p[2] = 0x04;  // TODO: IMPORTANT. I've set this to 4ms
+  p[2] = 0x02;  // TODO: IMPORTANT. I've set this to 4ms
 
   if (sx1280_cmd(SX1280_CMD_SET_TX, p, 3)) return 0;
   sx1280_port_def.sx1280_fem_off();
@@ -213,7 +213,7 @@ void sx1280_xfer(const uint8_t* tx, uint8_t* rx, uint16_t len) {
   sx1280_port_def.sx1280_write_cs(1);
   --counter;
   if (counter != 0) {
-    UART_PRINTF(COLOR_RED "COUNTER IS NOT ZERO!!!!!!\r\n");
+    UART_PRINTF(COLOR_RED "COUNTER IS NOT ZERO!!!!!! %d\r\n", counter);
   }
 }
 
@@ -477,17 +477,6 @@ int FrameParse(const uint8_t buf[NetworkConfig::radio_msg_size], uint8_t* seq,
   memcpy(msg_out, &buf[2], n);
   msg_out[n] = '\0';
   return 1;
-}
-
-int sx1280_rx_wait(uint8_t* out, uint8_t* outlen, uint32_t timeout_ms) {
-  uint32_t start = sx1280_port_def.hal_get_tick();
-
-  while ((sx1280_port_def.hal_get_tick() - start) < timeout_ms) {
-    if (sx1280_poll_rx(out, outlen)) {
-      return 1;
-    }
-  }
-  return 0;
 }
 
 void sx1280_get_status() {

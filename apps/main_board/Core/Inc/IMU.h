@@ -32,7 +32,7 @@ class IMU {
  public:
   uint32_t tStart = 0;
 
-  void Init();
+  bool Init();
   void SetGPIO();
   void ResetGPIO();
 

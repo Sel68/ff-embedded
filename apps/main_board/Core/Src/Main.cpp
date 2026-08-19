@@ -18,22 +18,23 @@
   A7  = SPI1 MOSI @ DMA2 Stream0
   A9  = USART1 TX @ DMA2 Stream6 (Drive Motor 1)
   A10 = USART1 RX @ DMA2 Stream5
+
   B2  = Radio PWR
   B5  = UART5 RX @ DMA1 Stream3 (Dribbler Motor 0)
   B6  = UART5 TX @ DMA1 Stream4
   B7  = IMU CS
   B10 = USART3 TX @ DMA1 Stream2 (Drive Motor 4)
   B11 = USART3 RX @ DMA1 Stream1
+
   C4  = Radio Busy
   C5  = Radio IRQ
   C13 = MAG LED
-  D
+
   E0  = UART8 RX (IR Board)
   E1  = UART8 TX
   E2  = SPI4 SCLK (IMU)
   E5  = SPI4 MISO @ DMA2 Stream2 (IMU)
   E6  = SPI4 MOSI @ DMA2 Stream3
-
   E14 = LED2
   E15 = LED1
 
@@ -59,7 +60,6 @@
   G11 = Kick charge
   G13 = Power-board MCUs RST
   G14 = USART6 TX @ DMA2 Stream7
-  H
 */
 
 #include "main.h"
@@ -78,7 +78,9 @@
 #include "motor_controller_bin.h"
 #include "tca9539.h"
 
-uint8_t device_id = 1;  // DEVICE_ID;
+// TODO:
+// static constexpr uint8_t device_id = 1;  // DEVICE_ID;
+uint8_t device_id = 1;
 
 bool power_board_flash_status = false;
 
@@ -98,22 +100,22 @@ unsigned int dribbler_motor_controller_bin_len = 0;
 
 void OsInit() {
   osKernelInitialize();
+  TaskManager::CreateDatastructures();
   TaskManager::CreateTasks();
+  UART_PRINTF(COLOR_GREEN "[MainBoard::OsInit]: Tasks Created" COLOR_RESET "\r\n");
 
-  robot.Init();  // Initialize kicker GPIO + timers before any task uses them
+  // robot.Init();  // Initialize kicker GPIO + timers before any task uses them
   osKernelStart();
 
-  // --- Scheduler has taken control, we'll never reach here
   while (1) {
     HAL_GPIO_TogglePin(LED1_GPIO_Port, LED1_Pin);
     HAL_Delay(1000);
-    UART_PRINTF(COLOR_GREEN
-                "############################## MAIN BOARD STARTED "
-                "##############################" COLOR_RESET "\r\n");
+    UART_PRINTF(COLOR_RED "[MainBoard::OsInit] FAILED" COLOR_RESET "\r\n");
   }
 }
 
 int main(void) {
+  // static_assert(device_id != 0 && "DEVICE ID OF ROBOT CANNOT BE ZERO\r\n");
   RegisterClock(GetUs);
   RegisterUartTransmitFunction(UartSend);
   PeripheralsInit();

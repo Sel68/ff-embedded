@@ -2,6 +2,7 @@
 
 #include "SpiTask.h"
 #include "UartDMA.h"
+#include "stream_buffer.h"
 #include "usart.h"
 
 TaskHandle_t TaskManager::sensor_task_handle = nullptr;
@@ -17,22 +18,38 @@ TaskHandle_t TaskManager::spi_task_handle = nullptr;
 TaskHandle_t TaskManager::motor_send_task_handle = nullptr;
 TaskHandle_t TaskManager::kicker_task_handle = nullptr;
 TaskHandle_t TaskManager::ir_task_handle = nullptr;
+
 Robot robot;
 
+#define STREAM_BUF_SIZE 512  // total byte capacity of stream buffer
+
+SemaphoreHandle_t spi_tx_done_sem;
+QueueHandle_t spi_queue;
+SemaphoreHandle_t log_tx_done_sem;
+StreamBufferHandle_t log_tx_stream = nullptr;
+
+void TaskManager::CreateDatastructures() {
+  spi_queue = xQueueCreate(8, sizeof(SpiRequest));
+  spi_tx_done_sem = xSemaphoreCreateBinary();
+  log_tx_done_sem = xSemaphoreCreateBinary();
+  log_tx_stream = xStreamBufferCreate(STREAM_BUF_SIZE, 1);
+}
+
 void TaskManager::CreateTasks() {
-  CreateDefaultTask();        // 0
-  CreateLoggingTask();        // 2
-  CreateColorSensorTask();    // 3
-  CreateCommInterruptTask();  // 4
-  CreateCommTask();           // 3
-  CreateKickerTask();         // 3
-  CreateSpiTask();            // 3
-  CreateImuTask();            // 3
-  CreateMotorTask();          // 3
-  CreateMotorSendTask();      // 3
+  CreateDefaultTask();
+  CreateLoggingTask();
+  CreateSpiTask();
+  // CreateColorSensorTask();
+  CreateCommInterruptTask();
+  CreateCommTask();
+  // CreateKickerTask();
+  // CreateImuTask();
+  // CreateMotorTask();
+  // CreateMotorSendTask();
   // CreateIrTask();
   // CreateRobotTask();
 }
+
 void TaskManager::CreateKickerTask() {
   UART_PRINTF("[TaskManager::CreateKickerTask]: Creating Kicker Task\r\n");
   BaseType_t status = xTaskCreate(KickerTask, "KickerTask", TaskSize::kicker_task_size_bytes / 4,

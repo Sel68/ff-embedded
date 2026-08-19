@@ -5,11 +5,9 @@ void PeripheralClocksInit() {
   __HAL_RCC_GPIOA_CLK_ENABLE();
   __HAL_RCC_GPIOB_CLK_ENABLE();
   __HAL_RCC_GPIOC_CLK_ENABLE();
-  __HAL_RCC_GPIOD_CLK_ENABLE();
   __HAL_RCC_GPIOE_CLK_ENABLE();
   __HAL_RCC_GPIOF_CLK_ENABLE();
   __HAL_RCC_GPIOG_CLK_ENABLE();
-  __HAL_RCC_GPIOH_CLK_ENABLE();
 
   // UART
   __HAL_RCC_USART1_CLK_ENABLE();
@@ -28,6 +26,14 @@ void PeripheralClocksInit() {
   // DMA
   __HAL_RCC_DMA1_CLK_ENABLE();
   __HAL_RCC_DMA2_CLK_ENABLE();
+
+  // Timers
+  __HAL_RCC_TIM2_CLK_ENABLE();
+
+  // I2C
+  __HAL_RCC_I2C2_CLK_ENABLE();
+
+  __DSB();
 }
 
 void SystemClockInit() {

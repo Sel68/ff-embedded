@@ -8,8 +8,6 @@
 #include "Timing.h"
 #include "Uart.h"
 
-// static_assert(device_id != 0 && "DEVICE ID OF ROBOT CANNOT BE ZERO\r\n");
-
 void TaskManager::CommTask(void* argument) {
   robot.radio.Init();
 
@@ -35,13 +33,11 @@ void TaskManager::CommInterruptTask(void* argument) {
 
     // Already in RX?
     sx1280_get_mode();
-    // UART_PRINTF("[TaskManager::CommInterruptTask]: current status: %2x\r\n",
-    // sx1280_get_mode());
 
     // 1. TIMEOUT
     if (irq & SX1280_IRQ_RX_TX_TIMEOUT) {
-      UART_PRINTF(COLOR_RED "[TaskManager::CommInterruptTask]: TIMEOUT. t: %d" COLOR_RESET "\r\n",
-                  GetCurrentTimeUs());
+      UART_PRINTF(COLOR_RED "[TaskManager::CommInterruptTask]: TIMEOUT. t: %u" COLOR_RESET "\r\n",
+                  GetCurrentCalibratedTimeUs());
       xTaskNotify(comm_task_handle, NetworkConfig::radio_timeout_irq, eSetBits);
       continue;
     }
@@ -72,6 +68,5 @@ extern "C" void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin) {
     UART_PRINTF(COLOR_RED "[TaskManager::CommInterruptTask]: UNKNOWN INTERRUPT" COLOR_RESET
                           "\r\n");
   }
-
   portYIELD_FROM_ISR(higher_priority_task_worken);
 }

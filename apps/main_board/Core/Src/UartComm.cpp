@@ -4,9 +4,8 @@
 #include "usart.h"
 
 extern SemaphoreHandle_t log_tx_done_sem;
-SemaphoreHandle_t motor_tx_done_sem;
 
-extern "C" void HAL_UART_ErrorCallback(UART_HandleTypeDef* huart) {
+void HAL_UART_ErrorCallback(UART_HandleTypeDef* huart) {
   BaseType_t xHigherPriorityTaskWoken = pdFALSE;
   if (huart->Instance == USART1) {
     // circular DMA usually survives ORE; clear and notify the task to resync if needed
@@ -18,7 +17,7 @@ extern "C" void HAL_UART_ErrorCallback(UART_HandleTypeDef* huart) {
   portYIELD_FROM_ISR(xHigherPriorityTaskWoken);
 }
 
-extern "C" void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef* huart, uint16_t Size) {
+void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef* huart, uint16_t Size) {
   BaseType_t hpw = pdFALSE;
 
   if (huart->Instance == UART8) {
@@ -40,7 +39,7 @@ extern "C" void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef* huart, uint16_t S
   portYIELD_FROM_ISR(hpw);
 }
 
-extern "C" void HAL_UART_TxCpltCallback(UART_HandleTypeDef* huart) {
+void HAL_UART_TxCpltCallback(UART_HandleTypeDef* huart) {
   BaseType_t xHigherPriorityTaskWoken = pdFALSE;
   if (huart->Instance == USART6) {
     if (log_tx_done_sem) xSemaphoreGiveFromISR(log_tx_done_sem, &xHigherPriorityTaskWoken);

@@ -28,7 +28,6 @@
 class Robot;
 
 extern Robot robot;
-extern uint8_t device_id;
 
 struct TaskSize {
   static constexpr int sensor_task_size_bytes = 2048;
@@ -51,6 +50,7 @@ struct TaskSize {
 class TaskManager {
  public:
   static void CreateTasks();
+  static void CreateDatastructures();
 
   // Task handles
   static TaskHandle_t sensor_task_handle;

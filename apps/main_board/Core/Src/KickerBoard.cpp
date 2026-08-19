@@ -1,6 +1,7 @@
 #include "KickerBoard.h"
-#include "main.h"  // For GPIO definitions and HAL functions
+
 #include "TaskManager.h"
+#include "main.h"  // For GPIO definitions and HAL functions
 
 static const uint32_t TIMER_TICK_US = 1;      // 1 tick = 1us
 static const uint32_t MIN_KICK_TIME_MS = 0;   // Set to 0 so the math works perfectly
@@ -50,40 +51,14 @@ static void InitDischargeTimer(TIM_HandleTypeDef* htim, TIM_TypeDef* instance) {
 KickerBoard::KickerBoard() {}
 
 void KickerBoard::Init() {
-  GPIO_InitTypeDef GPIO_InitStruct = {0};
-
-  GPIO_InitStruct.Pin = KICK_CHG_Pin;
-  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
-  GPIO_InitStruct.Pull = GPIO_NOPULL;
-  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
-  HAL_GPIO_Init(KICK_CHG_GPIO_Port, &GPIO_InitStruct);
-
+  // TODO: Put all gpios and timers in peripheral initialization
   // NOTE: Verify GPIO_AF9_TIM13 / GPIO_AF9_TIM14 against the STM32H7
   // datasheet AF table for your exact part.
-  __HAL_RCC_GPIOF_CLK_ENABLE();
   __HAL_RCC_TIM13_CLK_ENABLE();
   __HAL_RCC_TIM14_CLK_ENABLE();
 
-  GPIO_InitTypeDef af_config = {0};
-  af_config.Mode = GPIO_MODE_AF_PP;
-  af_config.Pull = GPIO_NOPULL;
-  af_config.Speed = GPIO_SPEED_FREQ_HIGH;
-
-  af_config.Pin = KICK_DIS1_Pin;
-  af_config.Alternate = GPIO_AF9_TIM14;
-  HAL_GPIO_Init(KICK_DIS1_GPIO_Port, &af_config);
-
-  af_config.Pin = KICK_DIS2_Pin;
-  af_config.Alternate = GPIO_AF9_TIM13;
-  HAL_GPIO_Init(KICK_DIS2_GPIO_Port, &af_config);
-
   InitDischargeTimer(&htim14, TIM14);
   InitDischargeTimer(&htim13, TIM13);
-
-  GPIO_InitStruct.Pin = KICK_DONE_Pin;
-  GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
-  GPIO_InitStruct.Pull = GPIO_NOPULL;
-  HAL_GPIO_Init(KICK_DONE_GPIO_Port, &GPIO_InitStruct);
 
   HAL_GPIO_WritePin(KICK_CHG_GPIO_Port, KICK_CHG_Pin, GPIO_PIN_RESET);
   HAL_TIM_PWM_Stop(&htim13, TIM_CHANNEL_1);

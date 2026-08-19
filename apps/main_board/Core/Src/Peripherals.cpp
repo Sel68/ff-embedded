@@ -15,6 +15,9 @@ void PeripheralsInit() {
   SPIInit();
   MX_I2C2_Init();
   MX_TIM2_Init();
+  DMAInit();
+
+  UART_PRINTF(COLOR_GREEN "[MainBoard]: Peripherals Initialized" COLOR_RESET "\r\n");
 }
 
 void MPU_Config() {

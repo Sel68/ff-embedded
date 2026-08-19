@@ -64,9 +64,5 @@ void frame_build(uint8_t buf[32], uint8_t seq, const uint8_t* msg);
 int FrameParse(const uint8_t buf[NetworkConfig::radio_msg_size], uint8_t* seq,
                uint8_t msg_out[NetworkConfig::radio_msg_payload_size + 1]);
 
-/* Wait (busy-poll) for a packet while already in RX. Returns 1 with payload in
- * out (length via outlen), or 0 once timeout_ms has elapsed. */
-int sx1280_rx_wait(uint8_t* out, uint8_t* outlen, uint32_t timeout_ms);
-
 void sx1280_get_status();
 #endif /* SX1280_H */

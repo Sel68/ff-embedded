@@ -56,7 +56,7 @@ int main(void) {
 
   while (1) {
     t_curr = GetUs();
-    UART_PRINTF("[Main]: %d, %d\r\n", ++count, t_curr);
+    UART_PRINTF("[Main]: %d, %u\r\n", ++count, t_curr);
 
     // DelayMicros(1000 * 1000);
     // HAL_GPIO_TogglePin(LED_GPIO_Port, LED_Pin);

@@ -11,22 +11,19 @@
     *
 */
 
-#define STREAM_BUF_SIZE 512  // total byte capacity of stream buffer
-#define TX_CHUNK_SIZE 128    // max bytes per DMA transfer
+#define TX_CHUNK_SIZE 128  // max bytes per DMA transfer
 
-static StreamBufferHandle_t txStream;
-SemaphoreHandle_t log_tx_done_sem;  // singals DMA done
+extern StreamBufferHandle_t log_tx_stream;
+extern SemaphoreHandle_t log_tx_done_sem;
 
 void TaskManager::LoggingTask(void* argument) {
   __attribute__((section(".dma_buffers"), aligned(128))) static uint8_t txBuf[TX_CHUNK_SIZE];
-  txStream = xStreamBufferCreate(STREAM_BUF_SIZE, 1);
-  log_tx_done_sem = xSemaphoreCreateBinary();
 
   for (;;) {
     // we block here, waiting until the data arrives.
     // xStreamBufferRecive by design doesn't use CPU while waiting
     // because scheduler only wakes this up when bytes are available
-    size_t len = xStreamBufferReceive(txStream, txBuf, TX_CHUNK_SIZE,
+    size_t len = xStreamBufferReceive(log_tx_stream, txBuf, TX_CHUNK_SIZE,
                                       portMAX_DELAY  // wait forever
     );
 
@@ -39,12 +36,9 @@ void TaskManager::LoggingTask(void* argument) {
   }
 }
 
-// Send from Any task --- thread safe, non-blocking
 void UartSend(const uint8_t* data, uint16_t len) {
-  // portMAX_DELAY means block the task if the stream is full.
-  // so that we don't drop silently
-  if (txStream)
-    xStreamBufferSend(txStream, data, len, portMAX_DELAY);
+  if (log_tx_stream)
+    xStreamBufferSend(log_tx_stream, data, len, portMAX_DELAY);
   else
     HAL_UART_Transmit(&husart6, data, len, HAL_MAX_DELAY);
 }
@@ -52,7 +46,7 @@ void UartSend(const uint8_t* data, uint16_t len) {
 /*
   1. UART_PRINTF(data, len);        (format)
   2. Formatting                     (msg) TODO: multi-msgs
-  3. UartSend(data, len);       (txStream)
+  3. UartSend(data, len);       (log_tx_stream)
   4. Store data in stream
   5. Get out
 
