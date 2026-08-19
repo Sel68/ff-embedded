@@ -87,7 +87,7 @@ public:
   static PatternColor ClassifyColor(uint16_t c, uint16_t r, uint16_t g, uint16_t b);
   static const char *ColorName(PatternColor color);
   //.........
-  RobotIdResult DetermineRobotId();
+  void DetermineRobotId(RobotIdResult &result);
   RobotIdResult GetLastRobotId() const { return last_robot_id_; }
   //...........
   // Turns all 3 LEDs on/off together (kept for callers -- e.g. SensorTask --

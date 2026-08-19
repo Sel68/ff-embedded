@@ -354,8 +354,7 @@ static void ComputeBlobMetrics(const ColorSensorData& d, float* magentaness, flo
   *yellowness = yellow - bf;    // >0 => yellow, <0 => blue (verify sign against a known dot!)
 }
 
-RobotIdResult ColorSensor::DetermineRobotId() {
-  RobotIdResult result = {false, false, 0};
+void ColorSensor::DetermineRobotId( RobotIdResult &result) {
   uint8_t bad_blobs = 0;
   uint8_t color_id = 0;
   bool blue_team = false;
@@ -404,12 +403,11 @@ RobotIdResult ColorSensor::DetermineRobotId() {
     result.valid = true;
     result.blue_team = blue_team;
     result.pattern_id = kColor2Id[color_id];
-  }
+  } 
 
   UART_PRINTF("[RobotId] %s ID=%u bad_blobs=0x%02X\r\n",
               result.valid ? (result.blue_team ? "BLUE" : "YELLOW") : "INVALID", result.pattern_id,
               bad_blobs);
 
   last_robot_id_ = result;  // store it
-  return result;
 }
