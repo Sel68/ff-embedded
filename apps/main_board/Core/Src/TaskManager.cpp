@@ -39,7 +39,7 @@ void TaskManager::CreateTasks() {
   CreateDefaultTask();
   CreateLoggingTask();
   CreateSpiTask();
-  // CreateColorSensorTask();
+  CreateColorSensorTask();
   CreateCommInterruptTask();
   CreateCommTask();
   // CreateKickerTask();

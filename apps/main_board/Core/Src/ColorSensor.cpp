@@ -335,7 +335,11 @@ static void ComputeBlobMetrics(const ColorSensorData& d, float* magentaness, flo
   *yellowness = yellow - bf;    // >0 => yellow, <0 => blue
 }
 
-void ColorSensor::DetermineRobotId( RobotIdResult &result) {
+void ColorSensor::DetermineRobotId (RobotIdResult & result) {
+  result.valid = false;
+  result.blue_team = false;
+  result.pattern_id = 0;
+
   uint8_t bad_blobs = 0;
   uint8_t color_id = 0;
   bool blue_team = false;
@@ -371,7 +375,9 @@ void ColorSensor::DetermineRobotId( RobotIdResult &result) {
     if (!d.present || d.clear < kMinClear) {
       bad_blobs |= (1 << (i + 1));
     } else if (magentaness > kOuterThreshold) {
-      color_id |= (1 << i);  // pink, otherwise green (bit = 0)
+      color_id |= (1 << i);  // pink (bit = 1)
+    } else if (magentaness < -kOuterThreshold) {
+      // green (bit = 0)
     } else {
       bad_blobs |= (1 << (i + 1));
     }
