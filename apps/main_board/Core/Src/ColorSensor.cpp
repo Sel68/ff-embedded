@@ -2,7 +2,6 @@
 
 #include "TaskManager.h"
 
-// ===================== Bit-banged I2C (PG6 = SDA, PG5 = SCL) =====================
 static inline void ColorI2C_DelayUs(uint32_t us) {
   uint32_t start = TIM2->CNT;
   while ((uint32_t)(TIM2->CNT - start) < us) {
@@ -59,7 +58,7 @@ static void ColorI2C_WriteBit(uint8_t bit) {
     ColorI2C_SDA_Low();
   ColorI2C_DelayUs(3);  // setup time
   ColorI2C_SCL_High();
-  ColorI2C_DelayUs(5);  // slave samples SDA here
+  ColorI2C_DelayUs(5);  // slave (not racist btw) samples SDA here
   ColorI2C_SCL_Low();
   ColorI2C_DelayUs(3);
 }
@@ -93,19 +92,14 @@ static uint8_t ColorI2C_ReadByte(uint8_t ack) {
   return byte;
 }
 
-// Mirrors HAL_I2C_IsDeviceReady's true/false contract for a single-trial probe.
 static uint8_t ColorI2C_IsDeviceReady(uint8_t addr_8bit) {
   ColorI2C_Start();
   uint8_t ack = ColorI2C_WriteByte(addr_8bit);
   ColorI2C_Stop();
   return ack == 0;
 }
-// ===================================================================================
 
-// ===================== LED Sequenctial Logic =====================
-// LED1 -> sensors 0 & 3, LED2 -> sensors 2 & 4, LED3 -> sensor 1 alone. Each LED is turned on
-// right before its group is read and off right after, instead of all 3 LEDs staying on for the
-// whole cycle.
+// Each LED is turned on only when its group sensor is read
 
 static const uint8_t kLed1Channels[] = {0, 3};
 static const uint8_t kLed2Channels[] = {2, 4};
@@ -117,14 +111,11 @@ static inline void ColorLED_On(uint16_t led_pin) {
 static inline void ColorLED_Off(uint16_t led_pin) {
   HAL_GPIO_WritePin(COLOR_LED_GPIO_Port, led_pin, GPIO_PIN_SET);
 }
-// =====================================================================================
 
 void ColorSensor::Init() {
   ColorI2C_ClaimBus();
-  // UART_PRINTF("[Init] claimed bus\r\n");
 
   TCA9548A_SelectChannel(0xFF);  // Disable all channels first
-  // UART_PRINTF("[Init] selected 0xFF\r\n");
   osDelay(pdMS_TO_TICKS(10));
 
   // Probe each group under its own LED, same grouping ReadAll() reads with.
@@ -140,7 +131,6 @@ void ColorSensor::Init() {
 
   for (const auto& group : groups) {
     ColorLED_On(group.led_pin);
-    // UART_PRINTF("[Init] LED on, pin=%d\r\n", group.led_pin);
 
     for (uint8_t g = 0; g < group.count; g++) {
       uint8_t i = group.channels[g];
@@ -204,17 +194,14 @@ void ColorSensor::ReadAll() {
     }
   };
 
-  /* ---- LED1 ON -> Sensor 0 & Sensor 3 -> LED1 OFF ---- */
   ColorLED_On(COLOR_LED1_Pin);
   for (uint8_t ch : kLed1Channels) read_channel(ch);
   ColorLED_Off(COLOR_LED1_Pin);
 
-  /* ---- LED2 ON -> Sensor 2 & Sensor 4 -> LED2 OFF ---- */
   ColorLED_On(COLOR_LED2_Pin);
   for (uint8_t ch : kLed2Channels) read_channel(ch);
   ColorLED_Off(COLOR_LED2_Pin);
 
-  /* ---- LED3 ON -> Sensor 1 -> LED3 OFF ---- */
   ColorLED_On(COLOR_LED3_Pin);
   for (uint8_t ch : kLed3Channels) read_channel(ch);
   ColorLED_Off(COLOR_LED3_Pin);
@@ -272,7 +259,7 @@ HAL_StatusTypeDef ColorSensor::TCS34727_Init(void) {
   if (TCS34727_WriteReg(TCS34727_ENABLE, TCS34727_ENABLE_PON | TCS34727_ENABLE_AEN) != HAL_OK)
     return HAL_ERROR;
 
-  TCS34727_WriteReg(TCS34727_ATIME, 0xC0);    // ~50ms integration time
+  TCS34727_WriteReg(TCS34727_ATIME, 0xC0);    // about 50ms integration time
   TCS34727_WriteReg(TCS34727_CONTROL, 0x04);  // 1x gain
 
   return HAL_OK;
@@ -324,22 +311,16 @@ const char* ColorSensor::ColorName(PatternColor color) {
       return "UNKNOWN";
   }
 }
-// TIGERs Mannheim's verified 4-bit outer-pattern -> robot ID table
-// (source: github.com/TIGERs-Mannheim/Firmware, src/shared/module/pattern_ident.c,
-// Apache-2.0). Index bit0=TL, bit1=TR, bit2=BL, bit3=BR (1=pink, 0=green).
+
+// find led pattern, find correspondig player/colour id
 static const uint8_t kColor2Id[16] = {
     8, 14, 12, 10, 6, 7, 5, 4, 2, 3, 1, 0, 11, 15, 13, 9,
 };
 
-// TUNE THESE: how far a chromaticity ratio has to lean pink/green (outer
-// dots) or yellow/blue (center dot) before we trust the call. Print the
-// magentaness/yellowness values below over a few known-color test reads
-// and set these just under the smallest confident value you see.
 static constexpr float kCenterThreshold = 0.05f;
 static constexpr float kOuterThreshold = 0.05f;
-static constexpr uint16_t kMinClear = 20;  // below this, treat as "no signal"
+static constexpr uint16_t kMinClear = 20;  // weak threshold
 
-// Same magenta/yellow metric as TIGERs' determinePatternId(), applied to
 // our raw C/R/G/B (normalized by the sensor's own clear channel).
 static void ComputeBlobMetrics(const ColorSensorData& d, float* magentaness, float* yellowness) {
   float clear = (d.clear > 0) ? (float)d.clear : 1.0f;
@@ -351,7 +332,7 @@ static void ComputeBlobMetrics(const ColorSensorData& d, float* magentaness, flo
   float yellow = (rf + gf) * 0.5f;
 
   *magentaness = magenta - gf;  // >0 => pink, <0 => green
-  *yellowness = yellow - bf;    // >0 => yellow, <0 => blue (verify sign against a known dot!)
+  *yellowness = yellow - bf;    // >0 => yellow, <0 => blue
 }
 
 void ColorSensor::DetermineRobotId( RobotIdResult &result) {
@@ -359,7 +340,6 @@ void ColorSensor::DetermineRobotId( RobotIdResult &result) {
   uint8_t color_id = 0;
   bool blue_team = false;
 
-  // ---- Center dot: team color ----
   const ColorSensorData& center = sensor_data[kPositionChannel[POS_C]];
   float center_magentaness, center_yellowness;
   ComputeBlobMetrics(center, &center_magentaness, &center_yellowness);
@@ -367,7 +347,7 @@ void ColorSensor::DetermineRobotId( RobotIdResult &result) {
   if (!center.present || center.clear < kMinClear) {
     bad_blobs |= (1 << POS_C);
   } else if (center_yellowness > kCenterThreshold) {
-    blue_team = false;  // reads yellow -- flip these two branches if your
+    blue_team = false;  // reads yellow: flip these two branches if your
                         // board's actual blue/yellow dots come out swapped
   } else if (center_yellowness < -kCenterThreshold) {
     blue_team = true;
@@ -377,7 +357,7 @@ void ColorSensor::DetermineRobotId( RobotIdResult &result) {
 
   UART_PRINTF("[RobotId] C: clear=%u Y=%.3f\r\n", center.clear, center_yellowness);
 
-  // ---- 4 outer dots: TL=bit0, TR=bit1, BL=bit2, BR=bit3 ----
+  // TL=bit0, TR=bit1, BL=bit2, BR=bit3
   static const PatternPosition kOuterOrder[4] = {POS_TL, POS_TR, POS_BL, POS_BR};
   static const char* kOuterName[4] = {"TL", "TR", "BL", "BR"};
 
@@ -391,9 +371,7 @@ void ColorSensor::DetermineRobotId( RobotIdResult &result) {
     if (!d.present || d.clear < kMinClear) {
       bad_blobs |= (1 << (i + 1));
     } else if (magentaness > kOuterThreshold) {
-      color_id |= (1 << i);  // pink
-    } else if (magentaness < -kOuterThreshold) {
-      // green -- bit stays 0
+      color_id |= (1 << i);  // pink, otherwise green (bit = 0)
     } else {
       bad_blobs |= (1 << (i + 1));
     }
