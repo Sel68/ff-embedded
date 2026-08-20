@@ -5,7 +5,7 @@
 #include "stream_buffer.h"
 #include "usart.h"
 
-TaskHandle_t TaskManager::sensor_task_handle = nullptr;
+TaskHandle_t TaskManager::color_sensor_task_handle = nullptr;
 TaskHandle_t TaskManager::position_task_handle = nullptr;
 TaskHandle_t TaskManager::comm_task_handle = nullptr;
 TaskHandle_t TaskManager::comm_interrupt_task_handle = nullptr;
@@ -41,7 +41,7 @@ void TaskManager::CreateTasks() {
   CreateLoggingTask();
   CreateSpiTask();
 
-  // CreateColorSensorTask();
+  CreateColorSensorTask();
   CreateCommInterruptTask();
   CreateCommTask();
   // CreateKickerTask();
@@ -50,6 +50,11 @@ void TaskManager::CreateTasks() {
   CreateMotorSendTask();
   // CreateIrTask();
   // CreateRobotTask();
+
+  /*
+    ColorSensor -> MotorSend -> MotorRecv
+
+  */
 }
 
 void TaskManager::VerifyRAMUsage() {
@@ -96,7 +101,7 @@ void TaskManager::CreateColorSensorTask() {
   // NOTE: Task size is taken in words
   BaseType_t color_sensor_task_status =
       xTaskCreate(ColorSensorTask, "ColorSensorTask", TaskSize::sensor_task_size_bytes / 4, NULL,
-                  tskIDLE_PRIORITY + 3, &sensor_task_handle);
+                  tskIDLE_PRIORITY + 3, &color_sensor_task_handle);
   if (color_sensor_task_status != pdPASS) {
     UART_PRINT("[TaskManager::CreateColorSensorTask]: Failed to create color sensor task\r\n");
   }

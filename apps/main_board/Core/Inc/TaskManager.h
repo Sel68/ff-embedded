@@ -60,7 +60,7 @@ class TaskManager {
   static void CreateDatastructures();
 
   // Task handles
-  static TaskHandle_t sensor_task_handle;
+  static TaskHandle_t color_sensor_task_handle;
   static TaskHandle_t position_task_handle;
   static TaskHandle_t comm_task_handle;
   static TaskHandle_t comm_interrupt_task_handle;

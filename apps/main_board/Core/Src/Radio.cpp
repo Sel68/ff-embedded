@@ -44,10 +44,10 @@ void Radio::RunRobotScheduler() {
     uint32_t t_start = robot_current_cycle_time - NetworkTime::receive_offset;
     WaitUntilUs(t_start);
 
-    // UART_PRINTF(COLOR_BLUE
-    //             "\r\n\r\n\r\n\r\n[RunRobotScheduler]: [t_cyc: %u, "
-    //             "t_host: %u, t_curr: %u] #########\r\n",
-    //             t_start, ToHostTime(t_start, offset), GetCurrentTimeUs());
+    UART_PRINTF(COLOR_BLUE
+                "\r\n\r\n\r\n\r\n[RunRobotScheduler]: [t_cyc: %u, "
+                "t_host: %u, t_curr: %u] #########\r\n",
+                t_start, ToHostTime(t_start, offset), GetCurrentTimeUs());
   }
 
   // 1. Receive beacon
@@ -59,13 +59,13 @@ void Radio::RunRobotScheduler() {
   // osDelayUntil(pdMS_TO_TICKS(t));
   WaitUntilUs(t);
 
-  // {
-  //   UART_PRINTF(
-  //       COLOR_BLUE
-  //       "[RunRobotScheduler]: ROBOT COMMANDS [t_cyc: %u, t_host: %u, t_curr: %u]" COLOR_RESET
-  //       "\r\n",
-  //       t, ToHostTime(t, offset), GetCurrentTimeUs());
-  // }
+  {
+    UART_PRINTF(
+        COLOR_BLUE
+        "[RunRobotScheduler]: ROBOT COMMANDS [t_cyc: %u, t_host: %u, t_curr: %u]" COLOR_RESET
+        "\r\n",
+        t, ToHostTime(t, offset), GetCurrentTimeUs());
+  }
 
   // 3. Robot commands
   if (ReceiveRobotCommand()) {
@@ -88,13 +88,12 @@ void Radio::RunRobotScheduler() {
   // osDelayUntil(pdMS_TO_TICKS(t));
   WaitUntilUs(t);
 
-  // {
-  //   UART_PRINTF(COLOR_BLUE
-  //               "[RunRobotScheduler]: ROBOT RESPONSES [t: %u, t_host: %u, t_curr: %u]"
-  //               COLOR_RESET
-  //               "\r\n",
-  //               t, ToHostTime(t, offset), GetCurrentTimeUs());
-  // }
+  {
+    UART_PRINTF(COLOR_BLUE
+                "[RunRobotScheduler]: ROBOT RESPONSES [t: %u, t_host: %u, t_curr: %u]" COLOR_RESET
+                "\r\n",
+                t, ToHostTime(t, offset), GetCurrentTimeUs());
+  }
 
   // 5. Robot response
   SendRobotResponse();

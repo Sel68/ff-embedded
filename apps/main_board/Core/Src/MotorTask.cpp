@@ -8,8 +8,10 @@ extern bool power_board_flash_status;
 void TaskManager::MotorTask(void* argument) {
   UART_PRINTF("############################# MOTOR RECEIVE TASK ############# \r\n");
 
-  // Wait until MotorSendTask finishes flashing and UART initialization.
-  ulTaskNotifyTake(pdTRUE, portMAX_DELAY);
+  if (motor_send_task_handle) {
+    // Wait until MotorSendTask finishes flashing and UART initialization.
+    ulTaskNotifyTake(pdTRUE, portMAX_DELAY);
+  }
 
   for (uint8_t i = 0; i < SystemConstants::num_motors; ++i) {
     // 1. Empty the uart fifo
@@ -44,6 +46,11 @@ void TaskManager::MotorTask(void* argument) {
 }
 
 void TaskManager::MotorSendTask(void* argument) {
+  if (color_sensor_task_handle) {
+    // Wait until ColorSensorTask is finished
+    ulTaskNotifyTake(pdTRUE, portMAX_DELAY);
+  }
+
   UART_PRINTF("############################# MOTOR SEND TASK ############# \r\n");
 
 #if (FLASH_POWER_BOARD == 1)
@@ -63,7 +70,7 @@ void TaskManager::MotorSendTask(void* argument) {
   Uart7Init(2000000);
 
   // Allow MotorTask to continue.
-  if (TaskManager::motor_task_handle) xTaskNotifyGive(TaskManager::motor_task_handle);
+  if (motor_task_handle) xTaskNotifyGive(motor_task_handle);
 
   for (;;) {
     UART_PRINT("################ MOTOR SEND TASK #############\r\n");

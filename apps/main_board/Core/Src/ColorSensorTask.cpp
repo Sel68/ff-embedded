@@ -19,5 +19,9 @@ void TaskManager::ColorSensorTask(void* argument) {
   UART_PRINTF(COLOR_GREEN "[TaskManager::ColorSensorTask]: Finished. Robot ID %d" COLOR_RESET
                           "\r\n",
               result_id.pattern_id);
+
+  // Allow MotorSendTask to continue.
+  if (motor_send_task_handle) xTaskNotifyGive(motor_send_task_handle);
+
   vTaskDelete(NULL);
 }
