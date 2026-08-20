@@ -32,11 +32,7 @@
 #include <stdio.h>
 #include <string.h>
 
-#include "Motor.h"
-#include "Uart.h"
-#include <stdio.h>
-#include <string.h>
-
+#include "Dribbler.h"
 #include "Motor.h"
 #include "Uart.h"
 #include "adc.h"
@@ -44,11 +40,9 @@
 #include "gpio.h"
 #include "iwdg.h"
 #include "stm32f031x6.h"
-#include "stm32f031x6.h"
 #include "tim.h"
 #include "usart.h"
 #include "wwdg.h"
-#include "Dribbler.h"
 
 void ClockInit();
 void VerifyUARTComm();
@@ -74,7 +68,7 @@ int main(void) {
   UARTInit();
   HallInit();
   // EncoderInit();
-  PWMInit();
+  // PWMInit();
   // MX_ADC_Init();
   // MX_IWDG_Init(); REFRESH?
   // MX_WWDG_Init();
@@ -94,7 +88,7 @@ int main(void) {
     hallexti_sloop_task();
 #else
     // UART_PRINT("hey\r\n");
-    motor.ControlStep();
+    // motor.ControlStep();
     // SystemTime::DelayUs(200);
 #endif
   }

@@ -53,6 +53,8 @@ void TaskManager::MotorSendTask(void* argument) {
     UART_PRINT("[TaskManager::MotorSendTask]: POWER BOARD NOT FLASHED\r\n");
     osDelay(pdMS_TO_TICKS(5000));
   }
+  UART_PRINT(COLOR_GREEN "[TaskManager::MotorSendTask]: All boards flashed" COLOR_RESET "\r\n");
+  osDelay(1);
 #endif
   Usart1Init(2000000);
   Usart3Init(2000000);
@@ -61,10 +63,10 @@ void TaskManager::MotorSendTask(void* argument) {
   Uart7Init(2000000);
 
   // Allow MotorTask to continue.
-  xTaskNotifyGive(TaskManager::motor_task_handle);
+  if (TaskManager::motor_task_handle) xTaskNotifyGive(TaskManager::motor_task_handle);
 
   for (;;) {
-    // UART_PRINTF("############################# MOTOR SEND TASK ############# %d\r\n", ++ctr);
+    UART_PRINT("################ MOTOR SEND TASK #############\r\n");
     // Wait until you receive new speeds
 
     // Send the speeds
@@ -78,8 +80,9 @@ void TaskManager::MotorSendTask(void* argument) {
                     "[TaskManager::MotorSendTask]: Failed to send to motor %d" COLOR_RESET "\r\n",
                     i);
       }
-      // UART_PRINTF(COLOR_GREEN "sent to motor %d. speed %d" COLOR_RESET "\r\n", i,
-      robot.motor.current_speed[i] = 0;  // TODO: Do not reset speeds like this
+      UART_PRINTF(COLOR_GREEN "sent to motor %d. speed %d" COLOR_RESET "\r\n", i,
+                  robot.motor.current_speed[i]);
+      robot.motor.current_speed[i] = 0;
     }
     osDelay(pdMS_TO_TICKS(10));
   }

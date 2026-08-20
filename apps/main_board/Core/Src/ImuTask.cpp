@@ -23,7 +23,7 @@ void TaskManager::ImuTask(void* argument) {
     }
 
     ++i;
-    if (i == 1000) {
+    if (i == 1) {
       i = 0;
       UART_PRINTF("[TaskManager::ImuTask]: Theta %0.2f\r\n", robot.imu.GetYaw());
     }

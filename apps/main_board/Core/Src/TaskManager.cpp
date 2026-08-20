@@ -36,10 +36,12 @@ void TaskManager::CreateDatastructures() {
 }
 
 void TaskManager::CreateTasks() {
+  VerifyRAMUsage();
   CreateDefaultTask();
   CreateLoggingTask();
   CreateSpiTask();
-  CreateColorSensorTask();
+
+  // CreateColorSensorTask();
   CreateCommInterruptTask();
   CreateCommTask();
   // CreateKickerTask();
@@ -48,6 +50,19 @@ void TaskManager::CreateTasks() {
   CreateMotorSendTask();
   // CreateIrTask();
   // CreateRobotTask();
+}
+
+void TaskManager::VerifyRAMUsage() {
+  while (TaskSize::total_bytes >= configTOTAL_HEAP_SIZE) {
+    UART_PRINTF(COLOR_RED
+                "[TaskManager::VerifyRAMUsage]: ERROR! Tasks size %d, FreeRTOS Heap %d" COLOR_RESET
+                "\r\n",
+                TaskSize::total_bytes, configTOTAL_HEAP_SIZE);
+    osDelay(1000);
+  }
+  UART_PRINTF(COLOR_GREEN
+              "[TaskManager::VerifyRAMUsage]: Tasks size %d, FreeRTOS Heap %d" COLOR_RESET "\r\n",
+              TaskSize::total_bytes, configTOTAL_HEAP_SIZE);
 }
 
 void TaskManager::CreateKickerTask() {
@@ -111,7 +126,7 @@ void TaskManager::CreateLoggingTask() {
   // NOTE: Task size is taken in words
   BaseType_t logging_task_status =
       xTaskCreate(LoggingTask, "LoggingTask", TaskSize::uart_task_size_bytes / 4, NULL,
-                  tskIDLE_PRIORITY + 2, &logging_task_handle);
+                  tskIDLE_PRIORITY + 3, &logging_task_handle);
   if (logging_task_status != pdPASS) {
     UART_PRINT("[TaskManager::CreateLoggingTask]: Failed to create logging task\r\n");
   }

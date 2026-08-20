@@ -42,8 +42,15 @@ struct TaskSize {
   static constexpr int spi_task_size_bytes = 512;
   static constexpr int kicker_task_size_bytes = 2048;
   static constexpr int motor_task_size_bytes = 2048;
-  static constexpr int motor_send_task_size_bytes = 2048;
+  static constexpr int motor_send_task_size_bytes = 3072;
   static constexpr int ir_task_size_bytes = 512;
+
+  // NOTE: Must add your new task here as well
+  static constexpr int total_bytes =
+      sensor_task_size_bytes + imu_task_size_bytes + mag_task_size_bytes + fusion_task_size_bytes +
+      comm_task_size_bytes + comm_interrupt_task_size_bytes + uart_task_size_bytes +
+      default_task_bytes + robot_task_size_bytes + spi_task_size_bytes + kicker_task_size_bytes +
+      motor_task_size_bytes + motor_send_task_size_bytes + ir_task_size_bytes;
 };
 
 // We can call it kernel or OS
@@ -68,6 +75,8 @@ class TaskManager {
   static TaskHandle_t ir_task_handle;
 
  private:
+  static void VerifyRAMUsage();
+
   static void CreateColorSensorTask();
   static void CreateCommTask();
   static void CreateCommInterruptTask();

@@ -378,7 +378,6 @@ BL_RV BL_burn_firmware(UART_HandleTypeDef* uart, uint8_t reset_pin, uint8_t boot
 
   while (attempts > 0) {
     rv = BL_init(uart, reset_pin, boot_pin);
-
     if (rv != BL_OKAY) {
       attempts--;
       uart_print("The BL firmware init failed!!\r\n");
@@ -424,10 +423,11 @@ BL_RV BL_burn_firmware(UART_HandleTypeDef* uart, uint8_t reset_pin, uint8_t boot
       data += chunk;
       remaining -= chunk;
     }
-
     if (rv == BL_OKAY) {
       // BOOT0 LOW + NRST pulse → run app
       tca9539_run(reset_pin, boot_pin);
+      UART_PRINTF("out\r\n");
+      osDelay(1);
       return BL_OKAY;
     }
     attempts--;

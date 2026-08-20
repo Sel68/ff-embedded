@@ -20,6 +20,12 @@ void TaskManager::CommTask(void* argument) {
 void TaskManager::CommInterruptTask(void* argument) {
   uint16_t irq = 0;
 
+  while (!comm_task_handle) {
+    UART_PRINTF(COLOR_RED "[TaskManager::CommInterruptTask]: Please run comm task" COLOR_RESET
+                          "\r\n");
+    osDelay(1000);
+  }
+
   while (1) {
     // 0. Sleep until TX, RX, or Timeout occurs. Through Radio IRQ Pin
     ulTaskNotifyTake(pdTRUE, portMAX_DELAY);
@@ -60,7 +66,9 @@ void TaskManager::CommInterruptTask(void* argument) {
 extern "C" void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin) {
   BaseType_t higher_priority_task_worken = pdFALSE;
   if (GPIO_Pin == RADIO_IRQ_Pin) {  // TX, RX, TIMEOUT
-    vTaskNotifyGiveFromISR(TaskManager::comm_interrupt_task_handle, &higher_priority_task_worken);
+    if (TaskManager::comm_interrupt_task_handle)
+      vTaskNotifyGiveFromISR(TaskManager::comm_interrupt_task_handle,
+                             &higher_priority_task_worken);
   } else if (GPIO_Pin == RADIO_BUSY_Pin) {  // BUSY
     if (robot.radio.chip_busy_sem)
       xSemaphoreGiveFromISR(robot.radio.chip_busy_sem, &higher_priority_task_worken);
