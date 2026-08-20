@@ -202,9 +202,6 @@ int sx1280_poll_rx(uint8_t* out, uint8_t* outlen) {
   return 1;
 }
 
-/* Poll RADIO_BUSY until it reads low, or timeout. 0 = ready, -1 = timeout. */
-
-/* Full-duplex blocking transfer with software CS framing. */
 void sx1280_xfer(const uint8_t* tx, uint8_t* rx, uint16_t len) {
   static int counter = 0;
   ++counter;

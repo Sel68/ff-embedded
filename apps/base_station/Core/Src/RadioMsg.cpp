@@ -57,7 +57,6 @@ void PrepareBaseStationRadioMsg(uint8_t* msg, uint8_t msg_type, uint8_t destinat
 uint8_t tx[NetworkConfig::radio_msg_size];
 
 bool SendRadioMsg(uint8_t* msg) {
-  uint32_t t_start = GetCurrentTimeUs();
   frame_build(tx, radio_msg_seq_id, msg);
   bool sent = (sx1280_tx_packet(tx, NetworkConfig::radio_msg_size) == 0);
 
@@ -65,13 +64,11 @@ bool SendRadioMsg(uint8_t* msg) {
     sx1280_port_def.sx1280_fem_off();
     return false;
   }
-
   // Now wait for tx done irq
   uint32_t notification;
   xTaskNotifyWait(0,           // Don't clear bits on entry
                   UINT32_MAX,  // Clear all bits on exit
                   &notification, portMAX_DELAY);
-
   sx1280_port_def.sx1280_fem_off();
 
   uint32_t t_finish = GetCurrentTimeUs();

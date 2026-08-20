@@ -80,7 +80,7 @@
 
 // TODO:
 // static constexpr uint8_t device_id = 1;  // DEVICE_ID;
-uint8_t device_id = 1;
+uint8_t device_id = 2;
 
 bool power_board_flash_status = false;
 
@@ -102,14 +102,14 @@ void OsInit() {
   osKernelInitialize();
   TaskManager::CreateDatastructures();
   TaskManager::CreateTasks();
+  HAL_SuspendTick();
   UART_PRINTF(COLOR_GREEN "[MainBoard::OsInit]: Tasks Created" COLOR_RESET "\r\n");
-
   // robot.Init();  // Initialize kicker GPIO + timers before any task uses them
   osKernelStart();
 
   while (1) {
     HAL_GPIO_TogglePin(LED1_GPIO_Port, LED1_Pin);
-    HAL_Delay(1000);
+    // HAL_Delay(1000);
     UART_PRINTF(COLOR_RED "[MainBoard::OsInit] FAILED" COLOR_RESET "\r\n");
   }
 }

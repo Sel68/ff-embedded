@@ -86,7 +86,7 @@ static void sx1280_fem_tx(void) {
 
 static void fem_write_ant(bool set) { return; }
 
-static void delay_ms(int ms) { HAL_Delay(ms); }
+static void delay_ms(int ms) { osDelay(pdMS_TO_TICKS(ms)); }
 
 static int sx1280_wait_busy(uint32_t timeout_ms);
 
