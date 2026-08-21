@@ -114,7 +114,7 @@ int sx1280_tx_packet(const uint8_t* payload, uint8_t len) {
   return -1;
 }
 
-bool sx1280_start_rx(uint32_t timeout_us) {
+bool sx1280_start_rx(uint32_t end_time_us) {
   uint8_t p[3];
   if (sx1280_port_def.sx1280_wait_busy(2) == -1) {
     if (!sx1280_set_standby()) {
@@ -133,23 +133,25 @@ bool sx1280_start_rx(uint32_t timeout_us) {
   // we will timeout after 20us. Similarly, if the current time is 40, we will timeout in just
   // 10us.
   uint32_t t_curr = GetCurrentTimeUs();
-  int32_t remaining_us = (int32_t)(timeout_us - t_curr);
+  int32_t remaining_us = (int32_t)(end_time_us - t_curr);
 
-  if (remaining_us <= 0) {
-    UART_PRINTF("[Sx1280StartRx]: Can't do rx. too late. t_curr = %d. timeout_us = %d\r\n", t_curr,
-                timeout_us);
+  // Can't realistically do anything in < 50 micro seconds
+  if (remaining_us <= 50) {
+    UART_PRINTF("[Sx1280StartRx]: Can't do rx. too late. t_curr = %u. timeout_us = %u\r\n", t_curr,
+                end_time_us);
     sx1280_port_def.sx1280_fem_off();
     return false;
   }
 
   // SX1280 RX timeout: periodBase * count.
   // Using the 15.625 µs base so the API argument stays in microseconds.
-  // count = remaining_us / 15.625 ≈ remaining_us / 16
-  uint32_t ticks = (uint32_t)remaining_us / 16;
+  // count = remaining_us / 15.625 ≈ remaining_us * 8 / 125
+  uint32_t ticks = ((uint32_t)remaining_us * 8U) / 125U;
+  UART_PRINTF("start rx, end %u, timeout %d, ticks %d\r\n", t_curr, remaining_us, ticks);
   if (ticks == 0) ticks = 1;
   if (ticks >= 0xFFFF) ticks = 0xFFFE;
   uint16_t count = (uint16_t)ticks;
-  p[0] = SX1280_PERIOD_15_625_US;  // <-- was SX1280_PERIOD_1MS
+  p[0] = SX1280_PERIOD_15_625_US;
   p[1] = (uint8_t)((count >> 8) & 0xFF);
   p[2] = (uint8_t)(count & 0xFF);
 
@@ -184,7 +186,7 @@ int sx1280_poll_rx(uint8_t* out, uint8_t* outlen) {
   poff = rx[3];
 
   if (plen != NetworkConfig::radio_msg_size) {
-    UART_PRINT(COLOR_RED "WHY IS PLEN NOT OF PROPER SIZE\r\n");
+    UART_PRINT(COLOR_RED "WHY IS PLEN NOT OF PROPER SIZE" COLOR_RESET "\r\n");
   }
 
   /* ReadBuffer: one dummy byte after the offset; data starts at rx index 3. */
@@ -210,7 +212,7 @@ void sx1280_xfer(const uint8_t* tx, uint8_t* rx, uint16_t len) {
   sx1280_port_def.sx1280_write_cs(1);
   --counter;
   if (counter != 0) {
-    UART_PRINTF(COLOR_RED "COUNTER IS NOT ZERO!!!!!! %d\r\n", counter);
+    UART_PRINTF(COLOR_RED "COUNTER IS NOT ZERO!!!!!! %d" COLOR_RESET "\r\n", counter);
   }
 }
 

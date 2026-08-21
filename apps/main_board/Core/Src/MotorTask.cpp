@@ -89,7 +89,7 @@ void TaskManager::MotorSendTask(void* argument) {
       }
       UART_PRINTF(COLOR_GREEN "sent to motor %d. speed %d" COLOR_RESET "\r\n", i,
                   robot.motor.current_speed[i]);
-      robot.motor.current_speed[i] = 0;
+      // robot.motor.current_speed[i] = 0;
     }
     osDelay(pdMS_TO_TICKS(10));
   }

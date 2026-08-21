@@ -175,6 +175,7 @@ bool Radio::ReceiveBeacon(uint32_t timeout) {
   uint32_t end_time = current_time + timeout;
 
   while (GetCurrentTimeUs() < end_time) {
+    UART_PRINTF("[Radio::ReceiveBeacon]: t %u, end %u\r\n", GetCurrentTimeUs(), end_time);
     if (ReceiveRadioMsg(msg, end_time)) {
       if (msg[8] != 0) {
         UART_PRINTF("[ReceiveBeacon]: Other msg. Ignore\r\n");
@@ -283,6 +284,12 @@ bool Radio::ProcessRobotCommand(uint8_t* command_msg) {
   if (!DeserializeRobotCommandMsg(rob_i, rob_cmd)) {
     UART_PRINTF("[RobotComm:UdpComm]: Failed to deserialize robot command message\r\n");
   }
+  UART_PRINTF(
+      "[RobotComm:UdpComm]: Deserialized. Robot %d: vx=%0.3f, "
+      "vy=%0.3f, omega=%0.3f, camX=%0.3f, camY=%0.3f, camTheta=%0.3f, chargeVal=%0.3f, "
+      "kickVal=%0.3f\r\n",
+      rob_cmd.id, rob_cmd.vx, rob_cmd.vy, rob_cmd.w, rob_cmd.camX, rob_cmd.camY, rob_cmd.camTheta,
+      rob_cmd.chargeVal, rob_cmd.kickVal);
   robot.ReceiveCommand(rob_cmd);
 
   // Now sync the time
@@ -328,7 +335,7 @@ void Radio::PrepareRobotRadioMsg(uint8_t* msg, uint8_t msg_type, const std::stri
   int n = payload.size();
 
   if (n > (NetworkConfig::radio_msg_payload_size - header_len)) {
-    UART_PRINTF(COLOR_RED "[PrepareRobotRadioMsg]: TOO BIG PAYLOAD\r\n");
+    UART_PRINTF(COLOR_RED "[PrepareRobotRadioMsg]: TOO BIG PAYLOAD" COLOR_RESET "\r\n");
     n = NetworkConfig::radio_msg_payload_size - header_len;
   }
 
@@ -362,7 +369,7 @@ bool Radio::SendRadioMsg(uint8_t* msg) {
   if (notification & NetworkConfig::radio_tx_irq) return true;
 
   if (notification & NetworkConfig::radio_timeout_irq) {
-    // UART_PRINTF("[SendRadioMsg]: Timeout\r\n");
+    UART_PRINTF("[Radio::SendRadioMsg]: Timeout\r\n");
     return false;
   }
 
@@ -371,18 +378,18 @@ bool Radio::SendRadioMsg(uint8_t* msg) {
   return false;
 }
 
-bool Radio::ReceiveRadioMsg(uint8_t* msg, uint32_t timeout) {
+bool Radio::ReceiveRadioMsg(uint8_t* msg, uint32_t end_time_us) {
   // Clear any stale notification that may have been left
   xTaskNotifyStateClear(NULL);
   ulTaskNotifyValueClear(NULL, UINT32_MAX);
 
-  if (!sx1280_start_rx(timeout)) {
+  if (!sx1280_start_rx(end_time_us)) {
     sx1280_port_def.sx1280_fem_off();
     return false;
   }
 
   // times out (no notification arrived), return false so the slot is released.
-  uint32_t remaining_us = (uint32_t)((int32_t)(timeout - GetCurrentTimeUs()));
+  uint32_t remaining_us = (uint32_t)((int32_t)(end_time_us - GetCurrentTimeUs()));
 
   // TODO: Reduce this to be more accurate. In this case, if it misses its command, it will keep
   // on receiving next one
@@ -407,7 +414,7 @@ bool Radio::ReceiveRadioMsg(uint8_t* msg, uint32_t timeout) {
   }
 
   if (notification & NetworkConfig::radio_timeout_irq) {
-    // UART_PRINTF("[ReceiveRadioMsg]: Timeout\r\n");
+    UART_PRINTF("[Radio::ReceiveRadioMsg]: Timeout\r\n");
   }
 
   return false;

@@ -27,6 +27,7 @@ uint8_t IMU::ReadReg(SPI_HandleTypeDef* hspi, uint8_t reg) {
 
   return rxData_reg[1];
 }
+
 void IMU::WriteReg(SPI_HandleTypeDef* hspi, uint8_t reg, uint8_t data) {
   txData_reg[0] = static_cast<uint8_t>(reg | SPI_WRITE_BIT);
   txData_reg[1] = data;
@@ -121,20 +122,19 @@ bool IMU::Init() {
   WriteReg(&hspi4, ICM42688_INT_CONFIG1, intCfg1);
   WriteReg(&hspi4, ICM42688_INT_SOURCE0, 0x08);
 
-  tStart = HAL_GetTick();
+  tStart = GetCurrentTimeUs();
   yawComp = 0.0f;
 
   return true;
 }
 
 float IMU::ReadAll() {
-  /* 1. Get precise time delta */
-  uint32_t now = HAL_GetTick();
-  float dt = (float)(now - tStart) / 1000.0f;
+  // 1. Get precise time delta
+  uint32_t now = GetCurrentTimeUs();
+  uint32_t dt_us = now - tStart;
   tStart = now;
-  if (dt <= 0.0f) dt = 0.001f;
 
-  /* 2. Read Raw Hardware Data */
+  // 2. Read Raw Hardware Data
   ReadSensors(&hspi4, accel, gyro);
 
   // 3. Convert to SI units
@@ -142,11 +142,9 @@ float IMU::ReadAll() {
 
   // 4. Heading
   float gz_dps = ((float)gyro[2] / GYRO_SENS_LSB_PER_DPS) - gyroZOffset;
-  yawComp += gz_dps * dt;
+  yawComp += gz_dps * ((float)dt_us * 1e-6);
   if (yawComp >= 360.f) yawComp -= 360.f;
   if (yawComp < 0.f) yawComp += 360.f;
-
-  // UART_PRINTF("Yaw Rate: % 2.2f. Yaw:%.2f\r\n", gyr_radDs[2], yawComp);
 
   return yawComp;
 }

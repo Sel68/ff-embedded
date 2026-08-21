@@ -23,14 +23,14 @@ Robot robot;
 
 #define STREAM_BUF_SIZE 512  // total byte capacity of stream buffer
 
-SemaphoreHandle_t spi_tx_done_sem;
-QueueHandle_t spi_queue;
+SemaphoreHandle_t spi1_tx_done_sem;
+SemaphoreHandle_t spi4_tx_done_sem;
 SemaphoreHandle_t log_tx_done_sem;
 StreamBufferHandle_t log_tx_stream = nullptr;
 
 void TaskManager::CreateDatastructures() {
-  spi_queue = xQueueCreate(8, sizeof(SpiRequest));
-  spi_tx_done_sem = xSemaphoreCreateBinary();
+  spi1_tx_done_sem = xSemaphoreCreateBinary();
+  spi4_tx_done_sem = xSemaphoreCreateBinary();
   log_tx_done_sem = xSemaphoreCreateBinary();
   log_tx_stream = xStreamBufferCreate(STREAM_BUF_SIZE, 1);
 }
@@ -39,15 +39,13 @@ void TaskManager::CreateTasks() {
   VerifyRAMUsage();
   CreateDefaultTask();
   CreateLoggingTask();
-  CreateSpiTask();
-
-  CreateColorSensorTask();
+  // CreateColorSensorTask();
   CreateCommInterruptTask();
   CreateCommTask();
   // CreateKickerTask();
   CreateImuTask();
-  CreateMotorTask();
-  CreateMotorSendTask();
+  // CreateMotorTask();
+  // CreateMotorSendTask();
   // CreateIrTask();
   // CreateRobotTask();
 
@@ -91,7 +89,7 @@ void TaskManager::CreateRobotTask() {
 
 void TaskManager::CreateImuTask() {
   BaseType_t imu_task_status = xTaskCreate(ImuTask, "ImuTask", TaskSize::imu_task_size_bytes / 4,
-                                           NULL, tskIDLE_PRIORITY + 3, &imu_task_handle);
+                                           NULL, tskIDLE_PRIORITY + 2, &imu_task_handle);
   if (imu_task_status != pdPASS) {
     UART_PRINTF("[TaskManager::CreateImuTask]: Failed to create imu task\r\n");
   }

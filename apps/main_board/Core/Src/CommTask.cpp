@@ -45,6 +45,7 @@ void TaskManager::CommInterruptTask(void* argument) {
       UART_PRINTF(COLOR_RED "[TaskManager::CommInterruptTask]: TIMEOUT. t: %u" COLOR_RESET "\r\n",
                   GetCurrentCalibratedTimeUs());
       xTaskNotify(comm_task_handle, NetworkConfig::radio_timeout_irq, eSetBits);
+      UART_PRINTF("should be awake\r\n");
       continue;
     }
 

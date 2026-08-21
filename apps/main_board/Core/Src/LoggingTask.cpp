@@ -36,10 +36,17 @@ void TaskManager::LoggingTask(void* argument) {
   }
 }
 
+uint8_t emergency_log[] = "STREAM FULL\r\n";
+
 void UartSend(const uint8_t* data, uint16_t len) {
-  if (log_tx_stream)
-    xStreamBufferSend(log_tx_stream, data, len, portMAX_DELAY);
-  else
+  if (log_tx_stream) {
+    size_t sent_bytes = xStreamBufferSend(log_tx_stream, data, len, 0);
+    if (sent_bytes != len) {
+      HAL_UART_Transmit(&husart6, emergency_log, sizeof(emergency_log) - 1, HAL_MAX_DELAY);
+      // while (1) {
+      // }
+    }
+  } else
     HAL_UART_Transmit(&husart6, data, len, HAL_MAX_DELAY);
 }
 

@@ -88,7 +88,7 @@ int main(void) {
     hallexti_sloop_task();
 #else
     // UART_PRINT("hey\r\n");
-    // motor.ControlStep();
+    motor.ControlStep();
     // SystemTime::DelayUs(200);
 #endif
   }

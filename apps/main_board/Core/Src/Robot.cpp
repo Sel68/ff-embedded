@@ -5,7 +5,7 @@ void Robot::Init() { kicker.Init(); }
 void Robot::ReceiveCommand(const RobotCommandMsg& cmd) {
   // store the received command
   robot_command = cmd;
-  motor.SetBodyVelocity(cmd.vx, cmd.vy, cmd.w);
+  motor.SetBodyVelocity(robot_command.vx, robot_command.vy, robot_command.w);
 }
 
 void Robot::chargeKicker() {
