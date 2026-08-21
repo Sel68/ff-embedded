@@ -35,6 +35,15 @@ void TaskManager::CreateDatastructures() {
   log_tx_stream = xStreamBufferCreate(STREAM_BUF_SIZE, 1);
 }
 
+/*
+  => I2C ColorSensorTask => MotorSend (I2C Flash Motors) => MotorReceive
+                                                         => Radio (Robot ID)
+  => IMU
+  => Kicker
+  => Ir
+  => Robot
+*/
+
 void TaskManager::CreateTasks() {
   VerifyRAMUsage();
   CreateDefaultTask();
@@ -43,7 +52,7 @@ void TaskManager::CreateTasks() {
   CreateCommInterruptTask();
   CreateCommTask();
   // CreateKickerTask();
-  CreateImuTask();
+  // CreateImuTask();
   // CreateMotorTask();
   // CreateMotorSendTask();
   // CreateIrTask();
@@ -109,7 +118,7 @@ void TaskManager::CreateCommInterruptTask() {
   // NOTE: Task size is taken in words
   BaseType_t comm_interrupt_task_status = xTaskCreate(
       CommInterruptTask, "CommInterruptTask", TaskSize::comm_interrupt_task_size_bytes / 4, NULL,
-      tskIDLE_PRIORITY + 4, &comm_interrupt_task_handle);
+      tskIDLE_PRIORITY + 5, &comm_interrupt_task_handle);
   if (comm_interrupt_task_status != pdPASS) {
     UART_PRINT("[TaskManager::CreateCommInterruptTask]: Failed to create comm interrupt task\r\n");
   }
@@ -119,7 +128,7 @@ void TaskManager::CreateCommTask() {
   // NOTE: Task size is taken in words
   BaseType_t comm_task_status =
       xTaskCreate(CommTask, "CommTask", TaskSize::comm_task_size_bytes / 4, NULL,
-                  tskIDLE_PRIORITY + 3, &comm_task_handle);
+                  tskIDLE_PRIORITY + 4, &comm_task_handle);
   if (comm_task_status != pdPASS) {
     UART_PRINT("[TaskManager::CreateCommTask]: Failed to create comm task\r\n");
   }

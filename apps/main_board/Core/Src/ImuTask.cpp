@@ -25,7 +25,7 @@ void TaskManager::ImuTask(void* argument) {
     ++i;
     if (i == 1) {
       i = 0;
-      UART_PRINTF("[TaskManager::ImuTask]: Theta %0.2f\r\n", robot.imu.GetYaw());
+      // UART_PRINTF("[TaskManager::ImuTask]: Theta %0.2f\r\n", robot.imu.GetYaw());
     }
 
     // 1 KHz. Tigers do 2 KHz to decrease latency. Internal gyro timing is 1 KHz

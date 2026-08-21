@@ -44,7 +44,7 @@ void Motors::SetBodyVelocity(float vx, float vy, float w) {
   // send wheel speedss
   for (int i = 0; i < SystemConstants::num_drive_motors; ++i) {
     SendWheelSpeed(i + 1, wheel_vels[i]);
-    UART_PRINTF("whleel %d speed %0.2f\r\n", i + 1, wheel_vels[i]);
+    UART_PRINTF("[Motors::SetBodyVelocity]: Wheel %d speed %0.2f\r\n", i + 1, wheel_vels[i]);
   }
 }
 

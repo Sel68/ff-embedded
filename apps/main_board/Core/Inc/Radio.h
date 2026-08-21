@@ -23,7 +23,8 @@ class Radio {
   SemaphoreHandle_t chip_busy_sem;
 
  private:
-  bool ReceiveBeacon(uint32_t timeout = NetworkTime::beacon_time);
+  bool ReceiveBeacon(bool use_cycle_start_time = false,
+                     uint32_t timeout = NetworkTime::beacon_time);
   bool AttemptRegistration();
   bool SendRobotResponse();
   bool SetupNewOffset(uint8_t* command_msg);

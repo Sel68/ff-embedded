@@ -71,9 +71,10 @@ void TaskManager::MotorSendTask(void* argument) {
 
   // Allow MotorTask to continue.
   if (motor_task_handle) xTaskNotifyGive(motor_task_handle);
+  if (comm_task_handle) xTaskNotifyGive(comm_task_handle);
 
   for (;;) {
-    UART_PRINT("################ MOTOR SEND TASK #############\r\n");
+    // UART_PRINT("################ MOTOR SEND TASK #############\r\n");
     // Wait until you receive new speeds
 
     // Send the speeds
@@ -87,9 +88,9 @@ void TaskManager::MotorSendTask(void* argument) {
                     "[TaskManager::MotorSendTask]: Failed to send to motor %d" COLOR_RESET "\r\n",
                     i);
       }
-      UART_PRINTF(COLOR_GREEN "sent to motor %d. speed %d" COLOR_RESET "\r\n", i,
-                  robot.motor.current_speed[i]);
-      // robot.motor.current_speed[i] = 0;
+      // UART_PRINTF(COLOR_GREEN "sent to motor %d. speed %d" COLOR_RESET "\r\n", i,
+      // robot.motor.current_speed[i]);
+      robot.motor.current_speed[i] = 0;
     }
     osDelay(pdMS_TO_TICKS(10));
   }

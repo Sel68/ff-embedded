@@ -16,6 +16,9 @@
 extern StreamBufferHandle_t log_tx_stream;
 extern SemaphoreHandle_t log_tx_done_sem;
 
+uint8_t emergency_log[] = "STREAM FULL\r\n";
+uint8_t dma_fail_log[] = "LOG DMA FAIL\r\n";
+
 void TaskManager::LoggingTask(void* argument) {
   __attribute__((section(".dma_buffers"), aligned(128))) static uint8_t txBuf[TX_CHUNK_SIZE];
 
@@ -28,15 +31,18 @@ void TaskManager::LoggingTask(void* argument) {
     );
 
     if (len > 0) {
-      HAL_UART_Transmit_DMA(&husart6, txBuf, (uint16_t)len);
+      HAL_StatusTypeDef status = HAL_UART_Transmit_DMA(&husart6, txBuf, (uint16_t)len);
+
+      if (status != HAL_OK) {
+        HAL_UART_Transmit(&husart6, dma_fail_log, sizeof(dma_fail_log) - 1, HAL_MAX_DELAY);
+        continue;
+      }
 
       // block until DMA completes the transfer and tell us using semaphore in its callback
       if (log_tx_done_sem) xSemaphoreTake(log_tx_done_sem, portMAX_DELAY);
     }
   }
 }
-
-uint8_t emergency_log[] = "STREAM FULL\r\n";
 
 void UartSend(const uint8_t* data, uint16_t len) {
   if (log_tx_stream) {

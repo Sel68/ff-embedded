@@ -26,15 +26,21 @@ void SpiTransfer(SPI_HandleTypeDef* hspi, uint8_t* tx, uint8_t* rx, uint16_t len
     return;
   }
 
-  ulTaskNotifyTake(pdTRUE, portMAX_DELAY);
+  if (hspi == &hspi4) {
+    xSemaphoreTake(spi4_tx_done_sem, portMAX_DELAY);
+  } else if (hspi == &hspi1) {
+    xSemaphoreTake(spi1_tx_done_sem, portMAX_DELAY);
+  } else {
+    UART_PRINTF("[SpiTransfer]: Unknown SPI\r\n");
+  }
 }
 
 void HAL_SPI_TxRxCpltCallback(SPI_HandleTypeDef* hspi) {
   BaseType_t hpw = pdFALSE;
   if (hspi == &hspi4) {
-    if (TaskManager::imu_task_handle) vTaskNotifyGiveFromISR(TaskManager::imu_task_handle, &hpw);
+    xSemaphoreGiveFromISR(spi4_tx_done_sem, &hpw);
   } else if (hspi == &hspi1) {
-    if (TaskManager::comm_task_handle) vTaskNotifyGiveFromISR(TaskManager::comm_task_handle, &hpw);
+    xSemaphoreGiveFromISR(spi1_tx_done_sem, &hpw);
   }
   portYIELD_FROM_ISR(hpw);
 }
@@ -42,9 +48,9 @@ void HAL_SPI_TxRxCpltCallback(SPI_HandleTypeDef* hspi) {
 void HAL_SPI_TxCpltCallback(SPI_HandleTypeDef* hspi) {
   BaseType_t hpw = pdFALSE;
   if (hspi == &hspi4) {
-    if (TaskManager::imu_task_handle) vTaskNotifyGiveFromISR(TaskManager::imu_task_handle, &hpw);
+    xSemaphoreGiveFromISR(spi4_tx_done_sem, &hpw);
   } else if (hspi == &hspi1) {
-    if (TaskManager::comm_task_handle) vTaskNotifyGiveFromISR(TaskManager::comm_task_handle, &hpw);
+    xSemaphoreGiveFromISR(spi1_tx_done_sem, &hpw);
   }
   portYIELD_FROM_ISR(hpw);
 }

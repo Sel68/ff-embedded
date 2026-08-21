@@ -1,3 +1,5 @@
+#include <cstdlib>
+
 #include "Radio.h"
 
 #include "RadioMsg.h"
@@ -36,6 +38,7 @@ void Radio::RunRobotScheduler() {
 
     UART_PRINTF(
         "############################# REGISTRATION FINISH ###########################\r\n");
+    UART_PRINT("\r\n\r\n");
 
     return;
   }
@@ -43,15 +46,21 @@ void Radio::RunRobotScheduler() {
   {
     uint32_t t_start = robot_current_cycle_time - NetworkTime::receive_offset;
     WaitUntilUs(t_start);
-
+    uint32_t t_curr = GetCurrentTimeUs();
     UART_PRINTF(COLOR_BLUE
                 "\r\n\r\n\r\n\r\n[RunRobotScheduler]: [t_cyc: %u, "
                 "t_host: %u, t_curr: %u] #########\r\n",
-                t_start, ToHostTime(t_start, offset), GetCurrentTimeUs());
-  }
+                t_start, ToHostTime(t_start, offset), t_curr);
 
+    int32_t t_diff = t_curr - t_start;
+    if (t_diff > 50 || t_diff < 0) {
+      UART_PRINTF(COLOR_RED "[Radio::RunRobotScheduler]: HUGE TIME DIFFERENCE" COLOR_RESET "\r\n");
+      while (1) {
+      }
+    }
+  }
   // 1. Receive beacon
-  ReceiveBeacon(NetworkTime::beacon_time + NetworkTime::receive_offset);
+  ReceiveBeacon(true, NetworkTime::beacon_time + NetworkTime::receive_offset);
 
   // 2. Wait until the next step
   uint32_t t = NetworkTime::GetRobotCommandStartTime(robot_current_cycle_time, device_id) -
@@ -108,11 +117,9 @@ void Radio::RunRobotScheduler() {
 
   // 6.1 Overflow
   // 0, 1, 2, ........ 4b, 0, 1, 2, ....   40
-  bool overflow_in_robot =
-      robot_current_cycle_time + NetworkTime::network_cycle_time < NetworkTime::network_cycle_time;
+  bool overflow_in_robot = robot_current_cycle_time + NetworkTime::network_cycle_time >= INT32_MAX;
   bool overflow_in_base_station =
-      ToHostTime(robot_current_cycle_time, offset) + NetworkTime::network_cycle_time <
-      NetworkTime::network_cycle_time;
+      ToHostTime(robot_current_cycle_time, offset) + NetworkTime::network_cycle_time >= INT32_MAX;
   if (overflow_in_robot || overflow_in_base_station) {
     UART_PRINTF(COLOR_RED
                 "[Radio::RunRobotScheduler]: Overflow in robot/base_station [%d, %d]" COLOR_RESET
@@ -121,8 +128,6 @@ void Radio::RunRobotScheduler() {
     TIM2->CNT = 0;
     robot_time_synchronized = false;
   }
-
-  // 6.2 Overflow
 }
 
 bool Radio::ReceiveRobotCommand(uint32_t timeout) {
@@ -169,13 +174,13 @@ bool Radio::SendRobotResponse() {
 int num_beacons_received = 0;
 int num_beacons = 1;
 
-bool Radio::ReceiveBeacon(uint32_t timeout) {
+bool Radio::ReceiveBeacon(bool use_cycle_start_time, uint32_t timeout) {
   uint8_t msg[NetworkConfig::radio_msg_payload_size + 1];
-  uint32_t current_time = GetCurrentTimeUs();
+  uint32_t current_time = use_cycle_start_time ? robot_current_cycle_time : GetCurrentTimeUs();
   uint32_t end_time = current_time + timeout;
 
   while (GetCurrentTimeUs() < end_time) {
-    UART_PRINTF("[Radio::ReceiveBeacon]: t %u, end %u\r\n", GetCurrentTimeUs(), end_time);
+    // UART_PRINTF("[Radio::ReceiveBeacon]: t %u, end %u\r\n", GetCurrentTimeUs(), end_time);
     if (ReceiveRadioMsg(msg, end_time)) {
       if (msg[8] != 0) {
         UART_PRINTF("[ReceiveBeacon]: Other msg. Ignore\r\n");
@@ -186,11 +191,10 @@ bool Radio::ReceiveBeacon(uint32_t timeout) {
                     ((uint32_t)msg[3]);
       uint32_t t2 = GetCurrentTimeUs();
       delta_t = t2 - t1;
-      // UART_PRINTF(COLOR_GREEN
-      //             "[ReceiveBeacon]: Beacon received! (T1 = %u, T2 = %u) Time taken: %d"
-      //             COLOR_RESET
-      //             "\r\n",
-      //             t1, t2, t2 - robot_current_cycle_time);
+      UART_PRINTF(COLOR_GREEN
+                  "[ReceiveBeacon]: Beacon received! (T1 = %u, T2 = %u) Time taken: %d" COLOR_RESET
+                  "\r\n",
+                  t1, t2, t2 - robot_current_cycle_time);
       return true;
     }
   }
@@ -217,7 +221,7 @@ bool Radio::AttemptRegistration() {
   }
 
   // 2. Receive Beacon
-  if (!ReceiveBeacon(NetworkTime::network_cycle_time * 2)) return false;
+  if (!ReceiveBeacon(false, NetworkTime::network_cycle_time * 2)) return false;
   UART_PRINTF("time now is %u. device: %d\r\n", GetCurrentTimeUs(), device_id);
 
   // 2. Wait until this robot responds (After receiving beacon, you wait beac+udp+cmd+resp)
@@ -245,12 +249,12 @@ bool Radio::AttemptRegistration() {
   // NetworkTime::GetRobotCommandStartTime(t, device_id); UART_PRINTF("current time is %d. will
   // wait till %d\r\n", GetCurrentTimeUs(), t); osDelayUntil(pdMS_TO_TICKS(t));
 
-  // {
-  //   UART_PRINTF(COLOR_BLUE
-  //               "[AttemptRegistration]: Receive robot command [t: %d, t_host: ]" COLOR_RESET
-  //               "\r\n",
-  //               t);
-  // }
+  {
+    UART_PRINTF(COLOR_BLUE
+                "[AttemptRegistration]: Receive robot command [t: %d, t_host: ]" COLOR_RESET
+                "\r\n",
+                t);
+  }
 
   if (!ReceiveRobotCommand(NetworkTime::network_cycle_time * 2)) return false;
 
@@ -284,12 +288,12 @@ bool Radio::ProcessRobotCommand(uint8_t* command_msg) {
   if (!DeserializeRobotCommandMsg(rob_i, rob_cmd)) {
     UART_PRINTF("[RobotComm:UdpComm]: Failed to deserialize robot command message\r\n");
   }
-  UART_PRINTF(
-      "[RobotComm:UdpComm]: Deserialized. Robot %d: vx=%0.3f, "
-      "vy=%0.3f, omega=%0.3f, camX=%0.3f, camY=%0.3f, camTheta=%0.3f, chargeVal=%0.3f, "
-      "kickVal=%0.3f\r\n",
-      rob_cmd.id, rob_cmd.vx, rob_cmd.vy, rob_cmd.w, rob_cmd.camX, rob_cmd.camY, rob_cmd.camTheta,
-      rob_cmd.chargeVal, rob_cmd.kickVal);
+  // UART_PRINTF(
+  //     "[RobotComm:UdpComm]: Deserialized. Robot %d: vx=%0.3f, "
+  //     "vy=%0.3f, omega=%0.3f, camX=%0.3f, camY=%0.3f, camTheta=%0.3f, chargeVal=%0.3f, "
+  //     "kickVal=%0.3f\r\n",
+  //     rob_cmd.id, rob_cmd.vx, rob_cmd.vy, rob_cmd.w, rob_cmd.camX, rob_cmd.camY,
+  //     rob_cmd.camTheta, rob_cmd.chargeVal, rob_cmd.kickVal);
   robot.ReceiveCommand(rob_cmd);
 
   // Now sync the time
@@ -311,6 +315,7 @@ void Radio::PrepareRobotRadioMsg(uint8_t* msg, uint8_t msg_type, const std::stri
   int header_len = 13;
 
   // Time
+
   uint32_t t = GetCurrentTimeUs();
   msg[0] = (t >> 24) & 0xFF;
   msg[1] = (t >> 16) & 0xFF;

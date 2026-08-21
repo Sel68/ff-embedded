@@ -90,7 +90,7 @@ void RunBaseStationScheduler() {
   current_cycle_time = next_cycle_time;
 
   // Edge case when uint32_t overflows
-  if (current_cycle_time + NetworkTime::network_cycle_time < NetworkTime::network_cycle_time) {
+  if (current_cycle_time + NetworkTime::network_cycle_time >= INT32_MAX) {
     TIM2->CNT = 0;
     UART_PRINTF(COLOR_RED "Current Cycle Time %u, Next %u" COLOR_RESET "\r\n", current_cycle_time,
                 current_cycle_time + NetworkTime::network_cycle_time);
@@ -168,7 +168,10 @@ void ProcessRobotResponse(uint8_t* msg, uint8_t robot_id) {
                   (static_cast<int32_t>(msg[6]) << 8) | (static_cast<int32_t>(msg[7]));
   int32_t t4_t3 = t4 - t3;
 
-  int32_t offset = (t4_t3 - t2_t1) / 2;
+  int32_t a = t4_t3;
+  int32_t b = -t2_t1;
+
+  int32_t offset = (a & b) + ((a ^ b) >> 1);  // (t4_t3 + t2_t1) / 2;
 
   device_offset[robot_id] = offset;
 }

@@ -134,7 +134,7 @@ HAL_StatusTypeDef tca9539_enter_bootloader(uint8_t reset_pin, uint8_t boot_pin) 
 }
 
 HAL_StatusTypeDef tca9539_run(uint8_t reset_pin, uint8_t boot_pin) {
-  UART_PRINT("runa\r\n");
+  // UART_PRINT("runa\r\n");
   HAL_StatusTypeDef st;
 
   /* BOOT0 low: boot from flash on the next reset. */
@@ -142,16 +142,16 @@ HAL_StatusTypeDef tca9539_run(uint8_t reset_pin, uint8_t boot_pin) {
   if (st != HAL_OK) {
     return st;
   }
-  UART_PRINT("runb\r\n");
+  // UART_PRINT("runb\r\n");
 
   /* Pulse NRST low then high for a real reset into the app. */
   st = tca9539_set_pin(reset_pin, 0);
-  UART_PRINT("runccc\r\n");
+  // UART_PRINT("runccc\r\n");
   if (st != HAL_OK) {
     return st;
   }
-  UART_PRINT("runcccc\r\n");
+  // UART_PRINT("runcccc\r\n");
   osDelay(pdMS_TO_TICKS(TCA9539_RESET_HOLD_MS));
-  UART_PRINT("runc\r\n");
+  // UART_PRINT("runc\r\n");
   return tca9539_set_pin(reset_pin, 1);
 }

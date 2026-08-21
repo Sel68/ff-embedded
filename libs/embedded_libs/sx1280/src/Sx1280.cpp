@@ -123,7 +123,6 @@ bool sx1280_start_rx(uint32_t end_time_us) {
       return false;
     }
   }
-
   sx1280_clear_irq(0xFFFF);
   sx1280_port_def.sx1280_fem_rx();
 
@@ -133,7 +132,8 @@ bool sx1280_start_rx(uint32_t end_time_us) {
   // we will timeout after 20us. Similarly, if the current time is 40, we will timeout in just
   // 10us.
   uint32_t t_curr = GetCurrentTimeUs();
-  int32_t remaining_us = (int32_t)(end_time_us - t_curr);
+  // TODO: main board's chip's timeout comes late, fix this
+  int32_t remaining_us = (int32_t)(end_time_us - t_curr);  //  - 200;
 
   // Can't realistically do anything in < 50 micro seconds
   if (remaining_us <= 50) {
@@ -147,7 +147,7 @@ bool sx1280_start_rx(uint32_t end_time_us) {
   // Using the 15.625 µs base so the API argument stays in microseconds.
   // count = remaining_us / 15.625 ≈ remaining_us * 8 / 125
   uint32_t ticks = ((uint32_t)remaining_us * 8U) / 125U;
-  UART_PRINTF("start rx, end %u, timeout %d, ticks %d\r\n", t_curr, remaining_us, ticks);
+  // UART_PRINTF("start rx, end %u, timeout %d, ticks %d\r\n", t_curr, remaining_us, ticks);
   if (ticks == 0) ticks = 1;
   if (ticks >= 0xFFFF) ticks = 0xFFFE;
   uint16_t count = (uint16_t)ticks;

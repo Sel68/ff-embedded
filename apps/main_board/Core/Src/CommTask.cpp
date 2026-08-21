@@ -8,7 +8,14 @@
 #include "Timing.h"
 #include "Uart.h"
 
+uint32_t t_irq = 0;  // Exact time when RADIO_IRQ comes
+
 void TaskManager::CommTask(void* argument) {
+  if (motor_send_task_handle) {
+    // Wait until ColorSensorTask is finished
+    ulTaskNotifyTake(pdTRUE, portMAX_DELAY);
+  }
+
   robot.radio.Init();
 
   while (1) {
@@ -43,9 +50,8 @@ void TaskManager::CommInterruptTask(void* argument) {
     // 1. TIMEOUT
     if (irq & SX1280_IRQ_RX_TX_TIMEOUT) {
       UART_PRINTF(COLOR_RED "[TaskManager::CommInterruptTask]: TIMEOUT. t: %u" COLOR_RESET "\r\n",
-                  GetCurrentCalibratedTimeUs());
+                  t_irq);
       xTaskNotify(comm_task_handle, NetworkConfig::radio_timeout_irq, eSetBits);
-      UART_PRINTF("should be awake\r\n");
       continue;
     }
 
@@ -67,6 +73,7 @@ void TaskManager::CommInterruptTask(void* argument) {
 extern "C" void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin) {
   BaseType_t higher_priority_task_worken = pdFALSE;
   if (GPIO_Pin == RADIO_IRQ_Pin) {  // TX, RX, TIMEOUT
+    t_irq = GetCurrentCalibratedTimeUs();
     if (TaskManager::comm_interrupt_task_handle)
       vTaskNotifyGiveFromISR(TaskManager::comm_interrupt_task_handle,
                              &higher_priority_task_worken);
