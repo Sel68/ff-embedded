@@ -52,9 +52,9 @@ void TaskManager::CreateTasks() {
   CreateCommInterruptTask();
   CreateCommTask();
   // CreateKickerTask();
-  // CreateImuTask();
-  // CreateMotorTask();
-  // CreateMotorSendTask();
+  CreateImuTask();
+  CreateMotorTask();
+  CreateMotorSendTask();
   // CreateIrTask();
   // CreateRobotTask();
 

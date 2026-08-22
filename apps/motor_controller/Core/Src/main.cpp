@@ -68,7 +68,7 @@ int main(void) {
   UARTInit();
   HallInit();
   // EncoderInit();
-  // PWMInit();
+  PWMInit();
   // MX_ADC_Init();
   // MX_IWDG_Init(); REFRESH?
   // MX_WWDG_Init();

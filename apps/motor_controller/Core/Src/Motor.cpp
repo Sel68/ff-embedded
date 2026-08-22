@@ -303,7 +303,7 @@ void Motor::RestartFromStop() {
 }
 
 void Motor::SpeedStep() {
-  current_duty += 0.02; // duty_setpoint;
+  current_duty += duty_setpoint;
 
   // clamp
   if (current_duty > MotorConstants::max_duty)
@@ -345,14 +345,14 @@ void Motor::ReceiveCommandStep() {
 
       if (value > 0) {
         UART_PRINTF("fast\r\n");
-        duty_setpoint = 0.08;
+        duty_setpoint = 0.03;
         forward_direction = true;
       } else if (value == 0) {
         // UART_PRINTF("slow\r\n");
         duty_setpoint = -0.15f;
       } else {
         UART_PRINTF("reverse\r\n");
-        duty_setpoint = 0.08;
+        duty_setpoint = 0.03;
         forward_direction = false;
       }
     } else {

@@ -10,7 +10,7 @@ __attribute__((weak)) unsigned int ir_controller_bin_len = 0;
 
 static const flash_driver_def f_drivers[] = {
     {"IRBoard", &huart8, TCA9539_P0(0), TCA9539_P0(1), ir_controller_bin, &ir_controller_bin_len,
-     true},
+     false},
     {"M1", &husart1, TCA9539_P1(4), TCA9539_P1(5), motor_controller_bin, &motor_controller_bin_len,
      true},
     {"M2", &huart7, TCA9539_P0(4), TCA9539_P0(5), motor_controller_bin, &motor_controller_bin_len,

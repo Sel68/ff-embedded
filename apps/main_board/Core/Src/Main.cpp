@@ -80,7 +80,7 @@
 
 // TODO:
 // static constexpr uint8_t device_id = 1;  // DEVICE_ID;
-uint8_t device_id = 2;
+uint8_t device_id = 1;
 
 bool power_board_flash_status = false;
 

@@ -16,6 +16,8 @@
 #define M_PI 3.14159265358979323846
 #endif
 
+int32_t Motors::current_speed[] = {0, 0, 0, 0, 0};
+
 // Static members must carry the section attribute
 __attribute__((section(".motor_dma"), aligned(32))) uint8_t
     Motors::rx_dma_buffer[SystemConstants::num_motors][MotorComm::msg_size];
@@ -42,6 +44,7 @@ void Motors::SetBodyVelocity(float vx, float vy, float w) {
   std::array<double, SystemConstants::num_drive_motors> wheel_vels = kin.ChassisToWheels(target);
 
   // send wheel speedss
+  UART_PRINTF("\r\n");
   for (int i = 0; i < SystemConstants::num_drive_motors; ++i) {
     SendWheelSpeed(i + 1, wheel_vels[i]);
     UART_PRINTF("[Motors::SetBodyVelocity]: Wheel %d speed %0.2f\r\n", i + 1, wheel_vels[i]);

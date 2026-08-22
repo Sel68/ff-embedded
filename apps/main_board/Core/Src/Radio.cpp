@@ -10,6 +10,7 @@
 #include "Timing.h"
 #include "Uart.h"
 #include "main.h"
+#include "RobotMotors.h"
 
 void Radio::Init() {
   chip_busy_sem = xSemaphoreCreateBinary();
@@ -24,6 +25,10 @@ void Radio::Init() {
 
 void Radio::RunRobotScheduler() {
   if (!robot_time_synchronized) {
+    for (uint8_t i = 0; i < SystemConstants::num_motors; ++i) {
+      Motors::current_speed[i] = 0;
+    }
+
     UART_PRINTF("\r\n\r\n##### REGISTRATION START ######\r\n");
     bool robot_registered = AttemptRegistration();
 
@@ -47,10 +52,10 @@ void Radio::RunRobotScheduler() {
     uint32_t t_start = robot_current_cycle_time - NetworkTime::receive_offset;
     WaitUntilUs(t_start);
     uint32_t t_curr = GetCurrentTimeUs();
-    UART_PRINTF(COLOR_BLUE
-                "\r\n\r\n\r\n\r\n[RunRobotScheduler]: [t_cyc: %u, "
-                "t_host: %u, t_curr: %u] #########\r\n",
-                t_start, ToHostTime(t_start, offset), t_curr);
+    // UART_PRINTF(COLOR_BLUE
+    //             "\r\n\r\n\r\n\r\n[RunRobotScheduler]: [t_cyc: %u, "
+    //             "t_host: %u, t_curr: %u] #########\r\n",
+    //             t_start, ToHostTime(t_start, offset), t_curr);
 
     int32_t t_diff = t_curr - t_start;
     if (t_diff > 50 || t_diff < 0) {
@@ -68,13 +73,13 @@ void Radio::RunRobotScheduler() {
   // osDelayUntil(pdMS_TO_TICKS(t));
   WaitUntilUs(t);
 
-  {
-    UART_PRINTF(
-        COLOR_BLUE
-        "[RunRobotScheduler]: ROBOT COMMANDS [t_cyc: %u, t_host: %u, t_curr: %u]" COLOR_RESET
-        "\r\n",
-        t, ToHostTime(t, offset), GetCurrentTimeUs());
-  }
+  // {
+  //   UART_PRINTF(
+  //       COLOR_BLUE
+  //       "[RunRobotScheduler]: ROBOT COMMANDS [t_cyc: %u, t_host: %u, t_curr: %u]" COLOR_RESET
+  //       "\r\n",
+  //       t, ToHostTime(t, offset), GetCurrentTimeUs());
+  // }
 
   // 3. Robot commands
   if (ReceiveRobotCommand()) {
@@ -97,12 +102,13 @@ void Radio::RunRobotScheduler() {
   // osDelayUntil(pdMS_TO_TICKS(t));
   WaitUntilUs(t);
 
-  {
-    UART_PRINTF(COLOR_BLUE
-                "[RunRobotScheduler]: ROBOT RESPONSES [t: %u, t_host: %u, t_curr: %u]" COLOR_RESET
-                "\r\n",
-                t, ToHostTime(t, offset), GetCurrentTimeUs());
-  }
+  // {
+  //   UART_PRINTF(COLOR_BLUE
+  //               "[RunRobotScheduler]: ROBOT RESPONSES [t: %u, t_host: %u, t_curr: %u]"
+  //               COLOR_RESET
+  //               "\r\n",
+  //               t, ToHostTime(t, offset), GetCurrentTimeUs());
+  // }
 
   // 5. Robot response
   SendRobotResponse();
@@ -191,10 +197,11 @@ bool Radio::ReceiveBeacon(bool use_cycle_start_time, uint32_t timeout) {
                     ((uint32_t)msg[3]);
       uint32_t t2 = GetCurrentTimeUs();
       delta_t = t2 - t1;
-      UART_PRINTF(COLOR_GREEN
-                  "[ReceiveBeacon]: Beacon received! (T1 = %u, T2 = %u) Time taken: %d" COLOR_RESET
-                  "\r\n",
-                  t1, t2, t2 - robot_current_cycle_time);
+      // UART_PRINTF(COLOR_GREEN
+      //             "[ReceiveBeacon]: Beacon received! (T1 = %u, T2 = %u) Time taken: %d"
+      //             COLOR_RESET
+      //             "\r\n",
+      //             t1, t2, t2 - robot_current_cycle_time);
       return true;
     }
   }
@@ -288,12 +295,11 @@ bool Radio::ProcessRobotCommand(uint8_t* command_msg) {
   if (!DeserializeRobotCommandMsg(rob_i, rob_cmd)) {
     UART_PRINTF("[RobotComm:UdpComm]: Failed to deserialize robot command message\r\n");
   }
-  // UART_PRINTF(
-  //     "[RobotComm:UdpComm]: Deserialized. Robot %d: vx=%0.3f, "
-  //     "vy=%0.3f, omega=%0.3f, camX=%0.3f, camY=%0.3f, camTheta=%0.3f, chargeVal=%0.3f, "
-  //     "kickVal=%0.3f\r\n",
-  //     rob_cmd.id, rob_cmd.vx, rob_cmd.vy, rob_cmd.w, rob_cmd.camX, rob_cmd.camY,
-  //     rob_cmd.camTheta, rob_cmd.chargeVal, rob_cmd.kickVal);
+  UART_PRINTF(
+      "[RobotComm:UdpComm]: Deserialized. Robot %d: vx=%0.3f, "
+      "vy=%0.3f, omega=%0.3f, chargeVal=%0.3f, "
+      "kickVal=%0.3f\r\n",
+      rob_cmd.id, rob_cmd.vx, rob_cmd.vy, rob_cmd.w, rob_cmd.chargeVal, rob_cmd.kickVal);
   robot.ReceiveCommand(rob_cmd);
 
   // Now sync the time

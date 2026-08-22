@@ -88,10 +88,9 @@ void TaskManager::MotorSendTask(void* argument) {
                     "[TaskManager::MotorSendTask]: Failed to send to motor %d" COLOR_RESET "\r\n",
                     i);
       }
-      // UART_PRINTF(COLOR_GREEN "sent to motor %d. speed %d" COLOR_RESET "\r\n", i,
-      // robot.motor.current_speed[i]);
-      robot.motor.current_speed[i] = 0;
+      UART_PRINTF(COLOR_GREEN "sent to motor %d. speed %d" COLOR_RESET "\r\n", i,
+                  robot.motor.current_speed[i]);
     }
-    osDelay(pdMS_TO_TICKS(10));
+    osDelay(pdMS_TO_TICKS(50));
   }
 }

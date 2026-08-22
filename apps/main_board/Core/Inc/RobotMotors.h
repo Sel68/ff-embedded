@@ -39,7 +39,7 @@ class Motors {
   UART_HandleTypeDef* wheel_to_uart[SystemConstants::num_motors] = {&huart5, &husart1, &huart7,
                                                                     &huart4, &husart3};
 
-  int32_t current_speed[SystemConstants::num_motors] = {0, 0, 0, 0, 0};
+  static int32_t current_speed[SystemConstants::num_motors];
 
  private:
   void SendWheelSpeed(int wheel_id, float speed);
