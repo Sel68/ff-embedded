@@ -8,8 +8,6 @@ extern "C" {
 #include "main.h"
 
 extern TIM_HandleTypeDef htim2;
-extern TIM_HandleTypeDef htim13;
-extern TIM_HandleTypeDef htim14;
 
 void TimersInit();
 

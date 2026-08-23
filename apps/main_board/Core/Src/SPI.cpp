@@ -1,9 +1,8 @@
 #include "spi.h"
 
 SPI_HandleTypeDef hspi1;  // Radio
-SPI_HandleTypeDef hspi2;  // Kicker
-SPI_HandleTypeDef hspi4;  // Gyro
 SPI_HandleTypeDef hspi2;  // Kicker ADC
+SPI_HandleTypeDef hspi4;  // Gyro
 
 void SPIInit() {
   SPI1Init();

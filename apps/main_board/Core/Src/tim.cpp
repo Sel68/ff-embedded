@@ -2,8 +2,8 @@
 #include "MotorConfig.h"
 
 TIM_HandleTypeDef htim2;
-TIM_HandleTypeDef htim13;
-TIM_HandleTypeDef htim14;
+// TIM_HandleTypeDef htim13;
+// TIM_HandleTypeDef htim14;
 
 void TimersInit() {
   TIM2Init();

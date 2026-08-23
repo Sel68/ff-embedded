@@ -15,7 +15,6 @@ class KickerBoard {
 
  public:
   KickerBoard();
-  KickerBoard();
   ~KickerBoard();
   void Reset();
 

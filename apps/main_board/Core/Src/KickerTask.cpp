@@ -15,9 +15,6 @@ void TaskManager::KickerTask(void* argument) {
   uint32_t last_print_tick = 0;
   static const uint32_t VOLTAGE_PRINT_INTERVAL_MS = 250;
 
-  uint32_t last_print_tick = 0;
-  static const uint32_t VOLTAGE_PRINT_INTERVAL_MS = 250;
-
   for (;;) {
     RobotCommandMsg cmd = robot.GetCommand();
 
