@@ -19,7 +19,7 @@
 #define SX1280_CMD_SET_TXPARAMS 0x8E
 #define SX1280_PACKET_TYPE_GFSK 0x00
 #define SX1280_XTAL_HZ 52000000UL
-#define SX1280_FREQ_HZ 2405000000UL
+#define SX1280_FREQ_HZ 2400000000UL
 
 // For range testing, raise toward 18 max (0 dBm SX1280 -> ~+21 dBm via FEM), and ONLY with an
 // antenna connected. Never exceed 18 (FEM RFIN abs-max +5 dBm).
@@ -50,11 +50,11 @@
 #define SX1280_GFSK_WHITENING_ENABLE 0x00
 
 /* GFSK sync word (5 bytes), written to regs 0x09CE..0x09D2. */
-#define SX1280_SYNC0 0xA1  // 0x91
-#define SX1280_SYNC1 0xB2  // 0x72
-#define SX1280_SYNC2 0xC3  // 0xC5
-#define SX1280_SYNC3 0xD4  // 0x3E
-#define SX1280_SYNC4 0xE5  // 0xA8
+#define SX1280_SYNC0 0xF6
+#define SX1280_SYNC1 0xE5
+#define SX1280_SYNC2 0xD4
+#define SX1280_SYNC3 0xC3
+#define SX1280_SYNC4 0xB2
 #define SX1280_SYNCWORD1_ADDR 0x09CE
 
 /* GFSK CRC registers (default 0xFFFF poly is invalid -> must be set). */

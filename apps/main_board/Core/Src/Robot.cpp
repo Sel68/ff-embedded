@@ -5,6 +5,7 @@ void Robot::Init() { kicker.Init(); }
 void Robot::ReceiveCommand(const RobotCommandMsg& cmd) {
   // store the received command
   robot_command = cmd;
+  this->drib = robot_command.dribbler;
   motor.SetBodyVelocity(robot_command.vx, robot_command.vy, robot_command.w);
 }
 
@@ -31,3 +32,7 @@ void Robot::TriggerKick(float power) {
 }
 
 void Robot::TriggerChip(float power) { kicker.Chip(power); }
+
+float Robot::GetKickerVoltage() { return kicker.GetCapacitorVoltage(); }
+
+float Robot::GetKickerTemperature() { return kicker.GetBoardTemperature(); }

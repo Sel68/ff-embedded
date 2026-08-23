@@ -4,6 +4,8 @@
 #include "main.h"
 #include "tim.h"
 
+extern "C" {
+
 /* External variables --------------------------------------------------------*/
 extern TIM_HandleTypeDef htim6;
 extern TIM_HandleTypeDef htim2;
@@ -17,7 +19,6 @@ extern SPI_HandleTypeDef hspi1;
 extern SPI_HandleTypeDef hspi4;
 
 // UARTs
-extern UART_HandleTypeDef husart6;
 extern DMA_HandleTypeDef hdma_usart6_rx;
 extern DMA_HandleTypeDef hdma_usart6_tx;
 extern DMA_HandleTypeDef hdma_uart4_rx;
@@ -171,3 +172,4 @@ void TIM6_DAC_IRQHandler(void) {
 /* USER CODE BEGIN 1 */
 
 /* USER CODE END 1 */
+}

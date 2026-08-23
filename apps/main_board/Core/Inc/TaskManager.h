@@ -39,7 +39,6 @@ struct TaskSize {
   static constexpr int uart_task_size_bytes = 1024;
   static constexpr int default_task_bytes = 256;
   static constexpr int robot_task_size_bytes = 2048;
-  static constexpr int spi_task_size_bytes = 512;
   static constexpr int kicker_task_size_bytes = 2048;
   static constexpr int motor_task_size_bytes = 2048;
   static constexpr int motor_send_task_size_bytes = 3072;
@@ -49,7 +48,7 @@ struct TaskSize {
   static constexpr int total_bytes =
       sensor_task_size_bytes + imu_task_size_bytes + mag_task_size_bytes + fusion_task_size_bytes +
       comm_task_size_bytes + comm_interrupt_task_size_bytes + uart_task_size_bytes +
-      default_task_bytes + robot_task_size_bytes + spi_task_size_bytes + kicker_task_size_bytes +
+      default_task_bytes + robot_task_size_bytes + kicker_task_size_bytes +
       motor_task_size_bytes + motor_send_task_size_bytes + ir_task_size_bytes;
 };
 
@@ -68,7 +67,6 @@ class TaskManager {
   static TaskHandle_t default_task_handle;
   static TaskHandle_t imu_task_handle;
   static TaskHandle_t robot_task_handle;
-  static TaskHandle_t spi_task_handle;
   static TaskHandle_t kicker_task_handle;
   static TaskHandle_t motor_task_handle;
   static TaskHandle_t motor_send_task_handle;
@@ -84,7 +82,6 @@ class TaskManager {
   static void CreateDefaultTask();
   static void CreateRobotTask();
   static void CreateImuTask();
-  static void CreateSpiTask();
   static void CreateKickerTask();
   static void CreateMotorTask();
   static void CreateMotorSendTask();

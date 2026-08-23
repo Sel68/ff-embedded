@@ -343,12 +343,14 @@ void Motor::ReceiveCommandStep() {
       memcpy(&value, &rx_dma_buffer[rxTail], sizeof(value));
       rxTail = (rxTail + sizeof(value)) & (MotorComm::msg_size - 1);
 
-      if (value > 0) {
+      if (value == 1) {
+        UART_PRINTF("equals one\r\n");
+      } else if (value > 0) {
         UART_PRINTF("fast\r\n");
         duty_setpoint = 0.03;
         forward_direction = true;
       } else if (value == 0) {
-        // UART_PRINTF("slow\r\n");
+        UART_PRINTF("slow\r\n");
         duty_setpoint = -0.15f;
       } else {
         UART_PRINTF("reverse\r\n");

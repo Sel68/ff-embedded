@@ -44,8 +44,8 @@ void VerifyUARTComm();
 #define OC_SEL_GPIO_Port GPIOA
 // TODO: A12, A13
 // A14, A15
-#define USART1_TX_Pin GPIO_PIN_14
-#define USART1_RX_Pin GPIO_PIN_15
+#define USART1_RX_Pin GPIO_PIN_14
+#define USART1_TX_Pin GPIO_PIN_15
 #define USART1_Port GPIOA
 
 /********************** GPIO B ***********************/

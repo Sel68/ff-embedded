@@ -45,27 +45,62 @@
 #include "wwdg.h"
 
 void ClockInit();
-void VerifyUARTComm();
+void VerifyUARTComm(char* registration_msg);
 
 uint8_t motor_id = 1;
+int count = 0;
+bool temp = 0;
 
 void SystemClock_Config(void);
 
-int main(void) {
-#if Dribbler
-  HAL_Init();
-  SystemClock_Config();
-  MX_GPIO_Init();
+int DribblerMain() {
+  // VerifyUARTComm(registration_msg);
   hallexti_sloop_init();
 
-#else
-  ClockInit();
-  HAL_Init();  // TODO: Swap?
-  LedInit();
+  while (1) {
+    // UART_PRINTF("AAA \r\n");
+    static uint16_t rxTail = 0;
+    if (!motor.received_command) {
+      hallexti_sloop_task();
+      // UART_PRINTF("BBB \r\n");
+      continue;
+    }
+    motor.received_command = false;
 
-  motor.Init();
+    // Read the command
+    uint16_t head = motor.current_size;
+    while (rxTail != head) {
+      if (((head - rxTail + MotorComm::msg_size) % MotorComm::msg_size) >= (int)sizeof(int32_t)) {
+        int32_t value;
+        memcpy(&value, &motor.rx_dma_buffer[rxTail], sizeof(value));
+        rxTail = (rxTail + sizeof(value)) & (MotorComm::msg_size - 1);
+        if (value > 0 && temp) {
+          count = 0;
+          UART_PRINTF("DDD\r\n");
+          UART_PRINTF("Dribbler ON\r\n");
+          hallexti_sloop_start();
+          temp = 0;
+          UART_PRINTF("FFF, temp: %d\r\n", temp);
+        } else if (value == 0 && !temp) {
+          count++;
+          UART_PRINTF("Dribbler OFF\r\n");
+          if(count >= 5){
+            hallexti_sloop_stop();
+            temp = 1;
+            UART_PRINTF("FFF, temp: %d\r\n", temp);
+          }
+        }
+      } else {
+        break;
+      }
+    }
+
+    hallexti_sloop_task();
+  }
+}
+
+int DriverMotorMain() {
   SystemTime::Init();
-  UARTInit();
   HallInit();
   // EncoderInit();
   PWMInit();
@@ -76,31 +111,40 @@ int main(void) {
   // MX_TIM17_Init();
 
   // Verify UART comm between motor and main board
-  VerifyUARTComm();
+  char registration_msg[] = "I am motor";
+  VerifyUARTComm(registration_msg);
 
   // SysTick interrupts every 1ms to increment the time. We never use HAL time, so disable this
   // interrupt
   // HAL_SuspendTick();
-#endif
+  motor.Init();
 
   while (1) {
-#if Dribbler
-    hallexti_sloop_task();
-#else
-    // UART_PRINT("hey\r\n");
     motor.ControlStep();
-    // SystemTime::DelayUs(200);
-#endif
   }
 }
 
-void VerifyUARTComm() {
+int main(void) {
+  // Clock must come first, then HAL
+  ClockInit();
+  HAL_Init();
+  LedInit();
+  UARTInit();
+
+#if Dribbler
+  DribblerMain();
+#else
+  DriverMotorMain();
+#endif
+}
+
+void VerifyUARTComm(char* registration_msg) {
   // 0. Wait until main board reinitializes its uart. If you send too fast, it will cause
   // overrun/noise error on main board
   HAL_Delay(8000);
 
   // 1. Send message to main board
-  UART_PRINT(MotorComm::registration_msg);
+  UART_PRINTF("%s\r\n", registration_msg);
 
   // 2. Wait until you receive the reply
 }

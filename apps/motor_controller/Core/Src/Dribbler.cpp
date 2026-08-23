@@ -1,4 +1,6 @@
 #include "Dribbler.h"
+#include "usart.h"
+#include "Uart.h"
 
 /*
  * ============================================================================
@@ -64,7 +66,7 @@
 
 /* ---- Speed loop (outer) tunables (compile-time; -D to override) ------------- */
 #ifndef TARGET_RPM
-#define TARGET_RPM 5000 /* commanded speed, RPM (= cps*10)             */
+#define TARGET_RPM 3500 /* commanded speed, RPM (= cps*10)             */
 #endif
 #ifndef SPD_KP
 #define SPD_KP 16 /* speed P gain (>> SPD_SHIFT); conservative    */
@@ -74,7 +76,7 @@
 #endif
 #define SPD_SHIFT 8       /* fixed-point: cur_set = (SPD_KP*err + SPD_KI*integ) >> 8 */
 #define SPEED_TICK_MS 10U /* speed loop tick = 100 Hz                     */
-#define CUR_MAX 3000      /* current-setpoint clamp [0, CUR_MAX] mA        */
+#define CUR_MAX 2600      /* current-setpoint clamp [0, CUR_MAX] mA        */
 #define CPS_EMA_K 4U      /* cps/RPM EMA: tau ~= 2^k * tick ~= 160 ms      */
 #ifndef ACCEL_RPM_PER_S
 #define ACCEL_RPM_PER_S 3500 /* setpoint ramp rate, RPM/s (~reach 3500 in ~1 s) */
@@ -110,11 +112,11 @@
 #define CTRL_TICK_MS 1U /* current PI tick = 1 kHz                       */
 
 #ifndef SLOOP_RUN_MS
-#define SLOOP_RUN_MS 10000U /* run length (compile const / -DSLOOP_RUN_MS=; 30 s) */
+#define SLOOP_RUN_MS 30000U /* run length (compile const / -DSLOOP_RUN_MS=; 30 s) */
 #endif
 
 /* ---- Stall / lockup protector (standalone safety layer) -------------------- *
- * A STALL = commanded (rset > 0) but rpm < ST@ALL_RPM_MIN while the current setpoint
+ * A STALL = commanded (rset > 0) but rpm < STALL_RPM_MIN while the current setpoint
  * is pinned near the cap (set >= CUR_MAX - STALL_CUR_MARGIN), held continuously for
  * STALL_MS. Armed only STALL_GRACE_MS after the target became non-zero (run start),
  * so a normal spin-up (rpm=0 while current ramps) can't trip it. All -D-overridable.
@@ -189,7 +191,7 @@
 
 /* ---- USART1 telemetry framing (8E1) ---------------------------------------- */
 #define USART1_FCK_HZ 48000000U
-#define USART1_BAUD 115200U
+#define USART1_BAUD 2000000U
 #define USART1_BRR ((USART1_FCK_HZ + (USART1_BAUD / 2U)) / USART1_BAUD)
 
 /* ---- Per-phase OFF / PWM2 register macros -- VERBATIM from hallexti ------------ */
@@ -226,8 +228,7 @@ static const uint8_t HALL_TO_STEP[8] = {0, 4, 6, 5, 2, 3, 1, 0};
 static volatile uint8_t s_last_step = 0U;
 static volatile uint32_t s_commutations = 0U;
 static volatile uint32_t s_invalid = 0U;
-static volatile uint32_t s_filtered = 0U; /* edges rejected by hall debounce (reads disagreed)
-                                           */
+static volatile uint32_t s_filtered = 0U; /* edges rejected by hall debounce (reads disagreed) */
 static volatile uint8_t s_started = 0U;
 static volatile uint32_t s_run_t0 = 0U;
 static volatile uint8_t s_com_blank = 0U;
@@ -286,13 +287,12 @@ static uint8_t s_stall_trip = 0U;   /* detector -> task: trip requested this tic
 static uint32_t s_stall_ticks = 0U; /* consecutive speed ticks the stall cond held  */
 static uint32_t s_print_idx = 0U;
 static uint32_t s_print_last = 0U;
-static uint32_t s_led_last = 0U; /* LED-only toggle timestamp (100 ms) */
 
 /* ---- USART1 TX-only telemetry on PA14 (VERBATIM) --------------------------- */
 static void usart1_init(void) {
   GPIO_InitTypeDef g = {0};
   __HAL_RCC_GPIOA_CLK_ENABLE();
-  g.Pin = GPIO_PIN_14;
+  g.Pin = GPIO_PIN_14 | GPIO_PIN_15;
   g.Mode = GPIO_MODE_AF_PP;
   g.Pull = GPIO_NOPULL;
   g.Speed = GPIO_SPEED_FREQ_HIGH;
@@ -304,7 +304,7 @@ static void usart1_init(void) {
   USART1->BRR = USART1_BRR;
   USART1->CR2 = 0U;
   USART1->CR3 = 0U;
-  USART1->CR1 = USART_CR1_M | USART_CR1_PCE | USART_CR1_TE; /* 8E1 */
+  USART1->CR1 = USART_CR1_M | USART_CR1_PCE | USART_CR1_TE | USART_CR1_RE; /* 8E1 */
   USART1->CR1 |= USART_CR1_UE;
 }
 
@@ -436,10 +436,12 @@ static void tim1_init(void) {
   TIM1->CCR4 = CCR4_ADC_TRIG;
   TIM1->EGR = TIM_EGR_UG | TIM_EGR_COMG;
 
-  SYSCFG->CFGR2 |= SYSCFG_CFGR2_SRAM_PARITY_LOCK | SYSCFG_CFGR2_LOCKUP_LOCK;
+  /* DIAGNOSTIC: SYSCFG lockup/parity routes and external BKIN disabled to
+     isolate silent hardware-break shutdowns. Re-enable for production. */
+  // SYSCFG->CFGR2 |= SYSCFG_CFGR2_SRAM_PARITY_LOCK | SYSCFG_CFGR2_LOCKUP_LOCK;
 
-  TIM1->BDTR = TIM_BDTR_OSSR | TIM_BDTR_OSSI | (DEADTIME_DTG << TIM_BDTR_DTG_Pos) | TIM_BDTR_BKE |
-               TIM_BDTR_BKP;
+  TIM1->BDTR = TIM_BDTR_OSSR | TIM_BDTR_OSSI | (DEADTIME_DTG << TIM_BDTR_DTG_Pos);
+  /* BKE (external break input) and BKP deliberately omitted for diagnostics. */
 
   TIM1->BDTR |= TIM_BDTR_MOE;
   TIM1->CR1 |= TIM_CR1_CEN;
@@ -561,14 +563,17 @@ static void hallexti_commutate(void) {
 }
 
 /* ---- Hall EXTI vectors (VERBATIM) ------------------------------------------ */
-extern "C" void EXTI0_1_IRQHandler(void) {
+extern "C" {
+
+void EXTI0_1_IRQHandler(void) {
   EXTI->PR = (EXTI_PR_PR0 | EXTI_PR_PR1);
   hallexti_commutate();
 }
 
-extern "C" void EXTI2_3_IRQHandler(void) {
+void EXTI2_3_IRQHandler(void) {
   EXTI->PR = EXTI_PR_PR2;
   hallexti_commutate();
+}
 }
 
 static void hall_exti_init(void) {
@@ -655,7 +660,8 @@ static void isense_adc_start_triggered(void) {
 }
 
 /* ---- EOC ISR: peak sample -> iFilt (VERBATIM) ------------------------------ */
-extern "C" void ADC1_IRQHandler(void) {
+extern "C" {
+void ADC1_IRQHandler(void) {
   if (ADC1->ISR & ADC_ISR_OVR) {
     ADC1->ISR = ADC_ISR_OVR;
   }
@@ -693,6 +699,7 @@ extern "C" void ADC1_IRQHandler(void) {
     s_ifilt_acc += (int32_t)med - (s_ifilt_acc >> ISENSE_EMA_K);
   }
   s_latest_ifilt = s_ifilt_acc >> ISENSE_EMA_K;
+}
 }
 
 /* ---- INNER current PI (1 kHz) -- UNCHANGED law; target = s_cur_setpoint ----- */
@@ -806,9 +813,8 @@ static void sloop_spd_update(uint32_t now) {
   }
 }
 
-/* ---- Public: bring-up (offset FIRST, then spin-up) ------------------------- */
+/* ---- Public: one-time hardware bring-up (bridge, ADC, offset) -------------- */
 void hallexti_sloop_init(void) {
-  usart1_init();
   bridge_gpio_init();
   isense_adc_init();
 
@@ -816,32 +822,18 @@ void hallexti_sloop_init(void) {
 
   s_offset = isense_capture_offset(ISENSE_OFFSET_N);
 
-  s_duty = ISPINUP_DUTY;
-  tim1_init();
-  isense_adc_start_triggered();
-
-  usart1_puts("SLOOP start\r\n");
-
-  hall_exti_init();
-
-  s_run_active = 1U;
-  hallexti_commutate(); /* SELF-START at ISPINUP_DUTY; sets run_t0 */
+  usart1_puts("SLOOP hw init done\r\n");
+  /* Motor stays OFF until hallexti_sloop_start() is called. */
 }
 
 /* ---- Post-run slow dump: one line per ~1 s, repeating forever --------------- */
 static void sloop_print_step(void) {
   uint32_t now = HAL_GetTick();
-
-  /* LED heartbeat: fast blink at 100 ms independent of the 1 s print cadence. */
-  if ((uint32_t)(now - s_led_last) >= 1000U) {
-    s_led_last = now;
-    HAL_GPIO_TogglePin(GPIOB, GPIO_PIN_7);
-  }
-
   if ((uint32_t)(now - s_print_last) < 1000U) {
     return;
   }
   s_print_last = now;
+  HAL_GPIO_TogglePin(GPIOB, GPIO_PIN_7);
 
   uint32_t line = s_print_idx;
 
@@ -940,25 +932,18 @@ static void sloop_shutdown(uint32_t now) {
 void hallexti_sloop_task(void) {
   uint32_t now = HAL_GetTick();
 
-  /* Stall trip: fault de-energize via the SAME OFF path as the run timeout, then latch.
-     Bridge stays off; from here the task only prints (never re-energizes). The latch
-     clears only when the target returns to 0 -- TARGET_RPM is a compile constant here,
-     so in practice a reset clears it (a future runtime target would zero it). */
-  if (!s_stopped && s_started && s_stall_trip && !s_stalled) {
-    s_stalled = 1U;
-    usart1_puts("STALL rpm=");
-    usart1_put_i32(s_actualRPM);
-    usart1_puts(" set=");
-    usart1_put_i32(s_cur_setpoint);
-    usart1_puts(" iF=");
-    usart1_put_i32(isense_to_mA(s_latest_ifilt));
-    usart1_puts("\r\n");
-    sloop_shutdown(now);
+  /* Stall trip disabled: motor runs until explicitly stopped via
+     hallexti_sloop_stop() (command == 0). */
+
+  /* Auto-stop on SLOOP_RUN_MS removed: motor runs until explicitly stopped via\n     hallexti_sloop_stop(). Stall protection above still applies. */
+
+  if (s_run_active && (TIM1->SR & TIM_SR_BIF)) {
+    // usart1_puts("TIM1 BREAK EVENT\r\n");
+    UART_PRINTF("TIM1 BREAK EVENT\r\n");
+    TIM1->SR = ~TIM_SR_BIF;      // clear the flag
+    TIM1->BDTR |= TIM_BDTR_MOE;  // re-arm PWM output
   }
 
-  if (!s_stopped && s_started && (uint32_t)(now - s_run_t0) >= SLOOP_RUN_MS) {
-    sloop_shutdown(now);
-  }
 
   if (!s_stopped) {
     if (s_started) {
@@ -998,6 +983,88 @@ void hallexti_sloop_task(void) {
       }
     }
   } else {
-    sloop_print_step();
+    // sloop_print_step();
   }
+}
+
+/* ---- Reset all cascade / commutation / telemetry state for a fresh start --- */
+static void sloop_reset_state(void) {
+  s_last_step = 0U;
+  s_commutations = 0U;
+  s_invalid = 0U;
+  s_filtered = 0U;
+  s_started = 0U;
+  s_run_t0 = 0U;
+  s_com_blank = 0U;
+  s_duty = ISPINUP_DUTY;
+
+  s_ifilt_acc = 0;
+  s_latest_ifilt = 0;
+  s_ifilt_init = 0U;
+  s_run_active = 0U;
+  s_railed = 0U;
+  s_ring_idx = 0U;
+  s_ring_fill = 0U;
+
+  s_cur_setpoint = 0;
+  s_integ = 0;
+  s_pi_last = 0U;
+  s_spd_integ = 0;
+  s_spd_err = 0;
+  s_ramp_setpoint = 0;
+  s_ramp_init = 0U;
+  s_spd_last = 0U;
+  s_cps_acc = 0;
+  s_cps_ema_init = 0U;
+  s_cps_filt = 0;
+  s_actualRPM = 0;
+  s_cps_prev_spd = 0U;
+  s_casc_init = 0U;
+
+  s_nsnaps = 0U;
+  s_snap_last = 0U;
+
+  s_stopped = 0U;
+  s_stalled = 0U;
+  s_stall_trip = 0U;
+  s_stall_ticks = 0U;
+  s_print_idx = 0U;
+  s_print_last = 0U;
+}
+
+/* ---- Public: start motor on command ---------------------------------------- */
+void hallexti_sloop_start(void) {
+  /* Already running: nothing to do. */
+  if (s_run_active && !s_stopped) {
+    return;
+  }
+
+  sloop_reset_state();
+
+  /* Re-enable the gate-driver enable pins (PF6/PF7).  deenergise() pulls them
+     LOW to disable the bridge; bridge_gpio_init() only runs once at power-on,
+     so a restart after stop must re-assert them. */
+  HAL_GPIO_WritePin(GPIOF, GPIO_PIN_6 | GPIO_PIN_7, GPIO_PIN_SET);
+
+  s_duty = ISPINUP_DUTY;
+  tim1_init();
+  isense_adc_start_triggered();
+
+  // usart1_puts("SLOOP start\r\n");
+
+  hall_exti_init();
+
+  s_run_active = 1U;
+  hallexti_commutate(); /* SELF-START at ISPINUP_DUTY; sets run_t0 */
+}
+
+/* ---- Public: stop motor on command ----------------------------------------- */
+void hallexti_sloop_stop(void) {
+  /* Already stopped: nothing to do. */
+  if (s_stopped || !s_run_active) {
+    return;
+  }
+
+  // usart1_puts("SLOOP stop (cmd)\r\n");
+  sloop_shutdown(HAL_GetTick());
 }

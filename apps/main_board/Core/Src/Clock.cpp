@@ -21,6 +21,7 @@ void PeripheralClocksInit() {
 
   // SPI
   __HAL_RCC_SPI1_CLK_ENABLE();
+  __HAL_RCC_SPI2_CLK_ENABLE();
   __HAL_RCC_SPI4_CLK_ENABLE();
 
   // DMA
@@ -29,6 +30,8 @@ void PeripheralClocksInit() {
 
   // Timers
   __HAL_RCC_TIM2_CLK_ENABLE();
+  __HAL_RCC_TIM13_CLK_ENABLE();
+  __HAL_RCC_TIM14_CLK_ENABLE();
 
   // I2C
   __HAL_RCC_I2C2_CLK_ENABLE();

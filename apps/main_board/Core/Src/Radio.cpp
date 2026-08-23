@@ -248,7 +248,7 @@ bool Radio::AttemptRegistration() {
   }
 
   // 3. Beacon is received. Send response
-  UART_PRINTF("[sending robot response] time now is %u\r\n", GetCurrentTimeUs());
+  // UART_PRINTF("[sending robot response] time now is %u\r\n", GetCurrentTimeUs());
   if (!SendRobotResponse()) return false;
 
   // 4. Wait until base station sends command to this robot. IN THE NEXT CYCLE, NOT THE CURRENT
@@ -298,8 +298,8 @@ bool Radio::ProcessRobotCommand(uint8_t* command_msg) {
   UART_PRINTF(
       "[RobotComm:UdpComm]: Deserialized. Robot %d: vx=%0.3f, "
       "vy=%0.3f, omega=%0.3f, chargeVal=%0.3f, "
-      "kickVal=%0.3f\r\n",
-      rob_cmd.id, rob_cmd.vx, rob_cmd.vy, rob_cmd.w, rob_cmd.chargeVal, rob_cmd.kickVal);
+      "kickVal=%0.3f, dribblerVal=%0.3f\r\n",
+      rob_cmd.id, rob_cmd.vx, rob_cmd.vy, rob_cmd.w, rob_cmd.chargeVal, rob_cmd.kickVal, rob_cmd.dribbler);
   robot.ReceiveCommand(rob_cmd);
 
   // Now sync the time

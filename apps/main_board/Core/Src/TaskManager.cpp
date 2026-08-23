@@ -1,6 +1,6 @@
 #include "TaskManager.h"
 
-#include "SpiTask.h"
+#include "SpiComm.h"
 #include "UartDMA.h"
 #include "stream_buffer.h"
 #include "usart.h"
@@ -14,7 +14,6 @@ TaskHandle_t TaskManager::motor_task_handle = nullptr;
 TaskHandle_t TaskManager::default_task_handle = nullptr;
 TaskHandle_t TaskManager::robot_task_handle = nullptr;
 TaskHandle_t TaskManager::imu_task_handle = nullptr;
-TaskHandle_t TaskManager::spi_task_handle = nullptr;
 TaskHandle_t TaskManager::motor_send_task_handle = nullptr;
 TaskHandle_t TaskManager::kicker_task_handle = nullptr;
 TaskHandle_t TaskManager::ir_task_handle = nullptr;
@@ -141,15 +140,6 @@ void TaskManager::CreateLoggingTask() {
                   tskIDLE_PRIORITY + 3, &logging_task_handle);
   if (logging_task_status != pdPASS) {
     UART_PRINT("[TaskManager::CreateLoggingTask]: Failed to create logging task\r\n");
-  }
-}
-
-void TaskManager::CreateSpiTask() {
-  // NOTE: Task size is taken in words
-  BaseType_t spi_task_status = xTaskCreate(SpiTask, "SpiTask", TaskSize::spi_task_size_bytes / 4,
-                                           NULL, tskIDLE_PRIORITY + 3, &spi_task_handle);
-  if (spi_task_status != pdPASS) {
-    UART_PRINT("[TaskManager::CreateSpiTask]: Failed to create spi task\r\n");
   }
 }
 

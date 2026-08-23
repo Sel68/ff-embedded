@@ -79,17 +79,29 @@ void TaskManager::MotorSendTask(void* argument) {
 
     // Send the speeds
     // Send the speeds to each motor over DMA (non-blocking)
+    // int drib = 0;
     for (uint8_t i = 0; i < SystemConstants::num_motors; ++i) {
-      memcpy(robot.motor.tx_dma_buffer[i], (uint8_t*)&robot.motor.current_speed[i], sizeof(int));
-      HAL_StatusTypeDef status = HAL_UART_Transmit_DMA(robot.motor.wheel_to_uart[i],
-                                                       robot.motor.tx_dma_buffer[i], sizeof(int));
+      // robot.motor.current_speed[i] = 10;
+      HAL_StatusTypeDef status;
+
+      if (i == 0) {
+        memcpy(robot.motor.tx_dma_buffer[i], (uint8_t*)&robot.drib, sizeof(int));
+        status = HAL_UART_Transmit_DMA(robot.motor.wheel_to_uart[i], robot.motor.tx_dma_buffer[i],
+                                       sizeof(int));
+
+        UART_PRINTF(COLOR_YELLOW "Value sent:  %d" COLOR_RESET "\r\n", robot.drib);
+      } else {
+        memcpy(robot.motor.tx_dma_buffer[i], (uint8_t*)&robot.motor.current_speed[i], sizeof(int));
+        status = HAL_UART_Transmit_DMA(robot.motor.wheel_to_uart[i], robot.motor.tx_dma_buffer[i],
+                                       sizeof(int));
+      }
       if (status != HAL_OK) {
         UART_PRINTF(COLOR_RED
                     "[TaskManager::MotorSendTask]: Failed to send to motor %d" COLOR_RESET "\r\n",
                     i);
       }
-      UART_PRINTF(COLOR_GREEN "sent to motor %d. speed %d" COLOR_RESET "\r\n", i,
-                  robot.motor.current_speed[i]);
+      // UART_PRINTF(COLOR_GREEN "sent to motor %d. speed %d" COLOR_RESET "\r\n", i,
+      // robot.motor.current_speed[i]);
     }
     osDelay(pdMS_TO_TICKS(50));
   }

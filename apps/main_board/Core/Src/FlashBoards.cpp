@@ -20,7 +20,7 @@ static const flash_driver_def f_drivers[] = {
     {"M4", &husart3, TCA9539_P1(2), TCA9539_P1(3), motor_controller_bin, &motor_controller_bin_len,
      true},
     {"Dribbler", &huart5, TCA9539_P0(2), TCA9539_P0(3), dribbler_motor_controller_bin,
-     &dribbler_motor_controller_bin_len, false},
+     &dribbler_motor_controller_bin_len, true},
 };
 
 bool FlashPowerBoard() {
@@ -31,7 +31,7 @@ bool FlashPowerBoard() {
     return false;
   }
 
-  for (uint32_t i = 0; i < num_drivers; i++) {
+  for (uint32_t i = 0; i < 6; i++) {
     if (!f_drivers[i].flash_this_run) {
       UART_PRINTF("[FlashPowerBoard]: NOT FLASHING i = %d\r\n", i);
       continue;

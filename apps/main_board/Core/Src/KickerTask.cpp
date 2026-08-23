@@ -4,8 +4,6 @@
 void TaskManager::KickerTask(void* argument) {
   UART_PRINTF("[TaskManager::KickerTask]: Started\r\n");
 
-  // robot.Init() is now called in Main.cpp before osKernelStart()
-
   bool charging_initiated = false;
   bool was_ready = false;
   float last_charge_val = -1.0f;
@@ -13,13 +11,24 @@ void TaskManager::KickerTask(void* argument) {
   bool kick_initiated = false;
   float last_kick_val = -1.0f;
 
+  uint32_t last_print_tick = 0;
+  static const uint32_t VOLTAGE_PRINT_INTERVAL_MS = 250;
+
   for (;;) {
     RobotCommandMsg cmd = robot.GetCommand();
 
+    // --- Periodic SPI Voltage Read & UART Print ---
+    uint32_t current_tick = HAL_GetTick();
+    if ((current_tick - last_print_tick) >= VOLTAGE_PRINT_INTERVAL_MS) {
+      last_print_tick = current_tick;
+      float voltage = robot.GetKickerVoltage();
+      float temp = robot.GetKickerTemperature();
+      UART_PRINTF("[TaskManager::KickerTask]: Cap Voltage = %0.2f V | Temp = %0.2f C\r\n", voltage,
+                  temp);
+    }
+
     // --- chargeVal handling ---
     if (cmd.chargeVal != last_charge_val) {
-      UART_PRINTF("[TaskManager::KickerTask]: Received command: chargeVal=%0.3f\r\n",
-                  cmd.chargeVal);
       last_charge_val = cmd.chargeVal;
     }
 
@@ -32,35 +41,33 @@ void TaskManager::KickerTask(void* argument) {
       was_ready = false;
     }
 
-    // --- Time-based safety limit evaluation ---
     if (robot.UpdateKickerChargeTimer()) {
-      // We intentionally leave charging_initiated = true here.
-      // This forces the system to wait until the sender actually sends
-      // chargeVal == 0.0f before it is allowed to start a new charge cycle.
       was_ready = false;
-      UART_PRINTF("[TaskManager::KickerTask]: 1-second charge complete.\r\n");
     }
 
-    // --- kickVal handling (mirrors chargeVal pattern) ---
+    // --- kickVal handling (Mapped to Velocity) ---
     if (cmd.kickVal != last_kick_val) {
-      UART_PRINTF("[TaskManager::KickerTask]: Received command: kickVal=%0.3f\r\n", cmd.kickVal);
       last_kick_val = cmd.kickVal;
     }
 
-    // MODIFIED: Now triggers on ANY value greater than 0, and passes that value to TriggerKick
     if (cmd.kickVal > 0.0f && !kick_initiated) {
-      UART_PRINTF("[TaskManager::KickerTask]: Kicking with power %0.3f!\r\n", cmd.kickVal);
-      robot.TriggerKick(cmd.kickVal);
-      kick_initiated = true;  // won't kick again until kickVal goes back to 0.0f
+      // Directly maps:
+      // 0.2 -> 1.0 m/s
+      // 0.4 -> 2.0 m/s
+      // 0.6 -> 3.0 m/s
+      // 0.8 -> 4.0 m/s
+      // 1.0 -> 5.0 m/s
+      float target_velocity = cmd.kickVal * 5.0f;
+
+      robot.TriggerKick(target_velocity);
+      kick_initiated = true;
+
     } else if (cmd.kickVal == 0.0f && kick_initiated) {
-      UART_PRINTF(
-          "[TaskManager::KickerTask]: Kick reset. Ready to kick again on next K press.\r\n");
       kick_initiated = false;
     }
 
     bool is_ready = robot.IsKickerReady();
     if (charging_initiated && is_ready && !was_ready) {
-      UART_PRINTF("[TaskManager::KickerTask]: Charged and ready\r\n");
       was_ready = true;
     }
 

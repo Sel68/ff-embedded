@@ -43,8 +43,8 @@ set(MX_Application_Src
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/ColorSensorTask.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/ImuTask.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/LoggingTask.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/SpiTask.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/tim.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/SpiComm.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/tim.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/IMU.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/MagnetometerPort.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/Position.cpp
@@ -68,7 +68,7 @@ set(MX_Application_Src
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/irTask.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/i2c.c
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/SPI.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/stm32h7xx_it.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/stm32h7xx_it.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/stm32h7xx_hal_msp.c
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/stm32h7xx_hal_timebase_tim.c
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Core/Src/sysmem.c

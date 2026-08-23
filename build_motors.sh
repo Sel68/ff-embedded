@@ -41,7 +41,7 @@ cd "$DRIBBLER_BUILD_DIR"
 
 cmake "$PROJECT_ROOT" \
     -DTARGET_BOARD=motor_controller \
-    -DDribbler=OFF
+    -DDribbler=ON
 
 make -j4
 

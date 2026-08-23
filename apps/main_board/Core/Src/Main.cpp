@@ -25,6 +25,10 @@
   B7  = IMU CS
   B10 = USART3 TX @ DMA1 Stream2 (Drive Motor 4)
   B11 = USART3 RX @ DMA1 Stream1
+  B12 = Kicker CS
+  B13 = SPI2 SCLK (Kicker)
+  B14 = SPI2 MISO
+  B15 = SPI2 MOSI
 
   C4  = Radio Busy
   C5  = Radio IRQ
@@ -94,9 +98,6 @@ unsigned int dribbler_motor_controller_bin_len = 0;
 unsigned char ir_controller_bin[] = {};
 unsigned int ir_controller_bin_len = 0;
 #endif
-
-unsigned char dribbler_motor_controller_bin[] = {};
-unsigned int dribbler_motor_controller_bin_len = 0;
 
 void OsInit() {
   osKernelInitialize();

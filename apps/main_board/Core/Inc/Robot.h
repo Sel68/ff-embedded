@@ -25,8 +25,11 @@ class Robot {
   void stopChargeKicker();
   bool UpdateKickerChargeTimer();
   bool IsKickerReady();
-  void TriggerKick(float power);
+  void TriggerKick(float target_velocity);
   void TriggerChip(float power);
+
+  float GetKickerVoltage();
+  float GetKickerTemperature();
 
   Radio radio;
   Motors motor;
@@ -34,6 +37,7 @@ class Robot {
   IrSensor ir_sensor;
   MAG mag;
   ColorSensor color_sensor;
+  int drib = 0;
 
  private:
   KickerBoard kicker;

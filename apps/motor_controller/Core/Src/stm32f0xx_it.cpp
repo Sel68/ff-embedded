@@ -146,12 +146,14 @@ void DMA1_Channel1_IRQHandler(void) {
   // doControl();
 }
 
+#if !Dribbler
 void ADC1_IRQHandler(void) {
   // clear flags
   ADC1->ISR = ADC_ISR_EOSMP | ADC_ISR_EOC | ADC_ISR_EOSEQ | ADC_ISR_OVR;
 
   pNextAdcFunc();
 }
+#endif
 
 void TIM1_BRK_UP_TRG_COM_IRQHandler(void) {
   uint32_t sr = TIM1->SR;

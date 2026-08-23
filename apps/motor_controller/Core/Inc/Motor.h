@@ -148,6 +148,8 @@ class Motor {
   void ControlStep();
   void SetDutyPercent(float percent);
 
+  void ReceiveCommandStep();
+
  private:
   void LoggingStep();
   void ResetState();
@@ -157,7 +159,6 @@ class Motor {
   void ApplyPhase(uint8_t idx, PwmPhaseState state, uint32_t& ccmr, uint32_t& ccer);
   void RestartFromStop();
   void SlowControlStep();
-  void ReceiveCommandStep();
   void RecoverFault();
   void SpeedStep();
   void SendMotorMessage();

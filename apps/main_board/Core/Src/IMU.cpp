@@ -1,6 +1,6 @@
 #include "IMU.h"
 
-#include "SpiTask.h"
+#include "SpiComm.h"
 #include "TaskManager.h"
 
 static constexpr float GYRO_SENS_LSB_PER_DPS = 16.4f;  // 2000 dps

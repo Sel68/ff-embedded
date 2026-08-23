@@ -1,5 +1,5 @@
 #include "FreeRTOS.h"
-#include "SpiTask.h"
+#include "SpiComm.h"
 #include "Sx1280Conf.h"
 #include "TaskManager.h"
 #include "Uart.h"

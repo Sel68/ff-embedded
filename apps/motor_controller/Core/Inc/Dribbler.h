@@ -1,5 +1,5 @@
-#ifndef Dribbler_H
-#define Dribbler_H
+#ifndef HALLEXTI_SLOOP_H
+#define HALLEXTI_SLOOP_H
 
 /*
  * Cascaded dribbler SPEED (RPM) control: an outer PI speed loop wraps the existing
@@ -18,6 +18,11 @@
 
 #include "main.h"
 
+#ifndef HALL_SPIN_EXTI_SLOOP
+#define HALL_SPIN_EXTI_SLOOP 0
+#endif
+
+
 /* One-time bring-up: USART1, bridge, ADC + zero-current offset (motor OFF), then
    self-start and spin at the fixed spin-up duty. */
 void hallexti_sloop_init(void);
@@ -28,4 +33,13 @@ void hallexti_sloop_init(void);
    and slow-prints the buffer at ~1 line/s (repeating). */
 void hallexti_sloop_task(void);
 
-#endif
+/* Start the dribbler motor (call when command == 1). Safe to call while already
+   running (no-op). Performs self-start kick + enables the cascade. */
+void hallexti_sloop_start(void);
+
+/* Stop the dribbler motor (call when command == 0). De-energises the bridge and
+   disables commutation. Safe to call while already stopped (no-op). */
+void hallexti_sloop_stop(void);
+
+#endif /* HALL_SPIN_EXTI_SLOOP */
+

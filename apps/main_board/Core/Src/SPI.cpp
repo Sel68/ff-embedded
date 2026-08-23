@@ -1,14 +1,16 @@
 #include "spi.h"
 
 SPI_HandleTypeDef hspi1;  // Radio
+SPI_HandleTypeDef hspi2;  // Kicker
 SPI_HandleTypeDef hspi4;  // Gyro
 
 void SPIInit() {
-  MX_SPI1_Init();
-  MX_SPI4_Init();
+  SPI1Init();
+  SPI2Init();
+  SPI4Init();
 }
 
-void MX_SPI1_Init(void) {
+void SPI1Init(void) {
   hspi1.Instance = SPI1;
   hspi1.Init.Mode = SPI_MODE_MASTER;
   hspi1.Init.Direction = SPI_DIRECTION_2LINES;
@@ -29,7 +31,27 @@ void MX_SPI1_Init(void) {
   HAL_NVIC_EnableIRQ(SPI1_IRQn);
 }
 
-void MX_SPI4_Init(void) {
+void SPI2Init() {
+  hspi2.Instance = SPI2;
+  hspi2.Init.Mode = SPI_MODE_MASTER;
+  hspi2.Init.Direction = SPI_DIRECTION_2LINES;
+  hspi2.Init.DataSize = SPI_DATASIZE_16BIT;
+  hspi2.Init.CLKPolarity = SPI_POLARITY_LOW;
+  hspi2.Init.CLKPhase = SPI_PHASE_1EDGE;
+  hspi2.Init.NSS = SPI_NSS_SOFT;
+  hspi2.Init.BaudRatePrescaler = SPI_BAUDRATEPRESCALER_64;
+  hspi2.Init.FirstBit = SPI_FIRSTBIT_MSB;
+  hspi2.Init.TIMode = SPI_TIMODE_DISABLE;
+  hspi2.Init.CRCCalculation = SPI_CRCCALCULATION_DISABLE;
+  hspi2.Init.CRCPolynomial = 10;
+  if(HAL_SPI_Init(&hspi2) != HAL_OK) {
+    Error_Handler();
+  }
+
+  // Interrupt?
+}
+
+void SPI4Init(void) {
   hspi4.Instance = SPI4;
   hspi4.Init.Mode = SPI_MODE_MASTER;
   hspi4.Init.Direction = SPI_DIRECTION_2LINES;
