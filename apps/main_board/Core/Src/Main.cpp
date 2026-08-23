@@ -104,8 +104,9 @@ void OsInit() {
   TaskManager::CreateDatastructures();
   TaskManager::CreateTasks();
   HAL_SuspendTick();
-  UART_PRINTF(COLOR_GREEN "[MainBoard::OsInit]: Tasks Created" COLOR_RESET "\r\n");
-  // robot.Init();  // Initialize kicker GPIO + timers before any task uses them
+  UART_PRINTF(COLOR_GREEN "[MainBoard::OsInit]: Tasks Created" COLOR_RESET
+                          "\r\n");
+  robot.Init();  // Initialize kicker GPIO + timers before any task uses them
   osKernelStart();
 
   while (1) {
@@ -141,8 +142,9 @@ void Error_Handler(void) {
  */
 void assert_failed(uint8_t* file, uint32_t line) {
   /* USER CODE BEGIN 6 */
-  /* User can add his own implementation to report the file name and line number,
-     ex: printf("Wrong parameters value: file %s on line %d\r\n", file, line) */
+  /* User can add his own implementation to report the file name and line
+     number, ex: printf("Wrong parameters value: file %s on line %d\r\n", file,
+     line) */
   /* USER CODE END 6 */
 }
 #endif /* USE_FULL_ASSERT */

@@ -50,7 +50,7 @@ void TaskManager::CreateTasks() {
   // CreateColorSensorTask();
   CreateCommInterruptTask();
   CreateCommTask();
-  // CreateKickerTask();
+  CreateKickerTask();
   CreateImuTask();
   CreateMotorTask();
   CreateMotorSendTask();
@@ -66,13 +66,14 @@ void TaskManager::CreateTasks() {
 void TaskManager::VerifyRAMUsage() {
   while (TaskSize::total_bytes >= configTOTAL_HEAP_SIZE) {
     UART_PRINTF(COLOR_RED
-                "[TaskManager::VerifyRAMUsage]: ERROR! Tasks size %d, FreeRTOS Heap %d" COLOR_RESET
-                "\r\n",
+                "[TaskManager::VerifyRAMUsage]: ERROR! Tasks size %d, FreeRTOS "
+                "Heap %d" COLOR_RESET "\r\n",
                 TaskSize::total_bytes, configTOTAL_HEAP_SIZE);
     osDelay(1000);
   }
   UART_PRINTF(COLOR_GREEN
-              "[TaskManager::VerifyRAMUsage]: Tasks size %d, FreeRTOS Heap %d" COLOR_RESET "\r\n",
+              "[TaskManager::VerifyRAMUsage]: Tasks size %d, FreeRTOS Heap "
+              "%d" COLOR_RESET "\r\n",
               TaskSize::total_bytes, configTOTAL_HEAP_SIZE);
 }
 
@@ -109,7 +110,9 @@ void TaskManager::CreateColorSensorTask() {
       xTaskCreate(ColorSensorTask, "ColorSensorTask", TaskSize::sensor_task_size_bytes / 4, NULL,
                   tskIDLE_PRIORITY + 3, &color_sensor_task_handle);
   if (color_sensor_task_status != pdPASS) {
-    UART_PRINT("[TaskManager::CreateColorSensorTask]: Failed to create color sensor task\r\n");
+    UART_PRINT(
+        "[TaskManager::CreateColorSensorTask]: Failed to create color sensor "
+        "task\r\n");
   }
 }
 
@@ -119,7 +122,9 @@ void TaskManager::CreateCommInterruptTask() {
       CommInterruptTask, "CommInterruptTask", TaskSize::comm_interrupt_task_size_bytes / 4, NULL,
       tskIDLE_PRIORITY + 5, &comm_interrupt_task_handle);
   if (comm_interrupt_task_status != pdPASS) {
-    UART_PRINT("[TaskManager::CreateCommInterruptTask]: Failed to create comm interrupt task\r\n");
+    UART_PRINT(
+        "[TaskManager::CreateCommInterruptTask]: Failed to create comm "
+        "interrupt task\r\n");
   }
 }
 
@@ -169,7 +174,9 @@ void TaskManager::CreateMotorSendTask() {
       xTaskCreate(MotorSendTask, "MotorSendTask", TaskSize::motor_send_task_size_bytes / 4, NULL,
                   tskIDLE_PRIORITY + 3, &motor_send_task_handle);
   if (motor_send_task_status != pdPASS) {
-    UART_PRINT("[TaskManager::CreateSendMotorTask]: Failed to create motor send task\r\n");
+    UART_PRINT(
+        "[TaskManager::CreateSendMotorTask]: Failed to create motor send "
+        "task\r\n");
   }
 }
 void TaskManager::CreateIrTask() {

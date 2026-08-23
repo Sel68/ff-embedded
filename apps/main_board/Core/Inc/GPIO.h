@@ -40,6 +40,9 @@
 #define COLOR_LED1_Pin GPIO_PIN_4  // was PG4 in bit-bang test -> group {0,3}
 #define COLOR_LED2_Pin GPIO_PIN_3  // was PG3 in bit-bang test -> group {2,4}
 #define COLOR_LED3_Pin GPIO_PIN_2  // was PG2 in bit-bang test -> channel 1
+#define COLOR_LED1_Pin GPIO_PIN_4  // was PG4 in bit-bang test -> group {0,3}
+#define COLOR_LED2_Pin GPIO_PIN_3  // was PG3 in bit-bang test -> group {2,4}
+#define COLOR_LED3_Pin GPIO_PIN_2  // was PG2 in bit-bang test -> channel 1
 #define COLOR_LED_GPIO_Port GPIOG
 #define COLOR_I2C_SCL_Pin GPIO_PIN_5
 #define COLOR_I2C_SDA_Pin GPIO_PIN_6
@@ -61,12 +64,11 @@
 #define KICK_CHG_GPIO_Port GPIOG
 #define KICK_DONE_Pin GPIO_PIN_10
 #define KICK_DONE_GPIO_Port GPIOG
-#define KICK_DIS1_Pin GPIO_PIN_9  // TIM14_CH1
-#define KICK_DIS1_GPIO_Port GPIOF
-#define KICK_DIS2_Pin GPIO_PIN_8  // TIM13_CH1
+#define KICK_DIS2_Pin GPIO_PIN_9  // TIM14_CH1
 #define KICK_DIS2_GPIO_Port GPIOF
-
-#define KICK_CS_Pin GPIO_PIN_12
-#define KICK_CS_GPIO_Port GPIOG
+#define KICK_DIS1_Pin GPIO_PIN_8  // TIM13_CH1
+#define KICK_DIS1_GPIO_Port GPIOF
+#define KICK_NSS_Pin GPIO_PIN_12
+#define KICK_NSS_GPIO_Port GPIOG
 
 #endif  // GPIO_H

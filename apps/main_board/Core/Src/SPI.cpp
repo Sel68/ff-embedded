@@ -3,6 +3,7 @@
 SPI_HandleTypeDef hspi1;  // Radio
 SPI_HandleTypeDef hspi2;  // Kicker
 SPI_HandleTypeDef hspi4;  // Gyro
+SPI_HandleTypeDef hspi2;  // Kicker ADC
 
 void SPIInit() {
   SPI1Init();
@@ -44,7 +45,7 @@ void SPI2Init() {
   hspi2.Init.TIMode = SPI_TIMODE_DISABLE;
   hspi2.Init.CRCCalculation = SPI_CRCCALCULATION_DISABLE;
   hspi2.Init.CRCPolynomial = 10;
-  if(HAL_SPI_Init(&hspi2) != HAL_OK) {
+  if (HAL_SPI_Init(&hspi2) != HAL_OK) {
     Error_Handler();
   }
 
@@ -59,8 +60,8 @@ void SPI4Init(void) {
   hspi4.Init.CLKPolarity = SPI_POLARITY_HIGH;
   hspi4.Init.CLKPhase = SPI_PHASE_2EDGE;
   hspi4.Init.NSS = SPI_NSS_SOFT;
-  // Datasheet says 24 MHz. If I do prescalar as 4, then speed becomes 100 / 4 = 25 MHz. To be
-  // safe, it is 8
+  // Datasheet says 24 MHz. If I do prescalar as 4, then speed becomes 100 / 4 =
+  // 25 MHz. To be safe, it is 8
   hspi4.Init.BaudRatePrescaler = SPI_BAUDRATEPRESCALER_8;  // 100 / 8 = 12.5 MHz
   hspi4.Init.FirstBit = SPI_FIRSTBIT_MSB;
   hspi4.Init.TIMode = SPI_TIMODE_DISABLE;

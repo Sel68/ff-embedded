@@ -3,7 +3,6 @@
 
 void TaskManager::RobotTask(void* argument) {
   UART_PRINT("[TaskManager::RobotTask]: Started\r\n");
-  // robot.Init();
   // robot.sensors.Init();
 
   UART_PRINT("[TaskManager::RobotTask]: Init done\r\n");
@@ -11,7 +10,8 @@ void TaskManager::RobotTask(void* argument) {
   for (;;) {
     // robot.sensors.Update();
 
-    // UART_PRINTF("[TaskManager::RobotTask]: Pose theta %0.2f\r\n", robot.sensors.GetTheta());
+    // UART_PRINTF("[TaskManager::RobotTask]: Pose theta %0.2f\r\n",
+    // robot.sensors.GetTheta());
 
     osDelay(pdMS_TO_TICKS(10));
   }

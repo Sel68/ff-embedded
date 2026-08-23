@@ -17,7 +17,7 @@ echo " BUILDING Driver MOTOR"
 echo "============================================================"
 echo ""
 
-# rm -rf "$MOTOR_BUILD_DIR"
+rm -rf "$MOTOR_BUILD_DIR"
 mkdir -p "$MOTOR_BUILD_DIR"
 cd "$MOTOR_BUILD_DIR"
 

@@ -1,5 +1,6 @@
 #include "Robot.h"
 #include "TaskManager.h"
+#include "Timing.h"
 
 void TaskManager::KickerTask(void* argument) {
   UART_PRINTF("[TaskManager::KickerTask]: Started\r\n");
@@ -14,17 +15,22 @@ void TaskManager::KickerTask(void* argument) {
   uint32_t last_print_tick = 0;
   static const uint32_t VOLTAGE_PRINT_INTERVAL_MS = 250;
 
+  uint32_t last_print_tick = 0;
+  static const uint32_t VOLTAGE_PRINT_INTERVAL_MS = 250;
+
   for (;;) {
     RobotCommandMsg cmd = robot.GetCommand();
 
     // --- Periodic SPI Voltage Read & UART Print ---
-    uint32_t current_tick = HAL_GetTick();
+    uint32_t current_tick = GetCurrentTimeMs();
     if ((current_tick - last_print_tick) >= VOLTAGE_PRINT_INTERVAL_MS) {
       last_print_tick = current_tick;
       float voltage = robot.GetKickerVoltage();
       float temp = robot.GetKickerTemperature();
-      UART_PRINTF("[TaskManager::KickerTask]: Cap Voltage = %0.2f V | Temp = %0.2f C\r\n", voltage,
-                  temp);
+      UART_PRINTF(
+          "[TaskManager::KickerTask]: Cap Voltage = %0.2f V | Temp = %0.2f "
+          "C\r\n",
+          voltage, temp);
     }
 
     // --- chargeVal handling ---
@@ -32,13 +38,19 @@ void TaskManager::KickerTask(void* argument) {
       last_charge_val = cmd.chargeVal;
     }
 
-    if (cmd.chargeVal == 1.0f && !charging_initiated) {
-      robot.chargeKicker();
-      charging_initiated = true;
+    static bool charge_refused = false;
+
+    if (cmd.chargeVal == 1.0f && !charging_initiated && !charge_refused) {
+      charging_initiated = robot.chargeKicker();
+      if (!charging_initiated) {
+        charge_refused = true;
+      }
     } else if (cmd.chargeVal == 0.0f && charging_initiated) {
       robot.stopChargeKicker();
       charging_initiated = false;
       was_ready = false;
+    } else if (cmd.chargeVal == 0.0f) {
+      charge_refused = false;
     }
 
     if (robot.UpdateKickerChargeTimer()) {
@@ -51,22 +63,15 @@ void TaskManager::KickerTask(void* argument) {
     }
 
     if (cmd.kickVal > 0.0f && !kick_initiated) {
-      // Directly maps:
-      // 0.2 -> 1.0 m/s
-      // 0.4 -> 2.0 m/s
-      // 0.6 -> 3.0 m/s
-      // 0.8 -> 4.0 m/s
-      // 1.0 -> 5.0 m/s
       float target_velocity = cmd.kickVal * 5.0f;
-
       robot.TriggerKick(target_velocity);
       kick_initiated = true;
-
     } else if (cmd.kickVal == 0.0f && kick_initiated) {
       kick_initiated = false;
     }
 
     bool is_ready = robot.IsKickerReady();
+
     if (charging_initiated && is_ready && !was_ready) {
       was_ready = true;
     }

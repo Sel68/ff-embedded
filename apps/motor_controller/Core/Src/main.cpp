@@ -8,7 +8,8 @@
     DMA1 Channel 1: ADC             (High Priority)
     DMA1 Channel 2: USART 1 TX      (Medium Priority)
     DMA1 Channel 3: USART 1 RX      (Low Priority)
-    DMA1 Channel 4: TIM1_CH4        (Very High Priority)    (ADC Trigger & Encoder Capturer)
+    DMA1 Channel 4: TIM1_CH4        (Very High Priority)    (ADC Trigger &
+  Encoder Capturer)
 
   Timers:
     TIM6  = SysTick
@@ -84,7 +85,7 @@ int DribblerMain() {
         } else if (value == 0 && !temp) {
           count++;
           UART_PRINTF("Dribbler OFF\r\n");
-          if(count >= 5){
+          if (count >= 5) {
             hallexti_sloop_stop();
             temp = 1;
             UART_PRINTF("FFF, temp: %d\r\n", temp);
@@ -107,7 +108,6 @@ int DriverMotorMain() {
   // MX_ADC_Init();
   // MX_IWDG_Init(); REFRESH?
   // MX_WWDG_Init();
-  // MX_TIM14_Init();
   // MX_TIM17_Init();
 
   // Verify UART comm between motor and main board

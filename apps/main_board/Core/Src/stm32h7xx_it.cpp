@@ -156,8 +156,8 @@ void DebugMon_Handler(void) {
 /******************************************************************************/
 
 /**
- * @brief This function handles TIM6 global interrupt, DAC1_CH1 and DAC1_CH2 underrun error
- * interrupts.
+ * @brief This function handles TIM6 global interrupt, DAC1_CH1 and DAC1_CH2
+ * underrun error interrupts.
  */
 void TIM6_DAC_IRQHandler(void) {
   /* USER CODE BEGIN TIM6_DAC_IRQn 0 */

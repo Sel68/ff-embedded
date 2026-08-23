@@ -21,7 +21,7 @@ class Robot {
   RobotResponseMsg GetResponse() const;
   RobotCommandMsg GetCommand() const { return robot_command; }
 
-  void chargeKicker();
+  bool chargeKicker();
   void stopChargeKicker();
   bool UpdateKickerChargeTimer();
   bool IsKickerReady();

@@ -9,9 +9,9 @@ void Robot::ReceiveCommand(const RobotCommandMsg& cmd) {
   motor.SetBodyVelocity(robot_command.vx, robot_command.vy, robot_command.w);
 }
 
-void Robot::chargeKicker() {
+bool Robot::chargeKicker() {
   UART_PRINTF("[Robot::chargeKicker]: Charging kicker...\r\n");
-  kicker.Charge();
+  return kicker.Charge();
 }
 
 void Robot::stopChargeKicker() {
@@ -26,9 +26,12 @@ bool Robot::IsKickerReady() {
   UART_PRINTF("[Robot::IsKickerReady]: Kicker ready status: %d\r\n", kicker.IsCharged());
 }
 
-void Robot::TriggerKick(float power) {
-  kicker.Kick(power);
-  UART_PRINTF("[Robot::TriggerKick]: Triggering kick with power: %f\r\n", power);
+void Robot::TriggerKick(float target_velocity) {
+  kicker.Kick(target_velocity);
+  UART_PRINTF(
+      "[Robot::TriggerKick]: Triggering kick with target velocity: %0.2f "
+      "m/s\r\n",
+      target_velocity);
 }
 
 void Robot::TriggerChip(float power) { kicker.Chip(power); }
