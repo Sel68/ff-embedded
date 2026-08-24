@@ -5,7 +5,7 @@ void Robot::Init() { kicker.Init(); }
 void Robot::ReceiveCommand(const RobotCommandMsg& cmd) {
   // store the received command
   robot_command = cmd;
-  this->drib = robot_command.dribbler;
+  this->drib = robot_command.dribblerVal;
   motor.SetBodyVelocity(robot_command.vx, robot_command.vy, robot_command.w);
 }
 

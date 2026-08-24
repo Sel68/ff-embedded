@@ -299,7 +299,7 @@ bool Radio::ProcessRobotCommand(uint8_t* command_msg) {
       "[RobotComm:UdpComm]: Deserialized. Robot %d: vx=%0.3f, "
       "vy=%0.3f, omega=%0.3f, chargeVal=%0.3f, "
       "kickVal=%0.3f, dribblerVal=%0.3f\r\n",
-      rob_cmd.id, rob_cmd.vx, rob_cmd.vy, rob_cmd.w, rob_cmd.chargeVal, rob_cmd.kickVal, rob_cmd.dribbler);
+      rob_cmd.id, rob_cmd.vx, rob_cmd.vy, rob_cmd.w, rob_cmd.chargeVal, rob_cmd.kickVal, rob_cmd.dribblerVal);
   robot.ReceiveCommand(rob_cmd);
 
   // Now sync the time
